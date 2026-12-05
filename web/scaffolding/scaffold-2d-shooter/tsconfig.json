@@ -1,0 +1,24 @@
+{
+  "//": "TypeScript-checked JS. Files stay .js (browsers run them directly), JSDoc annotations give TS safety. The Canvas 2D + DOM APIs are typed by the DOM lib — no vendored engine, no ambient shim needed.",
+  "//run": "npx tsc --noEmit",
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ES2022",
+    "moduleResolution": "Bundler",
+    "allowJs": true,
+    "checkJs": true,
+    "noEmit": true,
+    "strict": true,
+    "noImplicitAny": true,
+    "strictNullChecks": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "noImplicitReturns": true,
+    "noFallthroughCasesInSwitch": true,
+    "skipLibCheck": true,
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "types": []
+  },
+  "include": ["src/**/*.js"],
+  "exclude": ["node_modules", "dist"]
+}

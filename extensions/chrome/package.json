@@ -1,0 +1,26 @@
+{
+  "name": "@codebase/chrome-extension",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Codebase Chat — Chrome MV3 extension (easy popup + advanced side panel)",
+  "type": "module",
+  "scripts": {
+    "icons": "node scripts/icons.mjs",
+    "prebuild": "node scripts/icons.mjs",
+    "build": "vite build",
+    "dev": "vite build --watch --mode development",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "zip": "node scripts/zip.mjs",
+    "release": "npm run build && npm run zip"
+  },
+  "devDependencies": {
+    "@types/chrome": "^0.0.270",
+    "@types/node": "^20.14.10",
+    "happy-dom": "^14.12.3",
+    "typescript": "^5.5.3",
+    "vite": "^5.4.10",
+    "vitest": "^2.1.5"
+  }
+}

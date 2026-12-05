@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 600" fill="none">
+  <defs>
+    <linearGradient id="ar-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1A0B2E"/><stop offset="1" stop-color="#06070D"/></linearGradient>
+  </defs>
+  <rect x="6" y="6" width="288" height="588" rx="46" fill="#05060A" stroke="#1C2433" stroke-width="2"/>
+  <rect x="16" y="16" width="268" height="568" rx="38" fill="url(#ar-bg)"/>
+  <rect x="116" y="26" width="68" height="14" rx="7" fill="#05060A"/>
+  <text x="34" y="58" font-family="monospace" font-size="11" fill="#9A7CC0">9:41</text>
+  <circle cx="262" cy="54" r="3" fill="#A855F7"/><circle cx="272" cy="54" r="3" fill="#A855F7"/>
+  <text x="34" y="150" font-family="monospace" font-size="22" font-weight="800" fill="#F0E6FF">PIXEL</text>
+  <text x="34" y="178" font-family="monospace" font-size="22" font-weight="800" fill="#A855F7">DROP</text>
+  <!-- pixel grid -->
+  <g shape-rendering="crispEdges">
+    <rect x="58" y="208" width="184" height="184" rx="8" fill="#0D0820" stroke="#3A1E66"/>
+    <rect x="78" y="228" width="28" height="28" fill="#0052FF"/><rect x="106" y="228" width="28" height="28" fill="#5BE6B0"/><rect x="162" y="228" width="28" height="28" fill="#A855F7"/>
+    <rect x="78" y="284" width="28" height="28" fill="#F59E0B"/><rect x="134" y="284" width="28" height="28" fill="#0052FF"/><rect x="190" y="284" width="28" height="28" fill="#5BE6B0"/>
+    <rect x="106" y="340" width="28" height="28" fill="#A855F7"/><rect x="162" y="340" width="28" height="28" fill="#0052FF"/><rect x="190" y="340" width="28" height="28" fill="#F472B6"/>
+  </g>
+  <!-- score -->
+  <rect x="34" y="420" width="232" height="56" rx="14" fill="#15082B" stroke="#3A1E66"/>
+  <text x="50" y="444" font-family="monospace" font-size="10" fill="#9A7CC0">HIGH SCORE · ONCHAIN</text>
+  <text x="50" y="466" font-family="monospace" font-size="20" font-weight="700" fill="#F0E6FF">042,900</text>
+  <circle cx="244" cy="448" r="11" fill="#A855F7"/><text x="244" y="452" font-family="monospace" font-size="11" font-weight="700" fill="#FFF" text-anchor="middle">1</text>
+  <text x="34" y="500" font-family="monospace" font-size="10" fill="#9A7CC0">entry 0.001 Ξ · winner takes pot</text>
+  <rect x="34" y="520" width="232" height="48" rx="24" fill="#A855F7"/>
+  <text x="150" y="550" font-family="sans-serif" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="middle">Insert coin · 0.001 Ξ</text>
+</svg>

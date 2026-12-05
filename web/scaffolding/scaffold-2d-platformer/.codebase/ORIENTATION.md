@@ -1,0 +1,11 @@
+## This project
+- Scaffold: **scaffold-2d-platformer** — a browser 2D SIDE-SCROLLING PLATFORMER on **Phaser 3** (arcade physics). **Vite tier**: `phaser` comes from npm and is bundled (`npm install` then `npm run build` → `dist/`). **No CDN scripts.** Phaser **3**, not 4 — v3 has far more example code in circulation, which materially raises build success. Do not bump the major version.
+- Entry: `src/main.js` — it currently contains a complete reference game (CANOPY DASH: run, jump, collect fruit, dodge spikes, reach the flag) as four Phaser scenes: boot / menu / play / gameover. **Replace its logic with the user's game**; keep the scene structure and the loop contract.
+- **Creative latitude.** The reference game shows you working STRUCTURE, not the game to build. Its theme, title, palette, props, enemies, camera framing and difficulty curve are DEFAULTS — replace them freely to match what the user asked for. Shipping something that looks like the reference game is a failure, not compliance.
+- **Art pipeline: `src/textures.js`.** There are no image files. Every sprite is drawn with a Phaser `Graphics` object and promoted with `generateTexture(key, w, h)` in the boot scene. **`this.load.image()` / `this.load.audio()` will fail — there is nothing to load.** Add shading, outlines, highlights and speckle in the generator; flat rectangles are a choice, not a constraint.
+- Phaser owns the loop — per-frame work goes in a scene's `update(time, delta)`, and motion scales by `delta`. Never add `requestAnimationFrame`/`setInterval`.
+- **Platformer feel is three things**, all implemented in `PlayScene.update` and all worth keeping: coyote time (jump shortly after leaving a ledge), jump buffering (jump pressed shortly before landing), and variable jump height (releasing early cuts the rise).
+- Generated levels must stay possible — size every gap against the actual jump arc. An unclearable jump is indistinguishable from a bug.
+- Scale: `Phaser.Scale.FIT` + `CENTER_BOTH` so it fills phones and the preview iframe. Input: keyboard AND touch, both, always.
+- Audio = `src/sfx.js` (WebAudio synth); scores = `src/hiscore.js`. `vite.config.js` must keep `base: './'`.
+- First move: `read_file src/main.js` and `read_file src/textures.js`, then act. Don't narrate — act.

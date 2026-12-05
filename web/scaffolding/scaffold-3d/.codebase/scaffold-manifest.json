@@ -1,0 +1,200 @@
+{
+  "$schema": "../../scaffold-manifest.schema.json",
+  "scaffoldId": "scaffold-3d",
+  "presets": {
+    "arena": {
+      "routing": {
+        "label": "3D arena (Three.js)",
+        "use": "A 3D game in a bounded arena with an overhead or orbiting camera: collectathons, dodge-em-ups, survival arenas, simple 3D mazes. The default 3D game when no other 3D category fits.",
+        "avoid": "Anything needing rigid-body physics (scaffold-3d-physics) or a walking character with a chase camera (scaffold-3d-tps).",
+        "order": 6,
+        "default": "3d-game"
+      }
+    },
+    "runner": {
+      "routing": {
+        "label": "3D endless runner (Three.js)",
+        "use": "Auto-forward 3D runners on a scrolling track: lane-switching, jumping obstacles, temple-run and crossy-road styles, infinite highways.",
+        "avoid": "Free-roaming movement in any direction — that is arena or third-person.",
+        "order": 7
+      }
+    },
+    "space": {
+      "routing": {
+        "label": "3D space flight (Three.js)",
+        "use": "3D flight through open space: asteroid fields, starfighter combat, dogfights, space dodging, cockpit shooters. Ships a starfield and chase camera.",
+        "avoid": "Ground-based 3D games.",
+        "order": 8
+      }
+    },
+    "drive": {
+      "routing": {
+        "label": "3D arcade driving (Three.js)",
+        "use": "Driving and racing on a road: traffic dodging, highway racers, delivery runs, arcade karts. Kinematic (no physics engine) — reliable arcade feel.",
+        "avoid": "Simulation-grade car physics with suspension and weight transfer — that needs scaffold-3d-physics.",
+        "order": 9
+      }
+    },
+    "fps": {
+      "routing": {
+        "label": "3D first-person shooter (Three.js)",
+        "use": "Any game seen through the player's own eyes: FPS, wave survival, shooting galleries, first-person exploration. Drag-to-look and tap-to-fire (no pointer lock).",
+        "avoid": "Games where the player character is visible on screen — that is third-person.",
+        "order": 10
+      }
+    }
+  },
+  "version": "2.0.0",
+  "framework": "threejs-vanilla",
+  "projectType": "static",
+  "routing": {
+    "family": "game",
+    "kind": "game",
+    "tier": "instant"
+  },
+  "prompt": {
+    "orientation": ".codebase/ORIENTATION.md",
+    "conventions": ".codebase/CONVENTIONS.md",
+    "digest": {
+      "files": [
+        "package.json",
+        "index.html",
+        "src/main.js",
+        "ART.md"
+      ],
+      "required": [
+        "package.json",
+        "index.html",
+        "src/main.js"
+      ],
+      "byteCap": 28000
+    }
+  },
+  "workflow": {
+    "mode": "planned",
+    "prebuildPlan": true
+  },
+  "check": {
+    "rules": [
+      {
+        "id": "harness-only-package",
+        "options": {
+          "codePrefix": "threejs",
+          "checkScripts": false,
+          "dependenciesMessage": "This scaffold is zero-build: no npm dependencies. Vendor libraries under vendor/ and load them via the import map."
+        }
+      },
+      {
+        "id": "import-map"
+      },
+      {
+        "id": "index-references",
+        "options": {
+          "entry": "src/main.js"
+        }
+      },
+      {
+        "id": "binary-assets",
+        "options": {
+          "medium": "geometry + synth SFX",
+          "hint": "Build visuals from Three.js geometry/materials; synthesize audio in src/sfx.js.",
+          "ignore": [
+            "vendor"
+          ]
+        }
+      },
+      {
+        "id": "typed-js"
+      },
+      {
+        "id": "bare-imports",
+        "options": {
+          "mode": "import-map"
+        }
+      },
+      {
+        "id": "frame-loop",
+        "options": {
+          "mode": "three"
+        }
+      },
+      {
+        "id": "svg-path-syntax"
+      },
+      {
+        "id": "missing-named-export"
+      }
+    ]
+  },
+  "kit": {
+    "files": [
+      {
+        "from": "game/sfx.js",
+        "to": "src/sfx.js"
+      },
+      {
+        "from": "game/hiscore-3d.js",
+        "to": "src/hiscore.js"
+      },
+      {
+        "from": "game/engine-three-instant.js",
+        "to": "src/engine.js"
+      },
+      {
+        "from": "game/input.js",
+        "to": "src/input.js"
+      }
+    ]
+  },
+  "node": null,
+  "packageManager": null,
+  "buildCommand": null,
+  "lintCommand": null,
+  "buildOutput": null,
+  "previewMode": "static",
+  "previewCommand": null,
+  "previewCwd": null,
+  "previewReadyPath": "/",
+  "previewPortEnv": null,
+  "checkCommand": "npm run codebase:check",
+  "expectedEntry": "index.html",
+  "entryFiles": [
+    "index.html",
+    "src/main.js",
+    "src/engine.js",
+    "vendor/three.module.js",
+    "vendor/three.core.js",
+    "package.json",
+    ".codebase/codebase-check.mjs"
+  ],
+  "editableFiles": [
+    "index.html",
+    "src/**/*.js",
+    "styles/**/*.css",
+    "types/**/*.d.ts"
+  ],
+  "guardedFiles": [
+    "vendor/**",
+    "tsconfig.json",
+    "package.json",
+    ".codebase/scaffold-manifest.json",
+    ".codebase/codebase-check.mjs",
+    "RULES.md",
+    "ART.md",
+    "CONTEXT.md"
+  ],
+  "preinstalledModules": false,
+  "needsInstall": false,
+  "smokeTest": {
+    "command": "npx tsc --noEmit",
+    "expectedExitCode": 0,
+    "expectedDistCount": null
+  },
+  "lastTestedAt": "2026-10-03T07:21:40.555Z",
+  "lastTestedSha": "39735fa3",
+  "lastTestedStages": [
+    "check",
+    "play",
+    "typecheck"
+  ]
+}

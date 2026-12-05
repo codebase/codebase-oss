@@ -1,0 +1,141 @@
+{
+  "$schema": "../../scaffold-manifest.schema.json",
+  "scaffoldId": "scaffold-next",
+  "version": "1.0.0",
+  "framework": "nextjs-app-router",
+  "projectType": "nextjs",
+  "routing": {
+    "family": "app",
+    "kind": "app",
+    "tier": "bundled",
+    "label": "Next.js (App Router)",
+    "use": "The user explicitly asked for Next.js, or the project genuinely needs server-side routes / API endpoints / SSR. Also the closest fit when the user asks for Vue (no dedicated Vue scaffold exists).",
+    "avoid": "Static pages and dashboards that never touch a server — those belong on scaffold-vanilla.",
+    "order": 3
+  },
+  "prompt": {
+    "orientation": ".codebase/ORIENTATION.md",
+    "conventions": ".codebase/CONVENTIONS.md",
+    "digest": {
+      "files": [
+        "package.json",
+        "tsconfig.json",
+        "next.config.ts",
+        "app/layout.tsx",
+        "app/page.tsx",
+        "styles/tailwind.css"
+      ],
+      "inline": []
+    }
+  },
+  "model": {
+    "followUp": "mid"
+  },
+  "workflow": {
+    "mode": "direct",
+    "prebuildPlan": false
+  },
+  "check": {
+    "rules": [
+      {
+        "id": "package-scripts",
+        "options": {
+          "required": [
+            "dev",
+            "build",
+            "codebase:check"
+          ]
+        }
+      },
+      {
+        "id": "next-app-router"
+      },
+      {
+        "id": "generated-output",
+        "options": {
+          "paths": [
+            ".next",
+            "dist"
+          ]
+        }
+      },
+      {
+        "id": "undefined-css-var",
+        "options": {
+          "tailwind": true
+        }
+      },
+      {
+        "id": "svg-path-syntax"
+      },
+      {
+        "id": "missing-named-export"
+      },
+      {
+        "id": "next-hydration-hazard"
+      },
+      {
+        "id": "starter-file-still-present"
+      },
+      {
+        "id": "page-without-main"
+      }
+    ]
+  },
+  "node": "22.x",
+  "packageManager": "npm@10",
+  "buildCommand": "npm run build",
+  "lintCommand": "npm run lint",
+  "buildOutput": "out",
+  "previewMode": "proxy",
+  "previewCommand": "npm run dev -- -H 0.0.0.0 -p $PORT",
+  "previewCwd": ".",
+  "previewReadyPath": "/",
+  "previewPortEnv": "PORT",
+  "checkCommand": "npm run codebase:check",
+  "expectedEntry": null,
+  "entryFiles": [
+    "package.json",
+    "tsconfig.json",
+    "next.config.ts",
+    "app/layout.tsx",
+    "app/page.tsx",
+    ".codebase/codebase-check.mjs"
+  ],
+  "editableFiles": [
+    "app/**/*",
+    "components/**/*",
+    "lib/**/*",
+    "styles/**/*",
+    "public/**/*"
+  ],
+  "starterFiles": [
+    "app/page.tsx",
+    "components/Checklist/Checklist.tsx"
+  ],
+  "guardedFiles": [
+    "next.config.ts",
+    "tsconfig.json",
+    "package.json",
+    ".codebase/codebase-check.mjs",
+    ".next/**/*",
+    "out/**/*",
+    ".codebase/scaffold-manifest.json"
+  ],
+  "preinstalledModules": false,
+  "needsInstall": true,
+  "smokeTest": {
+    "command": "npm run build",
+    "expectedExitCode": 0,
+    "expectedDistCount": null
+  },
+  "lastTestedAt": "2026-10-03T19:58:43.484Z",
+  "lastTestedSha": "50d10b79",
+  "lastTestedStages": [
+    "build",
+    "check",
+    "install",
+    "play",
+    "typecheck"
+  ]
+}

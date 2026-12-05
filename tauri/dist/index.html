@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Codebase</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="splash">
+      <div class="logo" aria-hidden="true"></div>
+      <p class="loading">Loading Codebase…</p>
+      <noscript>
+        <p>Codebase needs JavaScript enabled to run.</p>
+      </noscript>
+    </main>
+    <script type="module">
+      // Single-purpose loader: compose the hosted-app URL from persisted
+      // preference + platform metadata, then replace the WebView source.
+      // Any error → fall through to the offline page.
+
+      const ALLOWED_ORIGIN_FALLBACK = 'https://codebase.design';
+      const PROD_ORIGIN =
+        // A shell may define window.__CODEBASE_ORIGIN__ on cold launch.
+        (typeof window !== 'undefined' && window.__CODEBASE_ORIGIN__) ||
+        ALLOWED_ORIGIN_FALLBACK;
+
+      async function readMode() {
+        try {
+          const internals = window.__TAURI_INTERNALS__;
+          if (!internals?.invoke) return 'system';
+          const value = await internals.invoke('store_get_mode_preference');
+          if (value === 'easy' || value === 'advanced' || value === 'system') return value;
+        } catch (_) {}
+        return 'system';
+      }
+
+      function detectPlatform() {
+        const ua = navigator.userAgent || '';
+        if (/iPhone|iPad|iPod/i.test(ua)) return 'ios';
+        if (/Android/i.test(ua)) return 'android';
+        if (/Mac OS X|Macintosh/i.test(ua)) return 'macos';
+        if (/Windows NT/i.test(ua)) return 'windows';
+        if (/Linux/i.test(ua)) return 'linux';
+        return 'macos';
+      }
+
+      function modeForPlatform(persisted, platform) {
+        if (persisted === 'easy' || persisted === 'advanced') return persisted;
+        // 'system' → default by platform
+        return platform === 'ios' || platform === 'android' ? 'easy' : 'advanced';
+      }
+
+      function detectTheme() {
+        try {
+          if (window.matchMedia('(prefers-color-scheme: dark)').matches) return 'dark';
+        } catch (_) {}
+        return 'light';
+      }
+
+      async function go() {
+        try {
+          const persisted = await readMode();
+          const platform = detectPlatform();
+          const mode = modeForPlatform(persisted, platform);
+          const theme = detectTheme();
+
+          const url = new URL(PROD_ORIGIN);
+          url.searchParams.set('runtime', 'tauri');
+          url.searchParams.set('platform', platform);
+          url.searchParams.set('mode', mode);
+          url.searchParams.set('theme', theme);
+
+          // Forward any incoming query parameters (e.g. QA token bypass)
+          // — required for App Store / Play Store reviewer access.
+          const incoming = new URLSearchParams(window.location.search);
+          incoming.forEach((value, key) => {
+            if (!url.searchParams.has(key)) url.searchParams.set(key, value);
+          });
+
+          // Probe network first — if DNS/TLS is broken, fall through to offline.
+          await fetch(url.toString(), { method: 'HEAD', mode: 'no-cors' }).catch((err) => {
+            throw err;
+          });
+
+          window.location.replace(url.toString());
+        } catch (err) {
+          window.location.replace('offline.html');
+        }
+      }
+
+      go();
+    </script>
+  </body>
+</html>

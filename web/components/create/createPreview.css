@@ -1,0 +1,240 @@
+/* Option preview wireframes. Colour tokens are inherited from the composer;
+   the --cp-* palette is set per instance by CreatePreview.tsx. */
+
+/* ── Option previews ────────────────────────────────────────────────── */
+
+/* Abstract wireframes drawn in the selected look's swatches — never mock
+   numbers or copy, which is what made the old starter thumbnails misleading. */
+.cp {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+  border: 1px solid var(--create-border);
+  border-radius: 9px;
+  background: light-dark(#f2f4f8, #0b0d13);
+
+  /* Surfaces inside the frame are the look's neutral swatch, held back far
+     enough to stay a wireframe rather than imitate a finished screen. */
+  --cp-fill: color-mix(in srgb, var(--cp-neutral) 17%, transparent);
+  --cp-fill-strong: color-mix(in srgb, var(--cp-neutral) 34%, transparent);
+}
+
+.cp-chrome {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  flex-shrink: 0;
+  height: 13px;
+  padding: 0 6px;
+  border-bottom: 1px solid var(--create-border);
+}
+
+.cp-chrome i {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: var(--cp-fill-strong);
+}
+
+.cp-body {
+  display: flex;
+  gap: 5px;
+  flex: 1;
+  min-height: 0;
+  padding: 6px;
+}
+
+.cp-main {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  flex: 1;
+  min-width: 0;
+}
+
+.cp-bar {
+  flex-shrink: 0;
+  height: 5px;
+  border-radius: 2px;
+  background: var(--cp-fill-strong);
+}
+
+.cp-accent {
+  background: var(--cp-accent);
+}
+
+.cp-w15 { width: 15%; }
+.cp-w25 { width: 25%; }
+.cp-w30 { width: 30%; }
+.cp-w45 { width: 45%; }
+
+/* Blank — an empty canvas with a caret. */
+.cp-blank {
+  display: grid;
+  place-items: center;
+  flex: 1;
+  border: 1px dashed var(--create-border-strong);
+  border-radius: 5px;
+}
+
+.cp-caret {
+  width: 1px;
+  height: 14px;
+  background: var(--cp-primary);
+}
+
+/* Web app — nav rail, heading, hero block, split row. */
+.cp-rail {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex-shrink: 0;
+  width: 17%;
+  padding: 3px;
+  border-radius: 4px;
+  background: var(--cp-fill);
+}
+
+.cp-rail i {
+  height: 4px;
+  border-radius: 2px;
+  background: var(--cp-fill-strong);
+}
+
+.cp-rail i:first-child {
+  background: var(--cp-primary);
+}
+
+.cp-block {
+  flex: 1;
+  border-radius: 4px;
+  background: linear-gradient(135deg, var(--cp-primary), transparent 85%);
+  opacity: 0.5;
+}
+
+.cp-duo {
+  display: flex;
+  gap: 5px;
+  flex-shrink: 0;
+  height: 22%;
+}
+
+.cp-duo i {
+  flex: 1;
+  border-radius: 4px;
+  background: var(--cp-fill);
+}
+
+/* Base app — phone frame with a wallet pill over feed cards. */
+.cp-phone {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 46%;
+  margin-inline: auto;
+  padding: 5px;
+  border: 1px solid var(--create-border-strong);
+  border-radius: 7px;
+}
+
+.cp-pill {
+  flex-shrink: 0;
+  align-self: flex-end;
+  width: 46%;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--cp-primary);
+}
+
+.cp-card {
+  flex: 1;
+  border-radius: 4px;
+  background: var(--cp-fill);
+}
+
+/* Game — HUD over a play field. */
+.cp-canvas {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  overflow: hidden;
+  border-radius: 5px;
+  background: radial-gradient(ellipse at 50% 120%, var(--cp-primary), transparent 68%);
+}
+
+.cp-hud {
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 5px;
+}
+
+.cp-hud i {
+  height: 4px;
+  border-radius: 2px;
+  background: var(--cp-fill-strong);
+}
+
+.cp-sprite {
+  width: 9px;
+  height: 9px;
+  margin: auto auto 0;
+  border-radius: 2px;
+  background: var(--cp-accent);
+}
+
+.cp-ground {
+  flex-shrink: 0;
+  height: 4px;
+  background: var(--cp-neutral);
+  opacity: 0.55;
+}
+
+/* Dashboard — stat tiles above a trend chart. */
+.cp-stats {
+  display: flex;
+  gap: 5px;
+  flex-shrink: 0;
+  height: 30%;
+}
+
+.cp-stats i {
+  flex: 1;
+  border-top: 2px solid var(--cp-primary);
+  border-radius: 4px;
+  background: var(--cp-fill);
+}
+
+.cp-chart {
+  position: relative;
+  flex: 1;
+  overflow: hidden;
+  border-radius: 4px;
+  background: var(--cp-fill);
+}
+
+.cp-trend {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 62%;
+  opacity: 0.6;
+  background: linear-gradient(to top, var(--cp-accent), transparent);
+  clip-path: polygon(0 78%, 22% 58%, 44% 66%, 66% 30%, 84% 40%, 100% 12%, 100% 100%, 0 100%);
+}
+
+/* Store — product shelf above a cart action. */
+.cp-shelf {
+  display: flex;
+  gap: 5px;
+  flex: 1;
+}
+
+.cp-shelf i {
+  flex: 1;
+  border-bottom: 3px solid var(--cp-primary);
+  border-radius: 4px;
+  background: var(--cp-fill);
+}

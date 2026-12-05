@@ -1,0 +1,2469 @@
+{
+  "common": {
+    "loading": "جارٍ التحميل…",
+    "save": "حفظ",
+    "cancel": "إلغاء",
+    "close": "إغلاق",
+    "back": "رجوع",
+    "next": "التالي",
+    "continue": "متابعة",
+    "confirm": "تأكيد",
+    "delete": "حذف",
+    "edit": "تعديل",
+    "settings": "الإعدادات"
+  },
+  "appShell": {
+    "sidebar": {
+      "newChat": "محادثة جديدة",
+      "collapseSidebar": "طيّ الشريط الجانبي",
+      "expandSidebar": "توسيع الشريط الجانبي",
+      "searchPlaceholder": "بحث...",
+      "searchShortcut": "بحث (⌘K)",
+      "searchCommandAria": "بحث (Command+K)",
+      "currentProject": "المشروع الحالي",
+      "building": "جارٍ الإنشاء...",
+      "untitled": "بدون عنوان",
+      "settings": "الإعدادات",
+      "connected": "متصل",
+      "reconnecting": "جارٍ إعادة الاتصال...",
+      "reconnectingWithCount": "جارٍ إعادة الاتصال... ({count})",
+      "retryNow": "جارٍ إعادة الاتصال... انقر للمحاولة الآن",
+      "retryNowWithCount": "جارٍ إعادة الاتصال (محاولة {count}) - انقر للمحاولة الآن",
+      "reconnect": "إعادة الاتصال",
+      "nav": {
+        "build": "إنشاء",
+        "home": "الرئيسية",
+        "projects": "المشاريع",
+        "templates": "القوالب",
+        "chat": "محادثة",
+        "referrals": "الإحالات"
+      },
+      "community": {
+        "gallery": "المعرض"
+      },
+      "sections": {
+        "favorites": "المفضلة",
+        "recentProjects": "المشاريع الأخيرة"
+      },
+      "empty": {
+        "gallery": "لا توجد عناصر في المعرض بعد",
+        "favorites": "لا توجد مفضلات بعد",
+        "recentProjects": "لا توجد مشاريع حديثة"
+      }
+    }
+  },
+  "settings": {
+    "status": {
+      "loadingAccountSettings": "جارٍ تحميل إعدادات الحساب",
+      "authRequiredTitle": "مطلوب تسجيل الدخول",
+      "authRequiredBody": "إعدادات الحساب متاحة فقط للمستخدمين المسجَّلين."
+    },
+    "language": {
+      "title": "اللغة",
+      "description": "اختر لغة عرض التطبيق. السلاسل غير المترجمة تعود إلى الإنجليزية.",
+      "label": "لغة العرض",
+      "saved": "تم تحديث اللغة",
+      "saveError": "تعذّر تحديث اللغة. حاول مرة أخرى."
+    },
+    "tabs": {
+      "profile": {
+        "title": "الملف الشخصي",
+        "description": "بيانات الهوية والحساب الأساسية",
+        "pageDescription": "بيانات هويتك ومعلومات حسابك."
+      },
+      "development": {
+        "title": "التطوير",
+        "description": "الإعدادات الافتراضية لسير عمل الإنشاء",
+        "pageDescription": "إعدادات افتراضية للتحرير واختيار النموذج وسلوك الواجهة."
+      },
+      "billing": {
+        "title": "الفوترة",
+        "description": "الخطة والأرصدة وسياق الاستخدام",
+        "pageDescription": "الخطة الحالية وحالة الأرصدة من نظام الفوترة المباشر."
+      },
+      "security": {
+        "title": "الأمان",
+        "description": "حالة المصادقة والمحفظة الحالية",
+        "pageDescription": "وضع المصادقة الحالي وحالة المحفظة/الحساب."
+      },
+      "team": {
+        "title": "الفريق",
+        "description": "المقاعد والأدوار ومالك الفوترة وعمليات النقل",
+        "pageDescription": "Reserve team seats, roles, billing-owner, shared credential, team API-key, and project-transfer controls."
+      },
+      "usage": {
+        "title": "Usage",
+        "description": "Live build, token, and invoice telemetry",
+        "pageDescription": "Track live token, billing, rate-limit, and build-queue telemetry for this account."
+      },
+      "notifications": {
+        "title": "Notifications",
+        "description": "Deploy, domain, billing, and incident email",
+        "pageDescription": "Choose which deployment, domain, billing, security, and incident emails reach your inbox."
+      },
+      "privacy": {
+        "title": "Privacy",
+        "description": "Data export and account deletion",
+        "pageDescription": "Export your account data or request reviewed account deletion with billing, project, referral, and audit-log warnings."
+      },
+      "domains": {
+        "title": "Domains",
+        "description": "DNS, TLS, and custom hostname status",
+        "pageDescription": "Inspect DNS, verification, and TLS state for Codebase-managed and custom hostnames."
+      },
+      "api-keys": {
+        "title": "API Keys",
+        "description": "Scoped access for CLI and integrations",
+        "pageDescription": "Create, rotate, and revoke scoped credentials for integrations and automation."
+      },
+      "credentials": {
+        "title": "Credentials",
+        "description": "Encrypted deploy and service secrets",
+        "pageDescription": "Store encrypted deploy and service secrets for first-party and third-party integrations."
+      },
+      "webhooks": {
+        "title": "Webhooks",
+        "description": "Build, deploy, and billing event delivery",
+        "pageDescription": "Review the supported event catalog, delivery semantics, retry schedule, and signing requirements."
+      },
+      "referrals": {
+        "title": "الإحالات",
+        "description": "شارك الكود واكسب أرصدة",
+        "pageDescription": "ادعُ أصدقاءك واكسب أرصدة عند إنشائهم للمشاريع."
+      },
+      "legal": {
+        "title": "الشؤون القانونية",
+        "description": "شروط الخدمة وسياسة الخصوصية",
+        "pageDescription": "شروط الخدمة وسياسة الخصوصية وحقوقك في البيانات."
+      },
+      "invites": {
+        "title": "الدعوات",
+        "description": "رموز الدعوة الخاصة بك للأصدقاء",
+        "pageDescription": "شارك رموز الدعوة للسماح للآخرين بالانضمام إلى Codebase."
+      }
+    },
+    "profile": {
+      "accountInformation": {
+        "title": "معلومات الحساب",
+        "description": "إدارة الحقول الأساسية للهوية المخزَّنة لحسابك.",
+        "unnamedAccount": "حساب بدون اسم",
+        "noEmail": "لا يوجد بريد إلكتروني مسجَّل",
+        "memberSince": "عضو منذ {date}",
+        "developmentPreview": "معاينة التطوير"
+      },
+      "fields": {
+        "displayName": "الاسم المعروض",
+        "email": "البريد الإلكتروني",
+        "avatarUrl": "رابط الصورة الرمزية",
+        "accountId": "معرّف الحساب"
+      },
+      "errors": {
+        "displayNameRequired": "الاسم المعروض مطلوب.",
+        "avatarProtocol": "يجب أن يستخدم رابط الصورة الرمزية http أو https.",
+        "avatarInvalid": "يجب أن يكون رابط الصورة الرمزية صالحًا."
+      },
+      "actions": {
+        "saveProfile": "حفظ الملف الشخصي"
+      },
+      "notifications": {
+        "savedTitle": "تم حفظ الملف الشخصي",
+        "savedMessage": "تم تحديث ملفك الشخصي للحساب.",
+        "saveFailedTitle": "فشل الحفظ",
+        "saveFailedMessage": "تعذّر حفظ الملف الشخصي."
+      }
+    },
+    "referrals": {
+      "panel": {
+        "authRequired": "سجّل الدخول للوصول إلى لوحة الإحالات.",
+        "code": {
+          "currentLabel": "رمز الإحالة الخاص بك",
+          "changeTitle": "تغيير رمز الإحالة",
+          "generateTitle": "إنشاء رمز الإحالة",
+          "formatDescription": "الصيغة: اسم-أرقام (مثال: josh-42069). الرموز المخصصة بدون أرقام متاحة فقط للمسؤولين.",
+          "claim": "المطالبة",
+          "autoGenerate": "إنشاء تلقائي",
+          "cancel": "إلغاء",
+          "generateError": "فشل إنشاء الرمز ({status})",
+          "networkError": "خطأ في الشبكة",
+          "invalidFormat": "الصيغة: حروف وأرقام وشرطات فقط. 3–24 حرفًا."
+        },
+        "copy": {
+          "copied": "تم النسخ!",
+          "copyLink": "نسخ الرابط",
+          "editCode": "تعديل الرمز",
+          "copyReferralLink": "نسخ رابط الإحالة"
+        },
+        "share": {
+          "share": "مشاركة",
+          "title": "شارك رابطك",
+          "navigatorTitle": "انضم إلى Codebase",
+          "xText": "هذا يغيّر كل شيء. وفّرت لي هذه الأداة 9 أشهر وآلاف الدولارات من التطوير في أقل من ساعة — دون كتابة سطر واحد من الكود.",
+          "onX": "مشاركة على X",
+          "onLinkedIn": "مشاركة على LinkedIn",
+          "onReddit": "مشاركة على Reddit",
+          "redditTitle": "أنشئ التطبيقات بدون كتابة كود",
+          "helper": "شارك رابطك في أي مكان. كل نقرة تقرّبك من المستوى التالي."
+        },
+        "metrics": {
+          "clicks": "النقرات",
+          "signups": "التسجيلات",
+          "conversions": "التحويلات",
+          "hosting": "الاستضافة"
+        },
+        "events": {
+          "title": "النشاط الأخير",
+          "empty": "لا توجد أحداث بعد. شارك رمزك للبدء!",
+          "headers": {
+            "event": "الحدث",
+            "when": "الوقت"
+          }
+        },
+        "rewards": {
+          "title": "الأرصدة المكتسبة",
+          "note": "تستحق جميع المكافآت بعد 30 يومًا (Net 30). يمكن مراجعة المكافآت المعلّقة بحثًا عن الاحتيال قبل الصرف.",
+          "headers": {
+            "type": "النوع",
+            "credits": "الأرصدة",
+            "status": "الحالة",
+            "when": "الوقت"
+          },
+          "statuses": {
+            "paid": "مدفوع",
+            "pending": "قيد الانتظار",
+            "vesting": "في الاستحقاق · {days}ي"
+          },
+          "vestsOn": "متاح في {date}",
+          "types": {
+            "tierBonus": "مكافأة المستوى {tier}"
+          }
+        },
+        "network": {
+          "title": "شبكة الإحالات",
+          "empty": "ستنمو شبكة الإحالات هنا عندما يستخدم الناس رمزك. يمر كل شخص بالمراحل: نقرة ← تسجيل ← تحويل ← استضافة.",
+          "count": "{count, plural, =0 {لا يوجد مستخدمون محالون في شبكتك} =1 {مستخدم محال واحد في شبكتك} =2 {مستخدمان محالان في شبكتك} few {# مستخدمين محالين في شبكتك} many {# مستخدمًا محالًا في شبكتك} other {# مستخدم محال في شبكتك}}",
+          "more": "+{count} آخرون في شبكتك",
+          "userFallback": "المستخدم {id}",
+          "stageDescriptions": {
+            "click": "زار الرابط",
+            "signup": "أنشأ حسابًا",
+            "conversion": "أول بناء مدفوع",
+            "hosting": "نشر مشروعًا"
+          },
+          "headers": {
+            "user": "المستخدم",
+            "stage": "المرحلة",
+            "joined": "انضم"
+          }
+        },
+        "stages": {
+          "click": "نقرة",
+          "signup": "تسجيل",
+          "conversion": "تحويل",
+          "hosting": "استضافة"
+        },
+        "tiers": {
+          "title": "تقدّم المستوى",
+          "none": "لا يوجد مستوى بعد",
+          "conversionCount": "{count, plural, =0 {لا تحويلات} =1 {تحويل واحد} =2 {تحويلان} few {# تحويلات} many {# تحويلًا} other {# تحويل}}",
+          "maxReached": "تم الوصول إلى أعلى مستوى!",
+          "next": "التالي: {label} عند {threshold} ({credits} أرصدة إضافية)",
+          "start": "شارك رمزك للبدء بالتقدّم في المستويات",
+          "threshold": "{count} تحويل",
+          "bonusCredits": "+{credits} أرصدة",
+          "labels": {
+            "referrer": "محيل",
+            "connector": "موصِّل",
+            "superReferrer": "محيل متميّز",
+            "communityBuilder": "باني المجتمع",
+            "foundingPartner": "شريك مؤسس"
+          }
+        },
+        "chart": {
+          "title": "نشاط الإحالات (60 يومًا)",
+          "empty": "لا توجد أحداث إحالة بعد. شارك رمزك لرؤية النشاط هنا.",
+          "series": {
+            "clicks": "النقرات",
+            "signups": "التسجيلات",
+            "conversions": "التحويلات",
+            "hosting": "الاستضافة"
+          }
+        },
+        "errors": {
+          "genericTitle": "تعذّر تحميل هذا القسم",
+          "retry": "إعادة المحاولة"
+        }
+      }
+    },
+    "saveStatus": {
+      "saving": "جارٍ الحفظ…",
+      "saved": "تم الحفظ",
+      "error": "فشل الحفظ"
+    },
+    "billing": {
+      "usageDashboard": {
+        "tabs": {
+          "usage": "الاستخدام",
+          "invoices": "الفواتير ({count})"
+        },
+        "summary": {
+          "totalTokens": "إجمالي الرموز",
+          "totalCost": "إجمالي التكلفة",
+          "builds30d": "عمليات البناء (30 يومًا)",
+          "modelsUsed": "النماذج المستخدمة"
+        },
+        "charts": {
+          "dailyTokensTitle": "الرموز اليومية",
+          "dailyCostTitle": "التكلفة اليومية",
+          "noUsage": "لا يوجد استخدام مسجل خلال آخر 30 يومًا.",
+          "noCost": "لا توجد تكلفة مسجلة خلال آخر 30 يومًا.",
+          "tokens": "الرموز",
+          "cost": "التكلفة",
+          "dateLabel": "{label}"
+        },
+        "models": {
+          "title": "الاستهلاك حسب النموذج",
+          "empty": "لا يوجد استخدام للنماذج بعد.",
+          "headers": {
+            "model": "النموذج",
+            "inputTokens": "رموز الإدخال",
+            "outputTokens": "رموز الإخراج",
+            "cost": "التكلفة",
+            "builds": "عمليات البناء"
+          }
+        },
+        "invoiceFilters": {
+          "all": "الكل ({count})",
+          "current": "الحالية",
+          "closed": "المغلقة"
+        },
+        "invoiceStatuses": {
+          "current": "الحالية",
+          "currentInProgress": "الحالية (قيد التنفيذ)",
+          "closed": "مغلقة"
+        },
+        "invoices": {
+          "download": "تنزيل",
+          "successFailure": "{success} ناجحة · {failed} فاشلة",
+          "empty": {
+            "noInvoices": "لا توجد فواتير بعد. ستظهر بعد إغلاق أول دورة فوترة.",
+            "noFilteredInvoices": "لا توجد فواتير مطابقة لعامل التصفية {filter}."
+          },
+          "headers": {
+            "period": "الفترة",
+            "status": "الحالة",
+            "builds": "عمليات البناء",
+            "models": "النماذج",
+            "tokens": "الرموز",
+            "grossCost": "التكلفة الإجمالية",
+            "due": "المبلغ المستحق"
+          }
+        },
+        "statement": {
+          "title": "كشف استخدام CODEBASE",
+          "period": "الفترة: {period}",
+          "builds": "عمليات البناء: {count}",
+          "successful": "الناجحة: {count}",
+          "failed": "الفاشلة: {count}",
+          "tokens": "الرموز: {tokens}",
+          "modelsUsed": "النماذج المستخدمة: {count}",
+          "costSummary": "ملخص التكلفة",
+          "grossCost": "التكلفة الإجمالية: {cost}",
+          "creditsApplied": "الأرصدة المطبقة: -{cost}",
+          "researchDiscount": "خصم برنامج البحث: 100%",
+          "amountDue": "المبلغ المستحق: $0.00",
+          "status": "الحالة: {status}",
+          "generated": "تاريخ الإنشاء: {date}",
+          "researchNote": "لا يتم احتساب رسوم على الاستخدام خلال برنامج البحث.",
+          "portalNote": "للفواتير الضريبية وسجل المدفوعات، افتح بوابة الفوترة في Stripe."
+        }
+      }
+    }
+  },
+  "projects": {
+    "metadata": {
+      "title": "المشاريع",
+      "description": "أدر مشاريعك. نظِّمها بالمجلَّدات والبحث والترتيب وتتبَّع حالة الإنشاء."
+    },
+    "table": {
+      "name": "الاسم",
+      "status": "الحالة",
+      "model": "نموذج الذكاء الاصطناعي",
+      "created": "أُنشئ",
+      "updated": "حُدِّث",
+      "files": "الملفات",
+      "builds": "الإنشاءات"
+    },
+    "status": {
+      "created": "أُنشئ",
+      "building": "قيد الإنشاء",
+      "completed": "اكتمل",
+      "failed": "فشل"
+    },
+    "time": {
+      "justNow": "الآن",
+      "minutesAgo": "قبل {count} د",
+      "hoursAgo": "قبل {count} س",
+      "daysAgo": "قبل {count} ي",
+      "monthsAgo": "قبل {count} شهر"
+    },
+    "folders": {
+      "title": "المجلَّدات",
+      "live": "نشط",
+      "allProjects": "كل المشاريع",
+      "newFolder": "مجلَّد جديد",
+      "folderName": "اسم المجلَّد",
+      "rename": "إعادة تسمية",
+      "delete": "حذف",
+      "create": "إنشاء"
+    },
+    "page": {
+      "title": "المشاريع",
+      "projectCount": "{count, plural, zero {لا مشاريع} one {مشروع واحد} two {مشروعان} few {# مشاريع} many {# مشروعًا} other {# مشروع}}",
+      "inThisFolder": "في هذا المجلَّد",
+      "untitled": "مشروع بدون عنوان"
+    },
+    "sections": {
+      "favorites": "المفضلة",
+      "recent": "الأحدث",
+      "showLess": "عرض أقل",
+      "more": "المزيد...",
+      "allProjects": "كل المشاريع"
+    },
+    "controls": {
+      "searchPlaceholder": "ابحث في المشاريع...",
+      "visibilityAll": "الكل",
+      "visibilityPrivate": "خاص",
+      "visibilityPublic": "عام",
+      "sortUpdatedAt": "آخر تحديث",
+      "sortCreatedAt": "تاريخ الإنشاء",
+      "sortName": "الاسم",
+      "sortStatus": "الحالة",
+      "newProject": "مشروع جديد",
+      "openFolders": "فتح المجلَّدات"
+    },
+    "empty": {
+      "noProjectsFound": "لم يُعثر على مشاريع",
+      "connecting": "جارٍ الاتصال...",
+      "tryDifferentSearch": "جرّب كلمة بحث أخرى",
+      "noPrivateProjects": "لا توجد مشاريع خاصة",
+      "noPublicProjects": "لا توجد مشاريع عامة",
+      "createFirst": "أنشئ مشروعك الأول للبدء",
+      "waitingForDatabase": "في انتظار الاتصال بقاعدة البيانات",
+      "createProject": "إنشاء مشروع"
+    },
+    "actions": {
+      "openWorkspace": "فتح في مساحة العمل",
+      "downloading": "جارٍ التنزيل...",
+      "download": "تنزيل",
+      "rename": "إعادة تسمية",
+      "moveToFolder": "نقل إلى مجلَّد",
+      "makePublic": "اجعله عامًا",
+      "makePrivate": "اجعله خاصًا",
+      "removeTemplate": "إزالة كقالب",
+      "setAsTemplate": "تعيين كقالب",
+      "copyLink": "نسخ الرابط",
+      "delete": "حذف",
+      "renameProject": "إعادة تسمية المشروع",
+      "projectName": "اسم المشروع",
+      "moveTitle": "نقل إلى مجلَّد",
+      "selectFolder": "اختر مجلَّدًا",
+      "chooseFolder": "اختر مجلَّدًا",
+      "rootFolder": "كل المشاريع (الجذر)",
+      "templateTitle": "تعيين كقالب",
+      "templateDescription": "تحويل هذا المشروع إلى قالب يجعله عامًا ويسمح للآخرين باستخدامه نقطة بداية لأعمالهم.",
+      "templateDescriptionLabel": "وصف القالب (اختياري)",
+      "templateDescriptionPlaceholder": "اوصف ما الذي يُنشئه هذا القالب...",
+      "deleteTitle": "حذف المشروع",
+      "deleteDescriptionBefore": "هل أنت متأكد من حذف ",
+      "deleteDescriptionAfter": "؟ لا يمكن التراجع عن هذا الإجراء."
+    }
+  },
+  "workspace": {
+    "redirect": {
+      "creating": "جارٍ إنشاء مساحة العمل..."
+    },
+    "notifications": {
+      "exportStartedTitle": "بدأ التصدير",
+      "exportStartedMessage": "يجري تنزيل ملف ZIP لمشروعك.",
+      "downloadFailedTitle": "فشل التنزيل",
+      "downloadFailedMessage": "حدثت مشكلة أثناء تصدير المشروع.",
+      "downloadSignInRequired": "سجّل الدخول لتنزيل هذا المشروع كملف ZIP.",
+      "connectionLostTitle": "انقطع الاتصال",
+      "connectionLostMessage": "تعذّر الوصول إلى الخادم الخلفي. حاول مجددًا.",
+      "couldNotGoBackTitle": "تعذّر الرجوع",
+      "couldNotGoBackMessage": "انقطع الاتصال — أعد الاتصال وحاول مجددًا."
+    },
+    "advanced": {
+      "progress": {
+        "analyzing": "جارٍ تحليل طلبك...",
+        "revisingPlan": "جارٍ مراجعة الخطة...",
+        "startingBuild": "جارٍ بدء الإنشاء...",
+        "startingFromPlan": "جارٍ بدء الإنشاء من الخطة...",
+        "loadingPreviousQuestion": "جارٍ تحميل السؤال السابق...",
+        "fixingPreviewErrors": "جارٍ إصلاح أخطاء المعاينة..."
+      },
+      "messages": {
+        "uploadedPlan": "تم تحميل plan.md"
+      }
+    },
+    "easy": {
+      "headlines": [
+        "أنشئ أي شيء يمكنك تخيُّله",
+        "ابنِه مباشرة. امتلك كل سطر.",
+        "من الفكرة إلى التطبيق في دقائق",
+        "اوصف. ونحن ننشئ."
+      ],
+      "subtitle": "ابدأ بمطالبة بسيطة وشاهد تطبيقك يخرج إلى الحياة.",
+      "describeNext": "اوصف ما الذي تريد إنشاءه تاليًا...",
+      "describeChanges": "اوصف التغييرات...",
+      "openMenu": "فتح القائمة",
+      "planName": "خطة {planName}",
+      "creditsRemaining": "الأرصدة المتبقية: {count}",
+      "buildLog": "سجل الإنشاء",
+      "closeLog": "إغلاق لوحة السجل",
+      "waitingForActivity": "في انتظار نشاط الإنشاء...",
+      "stepsCompleted": "{count, plural, zero {لم تُكتمل خطوات} one {اكتملت خطوة واحدة} two {اكتملت خطوتان} few {اكتملت # خطوات} many {اكتملت # خطوة} other {اكتملت # خطوة}}",
+      "tapForDetails": "انقر لمعرفة ما يحدث",
+      "viewDetails": "عرض التفاصيل",
+      "yourApp": "تطبيقك",
+      "toolbar": {
+        "mobile": "الجوّال",
+        "tablet": "اللوحي",
+        "desktop": "الحاسوب",
+        "openNewTab": "فتح في علامة تبويب جديدة",
+        "downloadZip": "تنزيل ZIP",
+        "download": "تنزيل",
+        "publishGallery": "نشر في المعرض",
+        "unpublish": "إلغاء النشر",
+        "published": "منشور",
+        "publish": "نشر",
+        "advanced": "متقدِّم",
+        "appPreview": "معاينة التطبيق"
+      },
+      "connecting": "جارٍ الاتصال بالخادم..."
+    },
+    "tabBar": {
+      "files": "الملفات",
+      "settings": "الإعدادات"
+    },
+    "bottomPanel": {
+      "logs": "السجلات",
+      "history": "السجل التاريخي"
+    },
+    "logsPanel": {
+      "building": "قيد الإنشاء",
+      "waitingActivity": "في انتظار النشاط",
+      "eventCount": "{count, plural, zero {لا أحداث} one {حدث واحد} two {حدثان} few {# أحداث} many {# حدثًا} other {# حدث}}",
+      "waitingEvents": "في انتظار أحداث الإنشاء...",
+      "eventsStream": "تتدفّق الأحداث في الوقت الحقيقي",
+      "buildLogsAppear": "تظهر سجلات الإنشاء هنا",
+      "copy": "نسخ",
+      "copied": "تم النسخ",
+      "sendToChat": "إرسال إلى المحادثة"
+    },
+    "editPanel": {
+      "fileUpdated": "تم تحديث الملف.",
+      "applyingEdits": "جارٍ تطبيق التحرير على الملف...",
+      "backendFailed": "تعذّر الوصول إلى خادم التحرير. حاول مجددًا.",
+      "selectFilePrefix": "اختر ملفًا وانقر",
+      "aiSuggestions": "اقتراحات الذكاء الاصطناعي",
+      "selectFileSuffix": "لبدء التحرير.",
+      "editingFile": "جارٍ تحرير {path}",
+      "emptyFile": "اوصف التغيير الذي تريد إجراءه على هذا الملف.",
+      "you": "أنت",
+      "ai": "الذكاء الاصطناعي",
+      "thinking": "جارٍ التفكير...",
+      "placeholder": "اطلب تعديلًا...",
+      "send": "إرسال"
+    },
+    "promptBar": {
+      "placeholder": "تحدّث لإنشاء تطبيق...",
+      "clearInput": "مسح الإدخال",
+      "selectModel": "اختر نموذجًا",
+      "selectAiModel": "اختر نموذج ذكاء اصطناعي",
+      "free": "مجاني",
+      "usePlan": "استخدام plan.md",
+      "enhancePrompt": "تحسين المطالبة",
+      "expandEditor": "توسيع المحرِّر",
+      "expandPromptEditor": "توسيع محرِّر المطالبة",
+      "create": "إنشاء",
+      "editPrompt": "تعديل المطالبة",
+      "enhanceWithAi": "تحسين بالذكاء الاصطناعي",
+      "charCount": "{count} حرفًا",
+      "undo": "تراجع",
+      "errors": {
+        "rateLimit": "طلبات كثيرة جدًا. حاول بعد لحظة.",
+        "enhancementUnavailable": "تحسين المطالبة غير متاح.",
+        "alreadyGood": "هذه المطالبة محدَّدة بالفعل بما يكفي."
+      }
+    },
+    "planImport": {
+      "title": "استخدام plan.md",
+      "upload": "رفع",
+      "charCount": "{count} حرفًا",
+      "placeholder": "الصق ملف plan.md هنا...",
+      "textareaAria": "محتوى الخطة بصيغة Markdown",
+      "cancel": "إلغاء",
+      "startBuild": "بدء الإنشاء"
+    },
+    "filesPanel": {
+      "confirmDelete": "حذف {name}؟",
+      "filePlaceholder": "اسم-الملف.tsx",
+      "folderPlaceholder": "اسم-المجلَّد",
+      "newFile": "ملف جديد",
+      "newFolder": "مجلَّد جديد",
+      "rename": "إعادة تسمية",
+      "delete": "حذف",
+      "projectFiles": "ملفات المشروع",
+      "documentation": "التوثيق",
+      "emptyTitle": "لا توجد ملفات بعد",
+      "emptyBody": "ستظهر الملفات هنا بعد الإنشاء."
+    },
+    "completionCard": {
+      "ready": "جاهز"
+    }
+  },
+  "gallery": {
+    "metadata": {
+      "title": "المعرض",
+      "description": "تصفّح التطبيقات التي أنشأها المجتمع. عاين، اشتق، واستخدم أي مشروع نقطة بداية لمشروعك.",
+      "breadcrumbs": {
+        "home": "الرئيسية",
+        "gallery": "المعرض"
+      }
+    },
+    "hero": {
+      "title": "المعرض",
+      "subtitle": "تطبيقات أنشأها المجتمع. تصفّح، عاين، واستخدم أي مشروع نقطة بداية لمشروعك."
+    },
+    "search": {
+      "placeholder": "ابحث في المشاريع...",
+      "aria": "ابحث في مشاريع المعرض"
+    },
+    "sort": {
+      "aria": "ترتيب المشاريع",
+      "recent": "الأحدث",
+      "views": "الأكثر مشاهدة",
+      "forks": "الأكثر اشتقاقًا"
+    },
+    "filters": {
+      "openAria": "تصفية المشاريع",
+      "tagPlaceholder": "تصفية حسب الوسم...",
+      "allProjects": "كل المشاريع",
+      "groupAria": "تصفية حسب الوسم",
+      "showAllAria": "عرض كل المشاريع",
+      "all": "الكل",
+      "byTagAria": "تصفية حسب {tag}"
+    },
+    "results": {
+      "project": "{count, plural, zero {لا مشاريع} one {مشروع} two {مشروعان} few {مشاريع} many {مشروعًا} other {مشروع}}",
+      "count": "{formattedCount} {countLabel}",
+      "tagged": "موسومة بـ «{tag}»",
+      "matching": "تطابق «{search}»"
+    },
+    "empty": {
+      "title": "لا توجد مشاريع بعد",
+      "description": "أنشئ شيئًا في مساحة العمل وانشره لمشاركته مع المجتمع.",
+      "filteredTitle": "لا توجد مشاريع مطابقة",
+      "filteredDescription": "جرّب بحثًا مختلفًا أو امسح المرشِّحات."
+    },
+    "actions": {
+      "clearFilters": "مسح المرشِّحات",
+      "buildSomething": "أنشئ شيئًا",
+      "loadMore": "تحميل المزيد"
+    },
+    "card": {
+      "useAsTemplate": "استخدم كقالب"
+    },
+    "trustBadges": {
+      "source": "الكود المصدري مضمّن",
+      "sourceTooltip": "كل مشروع في المعرض يأتي مع كوده المصدري الكامل. استخدمه كقالب أو صدّره من مساحة العمل.",
+      "sast": "SAST نظيف",
+      "sastTooltip": "اجتاز فحص أنماط الأمان الآلي قبل النشر",
+      "publisher": "ناشر موثَّق",
+      "publisherTooltip": "تم التحقُّق من هوية الناشر",
+      "scaffold": "هيكل معروف",
+      "scaffoldTooltip": "مبني على هيكل {scaffold}"
+    },
+    "notifications": {
+      "forkFailedTitle": "فشل الاشتقاق",
+      "unknownError": "خطأ غير معروف"
+    },
+    "detail": {
+      "metadata": {
+        "title": "المشروع {id}",
+        "description": "تطبيق أُنشئ باستخدام Codebase — منشئ تطبيقات ذكاء اصطناعي مفتوح المصدر. عاين، اشتق، أو استخدمه نقطة بداية."
+      },
+      "breadcrumbs": {
+        "home": "الرئيسية",
+        "gallery": "المعرض",
+        "project": "مشروع"
+      },
+      "structuredData": {
+        "projectName": "مشروع Codebase {id}"
+      },
+      "actions": {
+        "gallery": "المعرض",
+        "backToGallery": "العودة إلى المعرض",
+        "useAsTemplate": "استخدم كقالب"
+      },
+      "notFound": {
+        "title": "المشروع غير موجود"
+      },
+      "notifications": {
+        "forkFailedTitle": "فشل الاشتقاق",
+        "unknownError": "خطأ غير معروف"
+      }
+    }
+  },
+  "templates": {
+    "metadata": {
+      "title": "القوالب",
+      "description": "قوالب تطبيقات جاهزة للإنتاج. اختر مبتدئًا، خصِّصه، واطلقه في دقائق."
+    },
+    "tabs": {
+      "community": "قوالب المجتمع",
+      "yours": "قوالبك"
+    },
+    "hero": {
+      "title": "ابدأ بقالب",
+      "subtitle": "اكتشف تطبيقات ومكوِّنات وقوالب بداية جاهزة للإنتاج من المجتمع."
+    },
+    "search": {
+      "placeholder": "ابحث في القوالب..."
+    },
+    "sections": {
+      "categories": "الفئات",
+      "featured": "القوالب المميَّزة",
+      "allTemplates": "كل القوالب",
+      "keyFeatures": "الميزات الرئيسية"
+    },
+    "categories": {
+      "all": "الكل",
+      "landing-page": "صفحات الهبوط",
+      "dashboard": "لوحات التحكُّم",
+      "e-commerce": "التجارة الإلكترونية",
+      "saas": "SaaS",
+      "portfolio": "ملف الأعمال",
+      "ai-chat": "ذكاء اصطناعي / محادثة",
+      "blog": "مدوَّنة",
+      "productivity": "الإنتاجية",
+      "game": "ألعاب",
+      "internal-tool": "أدوات داخلية",
+      "documentation": "توثيق",
+      "api": "API",
+      "social": "تواصل اجتماعي",
+      "web3": "Web3"
+    },
+    "complexity": {
+      "beginner": "مبتدئ",
+      "intermediate": "متوسِّط",
+      "advanced": "متقدِّم"
+    },
+    "sort": {
+      "trending": "رائج",
+      "newest": "الأحدث"
+    },
+    "actions": {
+      "browseAll": "تصفّح الكل",
+      "quickBuild": "إنشاء سريع",
+      "use": "استخدام",
+      "useTemplate": "استخدام القالب",
+      "viewDetails": "عرض التفاصيل",
+      "getStarted": "ابدأ",
+      "createProject": "إنشاء مشروع"
+    },
+    "counts": {
+      "templates": "{formattedCount} {count, plural, zero {قالب} one {قالب} two {قالبان} few {قوالب} many {قالبًا} other {قالب}}",
+      "forks": "{formattedCount} {count, plural, zero {اشتقاق} one {اشتقاق} two {اشتقاقان} few {اشتقاقات} many {اشتقاقًا} other {اشتقاق}}",
+      "files": "{formattedCount} {count, plural, zero {ملف} one {ملف} two {ملفان} few {ملفات} many {ملفًا} other {ملف}}",
+      "tools": "{formattedCount} {count, plural, zero {أداة} one {أداة} two {أداتان} few {أدوات} many {أداة} other {أداة}}"
+    },
+    "price": {
+      "free": "مجاني"
+    },
+    "badges": {
+      "verified": "موثَّق"
+    },
+    "empty": {
+      "filtered": "لا توجد قوالب تطابق مرشِّحاتك. جرِّب بحثًا أو فئة مختلفة."
+    },
+    "yourTemplates": {
+      "title": "قوالبك",
+      "subtitle": "المشاريع التي نشرتها كقوالب قابلة لإعادة الاستخدام.",
+      "signInDescription": "سجِّل الدخول لإنشاء وإدارة قوالبك.",
+      "emptyTitle": "لم تنشر أي قوالب بعد.",
+      "emptyDescription": "أنشئ مشروعًا، ثم حدِّده كقالب من الإعدادات لمشاركته مع المجتمع."
+    },
+    "notifications": {
+      "usingTitle": "استخدام «{title}»",
+      "usingMessage": "جارٍ فتح مساحة العمل بالقالب...",
+      "quickBuildingTitle": "إنشاء سريع لـ «{title}»",
+      "quickBuildingMessage": "جارٍ بدء الإنشاء فورًا...",
+      "linkCopiedTitle": "تم نسخ الرابط",
+      "linkCopiedMessage": "تم نسخ رابط القالب إلى الحافظة."
+    },
+    "detail": {
+      "metadata": {
+        "notFoundTitle": "القالب غير موجود",
+        "notFoundDescription": "القالب الذي تبحث عنه غير موجود."
+      },
+      "breadcrumbs": {
+        "home": "الرئيسية"
+      },
+      "notFound": {
+        "title": "القالب غير موجود",
+        "description": "القالب «{slug}» غير موجود."
+      },
+      "actions": {
+        "backToTemplates": "العودة إلى القوالب",
+        "report": "إبلاغ",
+        "like": "إعجاب",
+        "unlike": "إلغاء الإعجاب",
+        "copied": "تم النسخ!",
+        "copyFileContent": "نسخ محتوى الملف",
+        "copyFilePath": "نسخ مسار الملف",
+        "copyLink": "نسخ الرابط",
+        "shareOnX": "مشاركة على X",
+        "shareOnFacebook": "مشاركة على Facebook"
+      },
+      "previewComingSoon": "المعاينة قريبًا",
+      "selectFile": "اختر ملفًا للمعاينة",
+      "lastUpdated": "آخر تحديث: قريبًا",
+      "stats": {
+        "files": "الملفات",
+        "stack": "حزمة التقنيات",
+        "complexity": "التعقيد",
+        "license": "الترخيص",
+        "licenseValue": "MIT · مجاني"
+      },
+      "sections": {
+        "about": "حول",
+        "included": "ما هو متضمَّن",
+        "files": "الملفات ({formattedCount})",
+        "tags": "الوسوم",
+        "share": "مشاركة",
+        "related": "قوالب ذات صلة"
+      }
+    },
+    "untitled": "بدون عنوان",
+    "author": {
+      "codebaseTeam": "فريق Codebase"
+    },
+    "preview": {
+      "todo": {
+        "title": "مهامي",
+        "add": "+ إضافة",
+        "filters": [
+          "الكل",
+          "نشطة",
+          "مكتملة"
+        ],
+        "tasks": [
+          {
+            "title": "تصميم صفحة الهبوط",
+            "priority": "🔴"
+          },
+          {
+            "title": "كتابة وثائق API",
+            "priority": "🟡"
+          },
+          {
+            "title": "إعداد CI/CD",
+            "priority": "🟢"
+          },
+          {
+            "title": "اختبار المستخدمين",
+            "priority": "🟡"
+          }
+        ]
+      }
+    },
+    "items": {
+      "saas-landing": {
+        "title": "صفحة هبوط SaaS",
+        "description": "صفحة هبوط حديثة بقسم بطل وشبكة ميزات وجدول أسعار وشهادات وذيل بـ CTA.",
+        "longDescription": "صفحة هبوط منتج SaaS أنيقة وجاهزة للإنتاج، مبنية على HTML دلالي وCSS حديث (الخصائص المخصَّصة والشبكة وflexbox) وJavaScript أصلي. تتضمَّن قسم بطل متدرِّجًا مع CTA متحرِّك، وشبكة ميزات من 3 أعمدة بأيقونات ترتفع عند التحويم، وجدول أسعار متجاوبًا بثلاث فئات (مجاني، Pro، Enterprise)، وكاروسيل شهادات بدوران تلقائي، واشتراك نشرة في الذيل، وتنقُّلًا بتمرير سلس، وقائمة همبرغر للجوّال، ومبدِّلًا مدمجًا للوضع الداكن/الفاتح. جاهزة للإطلاق — ما عليك سوى استبدال النصوص والألوان.",
+        "features": [
+          "قسم بطل متجاوب",
+          "جدول أسعار (3 فئات)",
+          "كاروسيل شهادات",
+          "وضع داكن/فاتح",
+          "قائمة همبرغر للجوّال",
+          "تنقُّل بتمرير سلس",
+          "اشتراك في النشرة",
+          "حركات متدرِّجة"
+        ]
+      },
+      "analytics-dashboard": {
+        "title": "لوحة تحليلات",
+        "description": "لوحة مدفوعة بالبيانات مع بطاقات مقاييس ورسوم بيانية وجدول قابل للتصفية وشريط تنقُّل جانبي.",
+        "longDescription": "لوحة تحليلات شاملة بشريط جانبي قابل للطيّ مع تنقُّل بأيقونات، و4 بطاقات KPI مع رسوم سبارك مدمجة، ورسم منطقة بتعبئة متدرِّجة، ورسم أعمدة للمقارنة، وجدول بيانات قابل للبحث والتصفية مع أعمدة قابلة للترتيب وصفحات، ومحدِّد نطاق تواريخ للتحليل الزمني، وزر تصدير CSV. مبنية على Chart.js لعرض البيانات وشبكة CSS متجاوبة. مثالية للوحات إدارة SaaS وأدوات التحليل ولوحات التقارير الداخلية.",
+        "features": [
+          "4 بطاقات KPI",
+          "رسوم منطقة وأعمدة",
+          "جدول بيانات بصفحات",
+          "شريط جانبي قابل للطيّ",
+          "محدِّد نطاق تواريخ",
+          "تصدير CSV",
+          "تكامل Chart.js",
+          "شبكة متجاوبة"
+        ]
+      },
+      "kanban-board": {
+        "title": "لوحة كانبان",
+        "description": "لوحة مهام تفاعلية بسحب وإفلات مع أعمدة وإنشاء بطاقات وعلامات أولوية.",
+        "longDescription": "لوحة كانبان تفاعلية بالكامل مع إدارة مهام بالسحب والإفلات بين الأعمدة. تحوي 3 أعمدة افتراضية (للتنفيذ، قيد التنفيذ، تمَّت)، والقدرة على إضافة مهام جديدة عبر نافذة تحوي حقول العنوان والوصف والأولوية والمسؤول، وعلامات أولوية ملوَّنة (منخفض، متوسِّط، عالٍ، عاجل)، وعدّاد مهام لكل عمود، وتخطيط أعمدة متجاوبًا يتراصّ على الجوّال، وحفظًا في localStorage بحيث تبقى المهام بعد تحديث المتصفح.",
+        "features": [
+          "سحب وإفلات",
+          "3 أعمدة افتراضية",
+          "علامات أولوية ملوَّنة",
+          "نافذة إضافة مهمة",
+          "حفظ في localStorage",
+          "شارات عداد المهام",
+          "تخطيط متجاوب"
+        ]
+      },
+      "ecommerce-storefront": {
+        "title": "واجهة متجر إلكتروني",
+        "description": "كتالوج منتجات مع بحث ومرشِّحات وعربة جانبية ومسار دفع.",
+        "longDescription": "واجهة متجر إلكتروني كاملة مع شبكة منتجات متجاوبة تعرض البطاقات (صورة، عنوان، سعر، تقييم)، ومرشِّحات شريطية للفئات، ومرشِّح نطاق أسعار، وبحث بإكمال تلقائي، وعربة جانبية منزلقة بضوابط كميات وإجمالي طلب، ونافذة تفاصيل منتج بمعرض صور، ونموذج دفع متعدِّد الخطوات بأقسام للفوترة والشحن وملخَّص الطلب. تتكيَّف الشبكة من 1 إلى 4 أعمدة بحسب العرض.",
+        "features": [
+          "شبكة منتجات",
+          "مرشِّحات الفئات",
+          "عربة جانبية",
+          "نموذج دفع",
+          "بحث بإكمال تلقائي",
+          "نافذة تفاصيل المنتج",
+          "مرشِّح نطاق الأسعار",
+          "شبكة متجاوبة"
+        ]
+      },
+      "developer-portfolio": {
+        "title": "ملف أعمال مطوِّر",
+        "description": "ملف شخصي بشبكة مشاريع وقسم نبذة وأشرطة تقدُّم للمهارات ونموذج تواصل.",
+        "longDescription": "موقع ملف أعمال أنيق للمطوِّرين بقسم بطل يضم الاسم واللقب والروابط الاجتماعية، وقسم نبذة بسيرة، وشبكة مهارات بأشرطة تقدُّم متحرِّكة، وعرض مشاريع بتخطيط بنّاء أو شبكي مع نوافذ تفاصيل تظهر لقطات شاشة، ونموذج تواصل بتحقُّق على جانب العميل، وانتقالات أقسام متحرِّكة عند التمرير، ومبدِّل وضع داكن مدمج، وتنقُّل بتمرير سلس بين الأقسام.",
+        "features": [
+          "قسم بطل",
+          "شبكة مهارات",
+          "عرض المشاريع",
+          "نموذج تواصل",
+          "تمرير سلس",
+          "وضع داكن",
+          "حركات تمرير",
+          "روابط اجتماعية"
+        ]
+      },
+      "chat-interface": {
+        "title": "واجهة محادثة",
+        "description": "واجهة محادثة لحظية بسجل رسائل ومؤشِّرات كتابة وصور رمزية وشريط جانبي للغرف.",
+        "longDescription": "واجهة تطبيق محادثة لحظية بفقاعات رسائل للمرسل/المستقبل، وحركة مؤشِّر كتابة بنقاط نطّاطة، ونظام صور رمزية، وحقل إدخال رسالة بدعم إيموجي، وتجميع طوابع زمنية (اليوم، الأمس)، ومؤشِّرات حالة اتصال للمستخدمين، وشريط جانبي للغرف للتنقُّل بين القنوات، ومكان حفظ لمرفقات الملفات، وتمرير تلقائي إلى آخر رسالة. بنية نظيفة جاهزة لـ WebSocket.",
+        "features": [
+          "فقاعات رسائل",
+          "مؤشِّر كتابة",
+          "صور رمزية للمستخدمين",
+          "شريط جانبي للغرف",
+          "تمرير تلقائي",
+          "دعم الإيموجي",
+          "حالة الاتصال",
+          "إرفاق ملفات"
+        ]
+      },
+      "admin-panel": {
+        "title": "لوحة إدارة",
+        "description": "لوحة إدارة كاملة بجدول CRUD وإدارة مستخدمين وضوابط أدوار وإعدادات.",
+        "longDescription": "لوحة إدارة شاملة بنظرة عامة عبر لوحة تحكُّم تعرض إحصاءات، وجدول إدارة مستخدمين بالبحث والتصفية والصفحات، وواجهة تحكُّم بالأدوار مع مفاتيح صلاحيات، ونوافذ إنشاء/تحرير/حذف للمستخدمين، وصفحة إعدادات بمفاتيح وحقول، وجدول سجل نشاط، وشريط جانبي بتنقُّل متداخل، وتنقُّل بمسار، ونظام إشعارات منبثقة. مثالية لبناء أدوات داخلية وواجهات إدارة.",
+        "features": [
+          "جدول CRUD للمستخدمين",
+          "واجهة تحكُّم بالأدوار",
+          "سجل النشاط",
+          "صفحة إعدادات",
+          "تنقُّل جانبي متداخل",
+          "مسار التنقُّل",
+          "إشعارات منبثقة",
+          "بحث وتصفية"
+        ]
+      },
+      "blog-cms": {
+        "title": "مدوَّنة / CMS",
+        "description": "مدوَّنة قائمة على المحتوى بقوائم مقالات وفئات ووقت قراءة وسير ذاتية للمؤلفين.",
+        "longDescription": "مدوَّنة نظيفة مركَّزة على القراءة بقائمة مقالات تحوي منشورًا بطلًا، وشريط جانبي لمرشِّحات الفئات، وعرض تفاصيل مقال بطباعة جميلة، وجدول محتويات مولَّد تلقائيًا من العناوين، وبطاقة سيرة المؤلف، وقسم مقالات ذات صلة، وتقدير لوقت القراءة، وأزرار مشاركة اجتماعية، وسلَّم طباعة متجاوبًا. محتوى مرسوم بـ markdown لتأليف سهل.",
+        "features": [
+          "قائمة مقالات",
+          "مرشِّح فئات",
+          "جدول محتويات",
+          "سيرة المؤلف",
+          "وقت القراءة",
+          "مشاركة اجتماعية",
+          "مقالات ذات صلة",
+          "طباعة متجاوبة"
+        ]
+      },
+      "quiz-game": {
+        "title": "اختبار / لعبة معلومات",
+        "description": "اختبار تفاعلي مع تسجيل نقاط ومؤقِّت وخيارات متعدِّدة وعرض نتائج.",
+        "longDescription": "تطبيق اختبار تفاعلي ممتع بشاشة ترحيب تتيح اختيار فئة، وعرض سؤال بإجابات متعدِّدة الخيارات، وشريط تقدُّم متحرِّك وعدّاد أسئلة، ومؤقِّت قابل للتهيئة لكل سؤال، وحركة ردود فعل صحيح/خاطئ بإبراز ألوان، وتتبُّع نقاط جارٍ، وملخَّص نتائج بتفصيل أداء يعرض الدقة حسب الفئة، وخيار إعادة، وحفظ أعلى النتائج محليًا.",
+        "features": [
+          "عرض الأسئلة",
+          "تتبُّع النقاط",
+          "مؤقِّت",
+          "ملخَّص النتائج",
+          "حفظ أعلى النتائج",
+          "اختيار فئة",
+          "شريط تقدُّم",
+          "حركات ردود الفعل"
+        ]
+      },
+      "form-builder": {
+        "title": "منشئ نماذج",
+        "description": "منشئ نماذج بسحب وإفلات مع أنواع حقول وقواعد تحقق ومعاينة لحظية.",
+        "longDescription": "منشئ نماذج بصري بلوحة حقول (نص، بريد، رقم، تاريخ، اختيار، مربَّع اختيار، راديو، textarea)، وترتيب حقول بالسحب والإفلات، ولوحة إعداد حقل لضبط التسمية والعنصر النائب والإلزامية وقواعد التحقُّق المخصَّصة، ومعاينة نموذج لحظية بنافذة مقسومة، ومعاينة إرسال نموذج تظهر البيانات الملتقطة، وتصدير النموذج كمخطَّط JSON، وتخطيط نموذج متجاوب، ونظام عرض أخطاء التحقُّق.",
+        "features": [
+          "حقول سحب وإفلات",
+          "لوحة إعداد الحقول",
+          "معاينة لحظية",
+          "تصدير JSON",
+          "تحقُّق",
+          "أنواع حقول متعدِّدة",
+          "تخطيط متجاوب",
+          "معاينة الإرسال"
+        ]
+      },
+      "realtime-monitor": {
+        "title": "لوحة فورية",
+        "description": "لوحة مراقبة محدَّثة لحظيًا برسوم متدفِّقة ومقاييس وتيار تنبيهات.",
+        "longDescription": "لوحة مراقبة محدَّثة لحظيًا بتيارات بيانات تحاكي WebSocket. تتضمَّن عدّادات مقاييس حية متحرِّكة، ورسم خطي لحظي بيانات متدفِّقة، وشبكة حالة خوادم بمؤشِّرات صحة بالأخضر/الأحمر/الكهرماني، وتيار تنبيهات/إشعارات بمستويات أهمية، ومقاييس موارد النظام (CPU، الذاكرة، القرص) بأقواس تقدُّم متحرِّكة، وعرض نسبة زمن التشغيل، وضوابط فاصل التحديث التلقائي (1ث، 5ث، 30ث)، ومؤشِّر حالة اتصال بمنطق إعادة اتصال.",
+        "features": [
+          "عدّادات حية",
+          "رسم متدفِّق",
+          "مؤشِّرات الصحة",
+          "مقاييس النظام",
+          "تيار التنبيهات",
+          "ضوابط التحديث التلقائي",
+          "عرض زمن التشغيل",
+          "منطق إعادة الاتصال"
+        ]
+      },
+      "docs-site": {
+        "title": "موقع توثيق",
+        "description": "موقع توثيق نظيف بشريط جانبي وبحث وكتل شيفرة ومحدِّد إصدارات.",
+        "longDescription": "موقع توثيق نظيف واحترافي بشريط جانبي قابل للطيّ مع أقسام وصفحات فرعية، وبحث بلوحة أوامر (Cmd+K)، ومنطقة محتوى مرسومة بـ markdown مع إبراز للصيغة، وزر نسخ شيفرة على كتل الشيفرة، وشريط جانبي بجدول محتويات مولَّد من عناوين الصفحة، وتنقُّل بين السابق/التالي، وقائمة منسدلة لمحدِّد إصدارات، ومبدِّل وضع داكن/فاتح، وتخطيط متجاوب بتنقُّل همبرغر للجوّال.",
+        "features": [
+          "تنقُّل جانبي",
+          "بحث (Cmd+K)",
+          "إبراز شيفرة",
+          "زر نسخ شيفرة",
+          "وضع داكن/فاتح",
+          "محدِّد إصدارات",
+          "تنقُّل بين الصفحات",
+          "تنقُّل للجوّال"
+        ]
+      },
+      "saas-starter": {
+        "title": "مبتدئ SaaS",
+        "description": "هيكل تطبيق SaaS كامل مع مصادقة ولوحة تحكُّم وإعدادات وواجهة فوترة.",
+        "longDescription": "مبتدئ تطبيق SaaS كامل بمسار مصادقة (دخول/تسجيل)، ولوحة تحكُّم رئيسية بشريط جانبي، وصفحة إعدادات بألسنة الملف الشخصي والفريق والفوترة، وواجهة فوترة/اشتراك تعرض فئات الخطط ومقاييس الاستخدام، ومركز إشعارات بمنبثقات وقائمة منسدلة، وتنقُّل بمسار، وتخطيط متجاوب. يتضمَّن آلة حالة مصادقة محاكاة، وبنية مسارات محمية، ومسار دعوة فريق. الأساس المثالي لأي منتج SaaS — فقط أضِف منطق عملك.",
+        "features": [
+          "مسار مصادقة",
+          "لوحة تحكُّم بشريط جانبي",
+          "صفحة إعدادات",
+          "واجهة فوترة/اشتراك",
+          "إدارة فريق",
+          "مركز إشعارات",
+          "مسارات محمية",
+          "تخطيط متجاوب"
+        ]
+      },
+      "todo-app": {
+        "title": "تطبيق مهام",
+        "description": "تطبيق إدارة مهام نظيف مع فئات وأولويات ومواعيد وحفظ محلي.",
+        "longDescription": "تطبيق مهام مصمَّم بأناقة مع إنشاء مهمة يحوي العنوان والوصف ومستويات الأولوية (منخفض، متوسِّط، عالٍ) ومواعيد الاستحقاق ووسوم الفئات. يتضمَّن تحريرًا داخل السطر، وسحبًا لإعادة الترتيب، وإجراءات جماعية (إكمال الكل، مسح المنجَزة)، وشريط بحث/تصفية، وتجميعًا قائمًا على الفئات، وإحصاءات إكمال بحلقة تقدُّم، وحفظًا في localStorage. اختصارات لوحة مفاتيح للمحترفين (Ctrl+N، Ctrl+F). دعم وضع داكن/فاتح.",
+        "features": [
+          "CRUD للمهام",
+          "مستويات أولوية",
+          "مواعيد استحقاق",
+          "وسوم فئات",
+          "سحب لإعادة الترتيب",
+          "بحث وتصفية",
+          "إحصاءات التقدُّم",
+          "تخزين محلي"
+        ]
+      },
+      "rest-api-starter": {
+        "title": "مبتدئ REST API",
+        "description": "مستكشف API تفاعلي بقائمة نقاط نهاية ومنشئ طلبات وعارض استجابات.",
+        "longDescription": "مبتدئ REST API بصري وأداة توثيق بمستكشف نقاط نهاية تفاعلي في الشريط الجانبي، ومجموعات قابلة للتوسعة حسب وسوم الموارد، وعرض الطريقة وعنوان URL لكل نقطة نهاية، ومنشئ طلبات بحقول للمعاملات والترويسات والهيكل، وزر «جرِّب»، وعرض استجابات بإبراز صيغة JSON، ومقتطفات شيفرة بعدة لغات (cURL، JavaScript، Python)، وواجهة إدخال مفتاح API.",
+        "features": [
+          "مستكشف نقاط النهاية",
+          "منشئ طلبات",
+          "عارض استجابات",
+          "محدِّد طريقة",
+          "محرِّر هيكل JSON",
+          "تصدير cURL",
+          "تاريخ الطلبات",
+          "خادم وهمي"
+        ]
+      },
+      "product-launch": {
+        "title": "إطلاق منتج / قائمة انتظار",
+        "description": "صفحة عدّ تنازلي للإطلاق مع التقاط بريد إلكتروني وشريط تقدُّم ودليل اجتماعي.",
+        "longDescription": "صفحة إطلاق منتج وقائمة انتظار أنيقة بمؤقِّت عدّ تنازلي للإطلاق، وقسم بطل بوصف المنتج، ونموذج التقاط بريد بشريط تقدُّم لقائمة الانتظار، وقسم دليل اجتماعي بإشارات صحفية وشعارات شركات، وشبكة ميزات، وشارات وصول مبكِّر، وأزرار مشاركة، وعدّاد مسجَّلين. مثالية لإطلاق منتج جديد.",
+        "features": [
+          "مؤقِّت عدّ تنازلي",
+          "نموذج التقاط بريد",
+          "شريط تقدُّم قائمة الانتظار",
+          "قسم دليل اجتماعي",
+          "إعلانات ميزات",
+          "مشاركة اجتماعية",
+          "فئات وصول مبكِّر",
+          "تخطيط متجاوب"
+        ]
+      },
+      "weather-dashboard": {
+        "title": "لوحة الطقس",
+        "description": "تطبيق طقس مع بحث عن مدينة وتوقُّع 5 أيام وأيقونات طقس متحرِّكة.",
+        "longDescription": "لوحة طقس جميلة ببحث مدن بإكمال تلقائي، وظروف حالية (حرارة، إحساس، رطوبة، رياح، ضغط)، وأيقونات طقس متحرِّكة (شمس، غيوم، مطر، ثلج)، وتوقُّع 5 أيام، وشريط ساعي للـ 24 ساعة القادمة، ورسم حرارة، ومؤشِّرات شروق/غروب، وتبديل بين مئوية وفهرنهايت.",
+        "features": [
+          "بحث عن مدينة",
+          "الظروف الحالية",
+          "أيقونات طقس متحرِّكة",
+          "توقُّع 5 أيام",
+          "رسم ساعي",
+          "تبديل وحدة الحرارة",
+          "قوس الشروق/الغروب",
+          "مدن حديثة"
+        ]
+      },
+      "photography-portfolio": {
+        "title": "ملف أعمال تصوير",
+        "description": "معرض شبكي بنمط البناء مع لايتبوكس وفئات وعرض بيانات EXIF.",
+        "longDescription": "ملف أعمال تصوير مذهل بشبكة بنمط البناء متجاوبة، ولايتبوكس ملء الشاشة بالتنقُّل بين الصور، ومرشِّحات حسب الفئات، وعرض بيانات EXIF (الكاميرا، العدسة، ISO، الفتحة، السرعة)، ومؤشِّر تحميل الصور، وانتقالات سلسة بين الفئات، ونموذج تواصل. محسَّن للسرعة وSEO.",
+        "features": [
+          "شبكة بنمط البناء",
+          "عارض لايتبوكس",
+          "مرشِّحات فئات",
+          "عرض بيانات EXIF",
+          "تحميل كسول",
+          "صفحة عن الموقع",
+          "نموذج تواصل",
+          "تأثيرات تحويم"
+        ]
+      },
+      "markdown-blog": {
+        "title": "مدوَّنة Markdown",
+        "description": "مدوَّنة شخصية بسيطة مع عرض markdown ووسوم وبنية جاهزة لـ RSS.",
+        "longDescription": "مدوَّنة شخصية نظيفة وبسيطة، مبنية لمحتوى يعتمد markdown أولًا. الميزات: عرض markdown مع إبراز صيغة في كتل الشيفرة، تصفية بالوسوم، تقدير وقت القراءة، سيرة المؤلف، قسم منشورات ذات صلة، بنية جاهزة لـ RSS، وطباعة متجاوبة. مثالية للكتَّاب التقنيين والصحفيين.",
+        "features": [
+          "عرض markdown",
+          "إبراز شيفرة",
+          "تصفية بالوسوم",
+          "جدول محتويات",
+          "وقت القراءة",
+          "بطاقة المؤلف",
+          "تيار جاهز لـ RSS",
+          "تصميم بسيط"
+        ]
+      },
+      "ai-doc-reader": {
+        "title": "قارئ مستندات بالذكاء الاصطناعي",
+        "description": "ارفع المستندات واطرح أسئلة عبر واجهة Q&A مدعومة بالذكاء الاصطناعي.",
+        "longDescription": "قارئ مستندات مدعوم بالذكاء الاصطناعي بمنطقة رفع بسحب وإفلات تدعم PDF وDOCX وTXT وMarkdown، ومعاينة مستند بإبراز للصيغة، وواجهة محادثة Q&A لطرح أسئلة عن المحتوى، وعرض مراجع الاقتباسات بإبراز الصفحات، وتاريخ الجلسات السابقة، وتصدير المحادثات.",
+        "features": [
+          "رفع بسحب وإفلات",
+          "عارض مستندات",
+          "واجهة محادثة Q&A",
+          "مراجع الإجابات",
+          "تاريخ المحادثات",
+          "تلخيص تلقائي",
+          "النتائج الرئيسية",
+          "تخطيط مقسوم"
+        ]
+      },
+      "product-catalog": {
+        "title": "كتالوج منتجات",
+        "description": "شبكة منتجات للتصفُّح فقط مع شريط فئات وعرض سريع ومقارنة.",
+        "longDescription": "كتالوج منتجات نظيف يركِّز على التصفُّح والاكتشاف (بدون عربة/دفع). شبكة بطاقات منتجات متجاوبة، وتنقُّل بالفئات، وبحث بإكمال تلقائي، ومرشِّحات (السعر، العلامة التجارية، التقييم)، ونافذة عرض سريع، وأداة مقارنة منتجات لعرض عدة منتجات جنبًا إلى جنب، وترتيب حسب الشعبية/السعر/الجدّة.",
+        "features": [
+          "تنقُّل بالفئات",
+          "شبكة منتجات",
+          "نافذة عرض سريع",
+          "مقارنة منتجات",
+          "مرشِّح نطاق الأسعار",
+          "ضوابط الترتيب",
+          "تمَّت مشاهدتها مؤخَّرًا",
+          "مسار التنقُّل"
+        ]
+      },
+      "crm-dashboard": {
+        "title": "لوحة CRM",
+        "description": "إدارة علاقات العملاء بعرض خط أنابيب وجهات اتصال وتتبُّع صفقات.",
+        "longDescription": "لوحة CRM لـ B2B بخط أنابيب صفقات بالسحب والإفلات (أعمدة بنمط كانبان: عميل محتمل، مؤهَّل، عرض، مغلق)، وجدول جهات اتصال ببحث ومرشِّحات، وعرض نشاط بخط زمني للمكالمات/الإيميلات/الاجتماعات، ولوحة مقاييس KPI (الإيرادات، معدَّل الفوز، متوسِّط زمن الدورة)، ونماذج إنشاء/تحرير صفقات، وتنقُّل جانبي.",
+        "features": [
+          "خط أنابيب الصفقات (كانبان)",
+          "إدارة جهات الاتصال",
+          "خط زمني للنشاط",
+          "توقُّع الإيرادات",
+          "قمع التحويل",
+          "لوحة شرف الفريق",
+          "لوحة تفاصيل الصفقة",
+          "إجماليات خط الأنابيب"
+        ]
+      },
+      "multi-tenant-app": {
+        "title": "تطبيق متعدِّد المستأجرين",
+        "description": "هيكل SaaS متعدِّد المستأجرين بتبديل مساحات عمل وأدوار فِرَق وإعدادات منظَّمة.",
+        "longDescription": "هيكل تطبيق SaaS متعدِّد المستأجرين بقائمة منسدلة لمحوِّل مساحات العمل، وجدول أعضاء فريق بإدارة أدوار، وصفحة إعدادات منظَّمة، وفوترة لكل مساحة عمل وحصص، وسجل تدقيق لإجراءات الأعضاء، وصفحة دعوة أعضاء جدد، ونظام إدارة صلاحيات.",
+        "features": [
+          "محوِّل مساحات العمل",
+          "إدارة فريق",
+          "وصول قائم على الأدوار",
+          "إعدادات منظَّمة",
+          "علامات ميزات لمساحة العمل",
+          "سجل تدقيق",
+          "معالج إنشاء",
+          "فوترة لكل مساحة عمل"
+        ]
+      },
+      "graphql-api-starter": {
+        "title": "مبتدئ GraphQL API",
+        "description": "ملعب GraphQL مع مستكشف مخطَّط ومنشئ استعلامات واشتراكات لحظية.",
+        "longDescription": "مبتدئ GraphQL API بملعب GraphQL تفاعلي بواجهة استعلامات متعدِّدة الأقسام بإبراز للصيغة، ومستكشف مخطَّط بقائمة أنواع وحقول، ومنشئ استعلامات بإكمال تلقائي، ومعاينة نتائج بـ JSON، وعرض اشتراكات لحظية، وتاريخ استعلامات، ومتغيِّرات في لوحة منفصلة، ودعم لعدة نقاط نهاية.",
+        "features": [
+          "محرِّر استعلامات",
+          "مستكشف مخطَّط",
+          "إكمال تلقائي",
+          "تاريخ الاستعلامات",
+          "محرِّر متغيِّرات",
+          "عارض اشتراكات",
+          "متصفِّح توثيق",
+          "خادم GraphQL وهمي"
+        ]
+      },
+      "social-feed": {
+        "title": "تيار اجتماعي",
+        "description": "تيار وسائط اجتماعية مع منشورات وإعجابات وتعليقات وملفات شخصية.",
+        "longDescription": "تطبيق تيار اجتماعي مستوحى من Twitter/Instagram بتيار منشورات قابل للتمرير مع وسائط وإعجابات وتعليقات وإعادة مشاركة، ومؤلِّف منشور بصورة رمزية وملف شخصي، ونموذج إنشاء منشورات برفع صور، وصفحة ملف شخصي للمستخدم بقائمة منشورات ومتابعات، وشريط رائج، ونظام إشعارات لحظية.",
+        "features": [
+          "تيار منشورات",
+          "حركة قلب/إعجاب",
+          "تعليقات متفرِّعة",
+          "محرِّر منشورات",
+          "ملفات شخصية",
+          "شريط جانبي للرائج",
+          "تمرير لانهائي",
+          "إشعارات"
+        ]
+      },
+      "calendar-scheduler": {
+        "title": "تقويم / مجدول",
+        "description": "تقويم تفاعلي بعروض شهر/أسبوع/يوم وإنشاء أحداث وسحب لتغيير الحجم.",
+        "longDescription": "تقويم ومجدول تفاعلي بعروض «شهر»، «أسبوع»، و«يوم»، وإنشاء حدث بالنقر بعنوان ووقت ومكان ووصف، وسحب وإفلات لنقل وتغيير حجم الأحداث، وترميز ألوان حسب الفئات، وأحداث متكرِّرة، وتذكيرات، وتكامل مع المناطق الزمنية.",
+        "features": [
+          "عروض شهر/أسبوع/يوم",
+          "نافذة إنشاء حدث",
+          "سحب وإفلات",
+          "سحب لتغيير الحجم",
+          "فئات بألوان",
+          "تنقُّل شهري مصغَّر",
+          "أحداث متكرِّرة",
+          "تخزين محلي"
+        ]
+      },
+      "memory-card-game": {
+        "title": "لعبة بطاقات الذاكرة",
+        "description": "لعبة مطابقة بطاقات بحركات قلب ونقاط ومستويات صعوبة وسمات.",
+        "longDescription": "لعبة مطابقة بطاقات ذاكرة أنيقة بصريًا بحركات قلب بطاقات ثلاثية الأبعاد سلسة، وتتبُّع نقاط حسب عدد الحركات، ومؤقِّت، وثلاث مستويات صعوبة (4×4، 6×6، 8×8)، وعدة سمات (حيوانات، فواكه، إيموجي)، ولوحة شرف، وتأثيرات صوت، وحركات إكمال.",
+        "features": [
+          "حركة قلب البطاقة",
+          "مستويات صعوبة",
+          "سمات متعدِّدة",
+          "عدّاد الحركات",
+          "تقييم بالنجوم",
+          "مؤقِّت اللعبة",
+          "أعلى النتائج",
+          "احتفال بالفوز"
+        ]
+      },
+      "markdown-editor": {
+        "title": "محرِّر Markdown",
+        "description": "محرِّر markdown لحظي بنافذة مقسومة وشريط أدوات وإبراز للصيغة وتصدير.",
+        "longDescription": "محرِّر markdown بنافذة مقسومة ولوحة معاينة لحظية تتحدَّث في الوقت الحقيقي، وشريط أدوات بأزرار تنسيق (عريض، مائل، عناوين، قوائم، روابط، صور)، وإبراز صيغة في منطقة التحرير، ودعم وضع ملء الشاشة، وتصدير إلى HTML أو PDF أو نسخ Markdown، واختصارات لوحة مفاتيح.",
+        "features": [
+          "تخطيط نافذة مقسومة",
+          "معاينة لحظية",
+          "شريط أدوات التنسيق",
+          "إبراز الصيغة",
+          "مزامنة التمرير",
+          "تصدير HTML/PDF",
+          "اختصارات لوحة المفاتيح",
+          "دعم GFM"
+        ]
+      },
+      "api-reference-docs": {
+        "title": "وثائق مرجع API",
+        "description": "توثيق API بأسلوب OpenAPI مع قائمة نقاط نهاية و«جرِّب» وعينات شيفرة.",
+        "longDescription": "موقع توثيق API بأسلوب Stripe/Twilio بتخطيط ثلاثة أعمدة: تنقُّل جانبي بنقاط نهاية مجموعة بالوسوم، ومنطقة محتوى بأوصاف نقاط النهاية والمعاملات، ولوحة «جرِّب» بأمثلة بعدة لغات (cURL، JavaScript، Python، Ruby) وزر نسخ.",
+        "features": [
+          "تخطيط ثلاثة أعمدة",
+          "شارات الطرق",
+          "منشئ «جرِّب»",
+          "عينات شيفرة",
+          "جداول معاملات",
+          "مخطَّطات استجابات",
+          "قسم المصادقة",
+          "سجل التغييرات"
+        ]
+      },
+      "checkout-flow": {
+        "title": "مسار الدفع",
+        "description": "دفع متعدِّد الخطوات مع مراجعة عربة وشحن ونموذج دفع وتأكيد طلب.",
+        "longDescription": "مسار دفع متعدِّد الخطوات بخطوة مراجعة عربة بقائمة عناصر بكميات، وخطوة إدخال عنوان شحن بإكمال تلقائي وتحقُّق، وخطوة نموذج دفع بدعم بطاقات ائتمان وطرق دفع محفوظة، وصفحة تأكيد طلب، ومؤشِّر تقدُّم لكامل المسار.",
+        "features": [
+          "نموذج متعدِّد الخطوات",
+          "مراجعة العربة",
+          "نموذج شحن",
+          "نموذج دفع",
+          "تنسيق رقم البطاقة",
+          "أكواد خصم",
+          "تأكيد الطلب",
+          "خطوات تقدُّم"
+        ]
+      },
+      "devops-monitor": {
+        "title": "مراقب DevOps",
+        "description": "مراقبة بنية تحتية بلوحات حالة ورسوم زمن تشغيل وخط زمني لحوادث.",
+        "longDescription": "لوحة مراقبة بنية تحتية لـ DevOps بلوحة حالة خدمات بمؤشِّرات صحة ملوَّنة، ورسوم زمن تشغيل، وخط زمني لحوادث بمستويات أهمية، ومقاييس استجابة API، واستخدام موارد (CPU، RAM، قرص، شبكة)، وسجل نشر، ونظام تنبيهات بتكامل PagerDuty/Slack.",
+        "features": [
+          "لوحة حالة الخدمات",
+          "رسوم زمن التشغيل",
+          "خط زمني للحوادث",
+          "تاريخ النشر",
+          "مقاييس الموارد",
+          "عارض تيار السجلات",
+          "قواعد التنبيهات",
+          "صفحة حالة عامة"
+        ]
+      },
+      "pomodoro-timer": {
+        "title": "مؤقِّت بومودورو",
+        "description": "مؤقِّت تركيز بدورات عمل/استراحة وسجل جلسات وأصوات محيطة.",
+        "longDescription": "مؤقِّت بومودورو متحرِّك بأناقة بحلقة تقدُّم دائرية كبيرة، ومدد جلسات عمل واستراحة قابلة للتهيئة، وتبديل تلقائي بينها، وتتبُّع عدد الجلسات المكتملة، وسجل إنتاجية بإحصاءات يومية/أسبوعية، وأصوات محيطة، وإشعارات متصفح.",
+        "features": [
+          "حلقة تقدُّم دائرية",
+          "دورات عمل/استراحة",
+          "تاريخ الجلسات",
+          "أصوات محيطة",
+          "إشعارات المتصفح",
+          "عدّاد سلسلة",
+          "اختصارات لوحة المفاتيح",
+          "إحصاءات يومية"
+        ]
+      },
+      "nft-gallery": {
+        "title": "معرض NFT",
+        "description": "عرض NFT مع ربط محفظة وعرض رموز ومتصفِّح مجموعات وبيانات وصفية.",
+        "longDescription": "عرض معرض NFT بزر ربط محفظة محاكى (MetaMask، WalletConnect)، وشبكة رموز بمعاينة صور، ومتصفِّح مجموعات بمرشِّحات حسب المنصَّة (OpenSea، Rarible، Foundation)، وصفحة تفاصيل رمز ببيانات وصفية وتاريخ أسعار وملَّاك، وتكامل مع مستكشفات البلوكتشين.",
+        "features": [
+          "واجهة ربط محفظة",
+          "شبكة عرض رموز",
+          "متصفِّح مجموعات",
+          "بيانات NFT الوصفية",
+          "تيار النشاط",
+          "عرض المحفظة",
+          "رسوم أسعار الحد الأدنى",
+          "جمالية كريبتو داكنة"
+        ]
+      },
+      "dao-voting": {
+        "title": "تصويت DAO",
+        "description": "واجهة حوكمة ببطاقات اقتراحات وعدّ أصوات وتفويض وتتبُّع نصاب.",
+        "longDescription": "واجهة حوكمة DAO بقائمة اقتراحات على شكل بطاقات تحوي عنوانًا ومؤلفًا ووصفًا موجزًا ونتائج تصويت حالية، ونموذج إنشاء اقتراحات بمحرِّر markdown موسَّع، وتتبُّع نصاب، وتفويض تصويتات، وتاريخ تصويتات العضو، وتكامل مع ENS لعرض العناوين.",
+        "features": [
+          "بطاقات اقتراحات",
+          "عدّ الأصوات",
+          "لوحة تفويض",
+          "تتبُّع النصاب",
+          "قوة التصويت",
+          "إنشاء اقتراحات",
+          "إحصاءات الحوكمة",
+          "تكامل المحفظة"
+        ]
+      },
+      "token-dashboard": {
+        "title": "لوحة الرموز",
+        "description": "متعقِّب محفظة عملات رقمية مع رسوم أسعار ورصيد محفظة وتاريخ معاملات.",
+        "longDescription": "لوحة محفظة عملات رقمية بنظرة عامة على رصيد المحفظة بقيمة إجمالية بالدولار الأمريكي، ورسوم أسعار رموز بتاريخ لفترات مختلفة، وقائمة معاملات بأنواع (إرسال، استلام، تبادل)، وإحصاءات الربح والخسارة، وتتبُّع التخزين والمكافآت، ودعم لعدة شبكات (Ethereum، Base، Polygon)، وتنبيهات أسعار.",
+        "features": [
+          "نظرة عامة على رصيد المحفظة",
+          "قائمة حيازات الرموز",
+          "رسوم أسعار",
+          "تاريخ المعاملات",
+          "مراكز DeFi",
+          "متعقِّب الغاز",
+          "قائمة مراقبة",
+          "دعم محافظ متعدِّدة"
+        ]
+      },
+      "event-landing": {
+        "title": "صفحة هبوط لحدث",
+        "description": "صفحة مؤتمر/حدث مع عدّ تنازلي ومتحدِّثين وجدول ونموذج تسجيل.",
+        "longDescription": "صفحة هبوط مؤتمر وحدث بقسم بطل يضم اسمًا وتاريخًا وموقعًا وزر تسجيل، ومؤقِّت عدّ تنازلي للبداية، وقسم متحدِّثين بصور وسير، وجدول ببرنامج لكل يوم ومسار، وخريطة المكان، وأسئلة شائعة، ونموذج تسجيل بمسار متعدِّد الخطوات وتكامل مع نظام دفع.",
+        "features": [
+          "مؤقِّت عدّ تنازلي",
+          "بطاقات متحدِّثين",
+          "جدول/برنامج",
+          "فئات تذاكر",
+          "نموذج تسجيل",
+          "أكورديون FAQ",
+          "شعارات رعاة",
+          "قسم المكان"
+        ]
+      },
+      "agency-portfolio": {
+        "title": "ملف أعمال وكالة",
+        "description": "موقع وكالة رقمية مع دراسات حالة وشبكة فريق وخدمات وشهادات عملاء.",
+        "longDescription": "ملف أعمال وكالة رقمية بقسم بطل لافت يضم فيديو ترويجيًا أو حركة، وشبكة دراسات حالة بمعاينة ووصف نتائج، وقسم خدمات بتفصيل العروض، وشبكة فريق بصور وسير الموظفين، وشهادات عملاء بشعارات، وكتلة تواصل بنموذج طلب متعدِّد القنوات.",
+        "features": [
+          "شبكة دراسات حالة",
+          "قسم الفريق",
+          "بطاقات خدمات",
+          "شهادات عملاء",
+          "خط زمني للعملية",
+          "نموذج تواصل",
+          "شعارات عملاء",
+          "بطل بفيديو"
+        ]
+      }
+    }
+  },
+  "downloads": {
+    "metadata": {
+      "title": "تنزيل Codebase — تطبيقات سطح المكتب والجوّال والمتصفح",
+      "description": "عملاء Codebase الأصليون لـ macOS وWindows وLinux وiOS وAndroid ومتصفحات Chromium. حساب واحد، واجهة API واحدة، محادثة واحدة — أينما تنشئ."
+    },
+    "breadcrumbs": {
+      "home": "الرئيسية",
+      "downloads": "التنزيلات"
+    },
+    "structuredData": {
+      "desktopName": "Codebase Desktop — macOS Apple Silicon",
+      "desktopDescription": "إصدار QA أصلي لـ macOS لأجهزة Apple Silicon مع محادثة Codebase والإنشاءات وتسليم الوكلاء المحلي.",
+      "extensionName": "Codebase Chat — إضافة Chrome",
+      "extensionDescription": "محادثة بسيطة ومتقدِّمة لـ Codebase داخل متصفحك. نافذة منبثقة للاطلاع السريع، ولوحة جانبية لقائمة الغرف الكاملة والمحرِّر والتفاعلات."
+    },
+    "versionMenu": {
+      "olderAria": "عرض الإصدارات الأقدم",
+      "pastVersions": "الإصدارات السابقة",
+      "versionNotes": "ملاحظات إصدار {version}",
+      "allReleaseNotes": "كل ملاحظات الإصدار"
+    },
+    "status": {
+      "available": "متاح",
+      "comingSoon": "قريبًا"
+    },
+    "hero": {
+      "badge": "تطبيقات أصلية · v0.1",
+      "title": "Codebase، حيث تكون.",
+      "subtitleBeforeSkills": "نزِّل العملاء المعبَّأين أو اربط وكيلك الخاص مباشرةً. سطح المكتب والجوّال والمتصفح وMCP و",
+      "subtitleAfterSkills": "كلها تركب على نفس واجهة API ونموذج الحساب العام.",
+      "releaseNoteBeforeCode": "تصدر الإصدارات بصيغة",
+      "releaseNoteAfterCode": "ثبِّتها عبر وضع المطوِّر (الخطوات في بطاقة المتصفح)."
+    },
+    "actions": {
+      "getChromeExtension": "احصل على إضافة Chrome",
+      "seeAllPlatforms": "عرض كل المنصات ↓",
+      "viewSource": "عرض المصدر",
+      "downloadZip": "تنزيل .zip",
+      "source": "المصدر",
+      "readApiDocs": "قراءة وثائق API",
+      "chatReference": "مرجع المحادثة",
+      "mintKey": "أنشئ مفتاحًا في الإعدادات",
+      "apiKeyDocs": "وثائق مفتاح API",
+      "chatApiReference": "مرجع API للمحادثة"
+    },
+    "platforms": {
+      "desktop": {
+        "title": "سطح المكتب",
+        "badge": "Apple Silicon QA",
+        "description": "نقطة دخول مركَّزة لسطح المكتب لمحادثة Codebase والإنشاءات وتسليم الوكلاء المحلي. استخدم التطبيق مباشرةً، أو اربط أدوات MCP المتوافقة بنفس الحساب وواجهة API.",
+        "bullets": [
+          "وصول سريع للغرف والإنشاءات وسياق الحساب",
+          "تسليم متوافق مع MCP لوكلاء IDE المحلية",
+          "سياق API + SKILLS.md لنماذج أذكى"
+        ],
+        "appleSilicon": "Apple Silicon .dmg",
+        "linuxAria": "تنزيل لـ Linux — اختر صيغة الحزمة",
+        "packageFormat": "صيغة الحزمة",
+        "qaNote": "إصدار QA لسطح المكتب {version} جاهز لـ Apple Silicon. ولا يزال Windows وLinux وIntel macOS في الانتظار."
+      },
+      "mobile": {
+        "title": "الجوّال",
+        "description": "تابع الإنشاءات من هاتفك أو لوحك. التقط المطالبات، راجع التقدُّم، وسلِّم سياقًا مفيدًا لتدفُّقات الوكلاء دون تغيير التكامل تحت السطح.",
+        "bullets": [
+          "تدفُّقات صوت ومشاركة لمطالبات الإنشاء",
+          "تقدُّم الإنشاء، الإشارات، ولحظات المراجعة",
+          "نفس مسار تكامل API + SKILLS.md"
+        ]
+      },
+      "browser": {
+        "title": "إضافة المتصفح",
+        "descriptionBeforeSkills": "Chrome وEdge اليوم، Firefox تاليًا. أحضر Codebase إلى المتصفح، ثم اربطه بـ API،",
+        "descriptionAfterSkills": "أو تدفُّقات MCP عند حاجة الوكيل لسياق أغنى.",
+        "features": [
+          "الوضع البسيط",
+          "لوحة جانبية متقدِّمة",
+          "سياق جاهز للوكلاء"
+        ],
+        "chromeSteps": [
+          "فك ضغط الإصدار.",
+          "افتح chrome://extensions.",
+          "فعِّل وضع المطوِّر.",
+          "حمِّل المُفك المضغوط واختر المجلَّد.",
+          "ثبِّت من قائمة الأحجية."
+        ],
+        "edgeSteps": [
+          "فك ضغط الإصدار.",
+          "افتح edge://extensions.",
+          "فعِّل وضع المطوِّر.",
+          "حمِّل المُفك المضغوط واختر المجلَّد.",
+          "ثبِّت من قائمة الإضافات."
+        ]
+      },
+      "api": {
+        "title": "API + SKILLS.md",
+        "descriptionBeforeSkills": "طبقة التكامل المستدامة لنماذج أذكى. أعطِ الوكيل دليلًا مدمجًا بصيغة",
+        "descriptionAfterSkills": "وواجهة API نوعية، ودعه ينشئ بنفس قدرات التطبيقات.",
+        "bullets": [
+          "واجهة REST + SSE نوعية مع OpenAPI 3.1",
+          "تعليمات SKILLS.md للتكامل من جانب النموذج",
+          "تعمل بجانب عملاء سطح المكتب والجوّال والإضافة وMCP"
+        ]
+      }
+    },
+    "apiKey": {
+      "title": "تسجيل الدخول بمفتاح API",
+      "descriptionBeforeScopes": "بعد التثبيت، انقر بزر الفأرة الأيمن على أيقونة الشريط ← الخيارات. الصق مفتاح v1 بنطاق",
+      "and": "و",
+      "descriptionAfterScopes": ". يعمل نفس نموذج المفاتيح مع استدعاءات API وجسور MCP وتدفُّقات الوكلاء التي تتبع",
+      "instructions": "تعليماتك."
+    },
+    "trust": {
+      "verify": {
+        "title": "تحقَّق من تنزيلك",
+        "description": "كل إصدار يأتي بمجموع SHA256 وتوقيع cosign. ستحمل الأرشيفات الأصلية إثبات منشأ بناء SLSA v1 إضافيًا."
+      },
+      "auth": {
+        "title": "مصادقة محلية فقط",
+        "description": "تظل بيانات الاعتماد محصورة بحساب Codebase والعميل الذي تختاره. لا قياسات طرف ثالث، لا مشاركة لملفات تعريف الارتباط."
+      },
+      "openSource": {
+        "title": "مفتوح المصدر",
+        "beforeLink": "أسطح العملاء وأمثلة التكامل موجودة في",
+        "afterLink": "نرحِّب بالقضايا وطلبات السحب."
+      }
+    },
+    "footer": {
+      "source": "المصدر:",
+      "track": "تابع تقدُّم سطح المكتب وiOS وAndroid وFirefox على"
+    }
+  },
+  "legalDocs": {
+    "notice": {
+      "title": "مسوَّدة — ليست استشارة قانونية",
+      "bodyBeforeEntity": "هذه الوثيقة مسوَّدة قيد المراجعة القانونية. تحتوي الشروط على عناصر نائبة غير مُعبَّأة (مثل",
+      "bodyAfterEntity": ") وقد تتغيَّر قبل النشر النهائي. لا تعتمد على هذه النسخة لأي غرض قانوني."
+    },
+    "terms": {
+      "title": "شروط الخدمة",
+      "fallbackMarkdown": "# شروط الخدمة\n\nالمسوَّدة غير متاحة. متوقَّعة في `web/content/legal/terms-of-service.draft.md`.",
+      "metadata": {
+        "title": "شروط الخدمة",
+        "description": "شروط خدمة Codebase (مسوَّدة قيد المراجعة القانونية)."
+      }
+    },
+    "privacy": {
+      "title": "سياسة الخصوصية",
+      "fallbackMarkdown": "# سياسة الخصوصية\n\nالمسوَّدة غير متاحة. متوقَّعة في `web/content/legal/privacy-policy.draft.md`.",
+      "metadata": {
+        "title": "سياسة الخصوصية",
+        "description": "سياسة خصوصية Codebase (مسوَّدة قيد المراجعة القانونية). تشمل GDPR وCCPA/CPRA ومعالجة البيانات."
+      }
+    },
+    "dpa": {
+      "title": "ملحق معالجة البيانات",
+      "fallbackMarkdown": "# ملحق معالجة البيانات\n\nالمسوَّدة غير متاحة. متوقَّعة في `web/content/legal/dpa.draft.md`.",
+      "metadata": {
+        "title": "ملحق معالجة البيانات",
+        "description": "ملحق معالجة البيانات لـ Codebase (مسوَّدة قيد المراجعة القانونية)."
+      }
+    }
+  },
+  "pricing": {
+    "metadata": {
+      "title": "التسعير",
+      "description": "تسعير شفّاف لمنشئ تطبيقات الذكاء الاصطناعي مفتوح المصدر. فئة مجانية، شهرية، أو سنوية. الأرصدة لا تنتهي.",
+      "breadcrumbs": {
+        "home": "الرئيسية",
+        "pricing": "التسعير"
+      }
+    },
+    "hero": {
+      "eyebrow": "التسعير",
+      "title": "ادفع أقل. أنشئ أكثر.",
+      "subtitle": "Every plan is a monthly credit grant: 1 credit = $0.001 at each model's retail rate. Free covers your first builds; pick a bigger model when you want and watch the meter."
+    },
+    "beta": {
+      "badge": "v0.1.0 بيتا",
+      "aria": "v0.1.0 بيتا — حوِّم لرؤية حالة التطوير",
+      "title": "نحن في تطوير نشط",
+      "description": "Codebase في إصدار v0.1.0 بيتا. قد تتغيَّر الأسعار وميزات الفئات وسلوك المنصَّة كلَّما نمونا. الميزات الموسومة بـ«بيتا» لم تُسلَّم بالكامل بعد — حوِّم على أي ميزة لرؤية حالتها."
+    },
+    "badges": {
+      "popular": "شائعة",
+      "beta": "بيتا",
+      "betaAria": "{label} — بيتا، حوِّم للتفاصيل"
+    },
+    "promo": {
+      "title": "عرض المؤسسين",
+      "copy": "يحصل المتبنّون الأوائل على خصم 40-50% على كل خطة مدفوعة، مثبَّت طوال عمر اشتراكك.",
+      "copyTooltip": "انقر للنسخ",
+      "copiedTooltip": "نُسخ إلى الحافظة",
+      "copyAria": "نسخ كود الترويج",
+      "codeLabel": "الكود",
+      "copied": "تم النسخ!"
+    },
+    "billing": {
+      "annual": "سنوي",
+      "monthly": "شهري",
+      "perMonth": "/شهر",
+      "monthlySavingsLabel": "وفِّر 25%",
+      "annualDiscountCopy": "Save about 25% + get {annualBonusPct}% more credits with annual",
+      "discountWithCode": "خصم {discountPct}% بالكود {promoCode}",
+      "billedAnnually": "تُحاسَب سنويًا بـ ${amount}",
+      "billedMonthlySwitch": "تُحاسَب شهريًا · بدِّل إلى السنوي للتوفير",
+      "billedAnnuallyPerSeatCompact": "تُحاسَب سنويًا بـ ${amount} · ~${seatPrice}/مقعد",
+      "billedMonthlyPerSeatCompact": "تُحاسَب شهريًا · ~${seatPrice}/مقعد",
+      "billedAnnuallyPerSeat": "تُحاسَب سنويًا بـ ${amount} · ~${seatPrice} لكل مقعد",
+      "billedMonthlyPerSeat": "تُحاسَب شهريًا · ~${seatPrice} لكل مقعد"
+    },
+    "metrics": {
+      "projects": "المشاريع",
+      "unlimited": "غير محدودة",
+      "credits": "Credits / month",
+      "builds": "≈ Builds / month"
+    },
+    "slots": {
+      "label": "مقاعد المؤسسين",
+      "left": "متبقٍ {count}",
+      "tooltip": "متبقٍ {remaining} من {total} مقعد مؤسس في هذه الفئة. عند الامتلاء، سيدفع مشتركو {tierName} الجدد الأسعار القياسية.",
+      "aria": "مقاعد المؤسسين المتبقية"
+    },
+    "tooltips": {
+      "projectsUnlimited": "Unlimited active projects. Deleting a project frees up the slot instantly.",
+      "projectsLimited": "حتى {count} مشاريع نشطة. يحرِّر حذف المشروع المقعد فورًا.",
+      "credits": "Credits pay for the model tokens every build uses. 1 credit = $0.001 at each model's retail rate. Purchased credits never expire. Builds that fail final automated QA are not charged.",
+      "builds": "A typical Codebase Auto build is about {credits} credits. Larger models use more — the model table below shows each one."
+    },
+    "tiers": {
+      "free": {
+        "name": "مجاني",
+        "cta": "ابدأ الإنشاء",
+        "note": "أنشئ أولًا، الحساب لاحقًا. سنطلب منك التسجيل بعد أن يصيغ الذكاء الاصطناعي خطة إنشائك.",
+        "features": {
+          "credits": {
+            "label": "1,000 credits a month"
+          },
+          "mistakes": {
+            "label": "أخطاء LLM علينا — الإصلاحات مجانية"
+          },
+          "livePreview": {
+            "label": "معاينة لحظية"
+          },
+          "downloadSource": {
+            "label": "تنزيل المصدر عبر CLI"
+          }
+        }
+      },
+      "starter": {
+        "name": "Indie",
+        "cta": "اشترك",
+        "features": {
+          "credits": {
+            "label": "2,000 credits a month"
+          },
+          "models": {
+            "label": "كل النماذج متاحة"
+          },
+          "deploy": {
+            "label": "نشر بنقرة واحدة",
+            "wip": "انشر إنشاءك إلى CDN لدينا بنقرة واحدة. خط أنابيب النشر الأساسي مجهَّز؛ الواجهة قيد التطوير النشط."
+          }
+        }
+      },
+      "builder": {
+        "name": "Builder",
+        "cta": "اشترك",
+        "features": {
+          "credits": {
+            "label": "8,000 credits a month"
+          },
+          "models": {
+            "label": "كل النماذج متاحة"
+          },
+          "domains": {
+            "label": "نطاقات مخصَّصة",
+            "wip": "أحضر نطاقك الخاص وانشر الإنشاءات عليه. بنية Cloudflare + CDN جاهزة؛ الواجهة الذاتية قيد التطوير."
+          }
+        }
+      },
+      "pro": {
+        "name": "Pro",
+        "cta": "احصل على Pro",
+        "features": {
+          "credits": {
+            "label": "25,000 credits a month"
+          },
+          "domains": {
+            "label": "نطاقات مخصَّصة",
+            "wip": "أحضر نطاقك الخاص. البنية جاهزة؛ الواجهة الذاتية قيد التطوير."
+          },
+          "earlyAccess": {
+            "label": "وصول مبكِّر للنماذج الجديدة",
+            "wip": "أوَّل من يحصل على تكاملات مزوِّدين جديدة. نضيف نماذج باستمرار؛ برنامج الوصول المبكِّر الرسمي قيد التطوير."
+          }
+        }
+      }
+    },
+    "teams": {
+      "name": "Teams",
+      "badge": "للأعمال",
+      "description": "خمسة مقاعد. أرصدة مشتركة. مشاريع مشتركة. فوترة مركزية. مبني للفِرق الصغيرة التي تطلق سويًا — يوفِّر تقريبًا $100/شهر مقابل خمسة حسابات Pro فردية.",
+      "slotsTooltip": "متبقٍ {remaining} من {total} مقعد مؤسس Teams. عند الامتلاء، سيدفع مشتركو Teams الجدد الأسعار القياسية.",
+      "slotsAria": "مقاعد المؤسسين المتبقية في Teams",
+      "cta": "اشترك في Teams",
+      "enterprise": "تحتاج أكثر من 5 مقاعد، SSO، أو شروط مخصَّصة؟ خطط Enterprise متاحة — تواصل معنا.",
+      "metrics": {
+        "seats": "المقاعد",
+        "upToSeats": "حتى {count}",
+        "unlimitedShared": "غير محدود · مشترك",
+        "builds": "≈ Builds / month",
+        "credits": "Shared credits / month"
+      },
+      "tooltips": {
+        "projects": "Unlimited projects across the whole team — every seat draws from the same shared credit balance.",
+        "builds": "A typical Codebase Auto build is about {credits} credits; the whole team draws from one balance.",
+        "credits": "One shared credit balance for the whole team. Credit use varies with the model and the tokens a build consumes."
+      },
+      "features": {
+        "pro": {
+          "label": "كل ما في Pro"
+        },
+        "credits": {
+          "label": "125,000 shared credits a month"
+        },
+        "workspace": {
+          "label": "مساحة عمل فريق مشتركة"
+        },
+        "collaboration": {
+          "label": "تعاون لحظي"
+        },
+        "creditPool": {
+          "label": "مجمَّع أرصدة مشترك عبر المقاعد"
+        },
+        "billing": {
+          "label": "فوترة مركزية",
+          "wip": "فاتورة واحدة لكامل الفريق، يديرها المسؤول. قيد التطوير النشط — اليوم، تعمل الفوترة لكل حساب."
+        },
+        "admin": {
+          "label": "ضوابط المسؤول وإدارة الأعضاء",
+          "wip": "ادعُ، احذف، وعيِّن أدوارًا لأعضاء الفريق. إطار RBAC قيد التصميم؛ الواجهة قيد التطوير النشط."
+        },
+        "audit": {
+          "label": "سجلات تدقيق",
+          "wip": "اطَّلع على من فعل ماذا ومتى عبر مساحة عمل الفريق. بنية التسجيل جزئية؛ عرض المسؤول قيد التطوير."
+        },
+        "domains": {
+          "label": "نطاقات مخصَّصة",
+          "wip": "أحضر نطاقك الخاص. البنية جاهزة؛ الواجهة الذاتية قيد التطوير."
+        }
+      }
+    },
+    "payments": {},
+    "billingExplainer": {
+      "eyebrow": "كيف تعمل الفوترة",
+      "title": "One balance: credits.",
+      "description": "Every build is paid for in credits by the model tokens it uses. A build starts when your balance covers that model's estimate, and builds that fail final automated QA are not charged.",
+      "rule": "Credit figures below are for a typical build (about 200k tokens in, 20k out). Your total varies with model and task.",
+      "steps": {
+        "project": {
+          "kicker": "مشروع",
+          "title": "تطبيقك",
+          "body": "الشيء الذي تنشئه. أنشئه مرة، استمر في العمل عليه."
+        },
+        "build": {
+          "kicker": "إنشاء",
+          "title": "جلسة عمل",
+          "body": "جولة واحدة من التغييرات، مكوَّنة من أدوار مع الذكاء الاصطناعي."
+        },
+        "turn": {
+          "kicker": "دور",
+          "title": "تبادل واحد مع الذكاء الاصطناعي",
+          "body": "One internal AI exchange inside a build. Its tokens are what the build's credits pay for."
+        }
+      }
+    },
+    "modelCosts": {
+      "title": "Credits per typical build",
+      "description": "Estimated credits for a typical build on each model, computed live from retail rates. Your total varies with the task.",
+      "columns": {
+        "model": "النموذج",
+        "provider": "المزوِّد",
+        "credits": "Credits / typical build",
+        "tier": "الفئة"
+      },
+      "tiers": {
+        "auto": "Auto",
+        "openWeight": "Open Weight",
+        "corporate": "شركاتي"
+      }
+    },
+    "faq": {
+      "eyebrow": "أسئلة",
+      "title": "إجابات مباشرة",
+      "items": {
+        "usage": {
+          "q": "How do projects, builds, and credits work?",
+          "a": "A project is your app. Each request starts a build, and a build is paid for in credits by the model tokens it uses (1 credit = $0.001). A typical Codebase Auto build is about 140 credits. If final automated QA fails, the build is not charged."
+        },
+        "openWeight": {
+          "q": "لماذا نماذج open-weight أرخص بكثير؟",
+          "a": "Two reasons. First, open-weight models like MiniMax, GLM, Qwen, and DeepSeek cost us roughly 10-20x less wholesale than Claude or GPT, and that gap flows straight through to the credits a build costs — see the live table above. Second, we don't just resell raw models — we augment the harness around each open-weight backbone to lift accuracy and output quality. The result: frontier-comparable builds without the frontier price tag."
+        },
+        "auto": {
+          "q": "ما هو Codebase Auto؟",
+          "a": "Codebase Auto is our in-house default and the cheapest option on the platform — a typical build is about 140 credits. It smart-routes between the best-fit open-weight backbone for each task, then applies reinforcement training on our own build data to hit a consistent quality baseline. For most build tasks, Auto is the right choice."
+        },
+        "models": {
+          "q": "هل يمكنني استخدام أي نموذج على أي خطة؟",
+          "a": "Any plan can select any model. Larger models use credits faster; a build starts only when your balance covers that model's estimate, so use the table as a comparison rather than a fixed quote."
+        },
+        "credits": {
+          "q": "ماذا يحدث عند نفاد أرصدتي؟",
+          "a": "Buy a credit pack (purchased credits never expire), upgrade, or wait for the monthly reset. Existing projects remain available."
+        },
+        "mistakes": {
+          "q": "ماذا لو ارتكب الذكاء الاصطناعي خطأ وطلبت منه إصلاح الإنشاء؟",
+          "a": "If final automated QA fails, the build's credits are not charged. A later request after a QA-passed build is a new build, including visual changes and redesigns."
+        },
+        "payments": {
+          "q": "كيف تعمل المدفوعات؟"
+        },
+        "data": {
+          "q": "هل بياناتي آمنة؟",
+          "a": "منصَّة مفتوحة المصدر. تبقى ملفات مشروعك في مساحة عملك — لا نشاركها ولا ندرَّب على شيفرتك. نجمع ما يلزم لتشغيل حسابك (الفوترة، الأرصدة، جلسات المصادقة) ولا شيء أكثر."
+        },
+        "promo": {
+          "q": "ما هو كود الترويج «based»؟",
+          "a": "خصم المؤسسين/المتبنّين الأوائل لدينا. طبِّق الكود based عند الدفع للحصول على خصم 40-50% على أي خطة مدفوعة. الخصم شكرنا للمستخدمين الذين انضمَّوا بينما نلمِّع — مثبَّت طوال عمر اشتراكك، لكنه يختفي إن ألغيت وعدت لاحقًا. مقاعد المؤسسين محدودة بكل فئة؛ عند امتلاء فئة، يدفع المشتركون الجدد الأسعار القياسية."
+        },
+        "upgrade": {
+          "q": "ماذا لو لديّ خصم مؤسس، والفئة التي أريد الترقية إليها نفدت من مقاعد المؤسسين؟",
+          "a": "حالة المؤسس قابلة للنقل عبر الفئات. عند الترقية أو التخفيض، تحتفظ بسعر المؤسس في الفئة الجديدة — حتى لو امتلأت حصة مقاعد تلك الفئة للمسجَّلين الجدد. حالة المؤسس مرتبطة بحسابك، وليس بمقعد فئة معيَّنة."
+        },
+        "annualMonthly": {
+          "q": "السنوي مقابل الشهري — ما الفرق؟",
+          "a": "Monthly is the default and has no annual commitment. Annual is optional: you pay the full year upfront for a lower effective monthly price and 20% more monthly credits."
+        },
+        "beta": {
+          "q": "لماذا تقول v0.1.0 بيتا؟ ما الذي قد يتغيَّر؟",
+          "a": "نحن في تطوير نشط ونفضِّل الصراحة بدلًا من التظاهر بأننا انتهينا. قد تتغيَّر فئات التسعير وقوائم الميزات وسلوك المنصَّة كلَّما تعلَّمنا ما يصلح. إن كنت على خطة مدفوعة وغيَّرنا شيئًا جوهريًا، سنحترم شروطك الحالية للفترة التي دفعت عنها بالفعل ونعطيك إشعارًا قبل الدورة التالية."
+        }
+      }
+    },
+    "finalCta": {
+      "description": "أنهِ أول إنشاء مجانًا. لا حاجة لبطاقة.",
+      "button": "ابدأ الإنشاء"
+    }
+  },
+  "marketing": {
+    "hero": {
+      "headlinePrimary": "صِفه. وشاهده يُبنى.",
+      "headlineAccent": "كل سطر ملكك.",
+      "subtitle": "نماذج مفتوحة الأوزان تبني تطبيقك أمام عينيك، وتنشره، وتسلّمك الكود المصدري الكامل. البشر يسجّلون الدخول؛ والوكلاء يستدعون الواجهة البرمجية ويدفعون لكل بناء بعملة USDC، دون حساب.",
+      "ctaPrimary": "ابدأ البناء — مجانًا",
+      "ctaSecondary": "جرّب مبرمج سطر الأوامر المجاني",
+      "ctaAgents": "تبني كوكيل؟ ادفع لكل بناء عبر x402",
+      "ctaDisclaimer": "بدون بطاقة ائتمان. لا تدريب على كودك. أول بناء لك مجاني.",
+      "screenshotAlt": "مساحة عمل Codebase تعرض لوحة تحليلات متقدِّمة بمنحنيات إيرادات ومصادر زيارات ومقاييس أداء"
+    },
+    "logoCloud": {
+      "eyebrow": "مشغَّل بأفضل نماذج open-weight والشركاتية"
+    },
+    "features": {
+      "howItWorks": {
+        "eyebrow": "كيف تعمل",
+        "title": "ثلاث خطوات. بدون إعداد.",
+        "stepLabel": "خطوة {step}",
+        "items": {
+          "describe": {
+            "title": "اوصف",
+            "description": "أخبر الذكاء الاصطناعي بما تريد إنشاءه. نص أو صوت — لا حاجة لشيفرة."
+          },
+          "watch": {
+            "title": "شاهد الإنشاء",
+            "description": "يكتب الذكاء الاصطناعي شيفرة وينشئ ملفات ويعرض لك معاينة لحظية في الوقت الحقيقي."
+          },
+          "iterate": {
+            "title": "كرِّر وأطلق",
+            "description": "اطلب تغييرات بلغة بسيطة. نزِّل المصدر أو انشر عند الجاهزية."
+          }
+        }
+      },
+      "grid": {
+        "eyebrow": "الميزات",
+        "title": "كل ما تحتاجه للإطلاق",
+        "items": {
+          "openModels": {
+            "title": "نماذج open-weight",
+            "description": "MiniMax وGLM وQwen وDeepSeek — نماذج تنافس الأفضل بكسر من التكلفة."
+          },
+          "livePreview": {
+            "title": "معاينة لحظية",
+            "description": "شاهد تطبيقك يتكوَّن في الوقت الحقيقي. كل ملف، كل تغيير، معاينة فورية."
+          },
+          "edits": {
+            "title": "تحريرات بالمحادثة",
+            "description": "«اجعل الترويسة لاصقة.» «أضف وضعًا داكنًا.» قل ما تريد تغييره."
+          },
+          "stack": {
+            "title": "أي حزمة تقنية",
+            "description": "HTML أصلي وReact وVue وSvelte وTypeScript — يختار الذكاء الاصطناعي ما يناسب أو تختار أنت."
+          },
+          "data": {
+            "title": "بياناتك تبقى لك",
+            "description": "مفتوح المصدر. لا قياس عن بعد. لا تدريب على شيفرتك. لا نرى بياناتك."
+          },
+          "gallery": {
+            "title": "معرض المجتمع",
+            "description": "تصفّح واشتق مشاريع حقيقية أنشأها المجتمع. ابدأ من قالب يعمل."
+          }
+        }
+      },
+      "comparison": {
+        "eyebrow": "لماذا Codebase",
+        "title": "مبني بشكل مختلف",
+        "subtitle": "بدون قفل بمزوِّد. بدون قيود.",
+        "columns": {
+          "feature": "الميزة",
+          "others": "آخرون"
+        },
+        "values": {
+          "eightProviders": "8+ مزوِّدين",
+          "singleVendor": "مزوِّد واحد",
+          "alwaysFree": "مجاني دائمًا",
+          "paidPlans": "خطط مدفوعة",
+          "none": "لا يوجد",
+          "yes": "نعم"
+        },
+        "rows": {
+          "openModels": {
+            "feature": "نماذج open-weight",
+            "usDetail": "نعمل على نماذج LLM مفتوحة الأوزان مثل DeepSeek وQwen وGLM. افحص الأوزان، دقِّق السلوك، أو استضف ذاتيًا إن أردت.",
+            "themDetail": "نماذج مغلقة ومملوكة فقط. لا يمكنك رؤية ما يعمل ولا استضافته بنفسك."
+          },
+          "modelChoice": {
+            "feature": "اختيار النموذج",
+            "usDetail": "اختر من Anthropic وOpenAI وGoogle وGroq وMiniMax وZ.AI وQwen وvLLM. يلتفّ التوجيه التلقائي حول الانقطاعات لتستمر إنشاءاتك.",
+            "themDetail": "Bolt مقيَّد بـ Claude، v0 بـ OpenAI، Lovable بـ Anthropic. انقطاع مزوِّد واحد هو انقطاعك."
+          },
+          "cliDownload": {
+            "feature": "تنزيل المصدر عبر Codebase CLI",
+            "usDetail": "Codebase CLI مجاني للتثبيت والاستخدام. استنسخ مشروعك، شغِّله دون اتصال، وأتمِت الإنشاءات من طرفيتك — لا حساب مطلوب.",
+            "themDetail": "تصدير المصدر عادةً خلف فئة مدفوعة. بعض المنصَّات لا تسمح أبدًا بأخذ الشيفرة."
+          },
+          "openSource": {
+            "feature": "منصَّة مفتوحة المصدر",
+            "usDetail": "المنصَّة نفسها عامة على GitHub. دقِّق الكودبيس، استضف ذاتيًا، أو اشتق نسختك الخاصة.",
+            "themDetail": "مغلقة المصدر. لا يمكنك رؤية ما يشغِّل إنشاءك أو كيف تعالَج المطالبات أو لماذا يتصرَّف بهذه الطريقة."
+          },
+          "lockIn": {
+            "feature": "قفل بمزوِّد",
+            "usDetail": "إخراج React وNext.js وويب قياسي. انشر إلى أي مضيف — Vercel، Netlify، خادمك الخاص. لا رانتايم مملوك.",
+            "themDetail": "تعيش المشاريع داخل سحابة المزوِّد وصيغته. الهجرة منه تعني إعادة البناء من لقطات شاشة."
+          },
+          "governed": {
+            "feature": "محكوم بالمجتمع",
+            "usDetail": "تتشكَّل خارطة الطريق وأولويات الميزات وقرارات المنصَّة في العلن. للمساهمين والمستخدمين القدامى صوت.",
+            "themDetail": "اتجاه المنتج يُقرَّر خلف أبواب مغلقة من شركة واحدة تحسِّن لمستثمريها."
+          },
+          "voice": {
+            "feature": "إدخال صوتي",
+            "usDetail": "أملِ المطالبات بدون استخدام اليدين. مدمج مباشرة في المحرِّر عبر Web Speech API — لا إضافة، لا إعداد إضافي.",
+            "themDetail": "كتابة فقط. لا تدفُّق صوت في Bolt أو v0 أو Lovable أو Replit Agent."
+          },
+          "api": {
+            "feature": "إنشاء API",
+            "usDetail": "أرسل POST إلى /api/agent/build وابدأ إنشاءً من CI أو وكيل آخر أو واجهتك الخاصة. يعيد معرَّف المشروع وعنوان URL الحي وشجرة الملفات الكاملة.",
+            "themDetail": "واجهة الويب هي السبيل الوحيد للداخل. لا نقطة دخول برمجية لـ CI/CD أو أدوات الطرف الثالث."
+          }
+        }
+      },
+      "stats": {
+        "providers": "مزوِّدو الذكاء الاصطناعي",
+        "prompts": "مطالبات المجتمع",
+        "start": "للبدء",
+        "fees": "رسوم المقعد"
+      }
+    },
+    "onBase": {
+      "eyebrow": "Build on Base",
+      "title": "Real onchain apps, from a sentence.",
+      "description": "Describe the app. Codebase wires the wallet with Base Account, previews the onchain flow on Base Sepolia, publishes it to your own codebase.guru address on Base mainnet, and hands you the source — then you list it on Base.dev.",
+      "cta": "Build on Base",
+      "agentsLead": "Agents build the same apps over",
+      "agentsLink": "REST or MCP"
+    },
+    "techStack": {
+      "eyebrow": "أنشئ بأي حزمة",
+      "title": "أدواتك. طريقتك."
+    },
+    "highlights": {
+      "eyebrow": "لماذا Codebase",
+      "title": "أطلق أسرع بدون مساومات",
+      "items": {
+        "models": {
+          "title": "حرية متعدِّد النماذج",
+          "description": "اختر من 8+ نماذج open-weight وفرونتير. بدِّل في منتصف المشروع. إن انقطع مزوِّد، تبقي سلاسل الاحتياط إنشاءك يعمل."
+        },
+        "code": {
+          "title": "شيفرتك، قواعدك",
+          "description": "نزِّل مصدرك الكامل في أي وقت. شغِّله محليًا، انشره في أي مكان، اشتقّه بحرية. لا قفل بمزوِّد، لا حديقة مسوَّرة."
+        },
+        "builders": {
+          "title": "مبني للمنشئين",
+          "description": "من المطالبة إلى الإنتاج في دقائق. معاينة لحظية، حلقة إنشاء وكيلية، ومعرض لمشاركة ما تطلقه."
+        }
+      }
+    },
+    "cta": {
+      "headline": "جاهز للإنشاء؟",
+      "subtitle": "بدون بطاقة ائتمان. بدون جمع بيانات. ابدأ بـ 10 أدوار مجانية وشاهد ما يستطيع الذكاء الاصطناعي open-weight فعله.",
+      "ctaPrimary": "ابدأ الإنشاء — مجانًا",
+      "ctaSecondary": "اطَّلع على الخطط"
+    },
+    "nav": {
+      "openMenu": "فتح قائمة التنقُّل",
+      "homeAria": "الرئيسية في Codebase",
+      "promos": "العروض",
+      "viewPromosAria": "عرض العروض",
+      "signIn": "تسجيل الدخول",
+      "openApp": "فتح التطبيق",
+      "headings": {
+        "product": "المنتج",
+        "community": "المجتمع",
+        "legal": "الشؤون القانونية"
+      },
+      "product": {
+        "pricing": "التسعير",
+        "baseBuilder": "Base Builder",
+        "downloads": "التنزيلات",
+        "agents": "الوكلاء",
+        "proof": "الإثبات",
+        "models": "النماذج"
+      },
+      "community": {
+        "gallery": "المعرض",
+        "templates": "القوالب"
+      },
+      "legal": {
+        "terms": "الشروط",
+        "privacy": "الخصوصية",
+        "dpa": "DPA"
+      }
+    },
+    "footer": {
+      "tagline": "نماذج ذكاء اصطناعي open-weight تضاهي أفضل نماذج البرمجة الشركاتية — بكسر من التكلفة.",
+      "tooltipComingSoon": "{label} — الرابط قريبًا",
+      "copyright": "© {year} Codebase Design. جميع الحقوق محفوظة.",
+      "legalDisclaimer": "الوثائق القانونية مسوَّدات قيد المراجعة القانونية.",
+      "headings": {
+        "product": "المنتج",
+        "legal": "الشؤون القانونية",
+        "community": "المجتمع"
+      },
+      "product": {
+        "pricing": "التسعير",
+        "gallery": "المعرض",
+        "templates": "القوالب",
+        "downloads": "التنزيلات",
+        "agents": "الوكلاء"
+      },
+      "legal": {
+        "terms": "شروط الخدمة",
+        "privacy": "سياسة الخصوصية",
+        "dpa": "ملحق معالجة البيانات",
+        "gdpr": "GDPR",
+        "doNotSell": "لا تبيعوا أو تشاركوا بياناتي"
+      },
+      "community": {}
+    }
+  },
+  "chat": {
+    "metadata": {
+      "title": "محادثة",
+      "description": "محادثة الفريق للتعاون في المشاريع والغرف والإشارات وتنسيق الإنشاء."
+    },
+    "page": {
+      "errors": {
+        "tooManyRequests": "طلبات كثيرة جدًا. الرجاء الانتظار لحظة والمحاولة مجددًا.",
+        "signInCreateRoom": "الرجاء تسجيل الدخول لإنشاء غرفة.",
+        "createRoomFailed": "فشل إنشاء الغرفة. هل يعمل خادم المحادثة؟",
+        "sendInviteFailed": "فشل إرسال الدعوة",
+        "updateTopicFailed": "فشل تحديث الموضوع."
+      },
+      "toasts": {
+        "inviteSentTitle": "أُرسلت الدعوة",
+        "inviteSentMessage": "تمَّت دعوة {email} إلى هذه الغرفة.",
+        "inviteFailedTitle": "فشلت الدعوة",
+        "fallbackError": "حدث خطأ ما",
+        "roleChangeUnsupportedTitle": "تغيير الدور غير مدعوم",
+        "roleChangeUnsupportedMessage": "بدِّل إلى المحادثة الأصلية لإدارة الأدوار.",
+        "roleChangeFailedTitle": "فشل تغيير الدور",
+        "roleChangeFailedMessage": "تعذّر تحديث الدور.",
+        "roleUpdatedTitle": "تم تحديث الدور",
+        "roleUpdatedMessage": "{userId} الآن {role}.",
+        "removeUnsupportedTitle": "الإزالة غير مدعومة",
+        "removeUnsupportedMessage": "بدِّل إلى المحادثة الأصلية لإزالة الأعضاء.",
+        "removeFailedTitle": "فشلت الإزالة",
+        "removeFailedMessage": "تعذّر إزالة العضو.",
+        "memberRemovedTitle": "تمَّت إزالة العضو",
+        "memberRemovedMessage": "تمَّت إزالة {userId}.",
+        "topicUpdatedTitle": "تم تحديث الموضوع",
+        "topicCleared": "تم مسح الموضوع.",
+        "roomLinkCopiedTitle": "تم نسخ رابط الغرفة"
+      },
+      "states": {
+        "signInTitle": "سجِّل الدخول للمحادثة",
+        "signInBody": "تحدَّث مع مطوِّرين آخرين، شارك مقتطفات شيفرة، وتعاون لحظيًا.",
+        "signInButton": "تسجيل الدخول",
+        "unavailable": "المحادثة غير متاحة حاليًا.",
+        "unavailableTitle": "المحادثة غير متاحة",
+        "retry": "إعادة المحاولة",
+        "connecting": "جارٍ الاتصال بالمحادثة..."
+      }
+    },
+    "sidebar": {
+      "title": "محادثة",
+      "adminStats": "إحصاءات المسؤول",
+      "newRoom": "غرفة جديدة",
+      "searchPlaceholder": "ابحث في الغرف...",
+      "searchAria": "البحث في الغرف",
+      "filters": {
+        "all": "الكل",
+        "unread": "غير المقروءة",
+        "mentions": "الإشارات"
+      },
+      "empty": {
+        "noSearchMatch": "لا توجد غرف تطابق بحثك",
+        "caughtUp": "أنت محدَّث بالكامل",
+        "noMentions": "لا إشارات",
+        "noRoomsInView": "لا غرف في هذا العرض",
+        "startTitle": "ابدأ محادثة",
+        "startBody": "الغرف هي حيث يعمل فريقك ووكلاؤك معًا: اربط المشاريع، التقط القرارات، اطلق.",
+        "createRoom": "إنشاء غرفة"
+      },
+      "room": {
+        "invited": "مدعو",
+        "noMessagesYet": "لا توجد رسائل بعد"
+      }
+    },
+    "view": {
+      "selectRoom": "اختر غرفة لبدء المحادثة",
+      "backToRooms": "العودة إلى الغرف",
+      "memberCount": "{count, plural, zero {لا أعضاء} one {عضو واحد} two {عضوان} few {# أعضاء} many {# عضوًا} other {# عضو}}",
+      "noTopicSet": "لا موضوع محدَّد",
+      "searchInRoom": "البحث في الغرفة",
+      "roomInfo": "معلومات الغرفة",
+      "members": "الأعضاء",
+      "moreRoomActions": "المزيد من إجراءات الغرفة",
+      "muteNotifications": "كتم الإشعارات",
+      "copyRoomLink": "نسخ رابط الغرفة",
+      "leaveRoom": "مغادرة الغرفة",
+      "confirmations": {
+        "leaveTitle": "مغادرة #{roomName}؟",
+        "leaveOnlyMember": "أنت العضو الوحيد. ستترك المغادرة الغرفة فارغة، لكن يمكن دعوة آخرين لاحقًا.",
+        "leaveDescription": "لن ترى رسائل جديدة هنا حتى تُدعى مرة أخرى.",
+        "leaveConfirm": "مغادرة الغرفة",
+        "removeTitle": "إزالة {userName} من هذه الغرفة؟",
+        "removeDescription": "سيفقد الوصول فورًا. يمكنك دعوته مجددًا لاحقًا.",
+        "removeConfirm": "إزالة",
+        "banTitle": "حظر {userName}؟",
+        "banDescription": "ستتم إزالته من الغرفة ولا يمكنه العودة حتى رفع الحظر. ستُمسَح تفاعلاته وتثبيتاته.",
+        "banConfirm": "حظر",
+        "banTypedHint": "اكتب «{userName}» لتأكيد الحظر"
+      },
+      "notices": {
+        "deletionNativeOnly": "حذف الرسائل متاح في المحادثة الأصلية.",
+        "reactionsNativeOnly": "ردود فعل الرسائل متاحة في المحادثة الأصلية.",
+        "pinningNativeOnly": "تثبيت الرسائل متاح في المحادثة الأصلية.",
+        "operatorsOnlyPin": "يمكن لمشغِّلي الغرفة فقط تثبيت الرسائل.",
+        "privateBuilderNativeOnly": "أوامر المنشئ الخاصة تتطلَّب المحادثة الأصلية."
+      },
+      "composerContext": {
+        "replyingTo": "الرد على {name}",
+        "editingMessage": "تحرير الرسالة",
+        "cancel": "إلغاء"
+      }
+    },
+    "composer": {
+      "placeholder": "رسالة — اكتب @ للإشارة، / للأوامر",
+      "preview": "معاينة",
+      "hidePreview": "إخفاء المعاينة",
+      "showPreviewAria": "عرض معاينة markdown",
+      "hidePreviewAria": "إخفاء معاينة markdown",
+      "inputAria": "إدخال الرسالة",
+      "sendTooltip": "إرسال (Enter)",
+      "sendAria": "إرسال الرسالة",
+      "hints": {
+        "mention": "إشارة",
+        "commands": "أوامر",
+        "send": "إرسال",
+        "newline": "سطر جديد",
+        "typingOne": "{name} يكتب...",
+        "typingTwo": "{first} و{second} يكتبان...",
+        "typingMany": "{first} و{count} آخرون يكتبون..."
+      },
+      "toolbar": {
+        "bold": "عريض (Ctrl+B)",
+        "italic": "مائل (Ctrl+I)",
+        "code": "شيفرة",
+        "quote": "اقتباس",
+        "bulletList": "قائمة نقطية",
+        "numberedList": "قائمة مرقَّمة",
+        "link": "رابط (Ctrl+K)",
+        "heading": "عنوان",
+        "inlineCode": "شيفرة داخل السطر",
+        "codeBlock": "كتلة شيفرة"
+      }
+    },
+    "messages": {
+      "logAria": "رسائل المحادثة",
+      "jumpNew": "{count} جديدة — انتقل إلى الأسفل",
+      "jumpBottom": "انتقل إلى الأسفل",
+      "jumpLatest": "انتقل إلى آخر رسالة",
+      "edited": "(مُعدَّل)",
+      "pinned": "مثبَّت",
+      "jumpToReply": "انتقل إلى الرسالة المردود عليها",
+      "replyFallback": "رد",
+      "genericMessage": "رسالة",
+      "deleted": "تم حذف الرسالة",
+      "reactionAria": "{count, plural, zero {لا تفاعلات} one {تفاعل واحد} two {تفاعلان} few {# تفاعلات} many {# تفاعلًا} other {# تفاعل}} مع {emoji}",
+      "failedSend": "فشل الإرسال",
+      "retry": "إعادة المحاولة",
+      "readBy": "قرأها {count}",
+      "readByUser": "قرأها {name}",
+      "system": {
+        "join": "انضم إلى الغرفة",
+        "leave": "غادر الغرفة",
+        "invite": "تمَّت دعوته",
+        "ban": "تم حظره",
+        "knock": "طلب الانضمام"
+      },
+      "pinnedRegion": "الرسائل المثبَّتة",
+      "pinnedCount": "{count, plural, zero {لا رسائل مثبَّتة} one {رسالة مثبَّتة} two {رسالتان مثبَّتتان} few {# رسائل مثبَّتة} many {# رسالة مثبَّتة} other {# رسالة مثبَّتة}}",
+      "hidePinned": "إخفاء المثبَّتة",
+      "showPinned": "عرض كل المثبَّتة",
+      "hidePinnedAria": "إخفاء الرسائل المثبَّتة",
+      "showPinnedAria": "عرض الرسائل المثبَّتة",
+      "unpin": "إلغاء تثبيت الرسالة",
+      "copied": "تم النسخ",
+      "copyCode": "نسخ الشيفرة",
+      "codeCopied": "تم نسخ الشيفرة",
+      "copyCodeAria": "نسخ الشيفرة إلى الحافظة",
+      "clickToCopy": "انقر للنسخ"
+    },
+    "messageActions": {
+      "toolbarAria": "إجراءات الرسالة",
+      "reply": "رد",
+      "editMessage": "تحرير الرسالة",
+      "edit": "تحرير",
+      "copied": "تم النسخ!",
+      "copyText": "نسخ النص",
+      "more": "المزيد",
+      "pin": "تثبيت الرسالة",
+      "unpin": "إلغاء تثبيت الرسالة",
+      "delete": "حذف الرسالة",
+      "deleteConfirmTitle": "حذف هذه الرسالة؟",
+      "deleteConfirmDescription": "سيؤدي هذا إلى تنقيح الرسالة للجميع في الغرفة. ستُمسَح ردود الفعل عليها.",
+      "deleteConfirmLabel": "حذف"
+    },
+    "createRoom": {
+      "title": "إنشاء غرفة محادثة",
+      "nameLabel": "اسم الغرفة",
+      "namePlaceholder": "مثلًا #عام، #مراجعة-تصميم",
+      "topicLabel": "الموضوع (اختياري)",
+      "topicPlaceholder": "ما هي هذه الغرفة؟",
+      "topicAria": "موضوع الغرفة",
+      "linkWorkspaceAria": "ربط الغرفة بمساحة العمل الحالية",
+      "linkWorkspace": "ربط بمساحة العمل الحالية",
+      "cancel": "إلغاء",
+      "submit": "إنشاء الغرفة",
+      "errors": {
+        "nameRequired": "اسم الغرفة مطلوب",
+        "nameTooLong": "يجب ألا يتجاوز اسم الغرفة {max} حرفًا",
+        "topicTooLong": "يجب ألا يتجاوز الموضوع {max} حرفًا",
+        "createFailed": "فشل إنشاء الغرفة. حاول مجددًا."
+      }
+    },
+    "roomIntro": {
+      "aria": "مقدِّمة الغرفة",
+      "private": "خاصة",
+      "open": "مفتوحة",
+      "justYou": "أنت فقط الآن: ادعُ زملاءك لبدء التعاون.",
+      "memberStart": "{count, plural, zero {لا أعضاء} one {عضو واحد. هذه بداية المحادثة.} two {عضوان. هذه بداية المحادثة.} few {# أعضاء. هذه بداية المحادثة.} many {# عضوًا. هذه بداية المحادثة.} other {# عضو. هذه بداية المحادثة.}}",
+      "noTopic": "لا موضوع محدَّد بعد. يساعد الموضوع الجميع على فهم غرض الغرفة.",
+      "invitePeople": "دعوة أشخاص",
+      "editTopic": "تعديل الموضوع",
+      "setTopic": "تعيين موضوع",
+      "auditNote": "تُسجَّل الرسائل في هذه الغرفة في مساحة عملك وتُجسَّر إلى Matrix عند التهيئة."
+    },
+    "rightPanel": {
+      "aria": "اللوحة الجانبية للغرفة",
+      "closePanel": "إغلاق اللوحة",
+      "tabs": {
+        "members": "الأعضاء",
+        "pinned": "المثبَّتة",
+        "info": "المعلومات"
+      },
+      "invite": {
+        "addToRoom": "إضافة زملاء إلى #{roomName}",
+        "invite": "دعوة",
+        "placeholder": "amal@example.com, @bashar:matrix.org",
+        "alreadyAdded": "أُضيف بالفعل",
+        "sendInvite": "إرسال الدعوة",
+        "sendCount": "إرسال {count}",
+        "cancel": "إلغاء",
+        "errors": {
+          "required": "أضف بريدًا إلكترونيًا واحدًا أو معرِّف مستخدم على الأقل.",
+          "invalid": "بريد إلكتروني أو معرِّف غير صالح: {values}",
+          "failed": "فشلت الدعوة."
+        }
+      },
+      "roles": {
+        "member": "عضو",
+        "moderator": "مشرف",
+        "admin": "مسؤول",
+        "owner": "مالك",
+        "operator": "مشغِّل"
+      },
+      "members": {
+        "empty": "لا أعضاء بعد",
+        "you": "أنت",
+        "banned": "محظور",
+        "actionsFor": "إجراءات لـ {name}",
+        "viewProfile": "عرض الملف الشخصي",
+        "sendDirectMessage": "إرسال رسالة مباشرة",
+        "changeRole": "تغيير الدور",
+        "removeFromRoom": "إزالة من الغرفة",
+        "banFromRoom": "حظر من الغرفة",
+        "unban": "رفع الحظر"
+      },
+      "pinned": {
+        "empty": "لا توجد رسائل مثبَّتة",
+        "unpin": "إلغاء التثبيت"
+      },
+      "info": {
+        "roomName": "اسم الغرفة",
+        "topic": "الموضوع",
+        "editTopic": "تعديل الموضوع",
+        "setTopic": "تعيين موضوع",
+        "topicPlaceholder": "ملخَّص قصير لما هي هذه الغرفة.",
+        "noTopicEditable": "لا موضوع محدَّد: انقر القلم لإضافة واحد.",
+        "noTopic": "لا موضوع محدَّد",
+        "identifiers": "المعرِّفات",
+        "roomId": "معرِّف الغرفة",
+        "matrix": "Matrix",
+        "workspace": "مساحة العمل",
+        "created": "أُنشئت",
+        "members": "الأعضاء",
+        "invitePeople": "دعوة أشخاص",
+        "copyLink": "نسخ الرابط",
+        "cancel": "إلغاء",
+        "save": "حفظ",
+        "errors": {
+          "topicTooLong": "يجب ألا يتجاوز الموضوع {max} حرفًا.",
+          "updateFailed": "فشل تحديث الموضوع."
+        }
+      }
+    },
+    "errorBoundary": {
+      "title": "حدث خطأ ما",
+      "description": "واجهت المحادثة خطأ غير متوقَّع. يمكنك محاولة تحديث الصفحة.",
+      "reload": "إعادة تحميل المحادثة"
+    },
+    "adminStats": {
+      "title": "إحصاءات مسؤول المحادثة",
+      "loading": "جارٍ التحميل...",
+      "generated": "أُنشئت في {date}",
+      "refresh": "تحديث",
+      "rooms": "الغرف",
+      "workspaceRooms": "{count} مساحة عمل",
+      "members": "الأعضاء",
+      "uniqueUsers": "{count} مستخدمين فريدين",
+      "messagesWindow": "الرسائل (نافذة)",
+      "deletedMessages": "{count} محذوفة",
+      "active24h": "نشط 24س",
+      "bridgedRooms": "غرف مجسَّرة",
+      "matrixLinked": "مربوطة بـ Matrix",
+      "topRooms": "أفضل الغرف",
+      "topSenders": "أفضل المرسلين",
+      "slashCommands": "أوامر الشرطة المائلة",
+      "messagesByDay": "الرسائل حسب اليوم",
+      "noRoomActivity": "لا نشاط في الغرفة في هذه النافذة.",
+      "noSenders": "لا مرسلين في هذه النافذة.",
+      "noSlashCommands": "لا استخدام لأوامر الشرطة المائلة في هذه النافذة.",
+      "noDailyActivity": "لا نشاط يومي."
+    },
+    "emoji": {
+      "emoji": "إيموجي",
+      "searchPlaceholder": "ابحث عن إيموجي...",
+      "categories": {
+        "Frequent": "متكرِّرة",
+        "Smileys": "وجوه ضاحكة",
+        "Hands": "أيدٍ",
+        "Dev": "تطوير",
+        "Objects": "أشياء",
+        "Symbols": "رموز"
+      }
+    },
+    "confirmAction": {
+      "typeToConfirm": "اكتب «{value}» للتأكيد",
+      "cannotUndo": "لا يمكن التراجع عن هذا الإجراء.",
+      "cancel": "إلغاء",
+      "confirm": "تأكيد"
+    },
+    "shortcuts": {
+      "title": "اختصارات لوحة المفاتيح",
+      "sections": {
+        "composer": "المحرِّر",
+        "navigation": "التنقُّل",
+        "messages": "الرسائل"
+      },
+      "labels": {
+        "sendMessage": "إرسال الرسالة",
+        "newLine": "سطر جديد",
+        "slashCommand": "أمر شرطة مائلة",
+        "mentionSomeone": "الإشارة إلى أحدهم",
+        "editLast": "تحرير آخر رسالة",
+        "cancelReplyEdit": "إلغاء الرد أو التحرير",
+        "quickSwitch": "تبديل سريع / بحث",
+        "markRead": "وسم الغرفة كمقروءة",
+        "closePanel": "إغلاق اللوحة",
+        "showOverlay": "عرض هذه التراكب",
+        "revealActions": "إظهار رد / تفاعل / تحرير / حذف",
+        "copySelected": "نسخ نص الرسالة المحدَّد",
+        "jumpLatest": "الانتقال إلى آخر رسالة"
+      }
+    }
+  }
+}

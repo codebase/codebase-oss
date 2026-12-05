@@ -1,0 +1,28 @@
+html, body { width: 360px; height: 540px; }
+.popup { display: flex; flex-direction: column; height: 100%; min-height: 0; background: var(--bg); }
+
+.bar {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 8px; padding: 10px 12px;
+  background: var(--card); border-bottom: 1px solid var(--border);
+}
+.bar-left { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1; }
+.bar-right { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
+
+#roomPicker {
+  flex: 1; min-width: 0; padding: 5px 8px; font-size: 12px;
+  background: transparent; color: var(--fg);
+  border: 1px solid var(--border); border-radius: var(--radius-sm);
+}
+
+.banner {
+  position: absolute; left: 8px; right: 8px;
+  bottom: 96px;
+  z-index: 5;
+  box-shadow: var(--shadow-md);
+}
+
+.thread { padding-top: 10px; }
+.composer { padding-bottom: 8px; }
+.docs-rail { padding: 6px 10px; }
+.docs-rail a { padding: 2px 7px; }

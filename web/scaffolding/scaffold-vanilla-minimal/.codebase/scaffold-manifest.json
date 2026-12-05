@@ -1,0 +1,141 @@
+{
+  "$schema": "../../scaffold-manifest.schema.json",
+  "scaffoldId": "scaffold-vanilla-minimal",
+  "version": "1.0.0",
+  "framework": "vanilla-html-js",
+  "projectType": "static",
+  "routing": {
+    "family": "app",
+    "kind": "app",
+    "tier": "instant",
+    "label": "Vanilla single-purpose",
+    "use": "ONE self-contained widget on a single screen with no navigation: a calculator, a countdown, a unit converter, a stopwatch, a colour picker, an embeddable snippet.",
+    "avoid": "Anything with multiple pages, routes, or persistent navigation — use scaffold-vanilla instead.",
+    "order": 1
+  },
+  "prompt": {
+    "orientation": ".codebase/ORIENTATION.md",
+    "conventions": ".codebase/CONVENTIONS.md",
+    "digest": {
+      "files": [
+        "package.json",
+        "index.html"
+      ],
+      "inline": [
+        "index.html"
+      ]
+    }
+  },
+  "workflow": {
+    "mode": "direct",
+    "prebuildPlan": true
+  },
+  "check": {
+    "rules": [
+      {
+        "id": "harness-only-package",
+        "options": {
+          "codePrefix": "vanilla-minimal",
+          "label": "Vanilla-minimal",
+          "allowScripts": [
+            "dev"
+          ]
+        }
+      },
+      {
+        "id": "vanilla-conventions",
+        "options": {
+          "label": "Vanilla-minimal",
+          "primitives": false
+        }
+      },
+      {
+        "id": "bare-imports",
+        "options": {
+          "mode": "https-allowed",
+          "dir": ".",
+          "extensions": [
+            ".js",
+            ".mjs"
+          ],
+          "exclude": [
+            "assets/"
+          ],
+          "hint": "Use a relative import or a full ESM CDN URL (e.g. https://esm.sh/...)."
+        }
+      },
+      {
+        "id": "typed-js",
+        "options": {
+          "dir": ".",
+          "severity": "warning",
+          "exclude": [
+            "assets/"
+          ]
+        }
+      },
+      {
+        "id": "undefined-css-var",
+        "options": {
+          "exclude": [
+            "assets/"
+          ]
+        }
+      },
+      {
+        "id": "svg-path-syntax"
+      },
+      {
+        "id": "missing-named-export"
+      },
+      {
+        "id": "starter-file-still-present"
+      }
+    ]
+  },
+  "node": null,
+  "packageManager": null,
+  "buildCommand": null,
+  "lintCommand": null,
+  "buildOutput": null,
+  "previewMode": "static",
+  "previewCommand": null,
+  "previewCwd": null,
+  "previewReadyPath": "/",
+  "previewPortEnv": null,
+  "checkCommand": "npm run codebase:check",
+  "expectedEntry": "index.html",
+  "entryFiles": [
+    "index.html",
+    "package.json",
+    ".codebase/codebase-check.mjs"
+  ],
+  "editableFiles": [
+    "index.html",
+    "**/*.js",
+    "**/*.css",
+    "assets/**/*"
+  ],
+  "starterFiles": [
+    "index.html"
+  ],
+  "guardedFiles": [
+    "tsconfig.json",
+    "package.json",
+    ".codebase/scaffold-manifest.json",
+    ".codebase/codebase-check.mjs"
+  ],
+  "preinstalledModules": false,
+  "needsInstall": false,
+  "smokeTest": {
+    "command": "npm run codebase:check",
+    "expectedExitCode": 0,
+    "expectedDistCount": null
+  },
+  "lastTestedAt": "2026-10-03T07:21:40.555Z",
+  "lastTestedSha": "39735fa3",
+  "lastTestedStages": [
+    "check",
+    "play"
+  ]
+}

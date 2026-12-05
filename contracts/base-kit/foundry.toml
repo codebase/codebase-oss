@@ -1,0 +1,41 @@
+[profile.default]
+src = "src"
+script = "script"
+test = "test"
+out = "out"
+cache_path = "cache"
+libs = ["lib"]
+solc_version = "0.8.30"
+evm_version = "cancun"
+optimizer = true
+optimizer_runs = 10_000
+# No IPFS/Swarm hash in the runtime metadata: the CREATE2 address depends on the
+# init code, and the hash would make it change whenever a source path or comment
+# changes. The solc version is still appended for verification.
+bytecode_hash = "none"
+remappings = [
+  "forge-std/=lib/forge-std/src/",
+  "@openzeppelin/contracts/=lib/openzeppelin-contracts/contracts/",
+]
+fs_permissions = [{ access = "read", path = "./" }]
+
+[profile.default.fuzz]
+runs = 512
+
+[fmt]
+line_length = 120
+tab_width = 4
+bracket_spacing = true
+
+[rpc_endpoints]
+base_sepolia = "${BASE_SEPOLIA_RPC}"
+base = "${BASE_RPC}"
+
+[etherscan]
+base_sepolia = { key = "${BASESCAN_API_KEY}", chain = 84532 }
+base = { key = "${BASESCAN_API_KEY}", chain = 8453 }
+
+[lint]
+# keccak256(abi.encode(...)) in computePostId is readable and verifiable off-chain;
+# the assembly variant saves a few gas and loses both.
+exclude_lints = ["asm-keccak256"]

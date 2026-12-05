@@ -1,0 +1,2469 @@
+{
+  "common": {
+    "loading": "Загрузка…",
+    "save": "Сохранить",
+    "cancel": "Отмена",
+    "close": "Закрыть",
+    "back": "Назад",
+    "next": "Далее",
+    "continue": "Продолжить",
+    "confirm": "Подтвердить",
+    "delete": "Удалить",
+    "edit": "Изменить",
+    "settings": "Настройки"
+  },
+  "appShell": {
+    "sidebar": {
+      "newChat": "Новый чат",
+      "collapseSidebar": "Свернуть боковую панель",
+      "expandSidebar": "Развернуть боковую панель",
+      "searchPlaceholder": "Поиск...",
+      "searchShortcut": "Поиск (⌘K)",
+      "searchCommandAria": "Поиск (Command+K)",
+      "currentProject": "Текущий проект",
+      "building": "сборка...",
+      "untitled": "Без названия",
+      "settings": "Настройки",
+      "connected": "Подключено",
+      "reconnecting": "Переподключение...",
+      "reconnectingWithCount": "Переподключение... ({count})",
+      "retryNow": "Переподключение... нажмите для повтора",
+      "retryNowWithCount": "Переподключение (попытка {count}) - нажмите для повтора",
+      "reconnect": "Переподключиться",
+      "nav": {
+        "build": "Сборка",
+        "home": "Главная",
+        "projects": "Проекты",
+        "templates": "Шаблоны",
+        "chat": "Чат",
+        "referrals": "Рефералы"
+      },
+      "community": {
+        "gallery": "Галерея"
+      },
+      "sections": {
+        "favorites": "Избранное",
+        "recentProjects": "Недавние проекты"
+      },
+      "empty": {
+        "gallery": "Элементов галереи пока нет",
+        "favorites": "Избранного пока нет",
+        "recentProjects": "Нет недавних проектов"
+      }
+    }
+  },
+  "settings": {
+    "status": {
+      "loadingAccountSettings": "Загрузка настроек аккаунта",
+      "authRequiredTitle": "Требуется аутентификация",
+      "authRequiredBody": "Настройки аккаунта доступны только для авторизованных пользователей."
+    },
+    "language": {
+      "title": "Язык",
+      "description": "Выберите язык интерфейса приложения. Непереведённые строки отображаются на английском.",
+      "label": "Язык интерфейса",
+      "saved": "Язык обновлён",
+      "saveError": "Не удалось обновить язык. Повторите попытку."
+    },
+    "tabs": {
+      "profile": {
+        "title": "Профиль",
+        "description": "Личные данные и параметры аккаунта",
+        "pageDescription": "Ваши личные данные и метаданные аккаунта."
+      },
+      "development": {
+        "title": "Разработка",
+        "description": "Настройки рабочего процесса сборки",
+        "pageDescription": "Параметры редактирования, выбор модели и поведение интерфейса."
+      },
+      "billing": {
+        "title": "Оплата",
+        "description": "Тариф, кредиты и использование",
+        "pageDescription": "Текущий тариф и состояние кредитов из платёжной системы."
+      },
+      "security": {
+        "title": "Безопасность",
+        "description": "Состояние авторизации и кошелька",
+        "pageDescription": "Текущее состояние авторизации и статус кошелька/аккаунта."
+      },
+      "team": {
+        "title": "Команда",
+        "description": "Места, роли, владелец биллинга и передача прав",
+        "pageDescription": "Reserve team seats, roles, billing-owner, shared credential, team API-key, and project-transfer controls."
+      },
+      "usage": {
+        "title": "Usage",
+        "description": "Live build, token, and invoice telemetry",
+        "pageDescription": "Track live token, billing, rate-limit, and build-queue telemetry for this account."
+      },
+      "notifications": {
+        "title": "Notifications",
+        "description": "Deploy, domain, billing, and incident email",
+        "pageDescription": "Choose which deployment, domain, billing, security, and incident emails reach your inbox."
+      },
+      "privacy": {
+        "title": "Privacy",
+        "description": "Data export and account deletion",
+        "pageDescription": "Export your account data or request reviewed account deletion with billing, project, referral, and audit-log warnings."
+      },
+      "domains": {
+        "title": "Domains",
+        "description": "DNS, TLS, and custom hostname status",
+        "pageDescription": "Inspect DNS, verification, and TLS state for Codebase-managed and custom hostnames."
+      },
+      "api-keys": {
+        "title": "API Keys",
+        "description": "Scoped access for CLI and integrations",
+        "pageDescription": "Create, rotate, and revoke scoped credentials for integrations and automation."
+      },
+      "credentials": {
+        "title": "Credentials",
+        "description": "Encrypted deploy and service secrets",
+        "pageDescription": "Store encrypted deploy and service secrets for first-party and third-party integrations."
+      },
+      "webhooks": {
+        "title": "Webhooks",
+        "description": "Build, deploy, and billing event delivery",
+        "pageDescription": "Review the supported event catalog, delivery semantics, retry schedule, and signing requirements."
+      },
+      "referrals": {
+        "title": "Рефералы",
+        "description": "Поделитесь кодом, получайте кредиты",
+        "pageDescription": "Приглашайте друзей и получайте кредиты, когда они создают проекты."
+      },
+      "legal": {
+        "title": "Правовые сведения",
+        "description": "Условия использования и политика конфиденциальности",
+        "pageDescription": "Условия использования, политика конфиденциальности и ваши права на данные."
+      },
+      "invites": {
+        "title": "Приглашения",
+        "description": "Ваши коды приглашений для друзей",
+        "pageDescription": "Делитесь кодами приглашений, чтобы другие могли присоединиться к Codebase."
+      }
+    },
+    "profile": {
+      "accountInformation": {
+        "title": "Информация об аккаунте",
+        "description": "Управление основными данными, хранящимися для вашего аккаунта.",
+        "unnamedAccount": "Безымянный аккаунт",
+        "noEmail": "Нет адреса электронной почты",
+        "memberSince": "Участник с {date}",
+        "developmentPreview": "Превью разработки"
+      },
+      "fields": {
+        "displayName": "Отображаемое имя",
+        "email": "Электронная почта",
+        "avatarUrl": "URL аватара",
+        "accountId": "ID аккаунта"
+      },
+      "errors": {
+        "displayNameRequired": "Отображаемое имя обязательно.",
+        "avatarProtocol": "URL аватара должен использовать http или https.",
+        "avatarInvalid": "URL аватара должен быть действительным."
+      },
+      "actions": {
+        "saveProfile": "Сохранить профиль"
+      },
+      "notifications": {
+        "savedTitle": "Профиль сохранён",
+        "savedMessage": "Ваш профиль аккаунта был обновлён.",
+        "saveFailedTitle": "Ошибка сохранения",
+        "saveFailedMessage": "Не удалось сохранить профиль."
+      }
+    },
+    "referrals": {
+      "panel": {
+        "authRequired": "Войдите, чтобы открыть панель рефералов.",
+        "code": {
+          "currentLabel": "Ваш реферальный код",
+          "changeTitle": "Изменить реферальный код",
+          "generateTitle": "Создать реферальный код",
+          "formatDescription": "Формат: имя-цифры (например, josh-42069). Vanity-коды без цифр доступны только администраторам.",
+          "claim": "Получить",
+          "autoGenerate": "Сгенерировать автоматически",
+          "cancel": "Отмена",
+          "generateError": "Не удалось создать код ({status})",
+          "networkError": "Сетевая ошибка",
+          "invalidFormat": "Формат: буквы, цифры и дефисы. 3–24 символа."
+        },
+        "copy": {
+          "copied": "Скопировано!",
+          "copyLink": "Копировать ссылку",
+          "editCode": "Изменить код",
+          "copyReferralLink": "Копировать реферальную ссылку"
+        },
+        "share": {
+          "share": "Поделиться",
+          "title": "Поделитесь ссылкой",
+          "navigatorTitle": "Присоединиться к Codebase",
+          "xText": "Это меняет всё. Этот инструмент сэкономил мне 9 месяцев и тысячи долларов на разработке менее чем за час — без единой строчки кода.",
+          "onX": "Поделиться в X",
+          "onLinkedIn": "Поделиться в LinkedIn",
+          "onReddit": "Поделиться в Reddit",
+          "redditTitle": "Создавайте приложения без кода",
+          "helper": "Делитесь ссылкой где угодно. Каждый клик приближает вас к следующему уровню."
+        },
+        "metrics": {
+          "clicks": "Клики",
+          "signups": "Регистрации",
+          "conversions": "Конверсии",
+          "hosting": "Хостинг"
+        },
+        "events": {
+          "title": "Последняя активность",
+          "empty": "Событий пока нет. Поделитесь кодом, чтобы начать!",
+          "headers": {
+            "event": "Событие",
+            "when": "Когда"
+          }
+        },
+        "rewards": {
+          "title": "Заработанные кредиты",
+          "note": "Все награды становятся доступны через 30 дней (Net 30). Ожидающие награды могут быть проверены на мошенничество до выплаты.",
+          "headers": {
+            "type": "Тип",
+            "credits": "Кредиты",
+            "status": "Статус",
+            "when": "Когда"
+          },
+          "statuses": {
+            "paid": "Выплачено",
+            "pending": "В ожидании",
+            "vesting": "Вестинг · {days}д"
+          },
+          "vestsOn": "Доступно с {date}",
+          "types": {
+            "tierBonus": "Бонус уровня {tier}"
+          }
+        },
+        "network": {
+          "title": "Реферальная сеть",
+          "empty": "Ваша реферальная сеть будет расти здесь, когда люди начнут использовать ваш код. Каждый проходит этапы: клик → регистрация → конверсия → хостинг.",
+          "count": "{count, plural, =1 {1 приглашённый пользователь в сети} few {# приглашённых пользователя в сети} many {# приглашённых пользователей в сети} other {# приглашённых пользователей в сети}}",
+          "more": "+{count} ещё в вашей сети",
+          "userFallback": "Пользователь {id}",
+          "stageDescriptions": {
+            "click": "Перешёл по ссылке",
+            "signup": "Создал аккаунт",
+            "conversion": "Первый платный билд",
+            "hosting": "Развернул проект"
+          },
+          "headers": {
+            "user": "Пользователь",
+            "stage": "Этап",
+            "joined": "Присоединился"
+          }
+        },
+        "stages": {
+          "click": "Клик",
+          "signup": "Регистрация",
+          "conversion": "Конверсия",
+          "hosting": "Хостинг"
+        },
+        "tiers": {
+          "title": "Прогресс уровня",
+          "none": "Уровень не получен",
+          "conversionCount": "{count, plural, =1 {1 конверсия} few {# конверсии} many {# конверсий} other {# конверсий}}",
+          "maxReached": "Достигнут максимальный уровень!",
+          "next": "Следующий: {label} на {threshold} ({credits} бонусных кредитов)",
+          "start": "Поделитесь кодом, чтобы начать повышать уровни",
+          "threshold": "{count} конверсий",
+          "bonusCredits": "+{credits} кредитов",
+          "labels": {
+            "referrer": "Реферер",
+            "connector": "Коннектор",
+            "superReferrer": "Супер-реферер",
+            "communityBuilder": "Создатель сообщества",
+            "foundingPartner": "Партнёр-основатель"
+          }
+        },
+        "chart": {
+          "title": "Активность рефералов (60 дней)",
+          "empty": "Событий рефералов пока нет. Поделитесь кодом, чтобы увидеть активность здесь.",
+          "series": {
+            "clicks": "Клики",
+            "signups": "Регистрации",
+            "conversions": "Конверсии",
+            "hosting": "Хостинг"
+          }
+        },
+        "errors": {
+          "genericTitle": "Не удалось загрузить этот раздел",
+          "retry": "Повторить"
+        }
+      }
+    },
+    "saveStatus": {
+      "saving": "Сохранение…",
+      "saved": "Сохранено",
+      "error": "Не удалось сохранить"
+    },
+    "billing": {
+      "usageDashboard": {
+        "tabs": {
+          "usage": "Использование",
+          "invoices": "Счета ({count})"
+        },
+        "summary": {
+          "totalTokens": "Всего токенов",
+          "totalCost": "Общая стоимость",
+          "builds30d": "Сборки (30 дн.)",
+          "modelsUsed": "Использовано моделей"
+        },
+        "charts": {
+          "dailyTokensTitle": "Токены по дням",
+          "dailyCostTitle": "Стоимость по дням",
+          "noUsage": "За последние 30 дней использование не зафиксировано.",
+          "noCost": "За последние 30 дней расходы не зафиксированы.",
+          "tokens": "Токены",
+          "cost": "Стоимость",
+          "dateLabel": "{label}"
+        },
+        "models": {
+          "title": "Потребление по моделям",
+          "empty": "Модели пока не использовались.",
+          "headers": {
+            "model": "Модель",
+            "inputTokens": "Входные токены",
+            "outputTokens": "Выходные токены",
+            "cost": "Стоимость",
+            "builds": "Сборки"
+          }
+        },
+        "invoiceFilters": {
+          "all": "Все ({count})",
+          "current": "Текущий",
+          "closed": "Закрытые"
+        },
+        "invoiceStatuses": {
+          "current": "Текущий",
+          "currentInProgress": "Текущий (в обработке)",
+          "closed": "Закрыт"
+        },
+        "invoices": {
+          "download": "Скачать",
+          "successFailure": "{success} успешно · {failed} с ошибкой",
+          "empty": {
+            "noInvoices": "Счетов пока нет. Они появятся после закрытия первого расчётного периода.",
+            "noFilteredInvoices": "Нет счетов, соответствующих фильтру {filter}."
+          },
+          "headers": {
+            "period": "Период",
+            "status": "Статус",
+            "builds": "Сборки",
+            "models": "Модели",
+            "tokens": "Токены",
+            "grossCost": "Валовая стоимость",
+            "due": "К оплате"
+          }
+        },
+        "statement": {
+          "title": "ОТЧЁТ ОБ ИСПОЛЬЗОВАНИИ CODEBASE",
+          "period": "Период: {period}",
+          "builds": "Сборки: {count}",
+          "successful": "Успешных: {count}",
+          "failed": "С ошибкой: {count}",
+          "tokens": "Токены: {tokens}",
+          "modelsUsed": "Использовано моделей: {count}",
+          "costSummary": "СВОДКА РАСХОДОВ",
+          "grossCost": "Валовая стоимость: {cost}",
+          "creditsApplied": "Применённые кредиты: -{cost}",
+          "researchDiscount": "Скидка исследовательской программы: 100%",
+          "amountDue": "К оплате: $0.00",
+          "status": "Статус: {status}",
+          "generated": "Сформировано: {date}",
+          "researchNote": "Использование в рамках исследовательской программы не тарифицируется.",
+          "portalNote": "Налоговые счета и историю платежей смотрите в биллинговом портале Stripe."
+        }
+      }
+    }
+  },
+  "projects": {
+    "metadata": {
+      "title": "Проекты",
+      "description": "Управляйте вашими проектами. Организуйте по папкам, ищите, сортируйте и отслеживайте состояние сборки."
+    },
+    "table": {
+      "name": "Название",
+      "status": "Состояние",
+      "model": "Модель ИИ",
+      "created": "Создан",
+      "updated": "Обновлён",
+      "files": "Файлы",
+      "builds": "Сборки"
+    },
+    "status": {
+      "created": "Создан",
+      "building": "Сборка",
+      "completed": "Завершён",
+      "failed": "Сбой"
+    },
+    "time": {
+      "justNow": "только что",
+      "minutesAgo": "{count} мин. назад",
+      "hoursAgo": "{count} ч. назад",
+      "daysAgo": "{count} дн. назад",
+      "monthsAgo": "{count} мес. назад"
+    },
+    "folders": {
+      "title": "Папки",
+      "live": "Активный",
+      "allProjects": "Все проекты",
+      "newFolder": "Новая папка",
+      "folderName": "Название папки",
+      "rename": "Переименовать",
+      "delete": "Удалить",
+      "create": "Создать"
+    },
+    "page": {
+      "title": "Проекты",
+      "projectCount": "{count, plural, one {# проект} few {# проекта} many {# проектов} other {# проекта}}",
+      "inThisFolder": "в этой папке",
+      "untitled": "Безымянный проект"
+    },
+    "sections": {
+      "favorites": "Избранное",
+      "recent": "Недавние",
+      "showLess": "Свернуть",
+      "more": "ещё...",
+      "allProjects": "Все проекты"
+    },
+    "controls": {
+      "searchPlaceholder": "Поиск проектов...",
+      "visibilityAll": "Все",
+      "visibilityPrivate": "Приватные",
+      "visibilityPublic": "Публичные",
+      "sortUpdatedAt": "Последнее обновление",
+      "sortCreatedAt": "Дата создания",
+      "sortName": "Название",
+      "sortStatus": "Состояние",
+      "newProject": "Новый проект",
+      "openFolders": "Открыть папки"
+    },
+    "empty": {
+      "noProjectsFound": "Проекты не найдены",
+      "connecting": "Подключение...",
+      "tryDifferentSearch": "Попробуйте другой запрос",
+      "noPrivateProjects": "Нет приватных проектов",
+      "noPublicProjects": "Нет публичных проектов",
+      "createFirst": "Создайте свой первый проект, чтобы начать",
+      "waitingForDatabase": "Ожидание подключения к базе данных",
+      "createProject": "Создать проект"
+    },
+    "actions": {
+      "openWorkspace": "Открыть в рабочей области",
+      "downloading": "Загрузка...",
+      "download": "Скачать",
+      "rename": "Переименовать",
+      "moveToFolder": "Переместить в папку",
+      "makePublic": "Сделать публичным",
+      "makePrivate": "Сделать приватным",
+      "removeTemplate": "Удалить шаблон",
+      "setAsTemplate": "Сделать шаблоном",
+      "copyLink": "Скопировать ссылку",
+      "delete": "Удалить",
+      "renameProject": "Переименовать проект",
+      "projectName": "Название проекта",
+      "moveTitle": "Переместить в папку",
+      "selectFolder": "Выберите папку",
+      "chooseFolder": "Выберите папку",
+      "rootFolder": "Все проекты (корень)",
+      "templateTitle": "Сделать шаблоном",
+      "templateDescription": "Создание шаблона из этого проекта сделает его публичным и позволит другим использовать его как отправную точку для своих сборок.",
+      "templateDescriptionLabel": "Описание шаблона (необязательно)",
+      "templateDescriptionPlaceholder": "Опишите, что создаёт этот шаблон...",
+      "deleteTitle": "Удалить проект",
+      "deleteDescriptionBefore": "Вы уверены, что хотите удалить ",
+      "deleteDescriptionAfter": "? Это действие необратимо."
+    }
+  },
+  "workspace": {
+    "redirect": {
+      "creating": "Создание рабочей области..."
+    },
+    "notifications": {
+      "exportStartedTitle": "Экспорт начат",
+      "exportStartedMessage": "ZIP-архив вашего проекта загружается.",
+      "downloadFailedTitle": "Ошибка загрузки",
+      "downloadFailedMessage": "Возникла проблема при экспорте проекта.",
+      "downloadSignInRequired": "Войдите, чтобы скачать проект в виде ZIP-архива.",
+      "connectionLostTitle": "Соединение потеряно",
+      "connectionLostMessage": "Не удалось подключиться к серверу. Повторите попытку.",
+      "couldNotGoBackTitle": "Не удалось вернуться",
+      "couldNotGoBackMessage": "Соединение разорвано — переподключитесь и попробуйте снова."
+    },
+    "advanced": {
+      "progress": {
+        "analyzing": "Анализ запроса...",
+        "revisingPlan": "Пересмотр плана...",
+        "startingBuild": "Запуск сборки...",
+        "startingFromPlan": "Запуск сборки по плану...",
+        "loadingPreviousQuestion": "Загрузка предыдущего вопроса...",
+        "fixingPreviewErrors": "Исправление ошибок превью..."
+      },
+      "messages": {
+        "uploadedPlan": "Загружен plan.md"
+      }
+    },
+    "easy": {
+      "headlines": [
+        "Создавайте всё, что можно представить",
+        "Собирайте вживую. Каждая строка — ваша.",
+        "От идеи к приложению за минуты",
+        "Опишите. Мы создадим."
+      ],
+      "subtitle": "Начните с простого описания и наблюдайте, как ваше приложение оживает.",
+      "describeNext": "Опишите, что построить дальше...",
+      "describeChanges": "Опишите изменения...",
+      "openMenu": "Открыть меню",
+      "planName": "Тариф {planName}",
+      "creditsRemaining": "Осталось кредитов: {count}",
+      "buildLog": "Журнал сборки",
+      "closeLog": "Закрыть панель журнала",
+      "waitingForActivity": "Ожидание активности сборки...",
+      "stepsCompleted": "{count, plural, one {# шаг выполнен} few {# шага выполнено} many {# шагов выполнено} other {# шагов выполнено}}",
+      "tapForDetails": "нажмите, чтобы увидеть, что происходит",
+      "viewDetails": "Подробнее",
+      "yourApp": "Ваше приложение",
+      "toolbar": {
+        "mobile": "Мобильный",
+        "tablet": "Планшет",
+        "desktop": "Настольный",
+        "openNewTab": "Открыть в новой вкладке",
+        "downloadZip": "Скачать ZIP",
+        "download": "Скачать",
+        "publishGallery": "Опубликовать в галерее",
+        "unpublish": "Снять с публикации",
+        "published": "Опубликовано",
+        "publish": "Опубликовать",
+        "advanced": "Расширенный",
+        "appPreview": "Превью приложения"
+      },
+      "connecting": "Подключение к серверу..."
+    },
+    "tabBar": {
+      "files": "Файлы",
+      "settings": "Настройки"
+    },
+    "bottomPanel": {
+      "logs": "Журналы",
+      "history": "История"
+    },
+    "logsPanel": {
+      "building": "Сборка",
+      "waitingActivity": "Ожидание активности",
+      "eventCount": "{count, plural, one {# событие} few {# события} many {# событий} other {# событий}}",
+      "waitingEvents": "Ожидание событий сборки...",
+      "eventsStream": "События идут в реальном времени",
+      "buildLogsAppear": "Журналы сборки появятся здесь",
+      "copy": "Скопировать",
+      "copied": "Скопировано",
+      "sendToChat": "Отправить в чат"
+    },
+    "editPanel": {
+      "fileUpdated": "Файл обновлён.",
+      "applyingEdits": "Применение изменений к файлу...",
+      "backendFailed": "Не удалось подключиться к серверу редактирования. Повторите попытку.",
+      "selectFilePrefix": "Выберите файл и нажмите",
+      "aiSuggestions": "Подсказки ИИ",
+      "selectFileSuffix": "чтобы начать редактирование.",
+      "editingFile": "Редактирование {path}",
+      "emptyFile": "Опишите изменение, которое нужно внести в этот файл.",
+      "you": "Вы",
+      "ai": "ИИ",
+      "thinking": "Размышление...",
+      "placeholder": "Запросите изменение...",
+      "send": "Отправить"
+    },
+    "promptBar": {
+      "placeholder": "Опишите приложение в чате...",
+      "clearInput": "Очистить ввод",
+      "selectModel": "Выбрать модель",
+      "selectAiModel": "Выбрать модель ИИ",
+      "free": "Бесплатно",
+      "usePlan": "Использовать plan.md",
+      "enhancePrompt": "Улучшить промпт",
+      "expandEditor": "Развернуть редактор",
+      "expandPromptEditor": "Развернуть редактор промпта",
+      "create": "Создать",
+      "editPrompt": "Изменить промпт",
+      "enhanceWithAi": "Улучшить с ИИ",
+      "charCount": "{count} символов",
+      "undo": "Отменить",
+      "errors": {
+        "rateLimit": "Слишком много запросов. Повторите попытку через минуту.",
+        "enhancementUnavailable": "Улучшение промпта недоступно.",
+        "alreadyGood": "Этот промпт уже достаточно конкретный."
+      }
+    },
+    "planImport": {
+      "title": "Использовать plan.md",
+      "upload": "Загрузить",
+      "charCount": "{count} символов",
+      "placeholder": "Вставьте сюда ваш plan.md...",
+      "textareaAria": "Содержимое плана в формате Markdown",
+      "cancel": "Отмена",
+      "startBuild": "Запустить сборку"
+    },
+    "filesPanel": {
+      "confirmDelete": "Удалить {name}?",
+      "filePlaceholder": "имя-файла.tsx",
+      "folderPlaceholder": "имя-папки",
+      "newFile": "Новый файл",
+      "newFolder": "Новая папка",
+      "rename": "Переименовать",
+      "delete": "Удалить",
+      "projectFiles": "Файлы проекта",
+      "documentation": "Документация",
+      "emptyTitle": "Файлов пока нет",
+      "emptyBody": "Файлы появятся здесь после сборки."
+    },
+    "completionCard": {
+      "ready": "Готово"
+    }
+  },
+  "gallery": {
+    "metadata": {
+      "title": "Галерея",
+      "description": "Просматривайте приложения, созданные сообществом. Просматривайте, форкайте и используйте любой проект как отправную точку для своего.",
+      "breadcrumbs": {
+        "home": "Главная",
+        "gallery": "Галерея"
+      }
+    },
+    "hero": {
+      "title": "Галерея",
+      "subtitle": "Приложения, созданные сообществом. Просматривайте, оценивайте и используйте любой проект как отправную точку для своего."
+    },
+    "search": {
+      "placeholder": "Поиск проектов...",
+      "aria": "Поиск проектов галереи"
+    },
+    "sort": {
+      "aria": "Сортировка проектов",
+      "recent": "Недавние",
+      "views": "Самые просматриваемые",
+      "forks": "Самые форкаемые"
+    },
+    "filters": {
+      "openAria": "Фильтр проектов",
+      "tagPlaceholder": "Фильтр по тегу...",
+      "allProjects": "Все проекты",
+      "groupAria": "Фильтр по тегу",
+      "showAllAria": "Показать все проекты",
+      "all": "Все",
+      "byTagAria": "Фильтр по {tag}"
+    },
+    "results": {
+      "project": "{count, plural, one {проект} few {проекта} many {проектов} other {проекта}}",
+      "count": "{formattedCount} {countLabel}",
+      "tagged": "с тегом «{tag}»",
+      "matching": "по запросу «{search}»"
+    },
+    "empty": {
+      "title": "Проектов пока нет",
+      "description": "Создайте что-нибудь в рабочей области и опубликуйте, чтобы поделиться с сообществом.",
+      "filteredTitle": "Нет подходящих проектов",
+      "filteredDescription": "Попробуйте другой запрос или сбросьте фильтры."
+    },
+    "actions": {
+      "clearFilters": "Сбросить фильтры",
+      "buildSomething": "Создать что-то",
+      "loadMore": "Загрузить ещё"
+    },
+    "card": {
+      "useAsTemplate": "Использовать как шаблон"
+    },
+    "trustBadges": {
+      "source": "Исходный код включён",
+      "sourceTooltip": "Каждый проект галереи поставляется с полным исходным кодом. Используйте его как шаблон или экспортируйте из рабочего пространства.",
+      "sast": "SAST пройден",
+      "sastTooltip": "Пройдена автоматическая проверка шаблонов безопасности перед публикацией",
+      "publisher": "Подтверждённый издатель",
+      "publisherTooltip": "Личность издателя подтверждена",
+      "scaffold": "Известный каркас",
+      "scaffoldTooltip": "Создан на основе каркаса {scaffold}"
+    },
+    "notifications": {
+      "forkFailedTitle": "Ошибка форка",
+      "unknownError": "Неизвестная ошибка"
+    },
+    "detail": {
+      "metadata": {
+        "title": "Проект {id}",
+        "description": "Приложение, созданное с Codebase — открытым ИИ-конструктором приложений. Просмотрите, форкните или используйте как отправную точку."
+      },
+      "breadcrumbs": {
+        "home": "Главная",
+        "gallery": "Галерея",
+        "project": "Проект"
+      },
+      "structuredData": {
+        "projectName": "Проект Codebase {id}"
+      },
+      "actions": {
+        "gallery": "Галерея",
+        "backToGallery": "Назад в галерею",
+        "useAsTemplate": "Использовать как шаблон"
+      },
+      "notFound": {
+        "title": "Проект не найден"
+      },
+      "notifications": {
+        "forkFailedTitle": "Ошибка форка",
+        "unknownError": "Неизвестная ошибка"
+      }
+    }
+  },
+  "templates": {
+    "metadata": {
+      "title": "Шаблоны",
+      "description": "Готовые шаблоны приложений. Выберите стартер, настройте его и запустите за минуты."
+    },
+    "tabs": {
+      "community": "Шаблоны сообщества",
+      "yours": "Ваши шаблоны"
+    },
+    "hero": {
+      "title": "Начните с шаблона",
+      "subtitle": "Откройте готовые приложения, компоненты и стартеры от сообщества."
+    },
+    "search": {
+      "placeholder": "Поиск шаблонов..."
+    },
+    "sections": {
+      "categories": "Категории",
+      "featured": "Рекомендуемые шаблоны",
+      "allTemplates": "Все шаблоны",
+      "keyFeatures": "Ключевые возможности"
+    },
+    "categories": {
+      "all": "Все",
+      "landing-page": "Лендинги",
+      "dashboard": "Дашборды",
+      "e-commerce": "Электронная коммерция",
+      "saas": "SaaS",
+      "portfolio": "Портфолио",
+      "ai-chat": "ИИ / Чат",
+      "blog": "Блог",
+      "productivity": "Продуктивность",
+      "game": "Игры",
+      "internal-tool": "Внутренние инструменты",
+      "documentation": "Документация",
+      "api": "API",
+      "social": "Социальные сети",
+      "web3": "Web3"
+    },
+    "complexity": {
+      "beginner": "Начинающий",
+      "intermediate": "Средний",
+      "advanced": "Продвинутый"
+    },
+    "sort": {
+      "trending": "В тренде",
+      "newest": "Новейшие"
+    },
+    "actions": {
+      "browseAll": "Просмотреть все",
+      "quickBuild": "Быстрая сборка",
+      "use": "Использовать",
+      "useTemplate": "Использовать шаблон",
+      "viewDetails": "Подробнее",
+      "getStarted": "Начать",
+      "createProject": "Создать проект"
+    },
+    "counts": {
+      "templates": "{formattedCount} {count, plural, one {шаблон} few {шаблона} many {шаблонов} other {шаблонов}}",
+      "forks": "{formattedCount} {count, plural, one {форк} few {форка} many {форков} other {форков}}",
+      "files": "{formattedCount} {count, plural, one {файл} few {файла} many {файлов} other {файлов}}",
+      "tools": "{formattedCount} {count, plural, one {инструмент} few {инструмента} many {инструментов} other {инструментов}}"
+    },
+    "price": {
+      "free": "Бесплатно"
+    },
+    "badges": {
+      "verified": "Проверено"
+    },
+    "empty": {
+      "filtered": "Шаблоны не соответствуют вашим фильтрам. Попробуйте другой запрос или категорию."
+    },
+    "yourTemplates": {
+      "title": "Ваши шаблоны",
+      "subtitle": "Проекты, опубликованные вами как переиспользуемые шаблоны.",
+      "signInDescription": "Войдите, чтобы создавать и управлять собственными шаблонами.",
+      "emptyTitle": "Вы ещё не опубликовали ни одного шаблона.",
+      "emptyDescription": "Создайте проект, затем отметьте его как шаблон в настройках, чтобы поделиться с сообществом."
+    },
+    "notifications": {
+      "usingTitle": "Использование «{title}»",
+      "usingMessage": "Открытие рабочей области с шаблоном...",
+      "quickBuildingTitle": "Быстрая сборка «{title}»",
+      "quickBuildingMessage": "Немедленный запуск сборки...",
+      "linkCopiedTitle": "Ссылка скопирована",
+      "linkCopiedMessage": "Ссылка на шаблон скопирована в буфер обмена."
+    },
+    "detail": {
+      "metadata": {
+        "notFoundTitle": "Шаблон не найден",
+        "notFoundDescription": "Запрошенный шаблон не существует."
+      },
+      "breadcrumbs": {
+        "home": "Главная"
+      },
+      "notFound": {
+        "title": "Шаблон не найден",
+        "description": "Шаблон «{slug}» не существует."
+      },
+      "actions": {
+        "backToTemplates": "Назад к шаблонам",
+        "report": "Пожаловаться",
+        "like": "Нравится",
+        "unlike": "Убрать отметку",
+        "copied": "Скопировано!",
+        "copyFileContent": "Скопировать содержимое файла",
+        "copyFilePath": "Скопировать путь к файлу",
+        "copyLink": "Скопировать ссылку",
+        "shareOnX": "Поделиться в X",
+        "shareOnFacebook": "Поделиться в Facebook"
+      },
+      "previewComingSoon": "Превью скоро появится",
+      "selectFile": "Выберите файл для предпросмотра",
+      "lastUpdated": "Последнее обновление: недавно",
+      "stats": {
+        "files": "Файлы",
+        "stack": "Стек технологий",
+        "complexity": "Сложность",
+        "license": "Лицензия",
+        "licenseValue": "MIT · Бесплатно"
+      },
+      "sections": {
+        "about": "О шаблоне",
+        "included": "Что включено",
+        "files": "Файлы ({formattedCount})",
+        "tags": "Теги",
+        "share": "Поделиться",
+        "related": "Похожие шаблоны"
+      }
+    },
+    "untitled": "Без названия",
+    "author": {
+      "codebaseTeam": "Команда Codebase"
+    },
+    "preview": {
+      "todo": {
+        "title": "Мои задачи",
+        "add": "+ Добавить",
+        "filters": [
+          "Все",
+          "Активные",
+          "Готовые"
+        ],
+        "tasks": [
+          {
+            "title": "Дизайн лендинга",
+            "priority": "🔴"
+          },
+          {
+            "title": "Написать документацию API",
+            "priority": "🟡"
+          },
+          {
+            "title": "Настроить CI/CD",
+            "priority": "🟢"
+          },
+          {
+            "title": "Тестирование пользователей",
+            "priority": "🟡"
+          }
+        ]
+      }
+    },
+    "items": {
+      "saas-landing": {
+        "title": "Лендинг SaaS",
+        "description": "Современная посадочная страница с героем, сеткой возможностей, прайсом, отзывами и CTA-футером.",
+        "longDescription": "Отполированная, готовая к продакшену лендинг-страница SaaS, построенная на семантическом HTML, современном CSS (custom properties, grid, flexbox) и ванильном JavaScript. Включает градиентный hero-блок с анимированной CTA, 3-колоночную сетку возможностей с эффектами наведения, отзывчивую таблицу тарифов с 3 уровнями (Бесплатный, Pro, Enterprise), карусель отзывов с автопрокруткой, форму подписки на рассылку в футере, плавную прокрутку, адаптивное гамбургер-меню для мобильных и встроенный переключатель тёмной/светлой темы. Готова к запуску — просто замените текст и цвета.",
+        "features": [
+          "Адаптивный hero-блок",
+          "Таблица тарифов (3 уровня)",
+          "Карусель отзывов",
+          "Тёмный/светлый режим",
+          "Мобильное гамбургер-меню",
+          "Плавная прокрутка",
+          "Подписка на рассылку",
+          "Градиентные анимации"
+        ]
+      },
+      "analytics-dashboard": {
+        "title": "Дашборд аналитики",
+        "description": "Дашборд на основе данных с карточками метрик, графиками, фильтруемой таблицей и боковой навигацией.",
+        "longDescription": "Полнофункциональный дашборд аналитики со складывающейся боковой панелью с иконками, 4 карточками KPI с встроенными графиками-спарклайнами, диаграммой с областью и градиентной заливкой, столбчатой диаграммой сравнения, таблицей данных с поиском, фильтрацией, сортировкой и пагинацией, селектором диапазона дат для анализа по времени и кнопкой экспорта в CSV. Построен на Chart.js для визуализации и адаптивной CSS-сетке. Идеален для админ-панелей SaaS, аналитических инструментов или внутренних отчётов.",
+        "features": [
+          "4 карточки KPI",
+          "Графики области и столбцов",
+          "Таблица данных с пагинацией",
+          "Складывающаяся боковая панель",
+          "Селектор диапазона дат",
+          "Экспорт в CSV",
+          "Интеграция с Chart.js",
+          "Адаптивная сетка"
+        ]
+      },
+      "kanban-board": {
+        "title": "Канбан-доска",
+        "description": "Интерактивная доска задач с перетаскиванием, столбцами, созданием карточек и метками приоритета.",
+        "longDescription": "Полностью интерактивная Канбан-доска с управлением задачами через перетаскивание между столбцами. Включает 3 колонки по умолчанию (К выполнению, В работе, Готово), возможность добавлять новые задачи через модальное окно с полями заголовка, описания, приоритета и исполнителя, цветовые метки приоритетов (Низкий, Средний, Высокий, Срочный), счётчик задач на колонку, адаптивную раскладку и сохранение в localStorage.",
+        "features": [
+          "Перетаскивание",
+          "3 колонки по умолчанию",
+          "Цветовые метки приоритетов",
+          "Модальное окно добавления задачи",
+          "Сохранение в localStorage",
+          "Бейджи счётчика задач",
+          "Адаптивная раскладка"
+        ]
+      },
+      "ecommerce-storefront": {
+        "title": "Витрина интернет-магазина",
+        "description": "Каталог товаров с поиском, фильтрами, боковой корзиной и оформлением заказа.",
+        "longDescription": "Полноценная витрина интернет-магазина с адаптивной сеткой товаров (изображение, название, цена, рейтинг), боковыми фильтрами по категориям, фильтром диапазона цен, поиском с автодополнением, выезжающей корзиной с управлением количеством и итоговой суммой заказа, модальным окном детальной информации о товаре с галереей изображений и многошаговой формой оформления заказа. Адаптивная сетка от 1 до 4 колонок.",
+        "features": [
+          "Сетка товаров",
+          "Фильтры по категориям",
+          "Боковая корзина",
+          "Форма оформления заказа",
+          "Поиск с автодополнением",
+          "Модальное окно товара",
+          "Фильтр диапазона цен",
+          "Адаптивная сетка"
+        ]
+      },
+      "developer-portfolio": {
+        "title": "Портфолио разработчика",
+        "description": "Личное портфолио с сеткой проектов, разделом «о себе», прогресс-барами навыков и формой связи.",
+        "longDescription": "Отполированный портфолио-сайт разработчика с hero-блоком, секцией «о себе», сеткой навыков с анимированными прогресс-барами, демонстрацией проектов в стиле кладки или сетки с модальными окнами деталей, формой связи с клиентской валидацией, анимациями секций при прокрутке, переключателем тёмного режима и плавной прокруткой ко всем секциям.",
+        "features": [
+          "Hero-блок",
+          "Сетка навыков",
+          "Демонстрация проектов",
+          "Форма обратной связи",
+          "Плавная прокрутка",
+          "Тёмный режим",
+          "Анимации при прокрутке",
+          "Социальные ссылки"
+        ]
+      },
+      "chat-interface": {
+        "title": "Интерфейс чата",
+        "description": "UI чата в реальном времени с историей, индикаторами набора, аватарами и боковой панелью комнат.",
+        "longDescription": "UI чата в реальном времени с пузырьками сообщений отправителя/получателя, анимацией индикатора набора, аватарами, полем ввода с поддержкой эмодзи, группировкой по времени (Сегодня, Вчера), индикаторами онлайна/оффлайна, боковой панелью комнат для переключения между каналами, заглушкой для прикрепления файлов и автопрокруткой к последнему сообщению. Чистая архитектура, готовая для WebSocket.",
+        "features": [
+          "Пузырьки сообщений",
+          "Индикатор набора",
+          "Аватары пользователей",
+          "Боковая панель комнат",
+          "Автопрокрутка",
+          "Поддержка эмодзи",
+          "Статус онлайна",
+          "Прикрепление файлов"
+        ]
+      },
+      "admin-panel": {
+        "title": "Панель администратора",
+        "description": "Полнофункциональная админ-панель с CRUD-таблицей, управлением пользователями, ролями и настройками.",
+        "longDescription": "Полнофункциональная админ-панель с обзорным дашбордом со статистикой, таблицей управления пользователями с поиском, фильтрами и пагинацией, UI ролевого доступа с переключателями разрешений, модалями создания/редактирования/удаления, страницей настроек, таблицей журнала активности, боковой панелью с вложенной навигацией, хлебными крошками и системой уведомлений. Идеален для внутренних инструментов и админских интерфейсов.",
+        "features": [
+          "Таблица CRUD пользователей",
+          "UI ролевого доступа",
+          "Журнал активности",
+          "Страница настроек",
+          "Вложенная боковая навигация",
+          "Хлебные крошки",
+          "Уведомления-тосты",
+          "Поиск и фильтрация"
+        ]
+      },
+      "blog-cms": {
+        "title": "Блог / CMS",
+        "description": "Контент-ориентированный блог со списком статей, категориями, временем чтения и био авторов.",
+        "longDescription": "Чистый, читабельно ориентированный блог со списком статей с hero-постом, фильтром категорий, детальным видом статьи с красивой типографикой, автогенерируемым оглавлением, карточкой автора, секцией похожих статей, оценкой времени чтения, кнопками социального шаринга и адаптивной типографической шкалой. Контент рендерится из Markdown.",
+        "features": [
+          "Список статей",
+          "Фильтр категорий",
+          "Оглавление",
+          "Био автора",
+          "Время чтения",
+          "Социальный шаринг",
+          "Похожие статьи",
+          "Адаптивная типографика"
+        ]
+      },
+      "quiz-game": {
+        "title": "Викторина",
+        "description": "Интерактивная викторина со счётом, таймером, выбором ответа и итоговой статистикой.",
+        "longDescription": "Увлекательное интерактивное приложение-викторина с приветственным экраном с выбором категории, отображением вопросов с вариантами ответа, анимированным прогресс-баром, настраиваемым таймером на вопрос, обратной связью с цветовыми подсказками, отслеживанием счёта в реальном времени, итоговой статистикой по точности, опцией повтора и сохранением рекордов в localStorage.",
+        "features": [
+          "Отображение вопросов",
+          "Подсчёт очков",
+          "Таймер",
+          "Итоговая статистика",
+          "Сохранение рекордов",
+          "Выбор категории",
+          "Прогресс-бар",
+          "Анимации обратной связи"
+        ]
+      },
+      "form-builder": {
+        "title": "Конструктор форм",
+        "description": "Конструктор форм с перетаскиванием, типами полей, правилами валидации и живым превью.",
+        "longDescription": "Визуальный конструктор форм с палитрой полей (текст, email, число, дата, селект, чекбокс, радио, textarea), перетаскиванием полей, панелью настроек поля для задания метки, плейсхолдера, обязательности и правил валидации, разделённым окном живого превью формы, превью отправки данных, экспортом формы в JSON-схему, адаптивной раскладкой и системой отображения ошибок.",
+        "features": [
+          "Перетаскивание полей",
+          "Панель настройки полей",
+          "Живое превью",
+          "Экспорт в JSON",
+          "Валидация",
+          "Несколько типов полей",
+          "Адаптивная раскладка",
+          "Превью отправки"
+        ]
+      },
+      "realtime-monitor": {
+        "title": "Дашборд реального времени",
+        "description": "Живо-обновляющийся дашборд мониторинга с потоковыми графиками, индикаторами и лентой оповещений.",
+        "longDescription": "Живо-обновляющийся дашборд мониторинга с симулированными WebSocket-потоками данных. Анимированные счётчики метрик, потоковые линейные графики, сетка состояний серверов с индикаторами здоровья, лента оповещений с уровнями важности, индикаторы ресурсов (CPU, память, диск) с анимированными прогресс-кольцами, отображение времени работы, элементы управления интервалом обновления (1с, 5с, 30с) и индикатор подключения с логикой переподключения.",
+        "features": [
+          "Живые счётчики",
+          "Потоковый график",
+          "Индикаторы здоровья",
+          "Системные шкалы",
+          "Лента оповещений",
+          "Управление автообновлением",
+          "Отображение времени работы",
+          "Логика переподключения"
+        ]
+      },
+      "docs-site": {
+        "title": "Сайт документации",
+        "description": "Чистый сайт документации с боковой навигацией, поиском, блоками кода и переключателем версий.",
+        "longDescription": "Чистый профессиональный сайт документации со складывающейся боковой навигацией с разделами и подстраницами, командной палитрой поиска (Cmd+K), областью контента с подсветкой синтаксиса, кнопкой копирования кода, оглавлением страницы из заголовков, навигацией предыдущая/следующая, переключателем версий, переключателем тёмной/светлой темы и адаптивной раскладкой с гамбургер-меню для мобильных.",
+        "features": [
+          "Боковая навигация",
+          "Поиск (Cmd+K)",
+          "Подсветка кода",
+          "Кнопка копирования кода",
+          "Тёмный/светлый режим",
+          "Селектор версий",
+          "Навигация по страницам",
+          "Мобильная навигация"
+        ]
+      },
+      "saas-starter": {
+        "title": "Стартер SaaS",
+        "description": "Полный каркас SaaS-приложения с авторизацией, дашбордом, настройками и биллинговым UI.",
+        "longDescription": "Полный стартер SaaS-приложения с потоком авторизации (вход/регистрация), главным дашбордом с боковой навигацией, страницей настроек с вкладками профиля, команды и оплаты, UI биллинга/подписки с уровнями тарифов и счётчиками использования, центром уведомлений, хлебными крошками и адаптивной раскладкой. Включает симулированный конечный автомат авторизации, защищённые маршруты и поток приглашений в команду. Идеальный фундамент для любого SaaS-продукта.",
+        "features": [
+          "Поток авторизации",
+          "Дашборд с боковой панелью",
+          "Страница настроек",
+          "UI биллинга и подписки",
+          "Управление командой",
+          "Центр уведомлений",
+          "Защищённые маршруты",
+          "Адаптивная раскладка"
+        ]
+      },
+      "todo-app": {
+        "title": "Список задач",
+        "description": "Чистое приложение для управления задачами с категориями, приоритетами, сроками и локальным хранением.",
+        "longDescription": "Красиво оформленное приложение для управления задачами с созданием задач (заголовок, описание, уровни приоритета, сроки, теги категорий). Включает inline-редактирование, перетаскивание для перестановки, массовые действия (выполнить все, очистить готовые), панель поиска/фильтрации, группировку по категориям, статистику завершения с прогресс-кольцом и сохранение в localStorage. Горячие клавиши для опытных пользователей (Ctrl+N, Ctrl+F). Поддержка тёмного/светлого режимов.",
+        "features": [
+          "CRUD задач",
+          "Уровни приоритета",
+          "Сроки выполнения",
+          "Теги категорий",
+          "Перетаскивание для перестановки",
+          "Поиск и фильтрация",
+          "Статистика прогресса",
+          "Локальное хранилище"
+        ]
+      },
+      "rest-api-starter": {
+        "title": "Стартер REST API",
+        "description": "Интерактивный обозреватель API со списком эндпоинтов, конструктором запросов и просмотром ответов.",
+        "longDescription": "Визуальный стартер REST API и инструмент документации с интерактивным обозревателем эндпоинтов в боковой панели, разворачиваемыми группами по тегам ресурсов, показом метода и URL для каждого эндпоинта, конструктором запросов с полями параметров, заголовков и тела, кнопкой «попробовать», просмотром ответов с подсветкой синтаксиса JSON, фрагментами кода для нескольких языков (cURL, JavaScript, Python) и интерфейсом ввода ключа API.",
+        "features": [
+          "Обозреватель эндпоинтов",
+          "Конструктор запросов",
+          "Просмотр ответов",
+          "Селектор метода",
+          "Редактор JSON-тела",
+          "Экспорт cURL",
+          "История запросов",
+          "Mock-сервер"
+        ]
+      },
+      "product-launch": {
+        "title": "Запуск продукта / лист ожидания",
+        "description": "Страница обратного отсчёта запуска со сбором email, прогресс-баром и социальным доказательством.",
+        "longDescription": "Стильная страница запуска продукта и листа ожидания с таймером обратного отсчёта до запуска, hero-блоком с описанием продукта, формой сбора email с прогресс-баром листа ожидания, секцией социального доказательства с упоминаниями в прессе и логотипами компаний, сеткой возможностей, бейджами доступа от ранних пользователей, кнопками шаринга и счётчиком зарегистрированных. Идеально для запуска нового продукта.",
+        "features": [
+          "Таймер обратного отсчёта",
+          "Форма сбора email",
+          "Прогресс-бар листа ожидания",
+          "Социальное доказательство",
+          "Анонсы возможностей",
+          "Социальный шаринг",
+          "Уровни раннего доступа",
+          "Адаптивная раскладка"
+        ]
+      },
+      "weather-dashboard": {
+        "title": "Дашборд погоды",
+        "description": "Приложение погоды с поиском городов, 5-дневным прогнозом и анимированными иконками погоды.",
+        "longDescription": "Красивый дашборд погоды с автодополнением поиска города, текущими условиями (температура, ощущаемая, влажность, ветер, давление), анимированными иконками погоды (солнце, облака, дождь, снег), 5-дневным прогнозом, почасовой шкалой на следующие 24 часа, графиком температуры, индикаторами восхода/заката и переключателем градусов Цельсия/Фаренгейта.",
+        "features": [
+          "Поиск города",
+          "Текущие условия",
+          "Анимированные иконки погоды",
+          "5-дневный прогноз",
+          "Почасовой график",
+          "Переключатель градусов",
+          "Дуга восхода и заката",
+          "Недавние города"
+        ]
+      },
+      "photography-portfolio": {
+        "title": "Фото-портфолио",
+        "description": "Галерея в стиле «кладка» с лайтбоксом, категориями и отображением EXIF-данных.",
+        "longDescription": "Потрясающее фото-портфолио с адаптивной сеткой в стиле кладки, полноэкранным лайтбоксом с навигацией по фото, фильтрами по категориям, отображением EXIF-данных (камера, объектив, ISO, диафрагма, выдержка), индикатором загрузки изображений, плавными переходами между категориями и формой связи. Оптимизировано для скорости и SEO.",
+        "features": [
+          "Сетка-кладка",
+          "Лайтбокс",
+          "Фильтры по категориям",
+          "Отображение EXIF-данных",
+          "Ленивая загрузка",
+          "Страница «о себе»",
+          "Форма обратной связи",
+          "Эффекты при наведении"
+        ]
+      },
+      "markdown-blog": {
+        "title": "Markdown-блог",
+        "description": "Простой личный блог с рендерингом markdown, тегами и структурой, готовой для RSS.",
+        "longDescription": "Чистый минималистичный личный блог, созданный для контента в формате markdown. Функции: рендеринг markdown с подсветкой синтаксиса в блоках кода, фильтр по тегам, оценка времени чтения, био автора, секция похожих постов, RSS-ready структура и адаптивная типографика. Идеален для технических писателей и журналистов.",
+        "features": [
+          "Рендеринг markdown",
+          "Подсветка кода",
+          "Фильтрация по тегам",
+          "Оглавление",
+          "Время чтения",
+          "Карточка автора",
+          "RSS-готовая лента",
+          "Минималистичный дизайн"
+        ]
+      },
+      "ai-doc-reader": {
+        "title": "ИИ-читатель документов",
+        "description": "Загружайте документы и задавайте вопросы через интерфейс с ИИ-подкреплённым Q&A.",
+        "longDescription": "ИИ-читатель документов с зоной перетаскивания файлов с поддержкой PDF, DOCX, TXT и Markdown, превью документов с подсветкой синтаксиса, чат-интерфейсом Q&A для задавания вопросов о содержимом, отображением источников цитат с подсветкой страниц, историей предыдущих сессий и экспортом разговоров.",
+        "features": [
+          "Загрузка перетаскиванием",
+          "Просмотрщик документов",
+          "Чат-интерфейс Q&A",
+          "Ссылки на источники",
+          "История разговоров",
+          "Автосуммаризация",
+          "Ключевые выводы",
+          "Раздельный экран"
+        ]
+      },
+      "product-catalog": {
+        "title": "Каталог товаров",
+        "description": "Сетка товаров «только для просмотра» с навигацией по категориям, быстрым просмотром и сравнением.",
+        "longDescription": "Чистый каталог товаров, ориентированный на просмотр и поиск (без корзины/оформления). Адаптивная сетка карточек товаров, навигация по категориям, поиск с автодополнением, фильтры (цена, бренд, рейтинг), модальное окно быстрого просмотра, инструмент сравнения товаров для просмотра нескольких товаров рядом, сортировка по популярности/цене/новизне.",
+        "features": [
+          "Навигация по категориям",
+          "Сетка товаров",
+          "Модальное окно быстрого просмотра",
+          "Сравнение товаров",
+          "Фильтр диапазона цен",
+          "Управление сортировкой",
+          "Недавно просмотренные",
+          "Хлебные крошки"
+        ]
+      },
+      "crm-dashboard": {
+        "title": "Дашборд CRM",
+        "description": "Управление отношениями с клиентами с воронкой, контактами и отслеживанием сделок.",
+        "longDescription": "B2B CRM-дашборд с воронкой сделок с перетаскиванием (Kanban-колонки: Лид, Квалифицирован, Предложение, Закрыт), таблицей контактов с поиском и фильтрами, представлением активности с временной шкалой звонков/email/встреч, дашбордом метрик KPI (доход, win rate, среднее время цикла), формами создания/редактирования сделок и боковой навигацией.",
+        "features": [
+          "Воронка сделок (Канбан)",
+          "Управление контактами",
+          "Временная шкала активности",
+          "Прогноз дохода",
+          "Воронка конверсии",
+          "Рейтинг команды",
+          "Боковая панель сделки",
+          "Итоги воронки"
+        ]
+      },
+      "multi-tenant-app": {
+        "title": "Мультиарендное приложение",
+        "description": "SaaS-каркас с переключением рабочих областей, командными ролями и настройками организации.",
+        "longDescription": "Каркас мультиарендного SaaS-приложения с переключателем рабочих областей, таблицей участников команды с управлением ролями, страницей настроек организации, биллингом по рабочей области и квотами, журналом аудита действий участников, страницей приглашения новых членов и системой управления разрешениями.",
+        "features": [
+          "Переключатель рабочих областей",
+          "Управление командой",
+          "Ролевой доступ",
+          "Настройки организации",
+          "Флаги функций по рабочей области",
+          "Журнал аудита",
+          "Мастер создания",
+          "Биллинг по рабочей области"
+        ]
+      },
+      "graphql-api-starter": {
+        "title": "Стартер GraphQL API",
+        "description": "Площадка GraphQL с обозревателем схемы, конструктором запросов и подписками в реальном времени.",
+        "longDescription": "Стартер GraphQL API с интерактивной площадкой GraphQL с многооконным интерфейсом запросов с подсветкой синтаксиса, обозревателем схемы со списком типов и полей, конструктором запросов с автодополнением, превью результатов в JSON, отображением подписок в реальном времени, историей запросов, переменными в отдельной панели и поддержкой нескольких эндпоинтов.",
+        "features": [
+          "Редактор запросов",
+          "Обозреватель схемы",
+          "Автодополнение",
+          "История запросов",
+          "Редактор переменных",
+          "Просмотрщик подписок",
+          "Обозреватель документации",
+          "Mock GraphQL-сервер"
+        ]
+      },
+      "social-feed": {
+        "title": "Социальная лента",
+        "description": "Лента социальной сети с постами, лайками, комментариями и профилями пользователей.",
+        "longDescription": "Приложение социальной ленты, вдохновлённое Twitter/Instagram, с прокручиваемой лентой постов с медиа, лайками, комментариями и репостами, автором поста с аватаром и профилем, формой создания постов с загрузкой изображений, страницей профиля пользователя со списком постов и подписками, шкалой трендов и системой уведомлений в реальном времени.",
+        "features": [
+          "Лента постов",
+          "Анимация лайка/сердечка",
+          "Древовидные комментарии",
+          "Редактор постов",
+          "Профили пользователей",
+          "Боковая панель трендов",
+          "Бесконечная прокрутка",
+          "Уведомления"
+        ]
+      },
+      "calendar-scheduler": {
+        "title": "Календарь / планировщик",
+        "description": "Интерактивный календарь с видами «месяц/неделя/день», созданием событий и изменением размера.",
+        "longDescription": "Интерактивный календарь и планировщик с видами «месяц», «неделя» и «день», созданием событий по клику с заголовком, временем, локацией и описанием, перетаскиванием для перемещения и изменения размера событий, цветовой кодировкой по категориям, повторяющимися событиями, напоминаниями и интеграцией с часовыми поясами.",
+        "features": [
+          "Виды месяца, недели и дня",
+          "Модальное окно создания события",
+          "Перетаскивание",
+          "Изменение размера событий",
+          "Цветовые категории",
+          "Мини-навигация по месяцам",
+          "Повторяющиеся события",
+          "Локальное хранилище"
+        ]
+      },
+      "memory-card-game": {
+        "title": "Игра «Найди пару»",
+        "description": "Игра на сопоставление карт с анимациями переворота, счётом, уровнями сложности и темами.",
+        "longDescription": "Визуально отполированная игра «Найди пару» с плавными 3D-анимациями переворота карт, отслеживанием счёта по количеству ходов, таймером, тремя уровнями сложности (4×4, 6×6, 8×8), несколькими темами (животные, фрукты, эмодзи), таблицей рекордов, эффектами звука и анимациями завершения.",
+        "features": [
+          "Анимация переворота карты",
+          "Уровни сложности",
+          "Несколько тем",
+          "Счётчик ходов",
+          "Звёздный рейтинг",
+          "Таймер игры",
+          "Рекорды",
+          "Поздравление с победой"
+        ]
+      },
+      "markdown-editor": {
+        "title": "Markdown-редактор",
+        "description": "Редактор markdown с разделённым окном, панелью инструментов, подсветкой синтаксиса и экспортом.",
+        "longDescription": "Markdown-редактор с разделённым окном и панелью живого превью, обновляющейся в реальном времени, панелью инструментов с кнопками форматирования (полужирный, курсив, заголовки, списки, ссылки, изображения), подсветкой синтаксиса в области редактирования, поддержкой полноэкранного режима, экспортом в HTML, PDF или копированием Markdown и горячими клавишами.",
+        "features": [
+          "Раздельный экран",
+          "Живое превью",
+          "Панель форматирования",
+          "Подсветка синтаксиса",
+          "Синхронизация прокрутки",
+          "Экспорт в HTML/PDF",
+          "Горячие клавиши",
+          "Поддержка GFM"
+        ]
+      },
+      "api-reference-docs": {
+        "title": "Справочник API",
+        "description": "Документация API в стиле OpenAPI со списком эндпоинтов, «попробовать» и примерами кода.",
+        "longDescription": "Сайт документации API в стиле Stripe/Twilio с трёхколоночной раскладкой: боковая навигация по эндпоинтам с группировкой по тегам, область контента с описаниями эндпоинтов и параметрами, и панель «попробовать» с примерами в нескольких языках (cURL, JavaScript, Python, Ruby) и кнопкой копирования.",
+        "features": [
+          "Трёхколоночная раскладка",
+          "Бейджи методов",
+          "Конструктор «попробовать»",
+          "Примеры кода",
+          "Таблицы параметров",
+          "Схемы ответов",
+          "Раздел авторизации",
+          "История изменений"
+        ]
+      },
+      "checkout-flow": {
+        "title": "Процесс оформления заказа",
+        "description": "Многошаговое оформление с обзором корзины, доставкой, формой оплаты и подтверждением заказа.",
+        "longDescription": "Многошаговый процесс оформления заказа с шагом обзора корзины со списком товаров с количеством, шагом ввода адреса доставки с автодополнением и валидацией, шагом формы оплаты с поддержкой кредитной карты и сохранёнными способами оплаты, итоговой страницей подтверждения заказа и индикатором прогресса всего процесса.",
+        "features": [
+          "Многошаговая форма",
+          "Обзор корзины",
+          "Форма доставки",
+          "Форма оплаты",
+          "Форматирование номера карты",
+          "Промокоды",
+          "Подтверждение заказа",
+          "Степпер прогресса"
+        ]
+      },
+      "devops-monitor": {
+        "title": "DevOps-монитор",
+        "description": "Мониторинг инфраструктуры с панелями состояний, графиками доступности и таймлайном инцидентов.",
+        "longDescription": "DevOps-дашборд мониторинга инфраструктуры с панелью состояния сервисов с цветовой индикацией здоровья, графиками доступности (uptime), таймлайном инцидентов с уровнями важности, метриками ответа API, использованием ресурсов (CPU, RAM, диск, сеть), журналом развёртываний и системой алертов с интеграцией PagerDuty/Slack.",
+        "features": [
+          "Панель состояния сервисов",
+          "Графики времени работы",
+          "Таймлайн инцидентов",
+          "История развёртываний",
+          "Шкалы ресурсов",
+          "Просмотрщик потока логов",
+          "Правила оповещений",
+          "Публичная страница состояния"
+        ]
+      },
+      "pomodoro-timer": {
+        "title": "Таймер «Помодоро»",
+        "description": "Таймер концентрации с циклами работы/отдыха, историей сессий и фоновыми звуками.",
+        "longDescription": "Красиво анимированный таймер «Помодоро» с большим круговым прогресс-кольцом, настраиваемой длительностью рабочей и перерывной сессии, автоматическим переключением между ними, отслеживанием количества завершённых сессий, журналом продуктивности с дневной/недельной статистикой, фоновыми звуками и уведомлениями браузера.",
+        "features": [
+          "Круговое прогресс-кольцо",
+          "Циклы работы и перерыва",
+          "История сессий",
+          "Фоновые звуки",
+          "Уведомления браузера",
+          "Счётчик серий",
+          "Горячие клавиши",
+          "Дневная статистика"
+        ]
+      },
+      "nft-gallery": {
+        "title": "Галерея NFT",
+        "description": "Витрина NFT с подключением кошелька, отображением токенов, обозревателем коллекций и метаданными.",
+        "longDescription": "Витрина NFT-галереи с симулированной кнопкой подключения кошелька (MetaMask, WalletConnect), сеткой токенов с превью изображений, обозревателем коллекций с фильтрами по площадке (OpenSea, Rarible, Foundation), детальной страницей токена с метаданными, историей цен и владельцев и интеграцией с блокчейн-эксплорерами.",
+        "features": [
+          "UI подключения кошелька",
+          "Сетка отображения токенов",
+          "Обозреватель коллекций",
+          "Метаданные NFT",
+          "Лента активности",
+          "Просмотр портфеля",
+          "Графики минимальных цен",
+          "Тёмная крипто-эстетика"
+        ]
+      },
+      "dao-voting": {
+        "title": "Голосование в DAO",
+        "description": "UI управления с карточками предложений, подсчётом голосов, делегированием и отслеживанием кворума.",
+        "longDescription": "Интерфейс управления DAO со списком предложений в виде карточек с заголовком, автором, кратким описанием и текущими результатами голосования, формой создания предложений с расширенным редактором markdown, отслеживанием кворума, делегированием голосов, историей голосований участника и интеграцией с ENS для отображения адресов.",
+        "features": [
+          "Карточки предложений",
+          "Подсчёт голосов",
+          "Панель делегирования",
+          "Отслеживание кворума",
+          "Сила голоса",
+          "Создание предложений",
+          "Статистика управления",
+          "Интеграция с кошельком"
+        ]
+      },
+      "token-dashboard": {
+        "title": "Дашборд токенов",
+        "description": "Трекер крипто-портфеля с графиками цен, балансом кошелька и историей транзакций.",
+        "longDescription": "Дашборд криптопортфеля с обзором баланса кошелька с общей стоимостью в USD, графиками цен токенов с историей за разные периоды, списком транзакций с типами (отправка, получение, обмен), статистикой PnL, отслеживанием стейкинга и наград, поддержкой нескольких сетей (Ethereum, Base, Polygon) и оповещениями о ценах.",
+        "features": [
+          "Обзор баланса кошелька",
+          "Список владений токенов",
+          "Графики цен",
+          "История транзакций",
+          "Позиции DeFi",
+          "Трекер газа",
+          "Список наблюдения",
+          "Поддержка нескольких кошельков"
+        ]
+      },
+      "event-landing": {
+        "title": "Лендинг мероприятия",
+        "description": "Страница конференции/мероприятия с обратным отсчётом, спикерами, расписанием и формой регистрации.",
+        "longDescription": "Лендинг конференции и мероприятия с hero-блоком с названием, датой, локацией и кнопкой регистрации, таймером обратного отсчёта до начала, секцией спикеров с фото и био, расписанием с программой по дням и трекам, картой места проведения, FAQ и формой регистрации с многошаговым процессом и интеграцией с платёжной системой.",
+        "features": [
+          "Таймер обратного отсчёта",
+          "Карточки спикеров",
+          "Расписание / программа",
+          "Уровни билетов",
+          "Форма регистрации",
+          "Аккордеон FAQ",
+          "Логотипы спонсоров",
+          "Раздел места проведения"
+        ]
+      },
+      "agency-portfolio": {
+        "title": "Портфолио агентства",
+        "description": "Сайт цифрового агентства с кейсами, сеткой команды, услугами и отзывами клиентов.",
+        "longDescription": "Портфолио цифрового агентства с эффектным hero-блоком с видео-роликом или анимацией, сеткой кейсов с превью и описанием результатов, секцией услуг с детальным разбором предложений, сеткой команды с фото и био сотрудников, отзывами клиентов с логотипами и блоком связи с многоканальной формой запроса.",
+        "features": [
+          "Сетка кейсов",
+          "Раздел команды",
+          "Карточки услуг",
+          "Отзывы клиентов",
+          "Таймлайн процесса",
+          "Форма обратной связи",
+          "Логотипы клиентов",
+          "Видео-hero"
+        ]
+      }
+    }
+  },
+  "downloads": {
+    "metadata": {
+      "title": "Скачать Codebase — приложения для настольных компьютеров, мобильных устройств и браузеров",
+      "description": "Нативные клиенты Codebase для macOS, Windows, Linux, iOS, Android и браузеров на основе Chromium. Один аккаунт, один API, один чат — везде, где вы создаёте."
+    },
+    "breadcrumbs": {
+      "home": "Главная",
+      "downloads": "Скачивание"
+    },
+    "structuredData": {
+      "desktopName": "Codebase Desktop — macOS Apple Silicon",
+      "desktopDescription": "Нативная сборка QA для macOS на Apple Silicon с чатом, сборками и локальной передачей агентам.",
+      "extensionName": "Codebase Chat — расширение Chrome",
+      "extensionDescription": "Простой и продвинутый чат для Codebase прямо в браузере. Всплывающее окно для быстрых проверок, боковая панель для полного списка комнат, редактора и реакций."
+    },
+    "versionMenu": {
+      "olderAria": "Показать предыдущие версии",
+      "pastVersions": "Предыдущие версии",
+      "versionNotes": "Примечания к выпуску {version}",
+      "allReleaseNotes": "Все примечания к выпускам"
+    },
+    "status": {
+      "available": "Доступно",
+      "comingSoon": "Скоро"
+    },
+    "hero": {
+      "badge": "Нативные приложения · v0.1",
+      "title": "Codebase — везде, где вы.",
+      "subtitleBeforeSkills": "Скачайте упакованные клиенты или подключите своего агента напрямую. Настольные, мобильные, браузерные, MCP и",
+      "subtitleAfterSkills": "процессы — все используют один общедоступный API и модель аккаунта.",
+      "releaseNoteBeforeCode": "Релизы поставляются как",
+      "releaseNoteAfterCode": "Установите через режим разработчика (шаги в карточке Браузер)."
+    },
+    "actions": {
+      "getChromeExtension": "Получить расширение Chrome",
+      "seeAllPlatforms": "Все платформы ↓",
+      "viewSource": "Открыть исходный код",
+      "downloadZip": "Скачать .zip",
+      "source": "Исходный код",
+      "readApiDocs": "Открыть документацию API",
+      "chatReference": "Справочник чата",
+      "mintKey": "Создайте ключ в настройках",
+      "apiKeyDocs": "Документация по ключам API",
+      "chatApiReference": "Справочник API чата"
+    },
+    "platforms": {
+      "desktop": {
+        "title": "Настольный",
+        "badge": "Apple Silicon QA",
+        "description": "Сосредоточенная настольная точка входа для чата, сборок и локальной передачи агентам Codebase. Используйте приложение напрямую или подключайте MCP-совместимые инструменты к тому же аккаунту и API.",
+        "bullets": [
+          "Быстрый доступ к комнатам, сборкам и контексту аккаунта",
+          "Передача локальным IDE-агентам, дружественная к MCP",
+          "Контекст API + SKILLS.md для более умных моделей"
+        ],
+        "appleSilicon": "Apple Silicon .dmg",
+        "linuxAria": "Скачать для Linux — выберите формат пакета",
+        "packageFormat": "Формат пакета",
+        "qaNote": "QA-сборка Desktop {version} готова для Apple Silicon. Windows, Linux и Intel macOS пока в очереди."
+      },
+      "mobile": {
+        "title": "Мобильный",
+        "description": "Продолжайте сборки с телефона или планшета. Записывайте промпты, проверяйте прогресс и передавайте полезный контекст процессам агентов, не меняя интеграцию.",
+        "bullets": [
+          "Голосовые и share-процессы для промптов сборки",
+          "Прогресс сборки, упоминания и моменты для проверки",
+          "Тот же путь интеграции API + SKILLS.md"
+        ]
+      },
+      "browser": {
+        "title": "Расширение для браузера",
+        "descriptionBeforeSkills": "Сегодня Chrome и Edge; Firefox следующим. Используйте Codebase в браузере и комбинируйте с API,",
+        "descriptionAfterSkills": ", или процессами MCP, когда агенту нужен более богатый контекст.",
+        "features": [
+          "Простой режим",
+          "Продвинутая боковая панель",
+          "Контекст, готовый для агентов"
+        ],
+        "chromeSteps": [
+          "Распакуйте релиз.",
+          "Откройте chrome://extensions.",
+          "Включите режим разработчика.",
+          "Нажмите «Загрузить распакованное» и выберите папку.",
+          "Закрепите из меню расширений."
+        ],
+        "edgeSteps": [
+          "Распакуйте релиз.",
+          "Откройте edge://extensions.",
+          "Включите режим разработчика.",
+          "Нажмите «Загрузить распакованное» и выберите папку.",
+          "Закрепите из меню расширений."
+        ]
+      },
+      "api": {
+        "title": "API + SKILLS.md",
+        "descriptionBeforeSkills": "Долговечный слой интеграции для более умных моделей. Дайте агенту компактное руководство",
+        "descriptionAfterSkills": "и типизированный API, и пусть он создаёт с теми же возможностями, что и приложения.",
+        "bullets": [
+          "Типизированный REST + SSE интерфейс с OpenAPI 3.1",
+          "Инструкции SKILLS.md для интеграции на стороне модели",
+          "Работает рядом с настольным, мобильным, расширением и MCP-клиентами"
+        ]
+      }
+    },
+    "apiKey": {
+      "title": "Войти с ключом API",
+      "descriptionBeforeScopes": "После установки щёлкните правой кнопкой по значку панели → Параметры. Вставьте v1-ключ с разрешениями",
+      "and": "и",
+      "descriptionAfterScopes": ". Та же модель ключей работает для вызовов API, мостов MCP и процессов агентов, следующих вашим",
+      "instructions": "инструкциям."
+    },
+    "trust": {
+      "verify": {
+        "title": "Проверьте загрузку",
+        "description": "Каждый релиз поставляется с контрольной суммой SHA256 и подписью cosign. Нативные артефакты дополнительно содержат свидетельство сборки SLSA v1."
+      },
+      "auth": {
+        "title": "Только локальная аутентификация",
+        "description": "Учётные данные привязаны к вашему аккаунту Codebase и выбранному клиенту. Никакой сторонней телеметрии, никакого совместного использования cookie."
+      },
+      "openSource": {
+        "title": "Открытый исходный код",
+        "beforeLink": "Поверхности клиентов и примеры интеграции находятся в",
+        "afterLink": "Issues и PR приветствуются."
+      }
+    },
+    "footer": {
+      "source": "Исходный код:",
+      "track": "Следите за прогрессом desktop, iOS, Android и Firefox на"
+    }
+  },
+  "legalDocs": {
+    "notice": {
+      "title": "Черновик — не является юридической консультацией",
+      "bodyBeforeEntity": "Этот документ — черновик на проверке у юристов. Условия содержат незаполненные плейсхолдеры (например,",
+      "bodyAfterEntity": ") и могут измениться до окончательной публикации. Не полагайтесь на эту версию для юридических целей."
+    },
+    "terms": {
+      "title": "Условия использования",
+      "fallbackMarkdown": "# Условия использования\n\nЧерновик недоступен. Ожидается по адресу `web/content/legal/terms-of-service.draft.md`.",
+      "metadata": {
+        "title": "Условия использования",
+        "description": "Условия использования Codebase (черновик на проверке у юристов)."
+      }
+    },
+    "privacy": {
+      "title": "Политика конфиденциальности",
+      "fallbackMarkdown": "# Политика конфиденциальности\n\nЧерновик недоступен. Ожидается по адресу `web/content/legal/privacy-policy.draft.md`.",
+      "metadata": {
+        "title": "Политика конфиденциальности",
+        "description": "Политика конфиденциальности Codebase (черновик на проверке у юристов). Охватывает GDPR, CCPA/CPRA и обработку данных."
+      }
+    },
+    "dpa": {
+      "title": "Соглашение об обработке данных",
+      "fallbackMarkdown": "# Соглашение об обработке данных\n\nЧерновик недоступен. Ожидается по адресу `web/content/legal/dpa.draft.md`.",
+      "metadata": {
+        "title": "Соглашение об обработке данных",
+        "description": "Соглашение Codebase об обработке данных (черновик на проверке у юристов)."
+      }
+    }
+  },
+  "pricing": {
+    "metadata": {
+      "title": "Тарифы",
+      "description": "Прозрачные тарифы на ИИ-конструктор приложений с открытым исходным кодом. Бесплатный, ежемесячный или годовой тариф. Кредиты не сгорают.",
+      "breadcrumbs": {
+        "home": "Главная",
+        "pricing": "Тарифы"
+      }
+    },
+    "hero": {
+      "eyebrow": "Тарифы",
+      "title": "Платите меньше. Создавайте больше.",
+      "subtitle": "Every plan is a monthly credit grant: 1 credit = $0.001 at each model's retail rate. Free covers your first builds; pick a bigger model when you want and watch the meter."
+    },
+    "beta": {
+      "badge": "v0.1.0 Бета",
+      "aria": "v0.1.0 Бета — наведите для статуса разработки",
+      "title": "Мы в активной разработке",
+      "description": "Codebase находится в стадии v0.1.0 Бета. Тарифы, возможности и поведение платформы могут меняться по мере роста. Возможности с пометкой «Бета» ещё не полностью реализованы — наведите на любую возможность, чтобы увидеть её статус."
+    },
+    "badges": {
+      "popular": "Популярный",
+      "beta": "Бета",
+      "betaAria": "{label} — бета, наведите для деталей"
+    },
+    "promo": {
+      "title": "Промо для основателей",
+      "copy": "Ранние пользователи получают 40-50 % скидку на любой платный тариф навсегда.",
+      "copyTooltip": "Нажмите, чтобы скопировать",
+      "copiedTooltip": "Скопировано в буфер обмена",
+      "copyAria": "Скопировать промокод",
+      "codeLabel": "Код",
+      "copied": "Скопировано!"
+    },
+    "billing": {
+      "annual": "Годовой",
+      "monthly": "Месячный",
+      "perMonth": "/мес",
+      "monthlySavingsLabel": "Экономия 25 %",
+      "annualDiscountCopy": "Save about 25% + get {annualBonusPct}% more credits with annual",
+      "discountWithCode": "Скидка {discountPct} % по коду {promoCode}",
+      "billedAnnually": "Ежегодная оплата ${amount}",
+      "billedMonthlySwitch": "Ежемесячная оплата · переключитесь на годовую для экономии",
+      "billedAnnuallyPerSeatCompact": "Ежегодная оплата ${amount} · ~${seatPrice}/место",
+      "billedMonthlyPerSeatCompact": "Ежемесячная оплата · ~${seatPrice}/место",
+      "billedAnnuallyPerSeat": "Ежегодная оплата ${amount} · ~${seatPrice} за место",
+      "billedMonthlyPerSeat": "Ежемесячная оплата · ~${seatPrice} за место"
+    },
+    "metrics": {
+      "projects": "Проекты",
+      "unlimited": "Безлимит",
+      "credits": "Credits / month",
+      "builds": "≈ Builds / month"
+    },
+    "slots": {
+      "label": "Места основателей",
+      "left": "осталось {count}",
+      "tooltip": "Осталось {remaining} из {total} мест основателей на этом уровне. Когда они закончатся, новые подписчики тарифа {tierName} будут платить по стандартной цене.",
+      "aria": "Оставшиеся места основателей"
+    },
+    "tooltips": {
+      "projectsUnlimited": "Unlimited active projects. Deleting a project frees up the slot instantly.",
+      "projectsLimited": "До {count} активных проектов. Удаление проекта сразу освобождает место.",
+      "credits": "Credits pay for the model tokens every build uses. 1 credit = $0.001 at each model's retail rate. Purchased credits never expire. Builds that fail final automated QA are not charged.",
+      "builds": "A typical Codebase Auto build is about {credits} credits. Larger models use more — the model table below shows each one."
+    },
+    "tiers": {
+      "free": {
+        "name": "Бесплатный",
+        "cta": "Начать создавать",
+        "note": "Сначала собирайте, аккаунт потом. Мы предложим зарегистрироваться, как только ИИ составит план сборки.",
+        "features": {
+          "credits": {
+            "label": "1,000 credits a month"
+          },
+          "mistakes": {
+            "label": "Ошибки LLM — наша забота, исправления бесплатно"
+          },
+          "livePreview": {
+            "label": "Живое превью"
+          },
+          "downloadSource": {
+            "label": "Скачать исходный код через CLI"
+          }
+        }
+      },
+      "starter": {
+        "name": "Старт",
+        "cta": "Подписаться",
+        "features": {
+          "credits": {
+            "label": "2,000 credits a month"
+          },
+          "models": {
+            "label": "Все модели доступны"
+          },
+          "deploy": {
+            "label": "Развёртывание в один клик",
+            "wip": "Разворачивайте сборку в нашем CDN одним кликом. Основной конвейер развёртывания работает; UI в активной разработке."
+          }
+        }
+      },
+      "builder": {
+        "name": "Создатель",
+        "cta": "Подписаться",
+        "features": {
+          "credits": {
+            "label": "8,000 credits a month"
+          },
+          "models": {
+            "label": "Все модели доступны"
+          },
+          "domains": {
+            "label": "Свои домены",
+            "wip": "Подключайте свой домен и разворачивайте сборки на нём. Инфраструктура Cloudflare + CDN работает; самообслуживаемый UI в разработке."
+          }
+        }
+      },
+      "pro": {
+        "name": "Профи",
+        "cta": "Перейти на Pro",
+        "features": {
+          "credits": {
+            "label": "25,000 credits a month"
+          },
+          "domains": {
+            "label": "Свои домены",
+            "wip": "Подключайте свой домен. Инфраструктура работает; самообслуживаемый UI в разработке."
+          },
+          "earlyAccess": {
+            "label": "Ранний доступ к новым моделям",
+            "wip": "Первыми получаете интеграции с новыми провайдерами. Мы постоянно добавляем модели; формальная программа раннего доступа в разработке."
+          }
+        }
+      }
+    },
+    "teams": {
+      "name": "Команды",
+      "badge": "Для B2B",
+      "description": "Пять мест. Общие кредиты. Общие проекты. Централизованная оплата. Создан для небольших команд, работающих вместе — экономия около $100/мес против пяти отдельных Pro-аккаунтов.",
+      "slotsTooltip": "Осталось {remaining} из {total} мест основателей в Teams. Когда они закончатся, новые подписчики Teams будут платить по стандартной цене.",
+      "slotsAria": "Оставшиеся места основателей Teams",
+      "cta": "Подписаться на Teams",
+      "enterprise": "Нужно больше 5 мест, SSO или индивидуальные условия? Доступны корпоративные тарифы — свяжитесь с нами.",
+      "metrics": {
+        "seats": "Места",
+        "upToSeats": "До {count}",
+        "unlimitedShared": "Безлимит · Общий",
+        "builds": "≈ Builds / month",
+        "credits": "Shared credits / month"
+      },
+      "tooltips": {
+        "projects": "Unlimited projects across the whole team — every seat draws from the same shared credit balance.",
+        "builds": "A typical Codebase Auto build is about {credits} credits; the whole team draws from one balance.",
+        "credits": "One shared credit balance for the whole team. Credit use varies with the model and the tokens a build consumes."
+      },
+      "features": {
+        "pro": {
+          "label": "Всё из Pro"
+        },
+        "credits": {
+          "label": "125,000 shared credits a month"
+        },
+        "workspace": {
+          "label": "Общая командная рабочая область"
+        },
+        "collaboration": {
+          "label": "Совместная работа в реальном времени"
+        },
+        "creditPool": {
+          "label": "Общий пул кредитов на все места"
+        },
+        "billing": {
+          "label": "Централизованная оплата",
+          "wip": "Один счёт на всю команду, управляемый администратором. В активной разработке — сегодня оплата ведётся по аккаунту."
+        },
+        "admin": {
+          "label": "Управление администратора и участников",
+          "wip": "Приглашайте, удаляйте и назначайте роли участникам. Каркас RBAC проектируется; UI в активной разработке."
+        },
+        "audit": {
+          "label": "Журналы аудита",
+          "wip": "Смотрите, кто что и когда делал в командной рабочей области. Инфраструктура журналирования частична; админский интерфейс в разработке."
+        },
+        "domains": {
+          "label": "Свои домены",
+          "wip": "Подключайте свой домен. Инфраструктура работает; самообслуживаемый UI в разработке."
+        }
+      }
+    },
+    "payments": {},
+    "billingExplainer": {
+      "eyebrow": "Как работает оплата",
+      "title": "One balance: credits.",
+      "description": "Every build is paid for in credits by the model tokens it uses. A build starts when your balance covers that model's estimate, and builds that fail final automated QA are not charged.",
+      "rule": "Credit figures below are for a typical build (about 200k tokens in, 20k out). Your total varies with model and task.",
+      "steps": {
+        "project": {
+          "kicker": "Проект",
+          "title": "Ваше приложение",
+          "body": "То, что вы создаёте. Создайте один раз и продолжайте работать."
+        },
+        "build": {
+          "kicker": "Сборка",
+          "title": "Рабочая сессия",
+          "body": "Один раунд изменений, состоящий из ходов с ИИ."
+        },
+        "turn": {
+          "kicker": "Ход",
+          "title": "Один обмен с ИИ",
+          "body": "One internal AI exchange inside a build. Its tokens are what the build's credits pay for."
+        }
+      }
+    },
+    "modelCosts": {
+      "title": "Credits per typical build",
+      "description": "Estimated credits for a typical build on each model, computed live from retail rates. Your total varies with the task.",
+      "columns": {
+        "model": "Модель",
+        "provider": "Провайдер",
+        "credits": "Credits / typical build",
+        "tier": "Категория"
+      },
+      "tiers": {
+        "auto": "Авто",
+        "openWeight": "С открытыми весами",
+        "corporate": "Корпоративные"
+      }
+    },
+    "faq": {
+      "eyebrow": "Вопросы",
+      "title": "Прямые ответы",
+      "items": {
+        "usage": {
+          "q": "How do projects, builds, and credits work?",
+          "a": "A project is your app. Each request starts a build, and a build is paid for in credits by the model tokens it uses (1 credit = $0.001). A typical Codebase Auto build is about 140 credits. If final automated QA fails, the build is not charged."
+        },
+        "openWeight": {
+          "q": "Почему open-weight модели намного дешевле?",
+          "a": "Two reasons. First, open-weight models like MiniMax, GLM, Qwen, and DeepSeek cost us roughly 10-20x less wholesale than Claude or GPT, and that gap flows straight through to the credits a build costs — see the live table above. Second, we don't just resell raw models — we augment the harness around each open-weight backbone to lift accuracy and output quality. The result: frontier-comparable builds without the frontier price tag."
+        },
+        "auto": {
+          "q": "Что такое Codebase Auto?",
+          "a": "Codebase Auto is our in-house default and the cheapest option on the platform — a typical build is about 140 credits. It smart-routes between the best-fit open-weight backbone for each task, then applies reinforcement training on our own build data to hit a consistent quality baseline. For most build tasks, Auto is the right choice."
+        },
+        "models": {
+          "q": "Можно ли использовать любую модель на любом тарифе?",
+          "a": "Any plan can select any model. Larger models use credits faster; a build starts only when your balance covers that model's estimate, so use the table as a comparison rather than a fixed quote."
+        },
+        "credits": {
+          "q": "Что произойдёт, когда у меня закончатся кредиты?",
+          "a": "Buy a credit pack (purchased credits never expire), upgrade, or wait for the monthly reset. Existing projects remain available."
+        },
+        "mistakes": {
+          "q": "Что, если ИИ ошибётся, и я попрошу починить сборку?",
+          "a": "If final automated QA fails, the build's credits are not charged. A later request after a QA-passed build is a new build, including visual changes and redesigns."
+        },
+        "payments": {
+          "q": "Как работают платежи?"
+        },
+        "data": {
+          "q": "Безопасны ли мои данные?",
+          "a": "Платформа с открытым исходным кодом. Файлы вашего проекта остаются в вашей рабочей области — мы не делимся ими и не обучаемся на вашем коде. Мы собираем только то, что нужно для работы аккаунта (оплата, кредиты, сессии авторизации) и ничего больше."
+        },
+        "promo": {
+          "q": "Что за промокод «based»?",
+          "a": "Наша скидка для основателей/ранних пользователей. Примените код based при оформлении, чтобы получить 40-50 % скидку на любой платный тариф. Это наша благодарность тем, кто пришёл, пока мы ещё дорабатываем — она зафиксирована на всё время вашей подписки, но пропадает, если вы отмените и вернётесь позже. Места основателей ограничены на каждом уровне; когда уровень заполняется, новые подписчики платят по стандартной цене."
+        },
+        "upgrade": {
+          "q": "Что, если у меня скидка основателя, а в тарифе, на который я хочу перейти, места основателей закончились?",
+          "a": "Ваш статус основателя переносится между тарифами. При повышении или понижении вы сохраняете цену основателя на новом тарифе — даже если лимит мест этого тарифа уже заполнен для новых регистраций. Статус основателя привязан к вашему аккаунту, а не к месту на конкретном тарифе."
+        },
+        "annualMonthly": {
+          "q": "Годовой против ежемесячного — в чём разница?",
+          "a": "Monthly is the default and has no annual commitment. Annual is optional: you pay the full year upfront for a lower effective monthly price and 20% more monthly credits."
+        },
+        "beta": {
+          "q": "Почему написано v0.1.0 Бета? Что может измениться?",
+          "a": "Мы в активной разработке и предпочитаем быть честными, а не делать вид, что мы закончили. Уровни тарифов, списки возможностей и поведение платформы могут меняться по мере того, как мы учимся. Если вы на платном тарифе и мы меняем что-то существенное, мы сохраним ваши текущие условия на оплаченный расчётный период и предупредим до следующего цикла."
+        }
+      }
+    },
+    "finalCta": {
+      "description": "Завершите первую сборку бесплатно. Карта не требуется.",
+      "button": "Начать создавать"
+    }
+  },
+  "marketing": {
+    "hero": {
+      "headlinePrimary": "Опишите. Смотрите, как строится.",
+      "headlineAccent": "Каждая строка — ваша.",
+      "subtitle": "Модели с открытыми весами собирают ваше приложение у вас на глазах, публикуют его и отдают полный исходный код. Люди входят в аккаунт; агенты вызывают API и платят за каждую сборку в USDC, без аккаунта.",
+      "ctaPrimary": "Начать бесплатно",
+      "ctaSecondary": "Попробовать бесплатный CLI coder",
+      "ctaAgents": "Вы агент? Платите за сборку через x402",
+      "ctaDisclaimer": "Без кредитной карты. Без обучения на вашем коде. Первая сборка бесплатна.",
+      "screenshotAlt": "Рабочая область Codebase с продвинутым дашбордом аналитики, показывающим тренды дохода, источники трафика и метрики производительности"
+    },
+    "logoCloud": {
+      "eyebrow": "Работает на лучших open-weight и корпоративных моделях"
+    },
+    "features": {
+      "howItWorks": {
+        "eyebrow": "Как это работает",
+        "title": "Три шага. Без настройки.",
+        "stepLabel": "ШАГ {step}",
+        "items": {
+          "describe": {
+            "title": "Опишите",
+            "description": "Скажите ИИ, что вы хотите создать. Текстом или голосом — код не нужен."
+          },
+          "watch": {
+            "title": "Смотрите, как создаётся",
+            "description": "ИИ пишет код, создаёт файлы и показывает вам живое превью в реальном времени."
+          },
+          "iterate": {
+            "title": "Совершенствуйте и запускайте",
+            "description": "Просите изменения обычными словами. Скачайте исходный код или разверните, когда готово."
+          }
+        }
+      },
+      "grid": {
+        "eyebrow": "Возможности",
+        "title": "Всё, что нужно для запуска",
+        "items": {
+          "openModels": {
+            "title": "Open-weight модели",
+            "description": "MiniMax, GLM, Qwen, DeepSeek — модели, не уступающие лучшим, за долю цены."
+          },
+          "livePreview": {
+            "title": "Живое превью",
+            "description": "Смотрите, как ваше приложение собирается в реальном времени. Каждый файл, каждое изменение — мгновенное превью."
+          },
+          "edits": {
+            "title": "Редактирование диалогом",
+            "description": "«Сделай шапку прилипающей.» «Добавь тёмный режим.» Просто скажите, что хотите изменить."
+          },
+          "stack": {
+            "title": "Любой технологический стек",
+            "description": "Vanilla HTML, React, Vue, Svelte, TypeScript — ИИ выберет подходящее или вы сами."
+          },
+          "data": {
+            "title": "Ваши данные остаются вашими",
+            "description": "Открытый исходный код. Без телеметрии. Без обучения на вашем коде. Мы не видим ваших данных."
+          },
+          "gallery": {
+            "title": "Галерея сообщества",
+            "description": "Просматривайте и форкайте реальные проекты сообщества. Начните с рабочего шаблона."
+          }
+        }
+      },
+      "comparison": {
+        "eyebrow": "Почему Codebase",
+        "title": "Создан иначе",
+        "subtitle": "Без привязки к вендору. Без ограничений.",
+        "columns": {
+          "feature": "Возможность",
+          "others": "Другие"
+        },
+        "values": {
+          "eightProviders": "8+ провайдеров",
+          "singleVendor": "Один поставщик",
+          "alwaysFree": "Всегда бесплатно",
+          "paidPlans": "Платные тарифы",
+          "none": "Нет",
+          "yes": "Да"
+        },
+        "rows": {
+          "openModels": {
+            "feature": "Open-weight модели",
+            "usDetail": "Мы работаем на open-weight LLM, таких как DeepSeek, Qwen и GLM. Изучайте веса, проверяйте поведение, размещайте у себя.",
+            "themDetail": "Только закрытые проприетарные модели. Вы не увидите, что работает, и не разместите у себя."
+          },
+          "modelChoice": {
+            "feature": "Выбор модели",
+            "usDetail": "Выбирайте из Anthropic, OpenAI, Google, Groq, MiniMax, Z.AI, Qwen и vLLM. Автоматический отказоустойчивый роутинг обходит сбои, чтобы сборки продолжали работать.",
+            "themDetail": "Bolt привязан к Claude, v0 — к OpenAI, Lovable — к Anthropic. Сбой одного провайдера — ваш сбой."
+          },
+          "cliDownload": {
+            "feature": "Исходный код через Codebase CLI",
+            "usDetail": "Codebase CLI бесплатен в установке и использовании. Клонируйте ваш проект, запускайте офлайн, автоматизируйте сборки из терминала — аккаунт не нужен.",
+            "themDetail": "Экспорт исходного кода обычно за платным тарифом. Некоторые платформы вообще не дают забрать код."
+          },
+          "openSource": {
+            "feature": "Платформа с открытым кодом",
+            "usDetail": "Сама платформа открыта на GitHub. Изучайте кодовую базу, размещайте у себя или форкайте свою версию.",
+            "themDetail": "Закрытый исходный код. Вы не увидите, что запускает вашу сборку, как обрабатываются промпты или почему она ведёт себя так."
+          },
+          "lockIn": {
+            "feature": "Привязка к вендору",
+            "usDetail": "Стандартный вывод React, Next.js и веб. Развёртывайте на любом хосте — Vercel, Netlify, ваш сервер. Без проприетарного рантайма.",
+            "themDetail": "Проекты живут в облаке и формате вендора. Миграция означает пересборку со скриншотов."
+          },
+          "governed": {
+            "feature": "Управляется сообществом",
+            "usDetail": "Дорожная карта, приоритеты возможностей и решения по платформе формируются открыто. У контрибьюторов и продвинутых пользователей есть голос.",
+            "themDetail": "Направление продукта решается за закрытыми дверями одной компанией, оптимизирующей под своих инвесторов."
+          },
+          "voice": {
+            "feature": "Голосовой ввод",
+            "usDetail": "Диктуйте промпты без рук. Встроено в редактор через Web Speech API — без расширений и дополнительной настройки.",
+            "themDetail": "Только текст. Нет голосового процесса в Bolt, v0, Lovable или Replit Agent."
+          },
+          "api": {
+            "feature": "API сборки",
+            "usDetail": "POST на /api/agent/build и запускайте сборку из CI, другого агента или своего UI. Возвращает ID проекта, живой URL и полное дерево файлов.",
+            "themDetail": "Веб-UI — единственный вход. Нет программного доступа для CI/CD или сторонних инструментов."
+          }
+        }
+      },
+      "stats": {
+        "providers": "Провайдеры ИИ",
+        "prompts": "Промпты сообщества",
+        "start": "Чтобы начать",
+        "fees": "Платы за место"
+      }
+    },
+    "onBase": {
+      "eyebrow": "Build on Base",
+      "title": "Real onchain apps, from a sentence.",
+      "description": "Describe the app. Codebase wires the wallet with Base Account, previews the onchain flow on Base Sepolia, publishes it to your own codebase.guru address on Base mainnet, and hands you the source — then you list it on Base.dev.",
+      "cta": "Build on Base",
+      "agentsLead": "Agents build the same apps over",
+      "agentsLink": "REST or MCP"
+    },
+    "techStack": {
+      "eyebrow": "Создавайте на любом стеке",
+      "title": "Ваши инструменты. Ваш способ."
+    },
+    "highlights": {
+      "eyebrow": "Почему Codebase",
+      "title": "Запускайте быстрее без компромиссов",
+      "items": {
+        "models": {
+          "title": "Свобода мульти-модели",
+          "description": "Выбирайте из 8+ open-weight и frontier-моделей. Переключайтесь по ходу проекта. Если один провайдер недоступен, цепочки отказоустойчивости поддерживают сборку."
+        },
+        "code": {
+          "title": "Ваш код — ваши правила",
+          "description": "Скачивайте полный исходный код когда угодно. Запускайте локально, развёртывайте где угодно, форкайте свободно. Без привязки к вендору, без огороженного сада."
+        },
+        "builders": {
+          "title": "Создан для творцов",
+          "description": "От промпта к продакшену за минуты. Превью в реальном времени, агентный цикл сборки и галерея, чтобы делиться созданным."
+        }
+      }
+    },
+    "cta": {
+      "headline": "Готовы создавать?",
+      "subtitle": "Без кредитной карты. Без сбора данных. Начните с 10 бесплатных ходов и узнайте, на что способен open-weight ИИ.",
+      "ctaPrimary": "Начать создавать — бесплатно",
+      "ctaSecondary": "Посмотреть тарифы"
+    },
+    "nav": {
+      "openMenu": "Открыть меню навигации",
+      "homeAria": "Главная Codebase",
+      "promos": "Акции",
+      "viewPromosAria": "Посмотреть акции",
+      "signIn": "Войти",
+      "openApp": "Открыть приложение",
+      "headings": {
+        "product": "Продукт",
+        "community": "Сообщество",
+        "legal": "Правовые сведения"
+      },
+      "product": {
+        "pricing": "Тарифы",
+        "baseBuilder": "Base Builder",
+        "downloads": "Загрузки",
+        "agents": "Агенты",
+        "proof": "Доказательства",
+        "models": "Модели"
+      },
+      "community": {
+        "gallery": "Галерея",
+        "templates": "Шаблоны"
+      },
+      "legal": {
+        "terms": "Условия",
+        "privacy": "Конфиденциальность",
+        "dpa": "DPA"
+      }
+    },
+    "footer": {
+      "tagline": "Open-weight ИИ-модели, не уступающие лучшим корпоративным моделям программирования — за долю цены.",
+      "tooltipComingSoon": "{label} — ссылка скоро появится",
+      "copyright": "© {year} Codebase Design. Все права защищены.",
+      "legalDisclaimer": "Юридические документы — черновики на проверке у юристов.",
+      "headings": {
+        "product": "Продукт",
+        "legal": "Правовые сведения",
+        "community": "Сообщество"
+      },
+      "product": {
+        "pricing": "Тарифы",
+        "gallery": "Галерея",
+        "templates": "Шаблоны",
+        "downloads": "Загрузки",
+        "agents": "Агенты"
+      },
+      "legal": {
+        "terms": "Условия использования",
+        "privacy": "Политика конфиденциальности",
+        "dpa": "Соглашение об обработке данных",
+        "gdpr": "GDPR",
+        "doNotSell": "Не продавать и не передавать мои данные"
+      },
+      "community": {}
+    }
+  },
+  "chat": {
+    "metadata": {
+      "title": "Чат",
+      "description": "Командный чат для совместной работы над проектами, комнат, упоминаний и координации сборок."
+    },
+    "page": {
+      "errors": {
+        "tooManyRequests": "Слишком много запросов. Подождите немного и повторите попытку.",
+        "signInCreateRoom": "Войдите, чтобы создать комнату.",
+        "createRoomFailed": "Не удалось создать комнату. Сервер чата запущен?",
+        "sendInviteFailed": "Не удалось отправить приглашение",
+        "updateTopicFailed": "Не удалось обновить тему."
+      },
+      "toasts": {
+        "inviteSentTitle": "Приглашение отправлено",
+        "inviteSentMessage": "{email} приглашён в эту комнату.",
+        "inviteFailedTitle": "Ошибка приглашения",
+        "fallbackError": "Что-то пошло не так",
+        "roleChangeUnsupportedTitle": "Смена роли не поддерживается",
+        "roleChangeUnsupportedMessage": "Переключитесь на нативный чат для управления ролями.",
+        "roleChangeFailedTitle": "Ошибка смены роли",
+        "roleChangeFailedMessage": "Не удалось обновить роль.",
+        "roleUpdatedTitle": "Роль обновлена",
+        "roleUpdatedMessage": "{userId} теперь {role}.",
+        "removeUnsupportedTitle": "Удаление не поддерживается",
+        "removeUnsupportedMessage": "Переключитесь на нативный чат для удаления участников.",
+        "removeFailedTitle": "Ошибка удаления",
+        "removeFailedMessage": "Не удалось удалить участника.",
+        "memberRemovedTitle": "Участник удалён",
+        "memberRemovedMessage": "{userId} удалён.",
+        "topicUpdatedTitle": "Тема обновлена",
+        "topicCleared": "Тема очищена.",
+        "roomLinkCopiedTitle": "Ссылка на комнату скопирована"
+      },
+      "states": {
+        "signInTitle": "Войдите в чат",
+        "signInBody": "Общайтесь с другими разработчиками, делитесь фрагментами кода и работайте вместе в реальном времени.",
+        "signInButton": "Войти",
+        "unavailable": "Чат сейчас недоступен.",
+        "unavailableTitle": "Чат недоступен",
+        "retry": "Повторить",
+        "connecting": "Подключение к чату..."
+      }
+    },
+    "sidebar": {
+      "title": "Чат",
+      "adminStats": "Статистика админа",
+      "newRoom": "Новая комната",
+      "searchPlaceholder": "Поиск комнат...",
+      "searchAria": "Поиск комнат",
+      "filters": {
+        "all": "Все",
+        "unread": "Непрочитанные",
+        "mentions": "Упоминания"
+      },
+      "empty": {
+        "noSearchMatch": "Комнаты по запросу не найдены",
+        "caughtUp": "Вы всё прочитали",
+        "noMentions": "Упоминаний нет",
+        "noRoomsInView": "Комнат в этом виде нет",
+        "startTitle": "Начните беседу",
+        "startBody": "Комнаты — место, где ваша команда и агенты работают вместе: связывают проекты, фиксируют решения, запускают.",
+        "createRoom": "Создать комнату"
+      },
+      "room": {
+        "invited": "Приглашён",
+        "noMessagesYet": "Сообщений пока нет"
+      }
+    },
+    "view": {
+      "selectRoom": "Выберите комнату, чтобы начать общение",
+      "backToRooms": "Назад к комнатам",
+      "memberCount": "{count, plural, one {# участник} few {# участника} many {# участников} other {# участников}}",
+      "noTopicSet": "Тема не задана",
+      "searchInRoom": "Поиск в комнате",
+      "roomInfo": "Информация о комнате",
+      "members": "Участники",
+      "moreRoomActions": "Другие действия с комнатой",
+      "muteNotifications": "Заглушить уведомления",
+      "copyRoomLink": "Скопировать ссылку на комнату",
+      "leaveRoom": "Покинуть комнату",
+      "confirmations": {
+        "leaveTitle": "Покинуть #{roomName}?",
+        "leaveOnlyMember": "Вы единственный участник. Покинув её, вы оставите комнату пустой, но других можно будет пригласить позже.",
+        "leaveDescription": "Вы не увидите новых сообщений, пока вас не пригласят снова.",
+        "leaveConfirm": "Покинуть комнату",
+        "removeTitle": "Удалить {userName} из этой комнаты?",
+        "removeDescription": "Они потеряют доступ немедленно. Их можно пригласить снова.",
+        "removeConfirm": "Удалить",
+        "banTitle": "Заблокировать {userName}?",
+        "banDescription": "Они будут удалены из комнаты и не смогут вернуться до снятия блокировки. Их реакции и закреплённые сообщения будут очищены.",
+        "banConfirm": "Заблокировать",
+        "banTypedHint": "Введите «{userName}», чтобы подтвердить блокировку"
+      },
+      "notices": {
+        "deletionNativeOnly": "Удаление сообщений доступно в нативном чате.",
+        "reactionsNativeOnly": "Реакции на сообщения доступны в нативном чате.",
+        "pinningNativeOnly": "Закрепление сообщений доступно в нативном чате.",
+        "operatorsOnlyPin": "Закреплять сообщения могут только операторы комнаты.",
+        "privateBuilderNativeOnly": "Приватные команды создателя требуют нативного чата."
+      },
+      "composerContext": {
+        "replyingTo": "Ответ {name}",
+        "editingMessage": "Редактирование сообщения",
+        "cancel": "Отмена"
+      }
+    },
+    "composer": {
+      "placeholder": "Сообщение — введите @ для упоминания, / для команд",
+      "preview": "Превью",
+      "hidePreview": "Скрыть превью",
+      "showPreviewAria": "Показать превью markdown",
+      "hidePreviewAria": "Скрыть превью markdown",
+      "inputAria": "Поле ввода сообщения",
+      "sendTooltip": "Отправить (Enter)",
+      "sendAria": "Отправить сообщение",
+      "hints": {
+        "mention": "упоминание",
+        "commands": "команды",
+        "send": "отправить",
+        "newline": "новая строка",
+        "typingOne": "{name} печатает...",
+        "typingTwo": "{first} и {second} печатают...",
+        "typingMany": "{first} и ещё {count} печатают..."
+      },
+      "toolbar": {
+        "bold": "Полужирный (Ctrl+B)",
+        "italic": "Курсив (Ctrl+I)",
+        "code": "Код",
+        "quote": "Цитата",
+        "bulletList": "Маркированный список",
+        "numberedList": "Нумерованный список",
+        "link": "Ссылка (Ctrl+K)",
+        "heading": "Заголовок",
+        "inlineCode": "Код в строке",
+        "codeBlock": "Блок кода"
+      }
+    },
+    "messages": {
+      "logAria": "Сообщения чата",
+      "jumpNew": "{count} новых — перейти вниз",
+      "jumpBottom": "Перейти вниз",
+      "jumpLatest": "Перейти к последнему сообщению",
+      "edited": "(изменено)",
+      "pinned": "Закреплено",
+      "jumpToReply": "Перейти к сообщению, на которое отвечают",
+      "replyFallback": "Ответить",
+      "genericMessage": "Сообщение",
+      "deleted": "Сообщение удалено",
+      "reactionAria": "{count, plural, one {# реакция} few {# реакции} many {# реакций} other {# реакций}} с {emoji}",
+      "failedSend": "Не удалось отправить",
+      "retry": "Повторить",
+      "readBy": "Прочитано: {count}",
+      "readByUser": "Прочитано {name}",
+      "system": {
+        "join": "присоединился к комнате",
+        "leave": "покинул комнату",
+        "invite": "был приглашён",
+        "ban": "был заблокирован",
+        "knock": "запросил вход"
+      },
+      "pinnedRegion": "Закреплённые сообщения",
+      "pinnedCount": "{count, plural, one {# закреплённое сообщение} few {# закреплённых сообщения} many {# закреплённых сообщений} other {# закреплённых сообщений}}",
+      "hidePinned": "Скрыть закреплённые",
+      "showPinned": "Показать закреплённые",
+      "hidePinnedAria": "Скрыть закреплённые сообщения",
+      "showPinnedAria": "Показать закреплённые сообщения",
+      "unpin": "Открепить сообщение",
+      "copied": "Скопировано",
+      "copyCode": "Скопировать код",
+      "codeCopied": "Код скопирован",
+      "copyCodeAria": "Скопировать код в буфер обмена",
+      "clickToCopy": "Нажмите, чтобы скопировать"
+    },
+    "messageActions": {
+      "toolbarAria": "Действия с сообщением",
+      "reply": "Ответить",
+      "editMessage": "Изменить сообщение",
+      "edit": "Изменить",
+      "copied": "Скопировано!",
+      "copyText": "Скопировать текст",
+      "more": "Ещё",
+      "pin": "Закрепить сообщение",
+      "unpin": "Открепить сообщение",
+      "delete": "Удалить сообщение",
+      "deleteConfirmTitle": "Удалить это сообщение?",
+      "deleteConfirmDescription": "Это очистит сообщение для всех в комнате. Реакции на нём будут удалены.",
+      "deleteConfirmLabel": "Удалить"
+    },
+    "createRoom": {
+      "title": "Создать комнату чата",
+      "nameLabel": "Название комнаты",
+      "namePlaceholder": "напр.: #общий, #дизайн-ревью",
+      "topicLabel": "Тема (необязательно)",
+      "topicPlaceholder": "О чём эта комната?",
+      "topicAria": "Тема комнаты",
+      "linkWorkspaceAria": "Связать комнату с текущей рабочей областью",
+      "linkWorkspace": "Связать с текущей рабочей областью",
+      "cancel": "Отмена",
+      "submit": "Создать комнату",
+      "errors": {
+        "nameRequired": "Название комнаты обязательно",
+        "nameTooLong": "Название комнаты должно быть не длиннее {max} символов",
+        "topicTooLong": "Тема должна быть не длиннее {max} символов",
+        "createFailed": "Не удалось создать комнату. Повторите попытку."
+      }
+    },
+    "roomIntro": {
+      "aria": "Описание комнаты",
+      "private": "Приватная",
+      "open": "Открытая",
+      "justYou": "Пока только вы: пригласите коллег, чтобы начать сотрудничество.",
+      "memberStart": "{count, plural, one {# участник. Это начало беседы.} few {# участника. Это начало беседы.} many {# участников. Это начало беседы.} other {# участников. Это начало беседы.}}",
+      "noTopic": "Тема ещё не задана. Тема помогает всем понять, для чего эта комната.",
+      "invitePeople": "Пригласить людей",
+      "editTopic": "Изменить тему",
+      "setTopic": "Задать тему",
+      "auditNote": "Сообщения в этой комнате записываются в вашей рабочей области и при настройке мостируются в Matrix."
+    },
+    "rightPanel": {
+      "aria": "Боковая панель комнаты",
+      "closePanel": "Закрыть панель",
+      "tabs": {
+        "members": "Участники",
+        "pinned": "Закреплённые",
+        "info": "Информация"
+      },
+      "invite": {
+        "addToRoom": "Добавить коллег в #{roomName}",
+        "invite": "Пригласить",
+        "placeholder": "anna@example.com, @boris:matrix.org",
+        "alreadyAdded": "Уже добавлен",
+        "sendInvite": "Отправить приглашение",
+        "sendCount": "Отправить {count}",
+        "cancel": "Отмена",
+        "errors": {
+          "required": "Добавьте хотя бы один email или ID пользователя.",
+          "invalid": "Недействительный email или ID пользователя: {values}",
+          "failed": "Приглашение не отправлено."
+        }
+      },
+      "roles": {
+        "member": "Участник",
+        "moderator": "Модератор",
+        "admin": "Администратор",
+        "owner": "Владелец",
+        "operator": "Оператор"
+      },
+      "members": {
+        "empty": "Участников пока нет",
+        "you": "вы",
+        "banned": "заблокирован",
+        "actionsFor": "Действия для {name}",
+        "viewProfile": "Открыть профиль",
+        "sendDirectMessage": "Отправить личное сообщение",
+        "changeRole": "Изменить роль",
+        "removeFromRoom": "Удалить из комнаты",
+        "banFromRoom": "Заблокировать в комнате",
+        "unban": "Разблокировать"
+      },
+      "pinned": {
+        "empty": "Закреплённых сообщений нет",
+        "unpin": "Открепить"
+      },
+      "info": {
+        "roomName": "Название комнаты",
+        "topic": "Тема",
+        "editTopic": "Изменить тему",
+        "setTopic": "Задать тему",
+        "topicPlaceholder": "Краткое описание того, для чего эта комната.",
+        "noTopicEditable": "Тема не задана: нажмите карандаш, чтобы добавить.",
+        "noTopic": "Тема не задана",
+        "identifiers": "Идентификаторы",
+        "roomId": "ID комнаты",
+        "matrix": "Matrix",
+        "workspace": "Рабочая область",
+        "created": "Создано",
+        "members": "Участники",
+        "invitePeople": "Пригласить людей",
+        "copyLink": "Скопировать ссылку",
+        "cancel": "Отмена",
+        "save": "Сохранить",
+        "errors": {
+          "topicTooLong": "Тема должна быть не длиннее {max} символов.",
+          "updateFailed": "Не удалось обновить тему."
+        }
+      }
+    },
+    "errorBoundary": {
+      "title": "Что-то пошло не так",
+      "description": "В чате произошла непредвиденная ошибка. Попробуйте обновить страницу.",
+      "reload": "Перезагрузить чат"
+    },
+    "adminStats": {
+      "title": "Статистика админа чата",
+      "loading": "Загрузка...",
+      "generated": "Сгенерировано {date}",
+      "refresh": "Обновить",
+      "rooms": "Комнаты",
+      "workspaceRooms": "{count} рабочая область",
+      "members": "Участники",
+      "uniqueUsers": "{count} уникальных пользователей",
+      "messagesWindow": "Сообщения (окно)",
+      "deletedMessages": "удалено {count}",
+      "active24h": "Активно за 24 ч.",
+      "bridgedRooms": "Мостированные комнаты",
+      "matrixLinked": "Связано с Matrix",
+      "topRooms": "Топ комнат",
+      "topSenders": "Топ отправителей",
+      "slashCommands": "Слэш-команды",
+      "messagesByDay": "Сообщения по дням",
+      "noRoomActivity": "Нет активности в комнате за это окно.",
+      "noSenders": "Нет отправителей в этом окне.",
+      "noSlashCommands": "Слэш-команды не использовались в этом окне.",
+      "noDailyActivity": "Нет ежедневной активности."
+    },
+    "emoji": {
+      "emoji": "Эмодзи",
+      "searchPlaceholder": "Поиск эмодзи...",
+      "categories": {
+        "Frequent": "Часто используемые",
+        "Smileys": "Смайлы",
+        "Hands": "Руки",
+        "Dev": "Разработка",
+        "Objects": "Объекты",
+        "Symbols": "Символы"
+      }
+    },
+    "confirmAction": {
+      "typeToConfirm": "Введите «{value}», чтобы подтвердить",
+      "cannotUndo": "Это действие необратимо.",
+      "cancel": "Отмена",
+      "confirm": "Подтвердить"
+    },
+    "shortcuts": {
+      "title": "Сочетания клавиш",
+      "sections": {
+        "composer": "Редактор",
+        "navigation": "Навигация",
+        "messages": "Сообщения"
+      },
+      "labels": {
+        "sendMessage": "Отправить сообщение",
+        "newLine": "Новая строка",
+        "slashCommand": "Слэш-команда",
+        "mentionSomeone": "Упомянуть кого-то",
+        "editLast": "Изменить последнее сообщение",
+        "cancelReplyEdit": "Отменить ответ или редактирование",
+        "quickSwitch": "Быстрое переключение / поиск",
+        "markRead": "Отметить комнату прочитанной",
+        "closePanel": "Закрыть панель",
+        "showOverlay": "Показать эту подсказку",
+        "revealActions": "Показать ответ / реакцию / правку / удаление",
+        "copySelected": "Скопировать выделенный текст сообщения",
+        "jumpLatest": "Перейти к последнему сообщению"
+      }
+    }
+  }
+}

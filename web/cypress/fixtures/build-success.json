@@ -1,0 +1,89 @@
+{
+  "windowMs": 604800000,
+  "generatedAt": "2026-04-20T09:00:00.000Z",
+  "filter": {
+    "model": null,
+    "template": null,
+    "excludeQa": true,
+    "qaOnly": false
+  },
+  "byModel": [
+    {
+      "model": "sonnet",
+      "total": 120,
+      "succeeded": 96,
+      "rate": 0.8,
+      "costMicrodollars": 240000000,
+      "inputTokens": 150000,
+      "outputTokens": 300000,
+      "costPerSuccessMicrodollars": 2500000
+    },
+    {
+      "model": "haiku",
+      "total": 60,
+      "succeeded": 30,
+      "rate": 0.5,
+      "costMicrodollars": 30000000,
+      "inputTokens": 80000,
+      "outputTokens": 120000,
+      "costPerSuccessMicrodollars": 1000000
+    }
+  ],
+  "byTemplate": [
+    {
+      "template": "next",
+      "total": 100,
+      "succeeded": 80,
+      "rate": 0.8,
+      "costMicrodollars": 200000000,
+      "inputTokens": 130000,
+      "outputTokens": 260000,
+      "costPerSuccessMicrodollars": 2500000
+    },
+    {
+      "template": "astro",
+      "total": 80,
+      "succeeded": 46,
+      "rate": 0.575,
+      "costMicrodollars": 70000000,
+      "inputTokens": 100000,
+      "outputTokens": 160000,
+      "costPerSuccessMicrodollars": 1521739
+    }
+  ],
+  "byOutcome": [
+    { "outcome": "success", "count": 126, "share": 0.7 },
+    { "outcome": "qa_failed", "count": 20, "share": 0.111 },
+    { "outcome": "failed", "count": 20, "share": 0.111 },
+    { "outcome": "rolled_back", "count": 8, "share": 0.044 },
+    { "outcome": "aborted", "count": 6, "share": 0.033 }
+  ],
+  "daily": [
+    { "date": "2026-04-14", "total": 20, "succeeded": 14, "rate": 0.7, "outcomes": { "success": 14, "failed": 4, "qa_failed": 2 } },
+    { "date": "2026-04-15", "total": 25, "succeeded": 20, "rate": 0.8, "outcomes": { "success": 20, "failed": 3, "aborted": 2 } },
+    { "date": "2026-04-16", "total": 30, "succeeded": 24, "rate": 0.8, "outcomes": { "success": 24, "qa_failed": 4, "failed": 2 } },
+    { "date": "2026-04-17", "total": 25, "succeeded": 18, "rate": 0.72, "outcomes": { "success": 18, "failed": 5, "rolled_back": 2 } },
+    { "date": "2026-04-18", "total": 30, "succeeded": 24, "rate": 0.8, "outcomes": { "success": 24, "qa_failed": 4, "failed": 2 } },
+    { "date": "2026-04-19", "total": 25, "succeeded": 17, "rate": 0.68, "outcomes": { "success": 17, "failed": 4, "qa_failed": 4 } },
+    { "date": "2026-04-20", "total": 25, "succeeded": 9, "rate": 0.36, "outcomes": { "success": 9, "qa_failed": 6, "failed": 6, "rolled_back": 4 } }
+  ],
+  "offenders": [
+    {
+      "model": "haiku",
+      "template": "astro",
+      "total": 15,
+      "succeeded": 3,
+      "rate": 0.2
+    }
+  ],
+  "total": 180,
+  "succeeded": 126,
+  "rate": 0.7,
+  "totals": {
+    "costMicrodollars": 270000000,
+    "inputTokens": 230000,
+    "outputTokens": 420000,
+    "costPerSuccessMicrodollars": 2142857
+  },
+  "previous": null
+}

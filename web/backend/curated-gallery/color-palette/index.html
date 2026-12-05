@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Color Palette Generator</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http%3A//www.w3.org/2000/svg'%20viewBox='0%200%20100%20100'%3E%3Crect%20width='100'%20height='100'%20rx='20'%20fill='%238b5cf6'/%3E%3Ccircle%20cx='30'%20cy='50'%20r='15'%20fill='%23fafafa'/%3E%3Ccircle%20cx='50'%20cy='50'%20r='15'%20fill='%23a78bfa'/%3E%3Ccircle%20cx='70'%20cy='50'%20r='15'%20fill='%23c4b5fd'/%3E%3C/svg%3E">
+  <style>
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --bg: #0a0a0b;
+      --surface: #141416;
+      --border: #2a2a2e;
+      --text-primary: #fafafa;
+      --text-secondary: #71717a;
+      --accent: #8b5cf6;
+      --accent-hover: #a78bfa;
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+    }
+
+    body {
+      font-family: 'Space Grotesk', system-ui, sans-serif;
+      background-color: var(--bg);
+      color: var(--text-primary);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 32px 16px;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Subtle grain texture overlay */
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0.03;
+      pointer-events: none;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http%3A//www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+    }
+
+    /* Radial gradient glow */
+    body::after {
+      content: '';
+      position: fixed;
+      top: -50%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 800px;
+      height: 800px;
+      background: radial-gradient(circle, rgba(139, 92, 246, 0.08) 0%, transparent 60%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    ::selection {
+      background: var(--accent);
+      color: var(--text-primary);
+    }
+
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: var(--bg);
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: var(--border);
+      border-radius: 4px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--text-secondary);
+    }
+
+    .container {
+      width: 100%;
+      max-width: 640px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Header */
+    .header {
+      text-align: center;
+      margin-bottom: 48px;
+      animation: fadeSlideUp 0.6s var(--ease-out) both;
+    }
+
+    .title {
+      font-size: clamp(28px, 5vw, 36px);
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      margin-bottom: 4px;
+      background: linear-gradient(135deg, var(--text-primary) 0%, var(--text-secondary) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .subtitle {
+      font-size: clamp(14px, 2.5vw, 16px);
+      font-weight: 400;
+      color: var(--text-secondary);
+      letter-spacing: 0.05em;
+    }
+
+    /* Palette Container */
+    .palette-container {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 24px;
+    }
+
+    .swatches {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
+    }
+
+    @media (max-width: 480px) {
+      .swatches {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 8px;
+      }
+
+      .swatch-wrapper {
+        min-width: 0;
+      }
+
+      .hex-code {
+        width: 100%;
+        justify-content: center;
+        padding: 4px 0;
+        font-size: 9px;
+        letter-spacing: 0;
+      }
+    }
+
+    .swatch-wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      opacity: 0;
+      animation: fadeSlideUp 0.5s var(--ease-out) both;
+    }
+
+    .swatch-wrapper:nth-child(1) { animation-delay: 0ms; }
+    .swatch-wrapper:nth-child(2) { animation-delay: 60ms; }
+    .swatch-wrapper:nth-child(3) { animation-delay: 120ms; }
+    .swatch-wrapper:nth-child(4) { animation-delay: 180ms; }
+    .swatch-wrapper:nth-child(5) { animation-delay: 240ms; }
+
+    .swatch {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      border-radius: 12px;
+      cursor: pointer;
+      position: relative;
+      transition: transform 0.3s var(--ease-out), box-shadow 0.3s var(--ease-out);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    }
+
+    .swatch:hover {
+      transform: translateY(-6px) scale(1.02);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+    }
+
+    .swatch:active {
+      transform: translateY(-2px) scale(0.98);
+    }
+
+    .swatch::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      pointer-events: none;
+    }
+
+    .swatch-icon {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 24px;
+      height: 24px;
+      opacity: 0;
+      transition: opacity 0.2s ease;
+    }
+
+    .swatch:hover .swatch-icon {
+      opacity: 1;
+    }
+
+    .hex-code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      cursor: pointer;
+      transition: color 0.2s ease;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 8px;
+      border-radius: 6px;
+      background: transparent;
+      border: none;
+    }
+
+    .hex-code:hover {
+      color: var(--text-primary);
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .hex-code.copied {
+      color: #22c55e;
+    }
+
+    .hex-code svg {
+      width: 12px;
+      height: 12px;
+      opacity: 0;
+      transition: opacity 0.2s ease;
+    }
+
+    .hex-code:hover svg {
+      opacity: 1;
+    }
+
+    .hex-code.copied svg {
+      opacity: 1;
+    }
+
+    /* Button */
+    .generate-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 16px 32px;
+      font-family: 'Space Grotesk', system-ui, sans-serif;
+      font-size: 15px;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      color: var(--text-primary);
+      background: var(--accent);
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: transform 0.3s var(--ease-out), box-shadow 0.3s var(--ease-out), background-color 0.2s ease;
+      animation: fadeSlideUp 0.6s var(--ease-out) 0.3s both;
+    }
+
+    .generate-btn:hover {
+      transform: scale(1.02);
+      background: var(--accent-hover);
+      box-shadow: 0 8px 32px rgba(139, 92, 246, 0.4);
+    }
+
+    .generate-btn:active {
+      transform: scale(0.98);
+    }
+
+    .generate-btn:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .generate-btn svg {
+      width: 18px;
+      height: 18px;
+      transition: transform 0.3s var(--ease-out);
+    }
+
+    .generate-btn:hover svg {
+      transform: rotate(180deg);
+    }
+
+    .generate-btn.generating svg {
+      animation: spin 0.6s linear infinite;
+    }
+
+    /* Hint */
+    .hint {
+      text-align: center;
+      margin-top: 20px;
+      font-size: 13px;
+      color: var(--text-secondary);
+      opacity: 0;
+      animation: fadeSlideUp 0.6s var(--ease-out) 0.5s both;
+    }
+
+    .hint svg {
+      width: 14px;
+      height: 14px;
+      vertical-align: middle;
+      margin-right: 4px;
+    }
+
+    /* Animations */
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes spin {
+      from {
+        transform: rotate(0deg);
+      }
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    @keyframes pulse {
+      0%, 100% {
+        box-shadow: 0 0 0 0 rgba(139, 92, 246, 0.4);
+      }
+      50% {
+        box-shadow: 0 0 0 12px rgba(139, 92, 246, 0);
+      }
+    }
+
+    /* Initial palette display (before generate) */
+    .palette-container.has-initial .swatch-wrapper {
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <h1 class="title">COLOR PALETTE</h1>
+      <p class="subtitle">generator</p>
+    </header>
+
+    <div class="palette-container" id="paletteContainer">
+      <div class="swatches" id="swatches">
+        <!-- Swatches will be generated by JS -->
+      </div>
+    </div>
+
+    <button class="generate-btn" id="generateBtn">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+        <path d="M3 3v5h5"/>
+        <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/>
+        <path d="M16 16h5v5"/>
+      </svg>
+      Generate Palette
+    </button>
+
+    <p class="hint">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect width="8" height="4" x="8" y="2" rx="1" ry="1"/>
+        <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/>
+      </svg>
+      Click any swatch to copy hex code
+    </p>
+  </div>
+
+  <script>
+    function createFeedbackIcon(type) {
+      const svgNamespace = 'http:' + '//www.w3.org/2000/svg';
+      const svg = document.createElementNS(svgNamespace, 'svg');
+      for (const [name, value] of Object.entries({
+        viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor',
+        'stroke-width': '2', 'stroke-linecap': 'round', 'stroke-linejoin': 'round'
+      })) svg.setAttribute(name, value);
+
+      if (type === 'check') {
+        const polyline = document.createElementNS(svgNamespace, 'polyline');
+        polyline.setAttribute('points', '20 6 9 17 4 12');
+        svg.appendChild(polyline);
+      } else {
+        const rect = document.createElementNS(svgNamespace, 'rect');
+        for (const [name, value] of Object.entries({ width: '14', height: '14', x: '8', y: '8', rx: '2', ry: '2' })) rect.setAttribute(name, value);
+        const path = document.createElementNS(svgNamespace, 'path');
+        path.setAttribute('d', 'M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2');
+        svg.append(rect, path);
+      }
+      return svg;
+    }
+
+    function setHexButton(button, label, iconType) {
+      const icon = document.createElement('span');
+      icon.className = 'icon';
+      icon.appendChild(createFeedbackIcon(iconType));
+      button.replaceChildren(document.createTextNode(`${label} `), icon);
+    }
+
+    class ColorPalette {
+      constructor() {
+        this.swatchesContainer = document.getElementById('swatches');
+        this.generateBtn = document.getElementById('generateBtn');
+        this.paletteContainer = document.getElementById('paletteContainer');
+        this.currentColors = [];
+
+        this.init();
+      }
+
+      init() {
+        this.generateBtn.addEventListener('click', () => this.generatePalette());
+        // Generate initial palette on load
+        this.generatePalette();
+      }
+
+      // Generate harmonious colors using HSL color theory
+      generateHarmoniousColors() {
+        const colors = [];
+
+        // Random base hue
+        const baseHue = Math.random() * 360;
+
+        // Use analogous color scheme with slight variations
+        // This creates 5 colors that naturally work together
+        const hueOffsets = [-40, -20, 0, 20, 40];
+
+        for (let i = 0; i < 5; i++) {
+          // Vary saturation and lightness for visual interest
+          const saturation = 55 + Math.random() * 25; // 55-80%
+          const lightness = 45 + Math.random() * 20;  // 45-65%
+
+          // Add slight hue rotation for more variety
+          const hue = (baseHue + hueOffsets[i] + Math.random() * 10 - 5 + 360) % 360;
+
+          colors.push({
+            hsl: { h: hue, s: saturation, l: lightness },
+            hex: this.hslToHex(hue, saturation, lightness)
+          });
+        }
+
+        return colors;
+      }
+
+      hslToHex(h, s, l) {
+        s /= 100;
+        l /= 100;
+
+        const c = (1 - Math.abs(2 * l - 1)) * s;
+        const x = c * (1 - Math.abs((h / 60) % 2 - 1));
+        const m = l - c / 2;
+
+        let r, g, b;
+
+        if (h < 60) { r = c; g = x; b = 0; }
+        else if (h < 120) { r = x; g = c; b = 0; }
+        else if (h < 180) { r = 0; g = c; b = x; }
+        else if (h < 240) { r = 0; g = x; b = c; }
+        else if (h < 300) { r = x; g = 0; b = c; }
+        else { r = c; g = 0; b = x; }
+
+        const toHex = (n) => {
+          const hex = Math.round((n + m) * 255).toString(16);
+          return hex.length === 1 ? '0' + hex : hex;
+        };
+
+        return `#${toHex(r)}${toHex(g)}${toHex(b)}`.toUpperCase();
+      }
+
+      async generatePalette() {
+        // Add generating animation
+        this.generateBtn.classList.add('generating');
+        this.generateBtn.disabled = true;
+
+        // Generate new colors
+        this.currentColors = this.generateHarmoniousColors();
+
+        // Small delay for animation effect
+        await new Promise(resolve => setTimeout(resolve, 150));
+
+        // Render swatches
+        this.renderSwatches();
+
+        // Remove generating state
+        this.generateBtn.classList.remove('generating');
+        this.generateBtn.disabled = false;
+      }
+
+      renderSwatches() {
+        this.swatchesContainer.replaceChildren();
+
+        this.currentColors.forEach((color, index) => {
+          const wrapper = document.createElement('div');
+          wrapper.className = 'swatch-wrapper';
+          wrapper.style.animationDelay = `${index * 60}ms`;
+
+          const swatch = document.createElement('div');
+          swatch.className = 'swatch';
+          swatch.style.backgroundColor = color.hex;
+          swatch.dataset.color = color.hex;
+          swatch.addEventListener('click', () => this.copyToClipboard(color.hex, swatch));
+
+          const swatchIcon = document.createElement('span');
+          swatchIcon.className = 'swatch-icon';
+          swatchIcon.style.color = this.getContrastColor(color.hex);
+          swatchIcon.appendChild(createFeedbackIcon('copy'));
+          swatch.appendChild(swatchIcon);
+
+          const hexBtn = document.createElement('button');
+          hexBtn.className = 'hex-code';
+          hexBtn.dataset.color = color.hex;
+          setHexButton(hexBtn, color.hex, 'copy');
+          hexBtn.addEventListener('click', () => this.copyToClipboard(color.hex, hexBtn));
+
+          wrapper.appendChild(swatch);
+          wrapper.appendChild(hexBtn);
+          this.swatchesContainer.appendChild(wrapper);
+        });
+
+        // Trigger animation by temporarily removing and re-adding
+        this.paletteContainer.classList.add('has-initial');
+      }
+
+      getContrastColor(hex) {
+        const r = parseInt(hex.slice(1, 3), 16);
+        const g = parseInt(hex.slice(3, 5), 16);
+        const b = parseInt(hex.slice(5, 7), 16);
+
+        // Calculate relative luminance
+        const luminance = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+
+        return luminance > 0.5 ? '#000000' : '#ffffff';
+      }
+
+      async copyToClipboard(text, element) {
+        try {
+          await navigator.clipboard.writeText(text);
+          this.showCopyFeedback(element, true);
+        } catch (err) {
+          // Fallback for older browsers
+          this.fallbackCopy(text);
+          this.showCopyFeedback(element, true);
+        }
+      }
+
+      fallbackCopy(text) {
+        const textarea = document.createElement('textarea');
+        textarea.value = text;
+        textarea.style.position = 'fixed';
+        textarea.style.opacity = '0';
+        document.body.appendChild(textarea);
+        textarea.select();
+        document.execCommand('copy');
+        document.body.removeChild(textarea);
+      }
+
+      showCopyFeedback(element, success) {
+        const hexBtn = element.classList.contains('hex-code')
+          ? element
+          : element.nextElementSibling;
+
+        if (hexBtn && hexBtn.classList.contains('hex-code')) {
+          hexBtn.classList.add('copied');
+          setHexButton(hexBtn, 'Copied!', 'check');
+
+          setTimeout(() => {
+            hexBtn.classList.remove('copied');
+            setHexButton(hexBtn, hexBtn.dataset.color || '------', 'copy');
+          }, 1500);
+        }
+      }
+    }
+
+    // Initialize on DOM ready
+    document.addEventListener('DOMContentLoaded', () => {
+      new ColorPalette();
+    });
+  </script>
+</body>
+</html>

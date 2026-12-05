@@ -1,0 +1,12 @@
+{
+  "bundle": {
+    "macOS": {
+      "minimumSystemVersion": "11.0",
+      "exceptionDomain": "",
+      "signingIdentity": null,
+      "providerShortName": null,
+      "entitlements": null
+    },
+    "icon": ["icons/icon.icns", "icons/icon.png"]
+  }
+}

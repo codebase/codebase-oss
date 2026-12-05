@@ -1,0 +1,18 @@
+{
+  "$comment": "Deterministic CREATE2 addresses from `forge script script/DeployBaseKit.s.sol:DeployBaseKit` (salt keccak256('codebase.base-kit.v1')). Identical on both chains. Flip `deployed` to true per chain once the founder has broadcast and verified; clients must refuse to write while it is false.",
+  "salt": "0x75416200b043013aaa3fd9493071dae17daf007815ab6cacbcfadf1d3ec5af7c",
+  "84532": {
+    "name": "Base Sepolia",
+    "deployed": false,
+    "CodebaseScores": "0xaeC668797F83d5e4594e929219be823674847008",
+    "CodebasePosts": "0x106aF02b289DC3072F5E6eF2589BB85876D04602",
+    "CodebaseTips": "0x9E3A6CDb4B4F89D1c4B3Dc293eB17961840C7dE5"
+  },
+  "8453": {
+    "name": "Base",
+    "deployed": false,
+    "CodebaseScores": "0xaeC668797F83d5e4594e929219be823674847008",
+    "CodebasePosts": "0x106aF02b289DC3072F5E6eF2589BB85876D04602",
+    "CodebaseTips": "0x9E3A6CDb4B4F89D1c4B3Dc293eB17961840C7dE5"
+  }
+}

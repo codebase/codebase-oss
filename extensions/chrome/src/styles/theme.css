@@ -1,0 +1,198 @@
+/*
+ * Brand tokens. Mirrors the marketing site (web/components/layout/) so the
+ * extension reads as the same product:
+ *  - Light page bg #f6f8fc (MarketingLayout), text #0a0a0a
+ *  - Dark page bg #000 (MarketingLayout), text #fafafa
+ *  - Brand mark is monochrome (white-on-black or black-on-white); colour
+ *    accents are reserved for primary action and the connection pill.
+ */
+:root {
+  color-scheme: light dark;
+  --brand: #3b82f6;
+  --accent: #8b5cf6;
+  --bg: #f6f8fc;
+  --fg: #0a0a0a;
+  --fg-soft: rgba(10, 10, 10, 0.72);
+  --muted: #555555;
+  --card: #ffffff;
+  --card-solid: #ffffff;
+  --border: rgba(10, 10, 10, 0.08);
+  --border-strong: rgba(10, 10, 10, 0.18);
+  --hover: rgba(10, 10, 10, 0.04);
+  --bubble-self: #eff3ff;
+  --bubble-other: #f1f3f8;
+  --bubble-input: #ffffff;
+  --mark-bg: #000000;
+  --mark-fg: #ffffff;
+  --ok: #16a34a;
+  --warn: #d97706;
+  --err: #dc2626;
+  --info: #0ea5e9;
+  --font-sans: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', system-ui, sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', Menlo, monospace;
+  --radius: 8px;
+  --radius-lg: 12px;
+  --radius-sm: 6px;
+  --shadow-sm: 0 1px 2px rgba(10, 10, 10, 0.04);
+  --shadow-md: 0 6px 24px rgba(10, 10, 10, 0.08);
+  --shadow-lg: 0 24px 56px -12px rgba(10, 10, 10, 0.18);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #000000;
+    --fg: #fafafa;
+    --fg-soft: rgba(250, 250, 250, 0.72);
+    --muted: #a3a3a3;
+    --card: #0a0a0a;
+    --card-solid: #0a0a0a;
+    --border: rgba(255, 255, 255, 0.08);
+    --border-strong: rgba(255, 255, 255, 0.18);
+    --hover: rgba(255, 255, 255, 0.06);
+    --bubble-self: #0f1d3a;
+    --bubble-other: #141414;
+    --bubble-input: #0a0a0a;
+    --mark-bg: #ffffff;
+    --mark-fg: #000000;
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.5);
+    --shadow-md: 0 6px 24px rgba(0, 0, 0, 0.5);
+    --shadow-lg: 0 24px 56px -12px rgba(0, 0, 0, 0.6);
+  }
+}
+
+[data-theme='light'] {
+  color-scheme: light;
+  --bg: #f6f8fc; --fg: #0a0a0a; --muted: #555555;
+  --card: #ffffff; --card-solid: #ffffff;
+  --border: rgba(10, 10, 10, 0.08); --border-strong: rgba(10, 10, 10, 0.18);
+  --hover: rgba(10, 10, 10, 0.04);
+  --bubble-self: #eff3ff; --bubble-other: #f1f3f8; --bubble-input: #ffffff;
+  --mark-bg: #000000; --mark-fg: #ffffff;
+}
+[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #000000; --fg: #fafafa; --muted: #a3a3a3;
+  --card: #0a0a0a; --card-solid: #0a0a0a;
+  --border: rgba(255, 255, 255, 0.08); --border-strong: rgba(255, 255, 255, 0.18);
+  --hover: rgba(255, 255, 255, 0.06);
+  --bubble-self: #0f1d3a; --bubble-other: #141414; --bubble-input: #0a0a0a;
+  --mark-bg: #ffffff; --mark-fg: #000000;
+}
+
+* { box-sizing: border-box; }
+html, body {
+  margin: 0; padding: 0;
+  background: var(--bg); color: var(--fg);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a { color: var(--brand); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* The pixel-C brand mark — a 9-rect monochrome block on the brand ground.
+   Hosts inline-SVG it; tokens flip with theme. */
+.brand-mark {
+  display: inline-block;
+  vertical-align: middle;
+}
+.brand-mark rect.bg { fill: var(--mark-bg); }
+.brand-mark rect.fg { fill: var(--mark-fg); }
+
+button {
+  font: inherit; cursor: pointer;
+  border-radius: var(--radius);
+  border: 1px solid var(--border-strong);
+  background: var(--card-solid); color: var(--fg);
+  padding: 7px 12px;
+  transition: border-color 0.12s ease, background 0.12s ease, transform 0.06s ease;
+}
+button:hover { border-color: var(--fg); }
+button:active { transform: translateY(1px); }
+button:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+button.primary {
+  background: var(--brand); color: white; border: 1px solid var(--brand); font-weight: 600;
+}
+button.primary:hover { filter: brightness(1.05); border-color: var(--brand); }
+button.ghost { background: transparent; border-color: var(--border); }
+button.icon {
+  width: 28px; height: 28px; padding: 0; border-radius: var(--radius-sm);
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: 13px; line-height: 1; background: transparent; border-color: var(--border);
+  color: var(--fg);
+}
+button.icon:hover { background: var(--hover); }
+button.danger { color: var(--err); border-color: rgba(220, 38, 38, 0.35); }
+button.danger:hover { background: rgba(220, 38, 38, 0.06); border-color: var(--err); }
+
+input, select, textarea {
+  font: inherit; color: var(--fg);
+  background: var(--bubble-input);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  padding: 8px 10px;
+  transition: border-color 0.12s ease, box-shadow 0.12s ease;
+}
+input:focus, select:focus, textarea:focus {
+  outline: none; border-color: var(--fg);
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.18);
+}
+textarea { resize: none; }
+
+code, pre { font-family: var(--font-mono); font-size: 0.92em; }
+pre {
+  background: var(--bubble-other);
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  overflow-x: auto;
+  margin: 6px 0;
+}
+.muted { color: var(--muted); }
+.small { font-size: 12px; }
+.tiny { font-size: 11px; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+
+.surface {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+}
+
+.chip {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 2px 8px; border-radius: 999px;
+  font-size: 11px; line-height: 1.6;
+  background: transparent; color: var(--muted);
+  border: 1px solid var(--border);
+}
+
+.dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--muted); }
+.dot.ok { background: var(--ok); }
+.dot.err { background: var(--err); }
+.dot.warn { background: var(--warn); }
+
+.banner {
+  padding: 8px 10px; border-radius: var(--radius); font-size: 12px;
+  background: var(--card-solid);
+  border: 1px solid var(--border-strong); color: var(--fg);
+  display: flex; align-items: center; gap: 8px;
+}
+.banner.warn { border-color: rgba(217, 119, 6, 0.5); }
+.banner.err { border-color: rgba(220, 38, 38, 0.5); }
+.banner.hidden { display: none; }
+.banner a { cursor: pointer; }
+
+/* Wordmark — pixel-C mark beside an Inter-bold "odebase". The marketing
+   site uses the Silkscreen pixel font for the wordmark; bundling that
+   font is a separate change, so the extension uses bold sans for now and
+   leans on the mark for instant brand recognition. */
+.wordmark { display: inline-flex; align-items: center; gap: 4px; }
+.wordmark .word {
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: -0.01em;
+  color: var(--fg);
+  line-height: 1;
+  margin-left: -2px;
+}

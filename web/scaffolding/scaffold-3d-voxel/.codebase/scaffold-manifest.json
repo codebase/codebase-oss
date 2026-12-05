@@ -1,0 +1,151 @@
+{
+  "$schema": "../../scaffold-manifest.schema.json",
+  "scaffoldId": "scaffold-3d-voxel",
+  "version": "1.0.0",
+  "framework": "threejs-vite",
+  "projectType": "built-frontend",
+  "routing": {
+    "family": "game",
+    "kind": "game",
+    "tier": "bundled",
+    "label": "3D voxel sandbox (Three.js)",
+    "use": "Block-world sandbox games: Minecraft-likes, voxel builders, mining and crafting, terrain you can dig and place blocks in, cube worlds. Ships chunked greedy-meshed terrain, seeded generation, block place/break and a first-person controller.",
+    "avoid": "Any 3D game whose world is NOT made of editable blocks — a blocky art style alone is not a voxel game.",
+    "order": 15
+  },
+  "prompt": {
+    "orientation": ".codebase/ORIENTATION.md",
+    "conventions": ".codebase/CONVENTIONS.md",
+    "digest": {
+      "files": [
+        "package.json",
+        "index.html",
+        "src/main.js",
+        "src/textures.js"
+      ],
+      "byteCap": 26000
+    }
+  },
+  "workflow": {
+    "mode": "planned",
+    "prebuildPlan": true
+  },
+  "check": {
+    "rules": [
+      {
+        "id": "vite-build",
+        "options": {
+          "dependencies": [
+            "three"
+          ]
+        }
+      },
+      {
+        "id": "binary-assets",
+        "options": {
+          "medium": "generated geometry/textures + synth SFX",
+          "hint": "See ART.md: CanvasTexture and composed geometry replace image and model files."
+        }
+      },
+      {
+        "id": "typed-js"
+      },
+      {
+        "id": "bare-imports",
+        "options": {
+          "mode": "package"
+        }
+      },
+      {
+        "id": "frame-loop",
+        "options": {
+          "mode": "three",
+          "extraRaf": "src/engine.js already owns the loop."
+        }
+      },
+      {
+        "id": "three-voxel"
+      },
+      {
+        "id": "svg-path-syntax"
+      },
+      {
+        "id": "missing-named-export"
+      }
+    ]
+  },
+  "kit": {
+    "files": [
+      {
+        "from": "game/sfx.js",
+        "to": "src/sfx.js"
+      },
+      {
+        "from": "game/hiscore-3d.js",
+        "to": "src/hiscore.js"
+      },
+      {
+        "from": "game/engine-three.js",
+        "to": "src/engine.js"
+      },
+      {
+        "from": "game/input.js",
+        "to": "src/input.js"
+      }
+    ]
+  },
+  "node": "22.x",
+  "packageManager": "npm@10",
+  "buildCommand": "npm run build",
+  "lintCommand": "npx tsc --noEmit",
+  "buildOutput": "dist",
+  "previewMode": "static",
+  "previewCommand": "npm run dev -- --host 0.0.0.0 --port $PORT --strictPort",
+  "previewCwd": ".",
+  "previewReadyPath": "/",
+  "previewPortEnv": "PORT",
+  "checkCommand": "npm run codebase:check",
+  "expectedEntry": "dist/index.html",
+  "entryFiles": [
+    "index.html",
+    "src/main.js",
+    "src/engine.js",
+    "src/world.js",
+    "src/textures.js",
+    "vite.config.js",
+    "package.json",
+    ".codebase/codebase-check.mjs"
+  ],
+  "editableFiles": [
+    "src/**/*.js",
+    "styles/**/*.css",
+    "index.html"
+  ],
+  "guardedFiles": [
+    "vite.config.js",
+    "tsconfig.json",
+    "package.json",
+    ".codebase/scaffold-manifest.json",
+    ".codebase/codebase-check.mjs",
+    "dist/**/*",
+    "RULES.md",
+    "ART.md",
+    "CONTEXT.md"
+  ],
+  "preinstalledModules": false,
+  "needsInstall": true,
+  "smokeTest": {
+    "command": "npm run build",
+    "expectedExitCode": 0,
+    "expectedDistCount": ">=3"
+  },
+  "lastTestedAt": "2026-10-03T07:21:40.555Z",
+  "lastTestedSha": "39735fa3",
+  "lastTestedStages": [
+    "build",
+    "check",
+    "install",
+    "play",
+    "typecheck"
+  ]
+}

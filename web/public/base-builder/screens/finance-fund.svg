@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 600" fill="none">
+  <defs>
+    <linearGradient id="fd-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#08130B"/><stop offset="1" stop-color="#06070D"/></linearGradient>
+    <linearGradient id="fd-bar" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0052FF"/><stop offset="1" stop-color="#5BE6B0"/></linearGradient>
+  </defs>
+  <rect x="6" y="6" width="288" height="588" rx="46" fill="#05060A" stroke="#1C2433" stroke-width="2"/>
+  <rect x="16" y="16" width="268" height="568" rx="38" fill="url(#fd-bg)"/>
+  <rect x="116" y="26" width="68" height="14" rx="7" fill="#05060A"/>
+  <text x="34" y="58" font-family="monospace" font-size="11" fill="#7C8BA5">9:41</text>
+  <circle cx="262" cy="54" r="3" fill="#5BE6B0"/><circle cx="272" cy="54" r="3" fill="#5BE6B0"/>
+  <rect x="34" y="78" width="84" height="26" rx="13" fill="#0F1830" stroke="#1E3A6E"/>
+  <circle cx="50" cy="91" r="7" fill="#0052FF"/><rect x="48.5" y="86" width="3" height="10" rx="1.5" fill="#08130B"/>
+  <text x="64" y="95" font-family="sans-serif" font-size="11" font-weight="700" fill="#9DB4E0">BASE</text>
+  <text x="34" y="146" font-family="sans-serif" font-size="20" font-weight="800" fill="#F0F4FF">Onchain Fund</text>
+  <text x="34" y="168" font-family="sans-serif" font-size="11" fill="#7C8BA5">Back the build. 100% onchain.</text>
+  <!-- progress -->
+  <text x="34" y="214" font-family="monospace" font-size="26" font-weight="800" fill="#5BE6B0">3.4 Ξ</text>
+  <text x="120" y="214" font-family="monospace" font-size="13" fill="#7C8BA5">/ 5 Ξ goal</text>
+  <rect x="34" y="230" width="232" height="16" rx="8" fill="#0F1830"/>
+  <rect x="34" y="230" width="158" height="16" rx="8" fill="url(#fd-bar)"/>
+  <text x="34" y="270" font-family="sans-serif" font-size="11" fill="#7C8BA5">68% funded · 42 backers</text>
+  <!-- tiers -->
+  <rect x="28" y="292" width="244" height="52" rx="14" fill="#0F1830" stroke="#1E3A6E"/>
+  <text x="46" y="316" font-family="sans-serif" font-size="12" font-weight="700" fill="#F0F4FF">Early Believer</text>
+  <text x="46" y="334" font-family="sans-serif" font-size="10" fill="#7C8BA5">Name onchain forever</text>
+  <text x="252" y="324" font-family="monospace" font-size="15" font-weight="700" fill="#5BE6B0" text-anchor="end">0.05 Ξ</text>
+  <rect x="28" y="354" width="244" height="52" rx="14" fill="#102347" stroke="#0052FF" stroke-width="2"/>
+  <text x="46" y="378" font-family="sans-serif" font-size="12" font-weight="700" fill="#FFFFFF">Founder Tier</text>
+  <text x="46" y="396" font-family="sans-serif" font-size="10" fill="#9DB4E0">Genesis NFT + alpha</text>
+  <text x="252" y="386" font-family="monospace" font-size="15" font-weight="700" fill="#5BE6B0" text-anchor="end">0.25 Ξ</text>
+  <!-- backers -->
+  <g><circle cx="44" cy="446" r="11" fill="#0052FF"/><circle cx="62" cy="446" r="11" fill="#7C3AED"/><circle cx="80" cy="446" r="11" fill="#5BE6B0"/><circle cx="98" cy="446" r="11" fill="#3B82F6"/><circle cx="116" cy="446" r="11" fill="#0F1830" stroke="#1E3A6E"/><text x="116" y="450" font-family="sans-serif" font-size="9" fill="#9DB4E0" text-anchor="middle">+38</text></g>
+  <rect x="28" y="520" width="244" height="48" rx="24" fill="#0052FF"/>
+  <text x="150" y="550" font-family="sans-serif" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="middle">Back this on Base</text>
+</svg>

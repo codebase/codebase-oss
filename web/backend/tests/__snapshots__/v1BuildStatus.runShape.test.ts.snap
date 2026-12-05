@@ -1,0 +1,82 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`v1 build status reads the build run > answers a finished build identically from the published outcome 1`] = `
+{
+  "buildStartedAt": 1700000000000,
+  "changedFiles": [
+    "index.html",
+    "app.js",
+  ],
+  "failure": null,
+  "fileCount": 2,
+  "filesCreated": [
+    "index.html",
+    "app.js",
+  ],
+  "finishedAt": 1700000060000,
+  "model": "gpt-test",
+  "previewExpiresAt": null,
+  "previewUrl": "https://codebase.design/preview/proj-run/",
+  "projectId": "proj-run",
+  "queued": false,
+  "routing": {
+    "actualModel": "gpt-test",
+    "routerMode": "auto",
+    "selectedModel": "gpt-test",
+  },
+  "sessionId": "sess-run",
+  "sourceUrl": "https://codebase.design/api/v1/projects/proj-run/export",
+  "status": "completed",
+  "summary": "Built the dashboard.",
+  "timeline": [
+    {
+      "durationMs": 500,
+      "endedAt": 2000,
+      "fileCount": 2,
+      "isFollowUp": false,
+      "model": "gpt-test",
+      "phase": "model-stream",
+      "startedAt": 1500,
+      "success": true,
+    },
+  ],
+  "workspaceUrl": "https://codebase.design/workspace/proj-run",
+}
+`;
+
+exports[`v1 build status reads the build run > answers a running build identically whether its state is on the run or on the session 1`] = `
+{
+  "buildStartedAt": 1700000000000,
+  "failure": null,
+  "filesCreated": [
+    "index.html",
+    "app.js",
+  ],
+  "model": "gpt-test",
+  "previewExpiresAt": null,
+  "previewUrl": "https://codebase.design/preview/proj-run/",
+  "projectId": "proj-run",
+  "queued": false,
+  "routing": {
+    "actualModel": "gpt-test",
+    "routerMode": "auto",
+    "selectedModel": "gpt-test",
+  },
+  "sessionId": "sess-run",
+  "sourceUrl": "https://codebase.design/api/v1/projects/proj-run/export",
+  "status": "building",
+  "timeline": [
+    {
+      "durationMs": 500,
+      "endedAt": 2000,
+      "fileCount": 2,
+      "isFollowUp": false,
+      "model": "gpt-test",
+      "phase": "model-stream",
+      "startedAt": 1500,
+      "success": true,
+    },
+  ],
+  "workspaceUrl": "https://codebase.design/workspace/proj-run",
+}
+`;

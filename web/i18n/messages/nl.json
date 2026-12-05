@@ -1,0 +1,2469 @@
+{
+  "common": {
+    "loading": "Laden…",
+    "save": "Opslaan",
+    "cancel": "Annuleren",
+    "close": "Sluiten",
+    "back": "Terug",
+    "next": "Volgende",
+    "continue": "Doorgaan",
+    "confirm": "Bevestigen",
+    "delete": "Verwijderen",
+    "edit": "Bewerken",
+    "settings": "Instellingen"
+  },
+  "appShell": {
+    "sidebar": {
+      "newChat": "Nieuwe chat",
+      "collapseSidebar": "Zijbalk inklappen",
+      "expandSidebar": "Zijbalk uitklappen",
+      "searchPlaceholder": "Zoeken...",
+      "searchShortcut": "Zoeken (⌘K)",
+      "searchCommandAria": "Zoeken (Command+K)",
+      "currentProject": "Huidig project",
+      "building": "bezig met bouwen...",
+      "untitled": "Naamloos",
+      "settings": "Instellingen",
+      "connected": "Verbonden",
+      "reconnecting": "Opnieuw verbinden...",
+      "reconnectingWithCount": "Opnieuw verbinden... ({count})",
+      "retryNow": "Opnieuw verbinden... klik om nu opnieuw te proberen",
+      "retryNowWithCount": "Opnieuw verbinden (poging {count}) - klik om nu opnieuw te proberen",
+      "reconnect": "Opnieuw verbinden",
+      "nav": {
+        "build": "Bouwen",
+        "home": "Startpagina",
+        "projects": "Projecten",
+        "templates": "Sjablonen",
+        "chat": "Berichten",
+        "referrals": "Verwijzingen"
+      },
+      "community": {
+        "gallery": "Galerij"
+      },
+      "sections": {
+        "favorites": "Favorieten",
+        "recentProjects": "Recente projecten"
+      },
+      "empty": {
+        "gallery": "Nog geen gallery-items",
+        "favorites": "Nog geen favorieten",
+        "recentProjects": "Geen recente projecten"
+      }
+    }
+  },
+  "settings": {
+    "status": {
+      "loadingAccountSettings": "Accountinstellingen laden",
+      "authRequiredTitle": "Authenticatie vereist",
+      "authRequiredBody": "Accountinstellingen zijn alleen beschikbaar voor aangemelde gebruikers."
+    },
+    "language": {
+      "title": "Taal",
+      "description": "Kies de taal die in de app wordt gebruikt. Niet-vertaalde teksten vallen terug op Engels.",
+      "label": "Weergavetaal",
+      "saved": "Taal bijgewerkt",
+      "saveError": "Taal kon niet worden bijgewerkt. Probeer het opnieuw."
+    },
+    "tabs": {
+      "profile": {
+        "title": "Profiel",
+        "description": "Identiteit en accountbasis",
+        "pageDescription": "Je identiteit en account-metadata."
+      },
+      "development": {
+        "title": "Ontwikkeling",
+        "description": "Standaardinstellingen voor je build-workflow",
+        "pageDescription": "Standaardinstellingen voor bewerken, modelkeuze en interfacegedrag."
+      },
+      "billing": {
+        "title": "Facturering",
+        "description": "Plan, credits en gebruikscontext",
+        "pageDescription": "Huidig plan en creditstatus uit het live factureringssysteem."
+      },
+      "security": {
+        "title": "Beveiliging",
+        "description": "Huidige auth- en wallet-status",
+        "pageDescription": "Huidige status van authenticatie, wallet en account."
+      },
+      "team": {
+        "title": "Team",
+        "description": "Plaatsen, rollen, factuureigenaar en overdrachten",
+        "pageDescription": "Reserve team seats, roles, billing-owner, shared credential, team API-key, and project-transfer controls."
+      },
+      "usage": {
+        "title": "Usage",
+        "description": "Live build, token, and invoice telemetry",
+        "pageDescription": "Track live token, billing, rate-limit, and build-queue telemetry for this account."
+      },
+      "notifications": {
+        "title": "Notifications",
+        "description": "Deploy, domain, billing, and incident email",
+        "pageDescription": "Choose which deployment, domain, billing, security, and incident emails reach your inbox."
+      },
+      "privacy": {
+        "title": "Privacy",
+        "description": "Data export and account deletion",
+        "pageDescription": "Export your account data or request reviewed account deletion with billing, project, referral, and audit-log warnings."
+      },
+      "domains": {
+        "title": "Domains",
+        "description": "DNS, TLS, and custom hostname status",
+        "pageDescription": "Inspect DNS, verification, and TLS state for Codebase-managed and custom hostnames."
+      },
+      "api-keys": {
+        "title": "API Keys",
+        "description": "Scoped access for CLI and integrations",
+        "pageDescription": "Create, rotate, and revoke scoped credentials for integrations and automation."
+      },
+      "credentials": {
+        "title": "Credentials",
+        "description": "Encrypted deploy and service secrets",
+        "pageDescription": "Store encrypted deploy and service secrets for first-party and third-party integrations."
+      },
+      "webhooks": {
+        "title": "Webhooks",
+        "description": "Build, deploy, and billing event delivery",
+        "pageDescription": "Review the supported event catalog, delivery semantics, retry schedule, and signing requirements."
+      },
+      "referrals": {
+        "title": "Verwijzingen",
+        "description": "Deel je code, verdien credits",
+        "pageDescription": "Nodig vrienden uit en verdien credits wanneer zij bouwen."
+      },
+      "legal": {
+        "title": "Juridisch",
+        "description": "Servicevoorwaarden en privacybeleid",
+        "pageDescription": "Servicevoorwaarden, privacybeleid en je gegevensrechten."
+      },
+      "invites": {
+        "title": "Uitnodigingen",
+        "description": "Je uitnodigingscodes voor vrienden",
+        "pageDescription": "Deel uitnodigingscodes zodat anderen zich bij Codebase kunnen aansluiten."
+      }
+    },
+    "profile": {
+      "accountInformation": {
+        "title": "Accountinformatie",
+        "description": "Beheer de centrale identiteitsvelden die voor je account zijn opgeslagen.",
+        "unnamedAccount": "Naamloos account",
+        "noEmail": "Geen e-mail bekend",
+        "memberSince": "Lid sinds {date}",
+        "developmentPreview": "Ontwikkelingsvoorbeeld"
+      },
+      "fields": {
+        "displayName": "Weergavenaam",
+        "email": "E-mail",
+        "avatarUrl": "Avatar-URL",
+        "accountId": "Account-ID"
+      },
+      "errors": {
+        "displayNameRequired": "Weergavenaam is vereist.",
+        "avatarProtocol": "Avatar-URL moet http of https gebruiken.",
+        "avatarInvalid": "Avatar-URL moet een geldige URL zijn."
+      },
+      "actions": {
+        "saveProfile": "Profiel opslaan"
+      },
+      "notifications": {
+        "savedTitle": "Profiel opgeslagen",
+        "savedMessage": "Je accountprofiel is bijgewerkt.",
+        "saveFailedTitle": "Opslaan mislukt",
+        "saveFailedMessage": "Profiel kon niet worden opgeslagen."
+      }
+    },
+    "referrals": {
+      "panel": {
+        "authRequired": "Log in om je referral-dashboard te bekijken.",
+        "code": {
+          "currentLabel": "Je referralcode",
+          "changeTitle": "Referralcode wijzigen",
+          "generateTitle": "Referralcode genereren",
+          "formatDescription": "Formaat: naam-cijfers (bijv. josh-42069). Vanity-codes zonder cijfers zijn alleen voor admins.",
+          "claim": "Claimen",
+          "autoGenerate": "Automatisch genereren",
+          "cancel": "Annuleren",
+          "generateError": "Code genereren mislukt ({status})",
+          "networkError": "Netwerkfout",
+          "invalidFormat": "Format: letters, digits, and hyphens. 3–24 chars."
+        },
+        "copy": {
+          "copied": "Gekopieerd!",
+          "copyLink": "Link kopiëren",
+          "editCode": "Code bewerken",
+          "copyReferralLink": "Referrallink kopiëren"
+        },
+        "share": {
+          "share": "Delen",
+          "title": "Deel je link",
+          "navigatorTitle": "Doe mee met Codebase",
+          "xText": "Dit verandert alles. Deze tool bespaarde me 9 maanden en duizenden aan ontwikkeling in minder dan een uur — zonder één regel code te schrijven.",
+          "onX": "Delen op X",
+          "onLinkedIn": "Delen op LinkedIn",
+          "onReddit": "Delen op Reddit",
+          "redditTitle": "Apps bouwen zonder code te schrijven",
+          "helper": "Deel je link overal. Elke klik brengt je dichter bij het volgende niveau."
+        },
+        "metrics": {
+          "clicks": "Kliks",
+          "signups": "Aanmeldingen",
+          "conversions": "Conversies",
+          "hosting": "Hosting"
+        },
+        "events": {
+          "title": "Recente activiteit",
+          "empty": "Nog geen evenementen. Deel je code om te beginnen!",
+          "headers": {
+            "event": "Evenement",
+            "when": "Wanneer"
+          }
+        },
+        "rewards": {
+          "title": "Verdiende credits",
+          "note": "Alle beloningen worden vrijgegeven na 30 dagen (Net 30). Openstaande beloningen kunnen vóór uitbetaling op fraude worden gecontroleerd.",
+          "headers": {
+            "type": "Type",
+            "credits": "Credits",
+            "status": "Status",
+            "when": "Wanneer"
+          },
+          "statuses": {
+            "paid": "Uitbetaald",
+            "pending": "In behandeling",
+            "vesting": "Vesting · {days}d"
+          },
+          "vestsOn": "Beschikbaar op {date}",
+          "types": {
+            "tierBonus": "Niveau-{tier}-bonus"
+          }
+        },
+        "network": {
+          "title": "Referralnetwerk",
+          "empty": "Je referralnetwerk groeit hier wanneer mensen je code gebruiken. Elke persoon doorloopt de fasen: klik → aanmelding → conversie → hosting.",
+          "count": "{count, plural, =1 {1 verwezen gebruiker in je netwerk} other {# verwezen gebruikers in je netwerk}}",
+          "more": "+{count} meer in je netwerk",
+          "userFallback": "Gebruiker {id}",
+          "stageDescriptions": {
+            "click": "Link bezocht",
+            "signup": "Account aangemaakt",
+            "conversion": "Eerste betaalde build",
+            "hosting": "Project gedeployd"
+          },
+          "headers": {
+            "user": "Gebruiker",
+            "stage": "Fase",
+            "joined": "Aangesloten"
+          }
+        },
+        "stages": {
+          "click": "Klik",
+          "signup": "Aanmelding",
+          "conversion": "Conversie",
+          "hosting": "Hosting"
+        },
+        "tiers": {
+          "title": "Niveauvoortgang",
+          "none": "Nog geen niveau",
+          "conversionCount": "{count, plural, =1 {1 conversie} other {# conversies}}",
+          "maxReached": "Maximaal niveau bereikt!",
+          "next": "Volgende: {label} bij {threshold} ({credits} bonuscredits)",
+          "start": "Deel je code om niveaus te klimmen",
+          "threshold": "{count} conversies",
+          "bonusCredits": "+{credits} credits",
+          "labels": {
+            "referrer": "Verwijzer",
+            "connector": "Verbinder",
+            "superReferrer": "Superverwijzer",
+            "communityBuilder": "Communitybouwer",
+            "foundingPartner": "Oprichtingspartner"
+          }
+        },
+        "chart": {
+          "title": "Referralactiviteit (60 dagen)",
+          "empty": "Nog geen referralgebeurtenissen. Deel je code om hier activiteit te zien.",
+          "series": {
+            "clicks": "Kliks",
+            "signups": "Aanmeldingen",
+            "conversions": "Conversies",
+            "hosting": "Hosting"
+          }
+        },
+        "errors": {
+          "genericTitle": "Couldn't load this section",
+          "retry": "Try again"
+        }
+      }
+    },
+    "saveStatus": {
+      "saving": "Opslaan…",
+      "saved": "Opgeslagen",
+      "error": "Opslaan mislukt"
+    },
+    "billing": {
+      "usageDashboard": {
+        "tabs": {
+          "usage": "Gebruik",
+          "invoices": "Facturen ({count})"
+        },
+        "summary": {
+          "totalTokens": "Totaal tokens",
+          "totalCost": "Totale kosten",
+          "builds30d": "Builds (30 d)",
+          "modelsUsed": "Gebruikte modellen"
+        },
+        "charts": {
+          "dailyTokensTitle": "Tokens per dag",
+          "dailyCostTitle": "Kosten per dag",
+          "noUsage": "Geen gebruik geregistreerd in de afgelopen 30 dagen.",
+          "noCost": "Geen kosten geregistreerd in de afgelopen 30 dagen.",
+          "tokens": "Tokens",
+          "cost": "Kosten",
+          "dateLabel": "{label}"
+        },
+        "models": {
+          "title": "Verbruik per model",
+          "empty": "Nog geen modelgebruik.",
+          "headers": {
+            "model": "Model",
+            "inputTokens": "Invoertokens",
+            "outputTokens": "Uitvoertokens",
+            "cost": "Kosten",
+            "builds": "Builds"
+          }
+        },
+        "invoiceFilters": {
+          "all": "Alle ({count})",
+          "current": "Lopend",
+          "closed": "Afgesloten"
+        },
+        "invoiceStatuses": {
+          "current": "Lopend",
+          "currentInProgress": "Lopend (in behandeling)",
+          "closed": "Afgesloten"
+        },
+        "invoices": {
+          "download": "Downloaden",
+          "successFailure": "{success} geslaagd · {failed} mislukt",
+          "empty": {
+            "noInvoices": "Nog geen facturen. Ze verschijnen zodra je eerste factuurperiode wordt afgesloten.",
+            "noFilteredInvoices": "Geen facturen komen overeen met het filter {filter}."
+          },
+          "headers": {
+            "period": "Periode",
+            "status": "Status",
+            "builds": "Builds",
+            "models": "Modellen",
+            "tokens": "Tokens",
+            "grossCost": "Brutokosten",
+            "due": "Te betalen bedrag"
+          }
+        },
+        "statement": {
+          "title": "CODEBASE GEBRUIKSOVERZICHT",
+          "period": "Periode: {period}",
+          "builds": "Builds: {count}",
+          "successful": "Geslaagd: {count}",
+          "failed": "Mislukt: {count}",
+          "tokens": "Tokens: {tokens}",
+          "modelsUsed": "Gebruikte modellen: {count}",
+          "costSummary": "KOSTENOVERZICHT",
+          "grossCost": "Brutokosten: {cost}",
+          "creditsApplied": "Toegepaste credits: -{cost}",
+          "researchDiscount": "Korting onderzoeksprogramma: 100%",
+          "amountDue": "Te betalen bedrag: $0.00",
+          "status": "Status: {status}",
+          "generated": "Gegenereerd: {date}",
+          "researchNote": "Gebruik tijdens het onderzoeksprogramma wordt niet in rekening gebracht.",
+          "portalNote": "Open het Stripe-factureringsportaal voor btw-facturen en betaalgeschiedenis."
+        }
+      }
+    }
+  },
+  "projects": {
+    "metadata": {
+      "title": "Projecten",
+      "description": "Beheer je projecten. Organiseer met mappen, zoek, sorteer en volg de buildstatus."
+    },
+    "table": {
+      "name": "Naam",
+      "status": "Toestand",
+      "model": "Taalmodel",
+      "created": "Aangemaakt",
+      "updated": "Bijgewerkt",
+      "files": "Bestanden",
+      "builds": "Bouwsels"
+    },
+    "status": {
+      "created": "Aangemaakt",
+      "building": "Bezig met bouwen",
+      "completed": "Voltooid",
+      "failed": "Mislukt"
+    },
+    "time": {
+      "justNow": "zojuist",
+      "minutesAgo": "{count} min geleden",
+      "hoursAgo": "{count} u geleden",
+      "daysAgo": "{count} d geleden",
+      "monthsAgo": "{count} mnd geleden"
+    },
+    "folders": {
+      "title": "Mappen",
+      "live": "Actief",
+      "allProjects": "Alle projecten",
+      "newFolder": "Nieuwe map",
+      "folderName": "Mapnaam",
+      "rename": "Hernoemen",
+      "delete": "Verwijderen",
+      "create": "Aanmaken"
+    },
+    "page": {
+      "title": "Projecten",
+      "projectCount": "{count, plural, one {# project} other {# projecten}}",
+      "inThisFolder": "in deze map",
+      "untitled": "Naamloos project"
+    },
+    "sections": {
+      "favorites": "Favorieten",
+      "recent": "Recente projecten",
+      "showLess": "Minder tonen",
+      "more": "meer...",
+      "allProjects": "Alle projecten"
+    },
+    "controls": {
+      "searchPlaceholder": "Projecten zoeken...",
+      "visibilityAll": "Alle",
+      "visibilityPrivate": "Privé",
+      "visibilityPublic": "Openbaar",
+      "sortUpdatedAt": "Laatst bijgewerkt",
+      "sortCreatedAt": "Aanmaakdatum",
+      "sortName": "Naam",
+      "sortStatus": "Toestand",
+      "newProject": "Nieuw project",
+      "openFolders": "Mappen openen"
+    },
+    "empty": {
+      "noProjectsFound": "Geen projecten gevonden",
+      "connecting": "Verbinden...",
+      "tryDifferentSearch": "Probeer een andere zoekterm",
+      "noPrivateProjects": "Geen privéprojecten",
+      "noPublicProjects": "Geen openbare projecten",
+      "createFirst": "Maak je eerste project aan om te starten",
+      "waitingForDatabase": "Wachten op databaseverbinding",
+      "createProject": "Project aanmaken"
+    },
+    "actions": {
+      "openWorkspace": "In Workspace openen",
+      "downloading": "Bezig met downloaden...",
+      "download": "Downloaden",
+      "rename": "Hernoemen",
+      "moveToFolder": "Verplaatsen naar map",
+      "makePublic": "Openbaar maken",
+      "makePrivate": "Privé maken",
+      "removeTemplate": "Template verwijderen",
+      "setAsTemplate": "Als template instellen",
+      "copyLink": "Link kopiëren",
+      "delete": "Verwijderen",
+      "renameProject": "Project hernoemen",
+      "projectName": "Projectnaam",
+      "moveTitle": "Verplaatsen naar map",
+      "selectFolder": "Map selecteren",
+      "chooseFolder": "Kies een map",
+      "rootFolder": "Alle projecten (root)",
+      "templateTitle": "Als template instellen",
+      "templateDescription": "Als je dit project een template maakt, wordt het openbaar en kunnen anderen het als startpunt voor hun builds gebruiken.",
+      "templateDescriptionLabel": "Templatebeschrijving (optioneel)",
+      "templateDescriptionPlaceholder": "Beschrijf wat deze template maakt...",
+      "deleteTitle": "Project verwijderen",
+      "deleteDescriptionBefore": "Weet je zeker dat je ",
+      "deleteDescriptionAfter": " wilt verwijderen? Deze actie kan niet ongedaan worden gemaakt."
+    }
+  },
+  "workspace": {
+    "redirect": {
+      "creating": "Workspace aanmaken..."
+    },
+    "notifications": {
+      "exportStartedTitle": "Export gestart",
+      "exportStartedMessage": "Je project-ZIP wordt gedownload.",
+      "downloadFailedTitle": "Download mislukt",
+      "downloadFailedMessage": "Er ging iets mis bij het exporteren van het project.",
+      "downloadSignInRequired": "Log in om dit project als ZIP te downloaden.",
+      "connectionLostTitle": "Verbinding verloren",
+      "connectionLostMessage": "Kon de backend niet bereiken. Probeer het opnieuw.",
+      "couldNotGoBackTitle": "Kon niet teruggaan",
+      "couldNotGoBackMessage": "Verbinding verbroken - maak opnieuw verbinding en probeer het nogmaals."
+    },
+    "advanced": {
+      "progress": {
+        "analyzing": "Je verzoek wordt geanalyseerd...",
+        "revisingPlan": "Plan wordt herzien...",
+        "startingBuild": "Build wordt gestart...",
+        "startingFromPlan": "Build wordt gestart vanaf plan...",
+        "loadingPreviousQuestion": "Vorige vraag wordt geladen...",
+        "fixingPreviewErrors": "Previewfouten worden opgelost..."
+      },
+      "messages": {
+        "uploadedPlan": "plan.md geüpload"
+      }
+    },
+    "easy": {
+      "headlines": [
+        "Bouw alles wat je je kunt voorstellen",
+        "Live gebouwd. Elke regel van jou.",
+        "Van idee naar app in minuten",
+        "Beschrijf het. Wij bouwen het."
+      ],
+      "subtitle": "Begin met een simpele prompt en zie je app tot leven komen.",
+      "describeNext": "Beschrijf wat hierna gebouwd moet worden...",
+      "describeChanges": "Beschrijf wijzigingen...",
+      "openMenu": "Menu openen",
+      "planName": "{planName}-abonnement",
+      "creditsRemaining": "{count} credits resterend",
+      "buildLog": "Buildlog",
+      "closeLog": "Logpaneel sluiten",
+      "waitingForActivity": "Wachten op buildactiviteit...",
+      "stepsCompleted": "{count, plural, one {# stap voltooid} other {# stappen voltooid}}",
+      "tapForDetails": "tik om te zien wat er gebeurt",
+      "viewDetails": "Details bekijken",
+      "yourApp": "Jouw app",
+      "toolbar": {
+        "mobile": "Mobiel",
+        "tablet": "Tabletapparaat",
+        "desktop": "Bureaublad",
+        "openNewTab": "Openen in nieuw tabblad",
+        "downloadZip": "ZIP downloaden",
+        "download": "Downloaden",
+        "publishGallery": "Publiceren naar Gallery",
+        "unpublish": "Publicatie ongedaan maken",
+        "published": "Gepubliceerd",
+        "publish": "Publiceren",
+        "advanced": "Geavanceerd",
+        "appPreview": "App-voorbeeld"
+      },
+      "connecting": "Verbinden met server..."
+    },
+    "tabBar": {
+      "files": "Bestanden",
+      "settings": "Instellingen"
+    },
+    "bottomPanel": {
+      "logs": "Logboeken",
+      "history": "Geschiedenis"
+    },
+    "logsPanel": {
+      "building": "Bezig met bouwen",
+      "waitingActivity": "Wachten op activiteit",
+      "eventCount": "{count, plural, one {# gebeurtenis} other {# gebeurtenissen}}",
+      "waitingEvents": "Wachten op buildevents...",
+      "eventsStream": "Events streamen in realtime",
+      "buildLogsAppear": "Buildlogs verschijnen hier",
+      "copy": "Kopiëren",
+      "copied": "Gekopieerd",
+      "sendToChat": "Naar chat sturen"
+    },
+    "editPanel": {
+      "fileUpdated": "Bestand bijgewerkt.",
+      "applyingEdits": "Bewerkingen worden op het bestand toegepast...",
+      "backendFailed": "Kon de bewerkingsbackend niet bereiken. Probeer het opnieuw.",
+      "selectFilePrefix": "Selecteer een bestand en klik op",
+      "aiSuggestions": "AI-suggesties",
+      "selectFileSuffix": "om te beginnen met bewerken.",
+      "editingFile": "{path} bewerken",
+      "emptyFile": "Beschrijf de wijziging die in dit bestand moet plaatsvinden.",
+      "you": "Jij",
+      "ai": "AI",
+      "thinking": "Aan het denken...",
+      "placeholder": "Vraag om een bewerking...",
+      "send": "Verzenden"
+    },
+    "promptBar": {
+      "placeholder": "Chat om een app te bouwen...",
+      "clearInput": "Invoer wissen",
+      "selectModel": "Model selecteren",
+      "selectAiModel": "AI-model selecteren",
+      "free": "Gratis",
+      "usePlan": "plan.md gebruiken",
+      "enhancePrompt": "Prompt verbeteren",
+      "expandEditor": "Editor uitklappen",
+      "expandPromptEditor": "Prompteditor uitklappen",
+      "create": "Aanmaken",
+      "editPrompt": "Prompt bewerken",
+      "enhanceWithAi": "Verbeteren met AI",
+      "charCount": "{count} tekens",
+      "undo": "Ongedaan maken",
+      "errors": {
+        "rateLimit": "Te veel verzoeken. Probeer het zo opnieuw.",
+        "enhancementUnavailable": "Promptverbetering is niet beschikbaar.",
+        "alreadyGood": "Deze prompt is al specifiek genoeg."
+      }
+    },
+    "planImport": {
+      "title": "plan.md gebruiken",
+      "upload": "Uploaden",
+      "charCount": "{count} tekens",
+      "placeholder": "Plak je plan.md hier...",
+      "textareaAria": "Markdown-planinhoud",
+      "cancel": "Annuleren",
+      "startBuild": "Build starten"
+    },
+    "filesPanel": {
+      "confirmDelete": "{name} verwijderen?",
+      "filePlaceholder": "bestandsnaam.tsx",
+      "folderPlaceholder": "mapnaam",
+      "newFile": "Nieuw bestand",
+      "newFolder": "Nieuwe map",
+      "rename": "Hernoemen",
+      "delete": "Verwijderen",
+      "projectFiles": "Projectbestanden",
+      "documentation": "Documentatie",
+      "emptyTitle": "Nog geen bestanden",
+      "emptyBody": "Bestanden verschijnen hier na de build."
+    },
+    "completionCard": {
+      "ready": "Klaar"
+    }
+  },
+  "gallery": {
+    "metadata": {
+      "title": "Galerij",
+      "description": "Blader door apps die door de community zijn gebouwd. Bekijk een voorbeeld, fork en gebruik elk project als startpunt voor je eigen project.",
+      "breadcrumbs": {
+        "home": "Home",
+        "gallery": "Galerij"
+      }
+    },
+    "hero": {
+      "title": "Galerij",
+      "subtitle": "Apps gebouwd door de community. Blader, bekijk en gebruik elk project als startpunt voor je eigen project."
+    },
+    "search": {
+      "placeholder": "Projecten zoeken...",
+      "aria": "Galleryprojecten zoeken"
+    },
+    "sort": {
+      "aria": "Projecten sorteren",
+      "recent": "Recente werken",
+      "views": "Meest bekeken",
+      "forks": "Meest geforkt"
+    },
+    "filters": {
+      "openAria": "Projecten filteren",
+      "tagPlaceholder": "Op tag filteren...",
+      "allProjects": "Alle projecten",
+      "groupAria": "Op tag filteren",
+      "showAllAria": "Alle projecten tonen",
+      "all": "Alle",
+      "byTagAria": "Filteren op {tag}"
+    },
+    "results": {
+      "project": "{count, plural, one {project} other {projecten}}",
+      "count": "{formattedCount} {countLabel}",
+      "tagged": "getagd \"{tag}\"",
+      "matching": "passend bij \"{search}\""
+    },
+    "empty": {
+      "title": "Nog geen projecten",
+      "description": "Bouw iets in de workspace en publiceer het om te delen met de community.",
+      "filteredTitle": "Geen passende projecten",
+      "filteredDescription": "Probeer een andere zoekopdracht of wis je filters."
+    },
+    "actions": {
+      "clearFilters": "Filters wissen",
+      "buildSomething": "Iets bouwen",
+      "loadMore": "Meer laden"
+    },
+    "card": {
+      "useAsTemplate": "Als template gebruiken"
+    },
+    "trustBadges": {
+      "source": "Broncode inbegrepen",
+      "sourceTooltip": "Elk galerijproject bevat de volledige broncode. Gebruik het als sjabloon of exporteer het vanuit je workspace.",
+      "sast": "SAST schoon",
+      "sastTooltip": "Geslaagd voor onze automatische scan op beveiligingspatronen vóór publicatie",
+      "publisher": "Geverifieerde uitgever",
+      "publisherTooltip": "Identiteit van uitgever geverifieerd",
+      "scaffold": "Bekende scaffold",
+      "scaffoldTooltip": "Gebouwd op de {scaffold}-scaffold"
+    },
+    "notifications": {
+      "forkFailedTitle": "Forken mislukt",
+      "unknownError": "Onbekende fout"
+    },
+    "detail": {
+      "metadata": {
+        "title": "Werkstuk {id}",
+        "description": "Een app gebouwd met Codebase — een open source AI-app-builder. Bekijk, fork of gebruik als startpunt."
+      },
+      "breadcrumbs": {
+        "home": "Startpagina",
+        "gallery": "Galerij",
+        "project": "Werkstuk"
+      },
+      "structuredData": {
+        "projectName": "Codebase-project {id}"
+      },
+      "actions": {
+        "gallery": "Galerij",
+        "backToGallery": "Terug naar Gallery",
+        "useAsTemplate": "Als template gebruiken"
+      },
+      "notFound": {
+        "title": "Project niet gevonden"
+      },
+      "notifications": {
+        "forkFailedTitle": "Forken mislukt",
+        "unknownError": "Onbekende fout"
+      }
+    }
+  },
+  "templates": {
+    "metadata": {
+      "title": "Sjablonen",
+      "description": "Production-ready app-templates. Kies een starter, pas hem aan en lever in minuten."
+    },
+    "tabs": {
+      "community": "Community-templates",
+      "yours": "Jouw templates"
+    },
+    "hero": {
+      "title": "Begin met een template",
+      "subtitle": "Ontdek production-ready apps, componenten en starters van de community."
+    },
+    "search": {
+      "placeholder": "Templates zoeken..."
+    },
+    "sections": {
+      "categories": "Categorieën",
+      "featured": "Uitgelichte templates",
+      "allTemplates": "Alle templates",
+      "keyFeatures": "Belangrijkste features"
+    },
+    "categories": {
+      "all": "Alle",
+      "landing-page": "Landingspagina's",
+      "dashboard": "Bedieningspanelen",
+      "e-commerce": "E-commerce",
+      "saas": "SaaS",
+      "portfolio": "Werkmappen",
+      "ai-chat": "AI / Berichten",
+      "blog": "Weblogs",
+      "productivity": "Productiviteit",
+      "game": "Spellen",
+      "internal-tool": "Interne tools",
+      "documentation": "Documentatie",
+      "api": "API",
+      "social": "Sociaal",
+      "web3": "Web3"
+    },
+    "complexity": {
+      "beginner": "Beginnend niveau",
+      "intermediate": "Gemiddeld",
+      "advanced": "Gevorderd"
+    },
+    "sort": {
+      "trending": "Populair",
+      "newest": "Nieuwste"
+    },
+    "actions": {
+      "browseAll": "Alles bekijken",
+      "quickBuild": "Snel bouwen",
+      "use": "Gebruiken",
+      "useTemplate": "Template gebruiken",
+      "viewDetails": "Details bekijken",
+      "getStarted": "Aan de slag",
+      "createProject": "Project aanmaken"
+    },
+    "counts": {
+      "templates": "{formattedCount} {count, plural, one {sjabloon} other {sjablonen}}",
+      "forks": "{formattedCount} {count, plural, one {vertakking} other {vertakkingen}}",
+      "files": "{formattedCount} {count, plural, one {bestand} other {bestanden}}",
+      "tools": "{formattedCount} {count, plural, one {hulpmiddel} other {hulpmiddelen}}"
+    },
+    "price": {
+      "free": "Gratis"
+    },
+    "badges": {
+      "verified": "Geverifieerd"
+    },
+    "empty": {
+      "filtered": "Geen templates passen bij je filters. Probeer een andere zoekopdracht of categorie."
+    },
+    "yourTemplates": {
+      "title": "Jouw templates",
+      "subtitle": "Projecten die je hebt gepubliceerd als herbruikbare templates.",
+      "signInDescription": "Log in om je eigen templates aan te maken en te beheren.",
+      "emptyTitle": "Je hebt nog geen templates gepubliceerd.",
+      "emptyDescription": "Bouw een project en markeer het in Instellingen als template om het met de community te delen."
+    },
+    "notifications": {
+      "usingTitle": "\"{title}\" wordt gebruikt",
+      "usingMessage": "Workspace wordt geopend met template...",
+      "quickBuildingTitle": "Quick Build van \"{title}\"",
+      "quickBuildingMessage": "Build wordt direct gestart...",
+      "linkCopiedTitle": "Link gekopieerd",
+      "linkCopiedMessage": "Templatelink naar klembord gekopieerd."
+    },
+    "detail": {
+      "metadata": {
+        "notFoundTitle": "Template niet gevonden",
+        "notFoundDescription": "De template die je zocht bestaat niet."
+      },
+      "breadcrumbs": {
+        "home": "Startpagina"
+      },
+      "notFound": {
+        "title": "Template niet gevonden",
+        "description": "De template \"{slug}\" bestaat niet."
+      },
+      "actions": {
+        "backToTemplates": "Terug naar Templates",
+        "report": "Rapporteren",
+        "like": "Liken",
+        "unlike": "Niet meer leuk",
+        "copied": "Gekopieerd!",
+        "copyFileContent": "Bestandsinhoud kopiëren",
+        "copyFilePath": "Bestandspad kopiëren",
+        "copyLink": "Link kopiëren",
+        "shareOnX": "Delen op X",
+        "shareOnFacebook": "Delen op Facebook"
+      },
+      "previewComingSoon": "Voorbeeld komt eraan",
+      "selectFile": "Selecteer een bestand om te bekijken",
+      "lastUpdated": "Laatst bijgewerkt: Recent",
+      "stats": {
+        "files": "Bestanden",
+        "stack": "Technologiestapel",
+        "complexity": "Complexiteit",
+        "license": "Licentie",
+        "licenseValue": "MIT · Gratis"
+      },
+      "sections": {
+        "about": "Over",
+        "included": "Wat is inbegrepen",
+        "files": "Bestanden ({formattedCount})",
+        "tags": "Labels",
+        "share": "Delen",
+        "related": "Gerelateerde templates"
+      }
+    },
+    "untitled": "Naamloos",
+    "author": {
+      "codebaseTeam": "Codebase-team"
+    },
+    "preview": {
+      "todo": {
+        "title": "Mijn taken",
+        "add": "+ Toevoegen",
+        "filters": [
+          "Alle",
+          "Actief",
+          "Klaar"
+        ],
+        "tasks": [
+          {
+            "title": "Landingspagina ontwerpen",
+            "priority": "🔴"
+          },
+          {
+            "title": "API-docs schrijven",
+            "priority": "🟡"
+          },
+          {
+            "title": "CI/CD opzetten",
+            "priority": "🟢"
+          },
+          {
+            "title": "Gebruikerstesten",
+            "priority": "🟡"
+          }
+        ]
+      }
+    },
+    "items": {
+      "saas-landing": {
+        "title": "SaaS-landingspagina",
+        "description": "Moderne landingspagina met hero, featuregrid, prijstabel, testimonials en CTA-footer.",
+        "longDescription": "Een verzorgde, production-ready SaaS-product-landingspagina, gebouwd met semantische HTML, moderne CSS (custom properties, grid, flexbox) en vanilla JavaScript. Inclusief een gradient hero-sectie met geanimeerde CTA, een 3-koloms featuregrid met hover-lift-iconen, een responsieve prijstabel met 3 niveaus (Free, Pro, Enterprise), een testimonialcarrousel met automatische rotatie, nieuwsbriefaanmelding in de footer, smooth scroll-navigatie, mobielvriendelijk hamburgermenu en een ingebouwde donker/licht-modus. Klaar om te lanceren — vervang alleen de teksten en kleuren.",
+        "features": [
+          "Responsieve hero-sectie",
+          "Prijstabel (3 niveaus)",
+          "Testimonialcarrousel",
+          "Donker/licht-modus",
+          "Mobiel hamburgermenu",
+          "Smooth scroll-nav",
+          "Nieuwsbriefaanmelding",
+          "Gradient-animaties"
+        ]
+      },
+      "analytics-dashboard": {
+        "title": "Analytics-dashboard",
+        "description": "Datagedreven dashboard met metric-cards, grafieken, filterbare datatabel en zijbalknavigatie.",
+        "longDescription": "Een uitgebreid analytics-dashboard met een inklapbare zijbalk met iconnavigatie, 4 KPI-statkaarten met ingebedde sparkline-grafieken, een areagrafiek met gradientvulling, een staafgrafiek-vergelijking, een doorzoekbare en filterbare datatabel met sorteerbare kolommen en paginering, een datumbereikkiezer voor tijdsanalyse en een CSV-exportknop. Gebouwd met Chart.js voor datavisualisatie en responsieve CSS-grid voor de layout. Perfect voor SaaS-adminpanels, analyticstools of interne rapportagedashboards.",
+        "features": [
+          "4 KPI-statkaarten",
+          "Area- en staafgrafieken",
+          "Datatabel met paginering",
+          "Inklapbare zijbalk",
+          "Datumbereikkiezer",
+          "CSV-export",
+          "Chart.js-integratie",
+          "Responsieve grid-layout"
+        ]
+      },
+      "kanban-board": {
+        "title": "Kanban-bord",
+        "description": "Interactief drag-and-drop-takenbord met kolommen, kaartcreatie en prioriteitslabels.",
+        "longDescription": "Een volledig interactief Kanban-bord met drag-and-drop-taakbeheer tussen kolommen. Bevat 3 standaardkolommen (To Do, In Progress, Done), de mogelijkheid om nieuwe taken toe te voegen via een modal met titel, beschrijving, prioriteit en toegewezen persoon, kleurgecodeerde prioriteitslabels (Laag, Gemiddeld, Hoog, Urgent), taakteller per kolom, responsieve kolomlayout die op mobiel stapelt, en local storage-persistentie zodat taken een browserrefresh overleven.",
+        "features": [
+          "Slepen en neerzetten",
+          "3 standaardkolommen",
+          "Prioriteit-kleurlabels",
+          "Modal voor toevoegen",
+          "Local storage-persistentie",
+          "Taakteller-badges",
+          "Responsieve layout"
+        ]
+      },
+      "ecommerce-storefront": {
+        "title": "E-commerce-storefront",
+        "description": "Productcatalogus met zoeken, filters, winkelwagen-zijbalk en checkout-flow.",
+        "longDescription": "Een complete e-commerce-storefront met een responsief productgrid van kaarten (afbeelding, titel, prijs, rating), zijbalkfilters per categorie, prijsbereikfilter, zoeken met autocomplete, een uitschuivende winkelwagen-zijbalk met aantalbediening en ordertotaal, een productdetail-modal met afbeeldingsgalerij en een checkoutformulier in meerdere stappen met facturering/verzending en orderoverzicht. Het responsieve productgrid past zich aan van 1-4 kolommen op basis van de viewport.",
+        "features": [
+          "Productgrid",
+          "Categoriefilters",
+          "Winkelwagen-zijbalk",
+          "Checkoutformulier",
+          "Zoeken met autocomplete",
+          "Productdetail-modal",
+          "Prijsbereikfilter",
+          "Responsief grid"
+        ]
+      },
+      "developer-portfolio": {
+        "title": "Ontwikkelaarsportfolio",
+        "description": "Persoonlijk portfolio met projectengrid, over-sectie, skills-progressbars en contactformulier.",
+        "longDescription": "Een verzorgde portfoliosite voor ontwikkelaars met een hero-sectie met naam, titel en social links, een over-sectie met bio, een skills-grid met geanimeerde progressbars, een projectenshowcase in een masonry- of grid-layout met projectdetail-modals met screenshots, een contactformulier met clientside-validatie, geanimeerde sectieovergangen bij scrollen, een ingebouwde donker-modus en smooth scroll-navigatie naar alle secties.",
+        "features": [
+          "Hero-sectie",
+          "Skills-grid",
+          "Projectenshowcase",
+          "Contactformulier",
+          "Vloeiend scrollen",
+          "Donker-modus",
+          "Scroll-animaties",
+          "Sociale koppelingen"
+        ]
+      },
+      "chat-interface": {
+        "title": "Chat-interface",
+        "description": "Realtime chat-UI met berichtgeschiedenis, typeindicators, avatars en kamer-zijbalk.",
+        "longDescription": "Een realtime chatapplicatie-UI met afzender/ontvanger-berichtbubbels, een type-indicator met stuiterende dots, een avatarsysteem voor gebruikers, een berichtinvoer met emoji-ondersteuning, tijdgroepering (Vandaag, Gisteren), online/offline-statusindicators, een chatkamer-zijbalk om tussen kanalen te wisselen, een placeholder voor bestandsbijlagen en automatisch scrollen naar het laatste bericht. Schone, WebSocket-klare architectuur.",
+        "features": [
+          "Berichtbubbels",
+          "Type-indicator",
+          "Gebruikersavatars",
+          "Kamer-zijbalk",
+          "Automatisch scrollen",
+          "Emoji-ondersteuning",
+          "Online-status",
+          "Bestandsbijlagen"
+        ]
+      },
+      "admin-panel": {
+        "title": "Adminpaneel",
+        "description": "Volledig adminpaneel met CRUD-tabel, gebruikersbeheer, rolcontroles en instellingen.",
+        "longDescription": "Een uitgebreid adminpaneel met een dashboardoverzicht met statistieken, een gebruikersbeheer-tabel met zoeken, filteren en paginering, op rollen gebaseerde toegangscontrole-UI met permissieschakelaars, modals voor aanmaken/bewerken/verwijderen van gebruikers, een instellingenpagina met schakelaars en formuliervelden, een activiteitenlogtabel, een zijbalk met geneste navigatie, breadcrumb-navigatie en een toast-meldingssysteem. Ideaal voor het bouwen van interne tools en adminschermen.",
+        "features": [
+          "CRUD-tabel voor gebruikers",
+          "RBAC-UI",
+          "Activiteitenlog",
+          "Instellingenpagina",
+          "Geneste zijbalknavigatie",
+          "Kruimelpad",
+          "Toast-meldingen",
+          "Zoeken en filteren"
+        ]
+      },
+      "blog-cms": {
+        "title": "Weblog / Inhoudbeheer",
+        "description": "Contentgedreven blog met artikellijsten, categorieën, leestijd en auteur-bios.",
+        "longDescription": "Een schone, op lezen gerichte blog met een artikellijst met een hero-post, een zijbalk met categoriefilters, een artikeldetailweergave met prachtige typografie, een automatisch gegenereerde inhoudsopgave op basis van koppen, een auteur-biokaart, een sectie met gerelateerde artikelen, schatting van leestijd, social-share-knoppen en een responsieve typografie-schaal. Markdown-rendering voor eenvoudig auteurschap.",
+        "features": [
+          "Artikellijst",
+          "Categoriefilter",
+          "Inhoudsopgave",
+          "Auteur-bio",
+          "Leestijd",
+          "Sociaal delen",
+          "Gerelateerde posts",
+          "Responsieve typografie"
+        ]
+      },
+      "quiz-game": {
+        "title": "Quiz / triviaspel",
+        "description": "Interactieve quiz met scoring, timer, multiple choice en resultatenoverzicht.",
+        "longDescription": "Een aantrekkelijke interactieve quizapplicatie met een welkomscherm en categoriekeuze, vraagweergave met multiple-choice-antwoorden, geanimeerde voortgangsbalk en vraagteller, instelbare timer per vraag, feedbackanimatie voor correct/incorrect met kleurmarkering, lopende score-tracking, een resultatensamenvatting met prestatieoverzicht per categorie, herhalingsoptie en local storage voor highscores.",
+        "features": [
+          "Vraagweergave",
+          "Score-tracking",
+          "Tijdmeter",
+          "Resultatensamenvatting",
+          "Highscore-opslag",
+          "Categoriekeuze",
+          "Voortgangsbalk",
+          "Feedback-animaties"
+        ]
+      },
+      "form-builder": {
+        "title": "Formuliermaker",
+        "description": "Drag-and-drop-formulierbouwer met veldtypen, validatieregels en live preview.",
+        "longDescription": "Een visuele formulierbouwer met een veldenpalet (tekst, e-mail, getal, datum, select, checkbox, radio, textarea), drag-and-drop-velden, een veldconfiguratiepaneel voor label, placeholder, vereist en aangepaste validatieregels, een split-pane live formuliervoorbeeld, een previewer voor formulierinzendingen, export van het formulier als JSON-schema, een responsieve formulierlayout en een weergavesysteem voor validatiefouten.",
+        "features": [
+          "Drag-and-drop-velden",
+          "Veldconfiguratiepaneel",
+          "Live voorbeeld",
+          "JSON-export",
+          "Validatie",
+          "Meerdere veldtypen",
+          "Responsieve layout",
+          "Inzendingsvoorbeeld"
+        ]
+      },
+      "realtime-monitor": {
+        "title": "Realtime-dashboard",
+        "description": "Live bijgewerkt monitoringdashboard met streaming-grafieken, gauges en alarmfeed.",
+        "longDescription": "Een live bijgewerkt monitoringdashboard met door WebSocket gesimuleerde datafeeds. Bevat geanimeerde live metric-tellers, een realtime lijngrafiek met streaming-data, een serverstatusgrid met rood/groen/oranje-gezondheidsindicators, een alarm/notificatiefeed met ernstniveaus, gauges voor systeembronnen (CPU, geheugen, schijf) met geanimeerde voortgangsbogen, uptime-percentageweergave, configureerbare auto-refresh-intervallen (1s, 5s, 30s) en een verbindingsstatusindicator met reconnect-logica.",
+        "features": [
+          "Live tellers",
+          "Streaming-grafiek",
+          "Gezondheidsindicators",
+          "Systeem-gauges",
+          "Alarmfeed",
+          "Auto-refresh-besturing",
+          "Uptime-weergave",
+          "Reconnect-logica"
+        ]
+      },
+      "docs-site": {
+        "title": "Documentatiesite",
+        "description": "Schone documentatiesite met zijbalknavigatie, zoeken, codeblokken en versiekiezer.",
+        "longDescription": "Een schone, professionele documentatiesite met een inklapbare zijbalknavigatie met secties en subpagina's, een command-palette-zoekfunctie (Cmd+K), een Markdown-renderend inhoudsgebied met syntax highlighting, een kopieerknop op codeblokken, een zijbalk-inhoudsopgave die uit paginakoppen wordt gegenereerd, vorige/volgende-paginanavigatie, een versiekiezer-dropdown, donker/licht-schakelaar en een responsieve layout met mobielvriendelijke hamburgernavigatie.",
+        "features": [
+          "Zijbalknavigatie",
+          "Zoeken (Cmd+K)",
+          "Code-highlighting",
+          "Code-kopieerknop",
+          "Donker/licht-modus",
+          "Versiekiezer",
+          "Pagina-nav (vorige/volgende)",
+          "Mobiele navigatie"
+        ]
+      },
+      "saas-starter": {
+        "title": "SaaS-starter",
+        "description": "Volledige SaaS-applicatieshell met auth, dashboard, instellingen en billing-UI.",
+        "longDescription": "Een complete SaaS-applicatiestarter met een login/aanmeld-authenticatieflow, een hoofd-dashboard met zijbalknavigatie, een instellingenpagina met tabbladen voor profiel, team en facturering, een facturering/abonnement-UI met plan-tiers en gebruiksmeters, een notificatiecentrum met toast en dropdown, breadcrumb-navigatie en een responsieve layout. Inclusief een gesimuleerde auth-state-machine, beschermde routestructuur en team-uitnodigingsflow. Het perfecte fundament voor elk SaaS-product — voeg alleen je businesslogica toe.",
+        "features": [
+          "Auth-flow (login/aanmelden)",
+          "Dashboard met zijbalk",
+          "Instellingenpagina",
+          "Facturering/abonnement-UI",
+          "Teambeheer",
+          "Notificatiecentrum",
+          "Beschermde routes",
+          "Responsieve layout"
+        ]
+      },
+      "todo-app": {
+        "title": "Todo-app",
+        "description": "Schone takenbeheer-app met categorieën, prioriteiten, deadlines en lokale persistentie.",
+        "longDescription": "Een prachtig vormgegeven todo-applicatie met taakcreatie met titel, beschrijving, prioriteitsniveaus (Laag, Gemiddeld, Hoog), deadlines en categorietags. Inclusief inline bewerken, drag-to-reorder, bulkacties (alles voltooien, voltooide wissen), een zoek/filterbalk, groepering op categorie, voltooiingsstatistieken met een progress-ring en local storage-persistentie. Sneltoetsen voor power users (Ctrl+N voor nieuwe taak, Ctrl+F voor zoeken). Ondersteuning voor donker/licht-modus.",
+        "features": [
+          "Taken-CRUD",
+          "Prioriteitsniveaus",
+          "Deadlines",
+          "Categorietags",
+          "Versleep om opnieuw te ordenen",
+          "Zoeken en filteren",
+          "Voortgangsstats",
+          "Lokale opslag"
+        ]
+      },
+      "rest-api-starter": {
+        "title": "REST API-starter",
+        "description": "Interactieve API-explorer met endpointlijst, request-builder en response-viewer.",
+        "longDescription": "Een visuele REST API-starter en documentatietool met een interactieve endpoint-explorer. Bevat gegroepeerde endpointlijst per resource (Users, Products, Orders), een request-builder met methodekiezer (GET, POST, PUT, DELETE), URL-parameters, header-editor, JSON-body-editor met syntax highlighting, een response-viewer met statuscode, responstijd, headers en geformatteerde JSON-body. Inclusief cURL-export, requestgeschiedenis en een mockserver die realistische responses simuleert met configureerbare latency.",
+        "features": [
+          "Endpoint-explorer",
+          "Request-builder",
+          "Response-viewer",
+          "Methodekiezer",
+          "JSON-body-editor",
+          "cURL-export",
+          "Requestgeschiedenis",
+          "Mockserver"
+        ]
+      },
+      "product-launch": {
+        "title": "Productlancering / wachtlijst",
+        "description": "Lanceringspagina met countdown, e-mailcapture, voortgangsbalk en sociale bewijslast.",
+        "longDescription": "Een strakke productlancering- en wachtlijstpagina met een countdowntimer naar de lanceringsdatum, een geanimeerd e-mailcapture-formulier met validatie en een succesweergave, een wachtlijstvoortgangsbalk met aanmeldingen richting doel, een sociale-bewijssectie met abonneeaantal en testimonials, feature-teaserkaarten met onthullingsanimaties, social-share-knoppen, uitleg over early-access-niveaus (Gratis vs Founding Member) en een volledig responsieve single-page-layout met smooth scroll-secties.",
+        "features": [
+          "Countdowntimer",
+          "E-mailcaptureformulier",
+          "Wachtlijstvoortgangsbalk",
+          "Sociale-bewijssectie",
+          "Feature-teasers",
+          "Sociaal delen",
+          "Early-access-niveaus",
+          "Responsieve layout"
+        ]
+      },
+      "weather-dashboard": {
+        "title": "Weerdashboard",
+        "description": "Weer-app met steden zoeken, 5-daagse voorspelling en geanimeerde weericoontjes.",
+        "longDescription": "Een prachtig weerdashboard met autocomplete voor steden, weergave van huidige omstandigheden met geanimeerde weericoontjes (zon, wolken, regen, sneeuw), schakelaar voor temperatuur in °C/°F, luchtvochtigheid, windsnelheid en -richting, UV-index, een 5-daagse voorspellingsstrip met dagelijkse hoog/laag-waarden, een uurlijkse temperatuurgrafiek, zonsopgang/zonsondergang met visuele boog en een lijst met recent gezochte steden voor snel wisselen. Gebruikt een gesimuleerde weer-API die realistische data voor elke stad teruggeeft.",
+        "features": [
+          "Steden zoeken",
+          "Huidige omstandigheden",
+          "Geanimeerde weericoontjes",
+          "5-daagse voorspelling",
+          "Uurgrafiek",
+          "Schakelaar temperatuureenheid",
+          "Zonsopkomst/-ondergangsboog",
+          "Recente steden"
+        ]
+      },
+      "photography-portfolio": {
+        "title": "Fotografieportfolio",
+        "description": "Masonry-grid-galerij met lightbox, categorieën en weergave van EXIF-gegevens.",
+        "longDescription": "Een verbluffende fotografieportfolio met een responsieve masonry-grid-layout, fullscreen lightbox met toetsenbordnavigatie (pijltoetsen, Escape), filteren op categorie (Landschap, Portret, Straat, Architectuur), lazy loading van afbeeldingen met blur-up-placeholders, EXIF-data-weergave (camera, lens, diafragma, ISO, sluitertijd), een aanpasbare over-pagina met fotograaf-bio, klantlogobalk, contactformulier en hover-effecten in Instagram-stijl met titel en categorie.",
+        "features": [
+          "Masonry-grid",
+          "Lightbox-viewer",
+          "Categoriefilters",
+          "EXIF-data-weergave",
+          "Lui laden",
+          "Over-pagina",
+          "Contactformulier",
+          "Hover-effecten"
+        ]
+      },
+      "markdown-blog": {
+        "title": "Markdown-blog",
+        "description": "Eenvoudige persoonlijke blog met markdown-rendering, tags en RSS-klare structuur.",
+        "longDescription": "Een schone, minimalistische persoonlijke blog gebouwd voor markdown-first-content. Bevat een postlijst met datum, leestijd en tag-badges, inline markdown-rendering met syntax-highlighted codeblokken, automatische inhoudsopgave-generatie, filteren op tag, een auteurkaart met social links, een drijvende \"Terug naar boven\"-knop, geschatte leestijdberekening en een RSS-klare JSON-feedstructuur. Geoptimaliseerd voor leesbaarheid met een brede inhoudskolom en royale typografie.",
+        "features": [
+          "Markdown-rendering",
+          "Code-highlighting",
+          "Tagfilter",
+          "Inhoudsopgave",
+          "Leestijd",
+          "Auteurkaart",
+          "RSS-klare feed",
+          "Minimalistisch design"
+        ]
+      },
+      "ai-doc-reader": {
+        "title": "AI-documentlezer",
+        "description": "Documenten uploaden en vragen stellen met een AI-aangedreven Q&A-interface.",
+        "longDescription": "Een AI-aangedreven documentlezer met een drag-and-drop-uploadzone die PDF-, TXT- en MD-bestanden ondersteunt, een documentviewerpaneel met paginanavigatie, een chat-Q&A-interface waarin gebruikers vragen kunnen stellen over geüploade content, gemarkeerde antwoordverwijzingen die naar bronlocaties in het document linken, een gespreksgeschiedenis-zijbalk, een automatische documentsamenvatting, extractie van belangrijkste bevindingen en export van Q&A-sessies. Met een split-pane-layout met formaatbare panelen.",
+        "features": [
+          "Drag-and-drop-upload",
+          "Documentviewer",
+          "Q&A-chatinterface",
+          "Antwoordverwijzingen",
+          "Gespreksgeschiedenis",
+          "Auto-samenvatting",
+          "Belangrijkste bevindingen",
+          "Split-pane-layout"
+        ]
+      },
+      "product-catalog": {
+        "title": "Productcatalogus",
+        "description": "Bladerbare productgrid met categorienavigatie, snelle weergave en vergelijking.",
+        "longDescription": "Een schone productcatalogus gericht op bladeren en ontdekken (geen winkelwagen/checkout). Met hiërarchische zijbalknavigatie per categorie, een productgrid met afbeelding, titel, prijs en sterren, een quick-view-modal met afbeeldingsgalerij en specificaties, een productvergelijkingsfunctie (tot 3 producten naast elkaar), een prijsbereikslider, sorteren op prijs/rating/nieuwste en een sectie \"Recent bekeken\". Inclusief breadcrumb-pad en productaantalindicator.",
+        "features": [
+          "Categorienavigatie",
+          "Productgrid",
+          "Quick-view-modal",
+          "Productvergelijking",
+          "Prijsbereikfilter",
+          "Sorteerbediening",
+          "Recent bekeken",
+          "Kruimelpad"
+        ]
+      },
+      "crm-dashboard": {
+        "title": "CRM-dashboard",
+        "description": "Customer relationship management met pipelineweergave, contacten en deal-tracking.",
+        "longDescription": "Een B2B-CRM-dashboard met een drag-and-drop-deal-pipeline (Kanban-stijl: Lead, Gekwalificeerd, Voorstel, Onderhandeling, Closed Won, Closed Lost), een contactentabel met zoeken, filteren op bedrijf/status en detailpaneel, dealkaarten met waarde, bedrijf en sluitdatum, omzettotalen per fase, een activiteitentijdlijn (gesprekken, e-mails, vergaderingen), team-leaderboard en een dashboardoverzicht met conversiefunnel-grafiek, omzetprognose en topaccounts.",
+        "features": [
+          "Deal-pipeline (Kanban)",
+          "Contactbeheer",
+          "Activiteitentijdlijn",
+          "Omzetprognose",
+          "Conversiefunnel",
+          "Team-leaderboard",
+          "Dealdetail-paneel",
+          "Pipeline-totalen"
+        ]
+      },
+      "multi-tenant-app": {
+        "title": "Multi-tenant-app",
+        "description": "Multi-tenant-SaaS-shell met workspace-wisselen, teamrollen en org-instellingen.",
+        "longDescription": "Een multi-tenant SaaS-applicatieshell met een workspace-switcher-dropdown, uitnodigen en rollenbeheer voor teamleden (Owner, Admin, Member, Viewer), een organisatie-instellingenpaneel met facturering per workspace, feature flags op workspace-niveau, een gedeelde navigatielayout met workspace-context-indicator, een audit-log met cross-workspace-acties, een wizard voor workspace-creatie en data-isolatie-indicators. Ideaal voor het bouwen van B2B-SaaS-producten met team/org-functionaliteit.",
+        "features": [
+          "Workspace-switcher",
+          "Teambeheer",
+          "Op rollen gebaseerde toegang",
+          "Org-instellingen",
+          "Workspace-feature-flags",
+          "Audit-log",
+          "Creatie-wizard",
+          "Facturering per workspace"
+        ]
+      },
+      "graphql-api-starter": {
+        "title": "GraphQL API-starter",
+        "description": "GraphQL-playground met schema-explorer, querybuilder en realtime subscriptions.",
+        "longDescription": "Een GraphQL API-starter met een interactieve GraphQL-playground met een query-editor met meerdere tabs, syntax highlighting en autocomplete, een schema-explorer met types, queries, mutations en subscriptions in een tree-weergave, een editor voor queryvariabelen, een responsepaneel met geformatteerde JSON en uitvoeringstijd, querygeschiedenis met favorieten, een ingebouwde schema-documentatiebrowser, een realtime subscription-viewer met live datafeed en HTTP-headers-configuratie. Inclusief een mock-GraphQL-server met een voorbeeld-e-commerce-schema.",
+        "features": [
+          "Query-editor",
+          "Schema-explorer",
+          "Automatisch aanvullen",
+          "Querygeschiedenis",
+          "Variabelen-editor",
+          "Subscription-viewer",
+          "Documentatiebrowser",
+          "Mock-GraphQL-server"
+        ]
+      },
+      "social-feed": {
+        "title": "Sociale feed",
+        "description": "Social media-feed met posts, likes, reacties en gebruikersprofielen.",
+        "longDescription": "Een social media-feedapplicatie geïnspireerd op Twitter/Instagram met een scrollbare postfeed met tekst, afbeeldingen en linkvoorbeelden, een like/heart-knop met geanimeerde teller, een geneste reactiesysteem met antwoordketens, een nieuwe-postcomposer met tekenteller en afbeeldingsbijlage, gebruikersprofielkaarten met avatar, bio en volgknop, een trending/explore-zijbalk, notificatie-indicators en infinite-scroll-paginering. Met optimistische UI-updates voor likes en strakke overgangsanimaties.",
+        "features": [
+          "Postfeed",
+          "Like/heart-animatie",
+          "Geneste reacties",
+          "Postcomposer",
+          "Gebruikersprofielen",
+          "Trending-zijbalk",
+          "Oneindig scrollen",
+          "Notificaties"
+        ]
+      },
+      "calendar-scheduler": {
+        "title": "Kalender / planner",
+        "description": "Interactieve kalender met maand/week/dag-weergaven, eventcreatie en drag-resize.",
+        "longDescription": "Een interactieve kalender en planner met maand-, week- en dagweergaven, een eventcreatie-modal met titel, beschrijving, tijdsbereik, kleurlabel en herhalingsopties, drag-and-drop-event-rescheduling, drag-to-resize voor eventduur, een mini-maandnavigator, een vandaag-knop met smooth scroll, eventcategorieën met kleurcodes en een zijbalk-eventlijst met aankomende events. Ondersteunt hele-dag-events, meerdaagse spreiding en weergave van overlappende events. Local storage-persistentie.",
+        "features": [
+          "Maand/week/dag-weergaven",
+          "Eventcreatie-modal",
+          "Slepen en neerzetten",
+          "Versleep om de grootte te wijzigen",
+          "Kleurcategorieën",
+          "Mini-maandnav",
+          "Terugkerende events",
+          "Lokale opslag"
+        ]
+      },
+      "memory-card-game": {
+        "title": "Geheugenkaartspel",
+        "description": "Kaartmatch-spel met flip-animaties, scoring, moeilijkheidsgraden en thema's.",
+        "longDescription": "Een visueel verzorgd geheugenkaartspel met soepele 3D-flip-animaties, configureerbare gridgroottes (4x3 Makkelijk, 4x4 Gemiddeld, 6x4 Moeilijk), meerdere icoonthema's (Dieren, Eten, Ruimte, Sport), een zettenteller en sterren-ratingsysteem (3 sterren bij optimale zetten, dalend), een spel-timer, een win-vieringsanimatie met confetti-deeltjes, highscore-leaderboard met local storage, een herstartknop en fade-effecten op gematchte kaarten. Volledig responsief grid dat zich aanpast aan de schermgrootte.",
+        "features": [
+          "Kaart-flipanimatie",
+          "Moeilijkheidsgraden",
+          "Meerdere thema's",
+          "Zettenteller",
+          "Sterrenrating",
+          "Spel-timer",
+          "Highscores",
+          "Win-viering"
+        ]
+      },
+      "markdown-editor": {
+        "title": "Markdown-editor",
+        "description": "Split-pane live markdown-editor met toolbar, syntax highlighting en export.",
+        "longDescription": "Een split-pane markdown-editor met een live preview-paneel dat in realtime bijwerkt terwijl je typt. Met een opmaaktoolbar (vet, cursief, kop, link, afbeelding, codeblok, lijst, citaat), syntax highlighting in het editorpaneel, gesynchroniseerd scrollen tussen editor en preview, fullscreen-modus voor afleidingsvrij schrijven, woord- en tekenteller, export naar HTML en PDF, importeren uit een bestand, sneltoetsen voor alle opmaakcommando's en een dialoog voor het invoegen van tabellen. Ondersteunt GitHub Flavored Markdown inclusief tabellen, taaklijsten en doorhalingen.",
+        "features": [
+          "Split-pane-layout",
+          "Live voorbeeld",
+          "Opmaaktoolbar",
+          "Syntaxiskleuring",
+          "Scroll-sync",
+          "HTML/PDF-export",
+          "Sneltoetsen",
+          "GFM-ondersteuning"
+        ]
+      },
+      "api-reference-docs": {
+        "title": "API-referentiedocs",
+        "description": "OpenAPI-stijl API-documentatie met endpointlijst, try-it-out en codevoorbeelden.",
+        "longDescription": "Een API-referentiedocumentatiesite in de stijl van Stripe/Twilio met een drie-koloms-layout: zijbalknavigatie, inhoudsgebied en codevoorbeelden. Met endpointlijst gegroepeerd per resource met HTTP-methode-badges (GET, POST, PUT, DELETE), parametertabellen met type, vereist en beschrijving, een interactieve \"Try it out\"-request-builder per endpoint, weergave van responseschema's met voorbeeld-JSON, codevoorbeelden in meerdere talen (cURL, JavaScript, Python, Ruby), een authenticatiesectie met API-key-invoer, ratelimit-documentatie en een changelog-tijdlijn.",
+        "features": [
+          "Drie-koloms-layout",
+          "Methode-badges",
+          "Try-it-out-builder",
+          "Codevoorbeelden",
+          "Parametertabellen",
+          "Responseschema's",
+          "Auth-sectie",
+          "Wijzigingsgeschiedenis"
+        ]
+      },
+      "checkout-flow": {
+        "title": "Checkout-flow",
+        "description": "Multi-stap checkout met winkelwagen-review, verzending, betaalformulier en orderbevestiging.",
+        "longDescription": "Een multi-stap-checkoutflow met een winkelwagen-reviewstap met itemlijst, aantalbediening en subtotaal, een verzendinformatieformulier met adres-autocomplete en bezorgmethodekeuze, een betaalformulier met creditcardinvoer (kaartnummerformatting, vervaldatum, CVV) en alternatieve betaalmethoden (Creditcard, PayPal, Apple Pay, Crypto), een orderoverzicht-zijbalk met kortingscode, btw-berekening en eindtotaal, een orderbevestigingspagina met ordernummer en geschatte bezorging, en een voortgangsstapper met huidige/voltooide/aankomende stappen.",
+        "features": [
+          "Multi-stap-formulier",
+          "Winkelwagen-review",
+          "Verzendformulier",
+          "Betaalformulier",
+          "Kaartformatting",
+          "Kortingscodes",
+          "Orderbevestiging",
+          "Voortgangsstapper"
+        ]
+      },
+      "devops-monitor": {
+        "title": "DevOps-monitor",
+        "description": "Infrastructuur-monitoring met statusboards, uptime-grafieken en incidenttijdlijn.",
+        "longDescription": "Een DevOps-infrastructuur-monitoringdashboard met een serviceboard met realtime gezondheid voor elke service (API, Database, CDN, Queue, Cache) met gekleurde indicators, uptime-percentagegrafieken over 30/60/90 dagen, een incidenttijdlijn met ernstniveaus (Critical, Warning, Info) en oplossingsstatus, deploygeschiedenis met rollback-knoppen, gauges voor resourcegebruik (CPU, geheugen, schijf, netwerk), een log-streamviewer met zoeken en filteren op ernst, en configureerbare alarmregels. Inclusief publieke statuspaginaweergave.",
+        "features": [
+          "Service-statusboard",
+          "Uptime-grafieken",
+          "Incidenttijdlijn",
+          "Deploygeschiedenis",
+          "Resource-gauges",
+          "Log-streamviewer",
+          "Alarmregels",
+          "Publieke statuspagina"
+        ]
+      },
+      "pomodoro-timer": {
+        "title": "Pomodoro-timer",
+        "description": "Focus-timer met werk/pauze-cycli, sessiegeschiedenis en achtergrondgeluiden.",
+        "longDescription": "Een prachtig geanimeerde Pomodoro-timer met een grote circulaire voortgangsring, configureerbare duur voor werk (25 min), korte pauze (5 min) en lange pauze (15 min), automatische cyclusvoortgang (4 werksessies, dan lange pauze), sessiegeschiedenislog met dagelijkse/wekelijkse stats, een takenlabel-input om aan te geven waar je aan werkt, achtergrondgeluiden (regen, café, white noise) met volumeregeling, browsernotificaties bij sessieovergangen en een streakteller. Sneltoetsen voor afspelen/pauzeren (Spatie) en overslaan (Enter).",
+        "features": [
+          "Circulaire voortgangsring",
+          "Werk/pauze-cycli",
+          "Sessiegeschiedenis",
+          "Achtergrondgeluiden",
+          "Browsernotificaties",
+          "Streakteller",
+          "Sneltoetsen",
+          "Dagelijkse stats"
+        ]
+      },
+      "nft-gallery": {
+        "title": "NFT-galerij",
+        "description": "NFT-showcase met wallet connect, tokenweergave, collectiebrowser en metadata.",
+        "longDescription": "Een NFT-galerij-showcase met een gesimuleerde wallet-connect-knop (MetaMask, WalletConnect, Coinbase), een tokenweergavegrid met NFT-artwork, naam, collectie, vloerprijs in ETH en zeldzaamheidsrang, een collectiebrowser met vloerprijsgrafieken, een tokendetailpagina met volledige metadata (eigenschappen, geschiedenis, traits), een activiteitenfeed met recente verkopen en transfers, een \"Mijn collectie\"-portfolioweergave en een galerij-lightbox voor weergave op volle resolutie. Met een dark-first crypto-native esthetiek.",
+        "features": [
+          "Wallet-connect-UI",
+          "Tokenweergavegrid",
+          "Collectiebrowser",
+          "NFT-metadata",
+          "Activiteitenfeed",
+          "Portfolioweergave",
+          "Vloerprijsgrafieken",
+          "Donkere crypto-esthetiek"
+        ]
+      },
+      "dao-voting": {
+        "title": "DAO-stemmen",
+        "description": "Governance-UI met voorstelkaarten, stemtellingen, delegatie en quorumtracking.",
+        "longDescription": "Een DAO-governance-interface met voorstelkaarten met titel, auteur, status (Active, Passed, Defeated, Queued, Executed) en resterende tijd, een gedetailleerde voorstelweergave met volledige beschrijving en stemverdeling (Voor, Tegen, Onthouding) als geanimeerde staafgrafieken, een steminterface met wallet-verbonden \"Stem uitbrengen\"-knoppen, een delegatie-keuzepaneel, een quorum-voortgangsindicator, weergave van stemkracht op basis van token-bezit, een voorstelcreatieformulier met rich text-editor en een governance-stats-overzicht met deelnamepercentage en treasury-saldo.",
+        "features": [
+          "Voorstelkaarten",
+          "Stemtellingen",
+          "Delegatiepaneel",
+          "Quorumtracking",
+          "Stemkracht",
+          "Voorstelcreatie",
+          "Governance-stats",
+          "Wallet-integratie"
+        ]
+      },
+      "token-dashboard": {
+        "title": "Token-dashboard",
+        "description": "Crypto-portfolio-tracker met prijsgrafieken, walletsaldo en transactiegeschiedenis.",
+        "longDescription": "Een crypto-portfoliodashboard met een walletsaldo-overzicht met totale waarde in USD en 24u-verandering, een tokenholdings-lijst met icoon, naam, ticker, hoeveelheid, waarde en 24u-percentage-verandering, interactieve prijsgrafieken met 1U/1D/1W/1M/1J-tijdsbereiken, een transactiegeschiedenis-tabel met type (Verzonden, Ontvangen, Swap), hash, hoeveelheid en tijdstempel, een DeFi-positiesectie met staking- en LP-saldi, een gas-tracker met huidige gasprijzen en een watchlist voor het volgen van tokens buiten de portfolio. Ondersteunt meerdere walletadressen.",
+        "features": [
+          "Walletsaldo-overzicht",
+          "Tokenholdings-lijst",
+          "Prijsgrafieken",
+          "Transactiegeschiedenis",
+          "DeFi-posities",
+          "Gas-tracker",
+          "Volglijst",
+          "Multi-wallet-ondersteuning"
+        ]
+      },
+      "event-landing": {
+        "title": "Event-landingspagina",
+        "description": "Conferentie/event-pagina met countdown, sprekers, schema en registratieformulier.",
+        "longDescription": "Een conferentie- en event-landingspagina met een hero-sectie met eventnaam, datum, locatie en een live countdowntimer naar de eventstart, een sprekerssectie met fotokaarten, naam, titel, bedrijf en bio-modal, een schema/agendasectie met dagtabbladen en tijdslot-kaarten, een venuesectie met embedded kaartplaceholder en routebeschrijving, een ticket-tier-sectie (Early Bird, General, VIP) met prijzen en voordelenvergelijking, een sponsorlogogrid, een FAQ-accordeon en een registratieformulier met deelnemergegevens en ticketkeuze.",
+        "features": [
+          "Countdowntimer",
+          "Sprekerskaarten",
+          "Schema/agenda",
+          "Ticket-tiers",
+          "Registratieformulier",
+          "FAQ-accordeon",
+          "Sponsorlogo's",
+          "Venuesectie"
+        ]
+      },
+      "agency-portfolio": {
+        "title": "Agency-portfolio",
+        "description": "Digitale agency-site met case studies, teamgrid, services en klanttestimonials.",
+        "longDescription": "Een digitaal agency-portfolio met een gedurfde hero-sectie met een reel/showreel-videoplaceholder en tagline, een services-sectie met icoonkaarten (Webontwikkeling, Mobile Apps, Branding, Marketing), een case studies-grid met projectbeelden, klantnaam, branche en resultaatmetrics, een team-sectie met fotogrid, naam, rol en social links, een klanttestimonialcarrousel met bedrijfslogo's, een \"Hoe wij werken\"-procestijdlijn (Discovery → Design → Develop → Launch), een contactformulier met projectbudget-bereikkiezer en een klantlogobalk.",
+        "features": [
+          "Case studies-grid",
+          "Team-sectie",
+          "Service-kaarten",
+          "Klanttestimonials",
+          "Procestijdlijn",
+          "Contactformulier",
+          "Klantlogo's",
+          "Video-hero"
+        ]
+      }
+    }
+  },
+  "downloads": {
+    "metadata": {
+      "title": "Download Codebase — Desktop, mobiel en browser-apps",
+      "description": "Native Codebase-clients voor macOS, Windows, Linux, iOS, Android en Chromium-browsers. Hetzelfde account, dezelfde API, dezelfde chat — overal waar je bouwt."
+    },
+    "breadcrumbs": {
+      "home": "Startpagina",
+      "downloads": "Bestanden"
+    },
+    "structuredData": {
+      "desktopName": "Codebase Desktop — macOS Apple Silicon",
+      "desktopDescription": "Native macOS-desktop QA-build voor Apple Silicon-Macs met Codebase-chat, builds en lokale agent-handoff.",
+      "extensionName": "Codebase Chat — Chrome-extensie",
+      "extensionDescription": "Easy en advanced chat voor Codebase, in je browser. Popup voor snelle check-ins, side panel voor de volledige kamerlijst, composer en reacties."
+    },
+    "versionMenu": {
+      "olderAria": "Oudere versies tonen",
+      "pastVersions": "Eerdere versies",
+      "versionNotes": "Release-opmerkingen {version}",
+      "allReleaseNotes": "Alle release-opmerkingen"
+    },
+    "status": {
+      "available": "Beschikbaar",
+      "comingSoon": "Binnenkort"
+    },
+    "hero": {
+      "badge": "Eigen apps · v0.1",
+      "title": "Codebase, daar waar jij bent.",
+      "subtitleBeforeSkills": "Download de gepackte clients of koppel je eigen agent direct. Desktop, mobiel, browser, MCP en",
+      "subtitleAfterSkills": "workflows draaien allemaal op dezelfde publieke API en hetzelfde accountmodel.",
+      "releaseNoteBeforeCode": "Releases worden geleverd als",
+      "releaseNoteAfterCode": "Side-loaden via Developer Mode (stappen in de Browser-kaart)."
+    },
+    "actions": {
+      "getChromeExtension": "Haal de Chrome-extensie",
+      "seeAllPlatforms": "Alle platformen bekijken ↓",
+      "viewSource": "Bron bekijken",
+      "downloadZip": ".zip downloaden",
+      "source": "Bron",
+      "readApiDocs": "Lees de API-docs",
+      "chatReference": "Chat-referentie",
+      "mintKey": "Maak een sleutel in Instellingen",
+      "apiKeyDocs": "API-key-docs",
+      "chatApiReference": "Chat API-referentie"
+    },
+    "platforms": {
+      "desktop": {
+        "title": "Bureaublad",
+        "badge": "Apple Silicon QA",
+        "description": "Een gefocust desktop-startpunt voor Codebase-chat, builds en lokale agent-handoff. Gebruik de app direct of verbind MCP-capabele tools met hetzelfde account en API-oppervlak.",
+        "bullets": [
+          "Snelle toegang tot kamers, builds en accountcontext",
+          "MCP-vriendelijke handoff voor lokale IDE-agents",
+          "API + SKILLS.md-context voor slimmere modellen"
+        ],
+        "appleSilicon": "Apple Silicon .dmg",
+        "linuxAria": "Downloaden voor Linux — kies pakketformaat",
+        "packageFormat": "Pakketformaat",
+        "qaNote": "Desktop {version} QA-build is klaar voor Apple Silicon. Windows, Linux en Intel-macOS staan nog in de wachtrij."
+      },
+      "mobile": {
+        "title": "Mobiel",
+        "description": "Houd builds in beweging vanaf je telefoon of tablet. Leg prompts vast, bekijk voortgang en geef nuttige context door aan agent-workflows zonder de onderliggende integratie te wijzigen.",
+        "bullets": [
+          "Spraak- en deel-workflows voor build-prompts",
+          "Buildvoortgang, mentions en reviewmomenten",
+          "Hetzelfde API + SKILLS.md-integratiepad"
+        ]
+      },
+      "browser": {
+        "title": "Browser-extensie",
+        "descriptionBeforeSkills": "Chrome en Edge nu; Firefox als volgende. Breng Codebase in de browser en koppel het vervolgens aan API,",
+        "descriptionAfterSkills": ", of MCP-workflows wanneer een agent rijkere context nodig heeft.",
+        "features": [
+          "Easy-modus",
+          "Geavanceerd zijpaneel",
+          "Agent-klare context"
+        ],
+        "chromeSteps": [
+          "Pak de release uit.",
+          "Open chrome://extensies.",
+          "Schakel Developer mode in.",
+          "Load unpacked, kies de map.",
+          "Pin via het puzzelmenu."
+        ],
+        "edgeSteps": [
+          "Pak de release uit.",
+          "Open edge://extensies.",
+          "Schakel Developer mode in.",
+          "Load unpacked, kies de map.",
+          "Pin via het extensiemenu."
+        ]
+      },
+      "api": {
+        "title": "API + SKILLS.md",
+        "descriptionBeforeSkills": "De duurzame integratielaag voor slimmere modellen. Geef een agent een compacte",
+        "descriptionAfterSkills": "guide plus het getypeerde API-oppervlak, en laat het bouwen met dezelfde mogelijkheden als de apps.",
+        "bullets": [
+          "Getypeerd REST + SSE-oppervlak met OpenAPI 3.1",
+          "SKILLS.md-instructies voor integratie aan modelzijde",
+          "Werkt naast desktop-, mobiele-, extensie- en MCP-clients"
+        ]
+      }
+    },
+    "apiKey": {
+      "title": "Inloggen met een API-sleutel",
+      "descriptionBeforeScopes": "Na installatie: rechtsklik op het toolbar-icoon → Options. Plak een v1-sleutel met",
+      "and": "en",
+      "descriptionAfterScopes": "scopes. Hetzelfde sleutelmodel werkt voor API-calls, MCP-bridges en agent-workflows die jouw",
+      "instructions": "instructies volgen."
+    },
+    "trust": {
+      "verify": {
+        "title": "Verifieer je download",
+        "description": "Elke release wordt geleverd met een SHA256-checksum en een cosign-handtekening. Native artifacts dragen daarnaast SLSA v1 build-provenance."
+      },
+      "auth": {
+        "title": "Lokale auth",
+        "description": "Credentials blijven beperkt tot je Codebase-account en de client die je kiest. Geen telemetrie van derden, geen cookie-sharing."
+      },
+      "openSource": {
+        "title": "Open broncode",
+        "beforeLink": "Client-oppervlakken en integratievoorbeelden staan onder",
+        "afterLink": "Issues en PR's zijn welkom."
+      }
+    },
+    "footer": {
+      "source": "Bron:",
+      "track": "Volg de voortgang van desktop, iOS, Android en Firefox op"
+    }
+  },
+  "legalDocs": {
+    "notice": {
+      "title": "Concept — geen juridisch advies",
+      "bodyBeforeEntity": "Dit document is een concept onder beoordeling door juristen. De voorwaarden bevatten ingevulde placeholders (bijv.",
+      "bodyAfterEntity": ") en kunnen voor de definitieve publicatie nog wijzigen. Vertrouw deze versie niet voor enig juridisch doel."
+    },
+    "terms": {
+      "title": "Servicevoorwaarden",
+      "fallbackMarkdown": "# Servicevoorwaarden\n\nConcept niet beschikbaar. Verwacht op `web/content/legal/terms-of-service.draft.md`.",
+      "metadata": {
+        "title": "Servicevoorwaarden",
+        "description": "Codebase-servicevoorwaarden (concept onder juridische beoordeling)."
+      }
+    },
+    "privacy": {
+      "title": "Privacybeleid",
+      "fallbackMarkdown": "# Privacybeleid\n\nConcept niet beschikbaar. Verwacht op `web/content/legal/privacy-policy.draft.md`.",
+      "metadata": {
+        "title": "Privacybeleid",
+        "description": "Codebase-privacybeleid (concept onder juridische beoordeling). Behandelt GDPR, CCPA/CPRA en gegevensverwerking."
+      }
+    },
+    "dpa": {
+      "title": "Verwerkersovereenkomst",
+      "fallbackMarkdown": "# Data Processing Addendum\n\nConcept niet beschikbaar. Verwacht op `web/content/legal/dpa.draft.md`.",
+      "metadata": {
+        "title": "Verwerkersovereenkomst",
+        "description": "Codebase Data Processing Addendum (concept onder juridische beoordeling)."
+      }
+    }
+  },
+  "pricing": {
+    "metadata": {
+      "title": "Prijzen",
+      "description": "Transparante prijzen voor de open source AI-app-builder. Free-tier, maandelijks of jaarlijks. Credits verlopen nooit.",
+      "breadcrumbs": {
+        "home": "Startpagina",
+        "pricing": "Prijzen"
+      }
+    },
+    "hero": {
+      "eyebrow": "Prijzen",
+      "title": "Betaal minder. Bouw meer.",
+      "subtitle": "Every plan is a monthly credit grant: 1 credit = $0.001 at each model's retail rate. Free covers your first builds; pick a bigger model when you want and watch the meter."
+    },
+    "beta": {
+      "badge": "v0.1.0 Testversie",
+      "aria": "v0.1.0 Beta — hover voor ontwikkelingsstatus",
+      "title": "We zijn in actieve ontwikkeling",
+      "description": "Codebase is v0.1.0 Beta. Prijzen, tier-features en platformgedrag kunnen veranderen terwijl we groeien. Features met label Beta zijn nog niet volledig uitgerold — hover een feature om de status te zien."
+    },
+    "badges": {
+      "popular": "Populair",
+      "beta": "Testversie",
+      "betaAria": "{label} — beta, hover voor details"
+    },
+    "promo": {
+      "title": "Founder-promo",
+      "copy": "Early adopters krijgen 40-50% korting op elk betaald plan, levenslang vergrendeld zolang je abonnement loopt.",
+      "copyTooltip": "Klik om te kopiëren",
+      "copiedTooltip": "Naar klembord gekopieerd",
+      "copyAria": "Promocode kopiëren",
+      "codeLabel": "Promotiecode",
+      "copied": "Gekopieerd!"
+    },
+    "billing": {
+      "annual": "Jaarlijks",
+      "monthly": "Maandelijks",
+      "perMonth": "/mnd",
+      "monthlySavingsLabel": "Bespaar 25%",
+      "annualDiscountCopy": "Save about 25% + get {annualBonusPct}% more credits with annual",
+      "discountWithCode": "{discountPct}% korting met code {promoCode}",
+      "billedAnnually": "Jaarlijks gefactureerd voor ${amount}",
+      "billedMonthlySwitch": "Maandelijks gefactureerd · schakel naar jaarlijks om te besparen",
+      "billedAnnuallyPerSeatCompact": "Jaarlijks gefactureerd voor ${amount} · ~${seatPrice}/seat",
+      "billedMonthlyPerSeatCompact": "Maandelijks gefactureerd · ~${seatPrice}/seat",
+      "billedAnnuallyPerSeat": "Jaarlijks gefactureerd voor ${amount} · ~${seatPrice} per seat",
+      "billedMonthlyPerSeat": "Maandelijks gefactureerd · ~${seatPrice} per seat"
+    },
+    "metrics": {
+      "projects": "Projecten",
+      "unlimited": "Onbeperkt",
+      "credits": "Credits / month",
+      "builds": "≈ Builds / month"
+    },
+    "slots": {
+      "label": "Founder-plekken",
+      "left": "{count} over",
+      "tooltip": "{remaining} van {total} founder-plekken beschikbaar op dit niveau. Zodra ze vol zitten, betalen nieuwe {tierName}-abonnees de standaardtarieven.",
+      "aria": "Resterende founder-plekken"
+    },
+    "tooltips": {
+      "projectsUnlimited": "Unlimited active projects. Deleting a project frees up the slot instantly.",
+      "projectsLimited": "Maximaal {count} actieve projecten. Een project verwijderen maakt de plek direct vrij.",
+      "credits": "Credits pay for the model tokens every build uses. 1 credit = $0.001 at each model's retail rate. Purchased credits never expire. Builds that fail final automated QA are not charged.",
+      "builds": "A typical Codebase Auto build is about {credits} credits. Larger models use more — the model table below shows each one."
+    },
+    "tiers": {
+      "free": {
+        "name": "Free",
+        "cta": "Begin met bouwen",
+        "note": "Eerst bouwen, daarna account. We vragen je je aan te melden zodra de AI je buildplan heeft opgesteld.",
+        "features": {
+          "credits": {
+            "label": "1,000 credits a month"
+          },
+          "mistakes": {
+            "label": "LLM-fouten zijn voor ons — fixes zijn gratis"
+          },
+          "livePreview": {
+            "label": "Livevoorbeeld"
+          },
+          "downloadSource": {
+            "label": "Bron downloaden via de CLI"
+          }
+        }
+      },
+      "starter": {
+        "name": "Indie",
+        "cta": "Abonneren",
+        "features": {
+          "credits": {
+            "label": "2,000 credits a month"
+          },
+          "models": {
+            "label": "Alle modellen beschikbaar"
+          },
+          "deploy": {
+            "label": "Implementeren met één klik",
+            "wip": "Deploy je build naar onze CDN met één klik. Core deploy-pipeline is gekoppeld; UI is in actieve ontwikkeling."
+          }
+        }
+      },
+      "builder": {
+        "name": "Builder",
+        "cta": "Abonneren",
+        "features": {
+          "credits": {
+            "label": "8,000 credits a month"
+          },
+          "models": {
+            "label": "Alle modellen beschikbaar"
+          },
+          "domains": {
+            "label": "Eigen domeinen",
+            "wip": "Gebruik je eigen domein en deploy builds erop. Cloudflare + CDN-infrastructuur draait; selfservice-UI is in ontwikkeling."
+          }
+        }
+      },
+      "pro": {
+        "name": "Pro",
+        "cta": "Word Pro",
+        "features": {
+          "credits": {
+            "label": "25,000 credits a month"
+          },
+          "domains": {
+            "label": "Eigen domeinen",
+            "wip": "Gebruik je eigen domein. Infrastructuur draait; selfservice-UI in ontwikkeling."
+          },
+          "earlyAccess": {
+            "label": "Vroege toegang tot nieuwe modellen",
+            "wip": "Vooraan in de rij voor nieuwe provider-integraties. We voegen continu modellen toe; formeel early-access-programma is in ontwikkeling."
+          }
+        }
+      }
+    },
+    "teams": {
+      "name": "Teams",
+      "badge": "Voor B2B",
+      "description": "Vijf seats. Gedeelde credits. Gedeelde projecten. Gecentraliseerde facturering. Gebouwd voor kleine teams die samen leveren — bespaart ongeveer $100/mnd ten opzichte van vijf individuele Pro-accounts.",
+      "slotsTooltip": "{remaining} van {total} founder Teams-plekken beschikbaar. Zodra ze vol zitten, betalen nieuwe Teams-abonnees de standaardtarieven.",
+      "slotsAria": "Resterende Teams-founder-plekken",
+      "cta": "Abonneren op Teams",
+      "enterprise": "Meer dan 5 seats nodig, SSO of maatwerkvoorwaarden? Enterprise-plannen zijn beschikbaar — neem contact op.",
+      "metrics": {
+        "seats": "Plaatsen",
+        "upToSeats": "Tot {count}",
+        "unlimitedShared": "Onbeperkt · Gedeeld",
+        "builds": "≈ Builds / month",
+        "credits": "Shared credits / month"
+      },
+      "tooltips": {
+        "projects": "Unlimited projects across the whole team — every seat draws from the same shared credit balance.",
+        "builds": "A typical Codebase Auto build is about {credits} credits; the whole team draws from one balance.",
+        "credits": "One shared credit balance for the whole team. Credit use varies with the model and the tokens a build consumes."
+      },
+      "features": {
+        "pro": {
+          "label": "Alles uit Pro"
+        },
+        "credits": {
+          "label": "125,000 shared credits a month"
+        },
+        "workspace": {
+          "label": "Gedeelde team-workspace"
+        },
+        "collaboration": {
+          "label": "Realtime samenwerking"
+        },
+        "creditPool": {
+          "label": "Gedeelde creditpool over seats"
+        },
+        "billing": {
+          "label": "Gecentraliseerde facturering",
+          "wip": "Eén factuur voor het hele team, beheerd door de admin. In actieve ontwikkeling — vandaag werkt facturering per account."
+        },
+        "admin": {
+          "label": "Adminbediening en ledenbeheer",
+          "wip": "Nodig teamleden uit, verwijder ze en wijs rollen toe. RBAC-framework is in ontwerp; UI is in actieve ontwikkeling."
+        },
+        "audit": {
+          "label": "Auditlogboeken",
+          "wip": "Zie wie wat heeft gedaan en wanneer in de team-workspace. Logging-infrastructuur is gedeeltelijk; admin-weergave is in ontwikkeling."
+        },
+        "domains": {
+          "label": "Eigen domeinen",
+          "wip": "Gebruik je eigen domein. Infrastructuur draait; selfservice-UI in ontwikkeling."
+        }
+      }
+    },
+    "payments": {},
+    "billingExplainer": {
+      "eyebrow": "Hoe facturering werkt",
+      "title": "One balance: credits.",
+      "description": "Every build is paid for in credits by the model tokens it uses. A build starts when your balance covers that model's estimate, and builds that fail final automated QA are not charged.",
+      "rule": "Credit figures below are for a typical build (about 200k tokens in, 20k out). Your total varies with model and task.",
+      "steps": {
+        "project": {
+          "kicker": "Werkstuk",
+          "title": "Je app",
+          "body": "Datgene dat je bouwt. Eenmaal aanmaken, blijven werken."
+        },
+        "build": {
+          "kicker": "Bouwen",
+          "title": "Een werksessie",
+          "body": "Eén ronde wijzigingen, opgebouwd uit beurten met de AI."
+        },
+        "turn": {
+          "kicker": "Beurt",
+          "title": "Eén AI-uitwisseling",
+          "body": "One internal AI exchange inside a build. Its tokens are what the build's credits pay for."
+        }
+      }
+    },
+    "modelCosts": {
+      "title": "Credits per typical build",
+      "description": "Estimated credits for a typical build on each model, computed live from retail rates. Your total varies with the task.",
+      "columns": {
+        "model": "Taalmodel",
+        "provider": "Aanbieder",
+        "credits": "Credits / typical build",
+        "tier": "Niveau"
+      },
+      "tiers": {
+        "auto": "Auto",
+        "openWeight": "Open gewichten",
+        "corporate": "Zakelijk"
+      }
+    },
+    "faq": {
+      "eyebrow": "Vragen",
+      "title": "Eerlijke antwoorden",
+      "items": {
+        "usage": {
+          "q": "How do projects, builds, and credits work?",
+          "a": "A project is your app. Each request starts a build, and a build is paid for in credits by the model tokens it uses (1 credit = $0.001). A typical Codebase Auto build is about 140 credits. If final automated QA fails, the build is not charged."
+        },
+        "openWeight": {
+          "q": "Waarom zijn open-weight-modellen zoveel goedkoper?",
+          "a": "Two reasons. First, open-weight models like MiniMax, GLM, Qwen, and DeepSeek cost us roughly 10-20x less wholesale than Claude or GPT, and that gap flows straight through to the credits a build costs — see the live table above. Second, we don't just resell raw models — we augment the harness around each open-weight backbone to lift accuracy and output quality. The result: frontier-comparable builds without the frontier price tag."
+        },
+        "auto": {
+          "q": "Wat is Codebase Auto?",
+          "a": "Codebase Auto is our in-house default and the cheapest option on the platform — a typical build is about 140 credits. It smart-routes between the best-fit open-weight backbone for each task, then applies reinforcement training on our own build data to hit a consistent quality baseline. For most build tasks, Auto is the right choice."
+        },
+        "models": {
+          "q": "Kan ik elk model op elk plan gebruiken?",
+          "a": "Any plan can select any model. Larger models use credits faster; a build starts only when your balance covers that model's estimate, so use the table as a comparison rather than a fixed quote."
+        },
+        "credits": {
+          "q": "Wat gebeurt er als mijn credits op zijn?",
+          "a": "Buy a credit pack (purchased credits never expire), upgrade, or wait for the monthly reset. Existing projects remain available."
+        },
+        "mistakes": {
+          "q": "Wat als de AI een fout maakt en ik moet vragen om de build te repareren?",
+          "a": "If final automated QA fails, the build's credits are not charged. A later request after a QA-passed build is a new build, including visual changes and redesigns."
+        },
+        "payments": {
+          "q": "Hoe werken betalingen?"
+        },
+        "data": {
+          "q": "Is mijn data veilig?",
+          "a": "Open source platform. Je projectbestanden blijven in je workspace — we delen ze niet en trainen niet op je code. We verzamelen wat nodig is om je account te runnen (facturering, credits, auth-sessies) en niets meer."
+        },
+        "promo": {
+          "q": "Wat is de \"based\"-promocode?",
+          "a": "Onze founder/early-adopter-korting. Pas code 'based' toe bij checkout om 40-50% korting te krijgen op elk betaald plan. De korting is ons dankjewel aan gebruikers die instappen terwijl we nog polijsten — hij is levenslang vergrendeld zolang je abonnement loopt, maar verdwijnt als je opzegt en later terugkomt. Founder-plekken zijn beperkt per niveau; zodra een niveau vol zit, betalen nieuwe abonnees de standaardtarieven."
+        },
+        "upgrade": {
+          "q": "Wat als ik een founder-korting heb en het niveau waarnaar ik wil upgraden geen founder-plekken meer heeft?",
+          "a": "Je founder-status is overdraagbaar tussen niveaus. Wanneer je upgradet of downgradet, behoud je het founder-tarief op het nieuwe niveau — zelfs als de plek-cap van dat niveau al vol zit voor nieuwe aanmeldingen. Founder-status hangt aan je account, niet aan de plek van een specifiek niveau."
+        },
+        "annualMonthly": {
+          "q": "Jaarlijks vs maandelijks — wat is het verschil?",
+          "a": "Monthly is the default and has no annual commitment. Annual is optional: you pay the full year upfront for a lower effective monthly price and 20% more monthly credits."
+        },
+        "beta": {
+          "q": "Waarom staat er v0.1.0 Beta? Wat kan veranderen?",
+          "a": "We zijn in actieve ontwikkeling en zijn daar liever eerlijk over dan te doen alsof we klaar zijn. Prijsniveaus, featurelijsten en platformgedrag kunnen veranderen naarmate we leren wat werkt. Als je op een betaald plan zit en we iets wezenlijks veranderen, eren we je huidige voorwaarden voor de factuurperiode die je al hebt betaald en geven we je notice vóór de volgende cyclus."
+        }
+      }
+    },
+    "finalCta": {
+      "description": "Maak je eerste build gratis af. Geen kaart vereist.",
+      "button": "Begin met bouwen"
+    }
+  },
+  "marketing": {
+    "hero": {
+      "headlinePrimary": "Beschrijf het. Zie het ontstaan.",
+      "headlineAccent": "Elke regel is van jou.",
+      "subtitle": "Open-weight-modellen bouwen je app waar je bij bent, publiceren hem en geven je de volledige broncode. Mensen loggen in; agents gebruiken de API en betalen per build in USDC, zonder account.",
+      "ctaPrimary": "Begin met bouwen — gratis",
+      "ctaSecondary": "Probeer de gratis CLI-coder",
+      "ctaAgents": "Bouw je als agent? Betaal per build met x402",
+      "ctaDisclaimer": "Geen creditcard. Geen training op je code. Je eerste build is gratis.",
+      "screenshotAlt": "Codebase-workspace met een geavanceerd analytics-dashboard met omzettrends, verkeersbronnen en prestatie-metrics"
+    },
+    "logoCloud": {
+      "eyebrow": "Aangedreven door de beste open-weight- en corporate modellen"
+    },
+    "features": {
+      "howItWorks": {
+        "eyebrow": "Hoe het werkt",
+        "title": "Drie stappen. Geen setup.",
+        "stepLabel": "STAP {step}",
+        "items": {
+          "describe": {
+            "title": "Beschrijf het",
+            "description": "Vertel de AI wat je wilt bouwen. Tekst of spraak — geen code nodig."
+          },
+          "watch": {
+            "title": "Zie het bouwen",
+            "description": "De AI schrijft code, maakt bestanden aan en toont je realtime een live preview."
+          },
+          "iterate": {
+            "title": "Itereer en lever",
+            "description": "Vraag wijzigingen in gewone taal. Download de bron of deploy wanneer je klaar bent."
+          }
+        }
+      },
+      "grid": {
+        "eyebrow": "Functies",
+        "title": "Alles wat je nodig hebt om te leveren",
+        "items": {
+          "openModels": {
+            "title": "Open-weight-modellen",
+            "description": "MiniMax, GLM, Qwen, DeepSeek — modellen die wedijveren met de beste tegen een fractie van de kosten."
+          },
+          "livePreview": {
+            "title": "Livevoorbeeld",
+            "description": "Zie je app realtime tot stand komen. Elk bestand, elke wijziging, direct preview."
+          },
+          "edits": {
+            "title": "Conversationele bewerkingen",
+            "description": "\"Maak de header sticky.\" \"Voeg donker-modus toe.\" Zeg gewoon wat je veranderd wilt zien."
+          },
+          "stack": {
+            "title": "Elke tech-stack",
+            "description": "Vanilla HTML, React, Vue, Svelte, TypeScript — de AI kiest wat past of jij kiest zelf."
+          },
+          "data": {
+            "title": "Je data blijft van jou",
+            "description": "Open source. Geen telemetrie. Geen training op je code. Wij zien je data nooit."
+          },
+          "gallery": {
+            "title": "Community-gallery",
+            "description": "Blader en fork echte projecten gebouwd door de community. Begin vanaf een werkende template."
+          }
+        }
+      },
+      "comparison": {
+        "eyebrow": "Waarom Codebase",
+        "title": "Anders gebouwd",
+        "subtitle": "Geen vendor lock-in. Geen voorwaarden achteraf.",
+        "columns": {
+          "feature": "Functie",
+          "others": "Anderen"
+        },
+        "values": {
+          "eightProviders": "8+ aanbieders",
+          "singleVendor": "Eén leverancier",
+          "alwaysFree": "Altijd gratis",
+          "paidPlans": "Betaalde plannen",
+          "none": "Geen",
+          "yes": "Ja"
+        },
+        "rows": {
+          "openModels": {
+            "feature": "Open-weight-modellen",
+            "usDetail": "We draaien op open-weight-LLM's zoals DeepSeek, Qwen en GLM. Inspecteer de weights, audit het gedrag, host zelf als je wilt.",
+            "themDetail": "Alleen gesloten propriëtaire modellen. Je ziet niet wat draait of kunt het niet zelf hosten."
+          },
+          "modelChoice": {
+            "feature": "Modelkeuze",
+            "usDetail": "Kies uit Anthropic, OpenAI, Google, Groq, MiniMax, Z.AI, Qwen en vLLM. Automatische fallback omzeilt storingen zodat je builds blijven draaien.",
+            "themDetail": "Bolt zit vast aan Claude, v0 aan OpenAI, Lovable aan Anthropic. De storing van één provider is jouw storing."
+          },
+          "cliDownload": {
+            "feature": "Bron Codebase CLI-download",
+            "usDetail": "De Codebase CLI is gratis te installeren en te gebruiken. Kloon je project, draai het offline, automatiseer builds vanuit je terminal — geen account vereist.",
+            "themDetail": "Bron exporteren zit meestal achter een betaalde tier. Sommige platforms laten je de code überhaupt nooit meenemen."
+          },
+          "openSource": {
+            "feature": "Open source-platform",
+            "usDetail": "Het platform zelf staat publiek op GitHub. Audit de codebase, self-host het, of fork je eigen versie.",
+            "themDetail": "Closed source. Je kunt niet zien wat je build draait, hoe prompts worden afgehandeld, of waarom het zich gedraagt zoals het doet."
+          },
+          "lockIn": {
+            "feature": "Leveranciersafhankelijkheid",
+            "usDetail": "Standaard React-, Next.js- en web-output. Deploy naar elke host — Vercel, Netlify, je eigen server. Geen propriëtaire runtime.",
+            "themDetail": "Projecten leven in de cloud en het formaat van de leverancier. Eruit migreren betekent herbouwen vanaf screenshots."
+          },
+          "governed": {
+            "feature": "Community-bestuurd",
+            "usDetail": "Roadmap, feature-prioriteiten en platformbeslissingen worden in het openbaar gevormd. Contributors en power users hebben een stem.",
+            "themDetail": "Productrichting bepaald achter gesloten deuren door één bedrijf dat optimaliseert voor zijn investeerders."
+          },
+          "voice": {
+            "feature": "Spraakinvoer",
+            "usDetail": "Dicteer prompts handsfree. Direct ingebouwd in de composer via de Web Speech API — geen extensie, geen extra setup.",
+            "themDetail": "Alleen typen. Geen spraakworkflow in Bolt, v0, Lovable of Replit Agent."
+          },
+          "api": {
+            "feature": "API bouwen",
+            "usDetail": "POST naar /api/agent/build en trigger een build vanuit CI, een andere agent of je eigen UI. Geeft het project-ID, live-URL en volledige filetree terug.",
+            "themDetail": "Web-UI is de enige toegang. Geen programmatische entrypoint voor CI/CD of tools van derden."
+          }
+        }
+      },
+      "stats": {
+        "providers": "AI-providers",
+        "prompts": "Community-prompts",
+        "start": "Om te starten",
+        "fees": "Seat-fees"
+      }
+    },
+    "onBase": {
+      "eyebrow": "Build on Base",
+      "title": "Real onchain apps, from a sentence.",
+      "description": "Describe the app. Codebase wires the wallet with Base Account, previews the onchain flow on Base Sepolia, publishes it to your own codebase.guru address on Base mainnet, and hands you the source — then you list it on Base.dev.",
+      "cta": "Build on Base",
+      "agentsLead": "Agents build the same apps over",
+      "agentsLink": "REST or MCP"
+    },
+    "techStack": {
+      "eyebrow": "Bouw met elke stack",
+      "title": "Jouw tools. Jouw manier."
+    },
+    "highlights": {
+      "eyebrow": "Waarom Codebase",
+      "title": "Sneller leveren zonder concessies",
+      "items": {
+        "models": {
+          "title": "Multi-Model-vrijheid",
+          "description": "Kies uit 8+ open-weight- en frontier-modellen. Wissel midden in een project. Als één provider plat ligt, houden fallback-chains je build draaiend."
+        },
+        "code": {
+          "title": "Jouw code, jouw regels",
+          "description": "Download je volledige bron op elk moment. Draai lokaal, deploy overal, fork vrij. Geen vendor lock-in, geen walled garden."
+        },
+        "builders": {
+          "title": "Gebouwd voor builders",
+          "description": "Van prompt naar productie in minuten. Realtime preview, agentic buildloop en een gallery om te delen wat je levert."
+        }
+      }
+    },
+    "cta": {
+      "headline": "Klaar om te bouwen?",
+      "subtitle": "Geen creditcard. Geen dataverzameling. Begin met 10 gratis beurten en zie wat open-weight AI kan.",
+      "ctaPrimary": "Begin met bouwen — gratis",
+      "ctaSecondary": "Plannen bekijken"
+    },
+    "nav": {
+      "openMenu": "Navigatiemenu openen",
+      "homeAria": "Codebase startpagina",
+      "promos": "Promo's",
+      "viewPromosAria": "Promo's bekijken",
+      "signIn": "Inloggen",
+      "openApp": "App openen",
+      "headings": {
+        "product": "Productaanbod",
+        "community": "Gemeenschap",
+        "legal": "Juridisch"
+      },
+      "product": {
+        "pricing": "Prijzen",
+        "baseBuilder": "Base Builder",
+        "downloads": "Bestanden",
+        "agents": "Agents",
+        "proof": "Bewijs",
+        "models": "Modellen"
+      },
+      "community": {
+        "gallery": "Galerij",
+        "templates": "Sjablonen"
+      },
+      "legal": {
+        "terms": "Voorwaarden",
+        "privacy": "Privacybeleid",
+        "dpa": "DPA"
+      }
+    },
+    "footer": {
+      "tagline": "Open-weight AI-modellen die de beste corporate codingmodellen evenaren — voor een fractie van de kosten.",
+      "tooltipComingSoon": "{label} — link binnenkort beschikbaar",
+      "copyright": "© {year} Codebase Design. Alle rechten voorbehouden.",
+      "legalDisclaimer": "Juridische documenten zijn concepten onder beoordeling door juristen.",
+      "headings": {
+        "product": "Productaanbod",
+        "legal": "Juridisch",
+        "community": "Gemeenschap"
+      },
+      "product": {
+        "pricing": "Prijzen",
+        "gallery": "Galerij",
+        "templates": "Sjablonen",
+        "downloads": "Bestanden",
+        "agents": "Agents"
+      },
+      "legal": {
+        "terms": "Servicevoorwaarden",
+        "privacy": "Privacybeleid",
+        "dpa": "Verwerkersovereenkomst",
+        "gdpr": "GDPR",
+        "doNotSell": "Verkoop of deel mijn data niet"
+      },
+      "community": {}
+    }
+  },
+  "chat": {
+    "metadata": {
+      "title": "Berichten",
+      "description": "Teamchat voor projectsamenwerking, kamers, mentions en build-coördinatie."
+    },
+    "page": {
+      "errors": {
+        "tooManyRequests": "Te veel verzoeken. Wacht even en probeer het opnieuw.",
+        "signInCreateRoom": "Log in om een kamer aan te maken.",
+        "createRoomFailed": "Kamer aanmaken mislukt. Draait de chatserver?",
+        "sendInviteFailed": "Uitnodiging versturen mislukt",
+        "updateTopicFailed": "Onderwerp bijwerken mislukt."
+      },
+      "toasts": {
+        "inviteSentTitle": "Uitnodiging verstuurd",
+        "inviteSentMessage": "{email} is uitgenodigd voor deze kamer.",
+        "inviteFailedTitle": "Uitnodiging mislukt",
+        "fallbackError": "Er ging iets mis",
+        "roleChangeUnsupportedTitle": "Rolwijziging niet ondersteund",
+        "roleChangeUnsupportedMessage": "Schakel naar native chat om rollen te beheren.",
+        "roleChangeFailedTitle": "Rolwijziging mislukt",
+        "roleChangeFailedMessage": "Kon rol niet bijwerken.",
+        "roleUpdatedTitle": "Rol bijgewerkt",
+        "roleUpdatedMessage": "{userId} is nu {role}.",
+        "removeUnsupportedTitle": "Verwijderen niet ondersteund",
+        "removeUnsupportedMessage": "Schakel naar native chat om leden te verwijderen.",
+        "removeFailedTitle": "Verwijderen mislukt",
+        "removeFailedMessage": "Kon lid niet verwijderen.",
+        "memberRemovedTitle": "Lid verwijderd",
+        "memberRemovedMessage": "{userId} is verwijderd.",
+        "topicUpdatedTitle": "Onderwerp bijgewerkt",
+        "topicCleared": "Onderwerp gewist.",
+        "roomLinkCopiedTitle": "Kamerlink gekopieerd"
+      },
+      "states": {
+        "signInTitle": "Log in om te chatten",
+        "signInBody": "Chat met andere ontwikkelaars, deel codefragmenten en werk realtime samen.",
+        "signInButton": "Inloggen",
+        "unavailable": "Chat is momenteel niet beschikbaar.",
+        "unavailableTitle": "Chat niet beschikbaar",
+        "retry": "Opnieuw",
+        "connecting": "Verbinden met chat..."
+      }
+    },
+    "sidebar": {
+      "title": "Berichten",
+      "adminStats": "Adminstats",
+      "newRoom": "Nieuwe kamer",
+      "searchPlaceholder": "Kamers zoeken...",
+      "searchAria": "Kamers zoeken",
+      "filters": {
+        "all": "Alle",
+        "unread": "Ongelezen",
+        "mentions": "Vermeldingen"
+      },
+      "empty": {
+        "noSearchMatch": "Geen kamers passen bij je zoekopdracht",
+        "caughtUp": "Je bent helemaal bij",
+        "noMentions": "Geen mentions",
+        "noRoomsInView": "Geen kamers in deze weergave",
+        "startTitle": "Begin een gesprek",
+        "startBody": "Kamers zijn waar je team en agents samenwerken: link projecten, leg beslissingen vast, lever.",
+        "createRoom": "Kamer aanmaken"
+      },
+      "room": {
+        "invited": "Uitgenodigd",
+        "noMessagesYet": "Nog geen berichten"
+      }
+    },
+    "view": {
+      "selectRoom": "Selecteer een kamer om te beginnen met chatten",
+      "backToRooms": "Terug naar kamers",
+      "memberCount": "{count, plural, one {# lid} other {# leden}}",
+      "noTopicSet": "Geen onderwerp ingesteld",
+      "searchInRoom": "In kamer zoeken",
+      "roomInfo": "Kamerinfo",
+      "members": "Leden",
+      "moreRoomActions": "Meer kameracties",
+      "muteNotifications": "Notificaties dempen",
+      "copyRoomLink": "Kamerlink kopiëren",
+      "leaveRoom": "Kamer verlaten",
+      "confirmations": {
+        "leaveTitle": "#{roomName} verlaten?",
+        "leaveOnlyMember": "Je bent het enige lid. Verlaten laat de kamer leeg, maar anderen kunnen later nog worden uitgenodigd.",
+        "leaveDescription": "Je ziet hier geen nieuwe berichten meer totdat je opnieuw wordt uitgenodigd.",
+        "leaveConfirm": "Kamer verlaten",
+        "removeTitle": "{userName} uit deze kamer verwijderen?",
+        "removeDescription": "Ze verliezen direct toegang. Je kunt ze later opnieuw uitnodigen.",
+        "removeConfirm": "Verwijderen",
+        "banTitle": "{userName} bannen?",
+        "banDescription": "Ze worden uit de kamer verwijderd en kunnen niet terugkomen totdat de ban is opgeheven. Hun reacties en pins worden gewist.",
+        "banConfirm": "Bannen",
+        "banTypedHint": "Typ \"{userName}\" om de ban te bevestigen"
+      },
+      "notices": {
+        "deletionNativeOnly": "Berichten verwijderen is beschikbaar in native chat.",
+        "reactionsNativeOnly": "Berichtreacties zijn beschikbaar in native chat.",
+        "pinningNativeOnly": "Berichten pinnen is beschikbaar in native chat.",
+        "operatorsOnlyPin": "Alleen kameroperators kunnen berichten pinnen.",
+        "privateBuilderNativeOnly": "Private builder-commando's vereisen native chat."
+      },
+      "composerContext": {
+        "replyingTo": "Antwoord op {name}",
+        "editingMessage": "Bericht bewerken",
+        "cancel": "Annuleren"
+      }
+    },
+    "composer": {
+      "placeholder": "Bericht - typ @ om te mentionen, / voor commando's",
+      "preview": "Voorbeeld",
+      "hidePreview": "Voorbeeld verbergen",
+      "showPreviewAria": "Markdown-voorbeeld tonen",
+      "hidePreviewAria": "Markdown-voorbeeld verbergen",
+      "inputAria": "Berichtinvoer",
+      "sendTooltip": "Verzenden (Enter)",
+      "sendAria": "Bericht verzenden",
+      "hints": {
+        "mention": "vermelding",
+        "commands": "commando's",
+        "send": "verzenden",
+        "newline": "nieuwe regel",
+        "typingOne": "{name} is aan het typen...",
+        "typingTwo": "{first} en {second} zijn aan het typen...",
+        "typingMany": "{first} en {count} anderen zijn aan het typen..."
+      },
+      "toolbar": {
+        "bold": "Vet (Ctrl+B)",
+        "italic": "Cursief (Ctrl+I)",
+        "code": "Broncodeblok",
+        "quote": "Citaat",
+        "bulletList": "Opsomming",
+        "numberedList": "Genummerde lijst",
+        "link": "Hyperlink (Ctrl+K)",
+        "heading": "Kop",
+        "inlineCode": "Code in regel",
+        "codeBlock": "Codeblok"
+      }
+    },
+    "messages": {
+      "logAria": "Chatberichten",
+      "jumpNew": "{count} nieuw - spring naar onder",
+      "jumpBottom": "Spring naar onder",
+      "jumpLatest": "Spring naar laatste bericht",
+      "edited": "(bewerkt)",
+      "pinned": "Vastgepind",
+      "jumpToReply": "Spring naar bericht waarop is geantwoord",
+      "replyFallback": "Antwoord",
+      "genericMessage": "Bericht",
+      "deleted": "Bericht verwijderd",
+      "reactionAria": "{count, plural, one {# reactie} other {# reacties}} met {emoji}",
+      "failedSend": "Verzenden mislukt",
+      "retry": "Opnieuw",
+      "readBy": "Gelezen door {count}",
+      "readByUser": "Gelezen door {name}",
+      "system": {
+        "join": "is in de kamer gekomen",
+        "leave": "heeft de kamer verlaten",
+        "invite": "is uitgenodigd",
+        "ban": "is gebannen",
+        "knock": "heeft toegang aangevraagd"
+      },
+      "pinnedRegion": "Vastgepinde berichten",
+      "pinnedCount": "{count, plural, one {# vastgepind bericht} other {# vastgepinde berichten}}",
+      "hidePinned": "Pins verbergen",
+      "showPinned": "Alle pins tonen",
+      "hidePinnedAria": "Vastgepinde berichten verbergen",
+      "showPinnedAria": "Vastgepinde berichten tonen",
+      "unpin": "Bericht losmaken",
+      "copied": "Gekopieerd",
+      "copyCode": "Code kopiëren",
+      "codeCopied": "Code gekopieerd",
+      "copyCodeAria": "Code naar klembord kopiëren",
+      "clickToCopy": "Klik om te kopiëren"
+    },
+    "messageActions": {
+      "toolbarAria": "Berichtacties",
+      "reply": "Antwoorden",
+      "editMessage": "Bericht bewerken",
+      "edit": "Bewerken",
+      "copied": "Gekopieerd!",
+      "copyText": "Tekst kopiëren",
+      "more": "Meer",
+      "pin": "Bericht vastpinnen",
+      "unpin": "Bericht losmaken",
+      "delete": "Bericht verwijderen",
+      "deleteConfirmTitle": "Dit bericht verwijderen?",
+      "deleteConfirmDescription": "Hiermee wordt het bericht voor iedereen in de kamer geredigeerd. Reacties erop worden gewist.",
+      "deleteConfirmLabel": "Verwijderen"
+    },
+    "createRoom": {
+      "title": "Chatkamer aanmaken",
+      "nameLabel": "Kamernaam",
+      "namePlaceholder": "bijv. #algemeen, #design-review",
+      "topicLabel": "Onderwerp (optioneel)",
+      "topicPlaceholder": "Waar gaat deze kamer over?",
+      "topicAria": "Kameronderwerp",
+      "linkWorkspaceAria": "Kamer aan huidige workspace koppelen",
+      "linkWorkspace": "Aan huidige workspace koppelen",
+      "cancel": "Annuleren",
+      "submit": "Kamer aanmaken",
+      "errors": {
+        "nameRequired": "Kamernaam is vereist",
+        "nameTooLong": "Kamernaam mag maximaal {max} tekens zijn",
+        "topicTooLong": "Onderwerp mag maximaal {max} tekens zijn",
+        "createFailed": "Kamer aanmaken mislukt. Probeer het opnieuw."
+      }
+    },
+    "roomIntro": {
+      "aria": "Kamer-introductie",
+      "private": "Privé",
+      "open": "Geopend",
+      "justYou": "Voorlopig alleen jij: nodig teamleden uit om samen te werken.",
+      "memberStart": "{count, plural, one {# lid. Dit is het begin van het gesprek.} other {# leden. Dit is het begin van het gesprek.}}",
+      "noTopic": "Nog geen onderwerp ingesteld. Een onderwerp helpt iedereen begrijpen waarvoor deze kamer bedoeld is.",
+      "invitePeople": "Mensen uitnodigen",
+      "editTopic": "Onderwerp bewerken",
+      "setTopic": "Onderwerp instellen",
+      "auditNote": "Berichten in deze kamer worden gelogd in je workspace en gebridged naar Matrix indien geconfigureerd."
+    },
+    "rightPanel": {
+      "aria": "Kamer-zijpaneel",
+      "closePanel": "Paneel sluiten",
+      "tabs": {
+        "members": "Leden",
+        "pinned": "Vastgepind",
+        "info": "Informatie"
+      },
+      "invite": {
+        "addToRoom": "Voeg teamleden toe aan #{roomName}",
+        "invite": "Uitnodigen",
+        "placeholder": "anouk@example.com, @bram:matrix.org",
+        "alreadyAdded": "Al toegevoegd",
+        "sendInvite": "Uitnodiging versturen",
+        "sendCount": "{count} versturen",
+        "cancel": "Annuleren",
+        "errors": {
+          "required": "Voeg minstens één e-mail of user-id toe.",
+          "invalid": "Geen geldig e-mailadres of user-id: {values}",
+          "failed": "Uitnodiging mislukt."
+        }
+      },
+      "roles": {
+        "member": "Lid",
+        "moderator": "Gespreksleider",
+        "admin": "Beheerder",
+        "owner": "Eigenaar",
+        "operator": "Beheeroperator"
+      },
+      "members": {
+        "empty": "Nog geen leden",
+        "you": "jij",
+        "banned": "gebannen",
+        "actionsFor": "Acties voor {name}",
+        "viewProfile": "Profiel bekijken",
+        "sendDirectMessage": "Direct message sturen",
+        "changeRole": "Rol wijzigen",
+        "removeFromRoom": "Uit kamer verwijderen",
+        "banFromRoom": "Uit kamer bannen",
+        "unban": "Ban opheffen"
+      },
+      "pinned": {
+        "empty": "Geen vastgepinde berichten",
+        "unpin": "Losmaken"
+      },
+      "info": {
+        "roomName": "Kamernaam",
+        "topic": "Onderwerp",
+        "editTopic": "Onderwerp bewerken",
+        "setTopic": "Onderwerp instellen",
+        "topicPlaceholder": "Een korte samenvatting waarvoor deze kamer is.",
+        "noTopicEditable": "Geen onderwerp ingesteld: klik op het potlood om er een toe te voegen.",
+        "noTopic": "Geen onderwerp ingesteld",
+        "identifiers": "Identificatoren",
+        "roomId": "Kamer-ID",
+        "matrix": "Matrix",
+        "workspace": "Werkruimte",
+        "created": "Aangemaakt",
+        "members": "Leden",
+        "invitePeople": "Mensen uitnodigen",
+        "copyLink": "Link kopiëren",
+        "cancel": "Annuleren",
+        "save": "Opslaan",
+        "errors": {
+          "topicTooLong": "Onderwerp mag maximaal {max} tekens zijn.",
+          "updateFailed": "Onderwerp bijwerken mislukt."
+        }
+      }
+    },
+    "errorBoundary": {
+      "title": "Er ging iets mis",
+      "description": "Chat liep tegen een onverwachte fout aan. Probeer de pagina te verversen.",
+      "reload": "Chat herladen"
+    },
+    "adminStats": {
+      "title": "Chat-adminstats",
+      "loading": "Laden...",
+      "generated": "Gegenereerd op {date}",
+      "refresh": "Verversen",
+      "rooms": "Kamers",
+      "workspaceRooms": "{count} werkruimte",
+      "members": "Leden",
+      "uniqueUsers": "{count} unieke gebruikers",
+      "messagesWindow": "Berichten (window)",
+      "deletedMessages": "{count} verwijderd",
+      "active24h": "Actief 24u",
+      "bridgedRooms": "Gebridgede kamers",
+      "matrixLinked": "Matrix-gekoppeld",
+      "topRooms": "Top-kamers",
+      "topSenders": "Top-afzenders",
+      "slashCommands": "Slash-commando's",
+      "messagesByDay": "Berichten per dag",
+      "noRoomActivity": "Geen kameractiviteit in dit window.",
+      "noSenders": "Geen afzenders in dit window.",
+      "noSlashCommands": "Geen slash-commandogebruik in dit window.",
+      "noDailyActivity": "Geen dagelijkse activiteit."
+    },
+    "emoji": {
+      "emoji": "Emoticon",
+      "searchPlaceholder": "Emoji zoeken...",
+      "categories": {
+        "Frequent": "Vaak gebruikt",
+        "Smileys": "Gezichtjes",
+        "Hands": "Handen",
+        "Dev": "Ontwikkeling",
+        "Objects": "Objecten",
+        "Symbols": "Symbolen"
+      }
+    },
+    "confirmAction": {
+      "typeToConfirm": "Typ \"{value}\" om te bevestigen",
+      "cannotUndo": "Deze actie kan niet ongedaan worden gemaakt.",
+      "cancel": "Annuleren",
+      "confirm": "Bevestigen"
+    },
+    "shortcuts": {
+      "title": "Sneltoetsen",
+      "sections": {
+        "composer": "Editor",
+        "navigation": "Navigatie",
+        "messages": "Berichten"
+      },
+      "labels": {
+        "sendMessage": "Bericht verzenden",
+        "newLine": "Nieuwe regel",
+        "slashCommand": "Slash-commando",
+        "mentionSomeone": "Iemand mentionen",
+        "editLast": "Je laatste bericht bewerken",
+        "cancelReplyEdit": "Antwoord of bewerking annuleren",
+        "quickSwitch": "Snel wisselen / zoeken",
+        "markRead": "Kamer als gelezen markeren",
+        "closePanel": "Paneel sluiten",
+        "showOverlay": "Deze overlay tonen",
+        "revealActions": "Antwoord / reactie / bewerk / verwijder tonen",
+        "copySelected": "Geselecteerde berichttekst kopiëren",
+        "jumpLatest": "Spring naar laatste bericht"
+      }
+    }
+  }
+}

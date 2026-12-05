@@ -1,0 +1,24 @@
+# Per-scaffold warm build image (council ruling 2026-06-11).
+#
+# Extends the base sandbox image with the scaffold's npm cache baked in at
+# /opt/npm-seed-cache. Built ONLY by the trusted job
+# (scripts/build-scaffold-image.mjs) from a canonical scaffold's
+# package.json + lockfile — never from user projects. Containers copy the
+# seed into their own tmpfs cache at start (see SEEDED_INSTALL_PREFIX in
+# services/buildSandbox.js), so no shared writable cache state ever exists
+# across builds.
+ARG BASE_IMAGE=codebase-build-sandbox:node22.16.0-npm10-git1
+FROM ${BASE_IMAGE}
+
+USER root
+WORKDIR /opt/seed-build
+# Build context = the canonical scaffold directory (trusted platform code).
+COPY package.json ./
+COPY package-lock.json* ./
+RUN npm install --no-audit --no-fund --ignore-scripts --legacy-peer-deps --include=dev \
+      --cache /opt/npm-seed-cache \
+    && rm -rf /opt/seed-build node_modules \
+    && chmod -R a+rX /opt/npm-seed-cache
+
+USER builder
+WORKDIR /build

@@ -1,0 +1,33 @@
+{
+  "name": "@codebase/mcp-server",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Thin MCP wrapper for Codebase /api/v1 routes",
+  "files": [
+    "bin",
+    "src",
+    "README.md"
+  ],
+  "bin": {
+    "codebase-mcp": "./bin/codebase-mcp"
+  },
+  "exports": {
+    ".": "./src/index.js",
+    "./client": "./src/client.js",
+    "./http": "./src/http.js",
+    "./register": "./src/register.js",
+    "./server": "./src/server.js",
+    "./tools": "./src/tools/index.js"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node ./bin/codebase-mcp",
+    "test": "node --test ./tests/*.test.js"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.0",
+    "zod": "^4.3.6"
+  }
+}

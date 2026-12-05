@@ -1,0 +1,42 @@
+[package]
+name = "codebase-shell"
+version = "0.1.0"
+description = "Codebase — desktop and mobile shell"
+edition = "2021"
+rust-version = "1.77"
+publish = false
+
+[lib]
+name = "codebase_shell_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-deep-link = "2"
+tauri-plugin-store = "2"
+tauri-plugin-os = "2"
+tauri-plugin-notification = "2"
+tauri-plugin-clipboard-manager = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+url = "2"
+
+[target.'cfg(not(any(target_os = "android", target_os = "ios")))'.dependencies]
+tauri-plugin-shell = "2"
+tauri-plugin-process = { version = "2", optional = true }
+tauri-plugin-updater = { version = "2", optional = true }
+
+[features]
+default = []
+# v1.1 — turns on signed auto-update on desktop builds.
+autoupdate = ["dep:tauri-plugin-process", "dep:tauri-plugin-updater"]
+# Phase 2 toggles — placeholders so capability JSON can reference cfg gates.
+biometric = []
+push = []
+
+[[bin]]
+name = "codebase-shell"
+path = "src/main.rs"

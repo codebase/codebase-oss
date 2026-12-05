@@ -1,0 +1,40 @@
+# Promotion allowlist — what is cleared to reach master.
+#
+# WHY THIS EXISTS. `dev` is the deploy branch and everything lands there first,
+# so master receives whatever dev happens to contain at merge time. That is how
+# a broken Game Studio reached production: the code was fine on its own branch,
+# nobody had cleared it for release, and it went anyway.
+#
+# The rule this file enforces: a change reaches master only when someone has
+# said so IN WRITING, here. Anything not listed blocks the merge.
+#
+# HOW TO PROMOTE SOMETHING
+#   1. Add an entry below with a scope and a short reason.
+#   2. Open the PR into master.
+#   3. `promote-guard` checks every changed path against these scopes.
+#
+# `scopes` are path prefixes, relative to the repo root. A scope of `web/` would
+# clear everything under web/ — do not do that; keep scopes tight enough that
+# the review actually means something.
+
+version: 1
+
+allow:
+  # Example — copy this shape.
+  # - scope: web/backend/services/scaffoldRouter.js
+  #   reason: LLM scaffold routing, verified on dev for a week
+  #   approved_by: "@you"
+  #   date: 2026-07-30
+
+  - scope: .github/
+    reason: CI and promotion tooling itself must be able to reach master
+    approved_by: "@47th"
+    date: 2026-07-30
+
+# Paths that must NEVER auto-promote, even if a broader scope above covers them.
+# A change here always needs its own explicit entry.
+deny:
+  - scope: web/convex/schema.ts
+    reason: schema migrations need a coordinated deploy
+  - scope: web/backend/lib/env.js
+    reason: env contract changes break running deployments

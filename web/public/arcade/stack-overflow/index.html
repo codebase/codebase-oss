@@ -1,0 +1,1129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>STACK OVERFLOW</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#000;overflow:hidden;display:flex;align-items:center;justify-content:center;height:100vh;font-family:'Fira Code','Cascadia Code','JetBrains Mono','SFMono-Regular','Consolas',monospace}
+#w{position:relative;border-radius:6px;overflow:hidden;box-shadow:0 0 60px rgba(0,0,0,0.8),0 0 120px rgba(0,0,0,0.4)}
+canvas{display:block;touch-action:none}
+#scan{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:10;background:repeating-linear-gradient(0deg,transparent,transparent 1px,rgba(0,0,0,0.06) 1px,rgba(0,0,0,0.06) 2px)}
+#vig{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:11;background:radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,0.65) 100%)}
+#mute-btns{position:absolute;top:6px;right:8px;z-index:20;display:flex;gap:4px;user-select:none}
+#mute-btns button{background:rgba(33,37,43,0.75);border:1px solid rgba(73,81,98,0.4);color:#abb2bf;font-family:'Fira Code','SFMono-Regular',monospace;font-size:12px;padding:2px 7px;cursor:pointer;border-radius:3px;transition:all 0.2s;line-height:1.4}
+#mute-btns button:hover{background:rgba(33,37,43,0.95);border-color:#528bff;color:#fff}
+#mute-btns button.muted{opacity:0.4}
+#back{position:absolute;top:6px;left:8px;z-index:20;background:rgba(33,37,43,0.75);border:1px solid rgba(73,81,98,0.4);color:#abb2bf;font-size:12px;padding:2px 8px;border-radius:3px;text-decoration:none;line-height:1.5}
+#back:hover{border-color:#528bff;color:#fff}
+</style>
+</head>
+<body>
+<div id="w">
+  <canvas id="g"></canvas>
+  <div id="scan"></div>
+  <div id="vig"></div>
+  <a id="back" href="../index.html" title="Back to arcade">&larr;</a>
+  <div id="mute-btns">
+    <button id="btn-music" title="Toggle Music">&#9835;</button>
+    <button id="btn-sfx" title="Toggle Sound" style="font-family:sans-serif">&#x1f50a;</button>
+  </div>
+</div>
+<script>
+(function(){
+'use strict';
+
+// ═══════════════════════════════════════════════════════
+//  CONFIG & LAYOUT
+// ═══════════════════════════════════════════════════════
+// Mobile: coarse-pointer devices get a portrait layout + touch copy.
+// Override with ?mobile=1 / ?desktop=1 for testing.
+const QS=new URLSearchParams(window.location.search);
+const IS_MOBILE=QS.has('desktop')?false:(QS.has('mobile')||window.matchMedia('(pointer: coarse)').matches);
+const PORTRAIT=IS_MOBILE&&window.innerHeight>window.innerWidth;
+const W=PORTRAIT?480:800,H=PORTRAIT?800:600;
+const GUTTER=PORTRAIT?28:36,STAT_H=IS_MOBILE?34:28,PW=W-GUTTER,PH=H-STAT_H;
+const RES=IS_MOBILE?Math.min(window.devicePixelRatio||1,2):1;
+const GAME_ID='stack-overflow';
+const API_BASE=(function(){
+  const p=window.location.port;
+  if(!p||p==='80'||p==='443')return'/api';
+  if(p==='3001')return'';
+  return window.location.protocol+'//'+window.location.hostname+':3001';
+})();
+
+const C={
+  bg:'#0d1117',gutter:'#161b22',gutterLine:'#30363d',gutterAct:'#abb2bf',
+  statusBg:'#161b22',statusAcc:'#528bff',
+  blue:'#61afef',red:'#e06c75',green:'#98c379',yellow:'#e5c07b',
+  purple:'#c678dd',cyan:'#56b6c2',orange:'#d19a66',
+  text:'#abb2bf',dim:'#5c6370',white:'#ffffff'
+};
+
+// Tower geometry
+const BH=28;                                  // block (stack frame) height
+const BASE_W=Math.min(Math.floor(PW*(PORTRAIT?.62:.40)),300);
+const CX2=GUTTER+PW/2;                        // tower center
+const GROUND_Y=PH-30;                         // screen y of the ground line
+const PERFECT_EPS=5;                          // base px tolerance; tightens with depth
+const MIN_SCORE=1500;                         // leaderboard submission floor
+
+// Depth bands — block color + milestone announcements
+const BANDS=[
+  [0,  C.blue],[10, C.cyan],[20, C.green],[30, C.yellow],
+  [40, C.orange],[50, C.red],[75, C.purple],[100,'#e6e6e6'],
+];
+const MILESTONES={
+  10:'JIT WARMED UP',20:'INLINING ENABLED',30:'--stack-size=8192',
+  40:'TAIL CALLS ONLY',50:'ENTERING KERNEL SPACE',75:'RING 0',
+  100:'HALT_AND_CATCH_FIRE',150:'BEYOND THE STACK POINTER',
+};
+
+// The call stack you are building, from main() upward. Past the end the
+// codebase has clearly given up — it's recursion all the way down.
+const FRAMES=[
+  'main','init','bootstrap','loadConfig','parseEnv','connectDB','migrate',
+  'seedData','startServer','listen','acceptConn','handleRequest','parseHeaders',
+  'authenticate','checkToken','refreshToken','validateInput','sanitize',
+  'parseJSON','deserialize','mapToDTO','businessLogic','calculatePrice',
+  'applyDiscount','roundCurrency','convertUnits','formatOutput','serialize',
+  'render','hydrate','reconcile','diffVDOM','patchDOM','layoutPass','paint',
+  'compositeLayers','requestFrame','debounce','throttle','memoize','cacheGet',
+  'cacheMiss','revalidate','retry','retryWithBackoff','exponentialBackoff',
+  'sleep','awaitPromise','thenChain','catchError','rethrow','wrapError',
+  'logError','sendTelemetry','batchEvents','flushQueue','compressPayload',
+  'allocBuffer','gcPause','markAndSweep','defragHeap','swapToDisk','panic',
+];
+const FRAMES_DEEP=['recurse','recurse','recurse','stackHelper','helperStack','λ','λλ','Y'];
+const FILES=['app.js','index.js','utils.js','helpers.js','core.js','engine.js',
+  'node_modules/left-pad/index.js','webpack.config.js','legacy/do_not_touch.js',
+  'vendor/jquery-1.4.2.min.js'];
+
+function frameName(depth){
+  if(depth<FRAMES.length)return FRAMES[depth];
+  return FRAMES_DEEP[depth%FRAMES_DEEP.length];
+}
+function bandColor(depth){
+  let col=BANDS[0][1];
+  for(const[d,c]of BANDS)if(depth>=d)col=c;
+  return col;
+}
+
+const BOOT=[
+  {t:'> stack_overflow v1.0.0 — init',d:80},
+  {t:'> allocating stack.............. OK',d:120},
+  {t:'> ulimit -s unlimited........... DENIED',d:200},
+  {t:'> \x1b[33mWARNING: max call stack size is finite\x1b[0m',d:260},
+  {t:'> hint: perfect drops are tail-call optimized',d:200},
+  {t:'',d:60},
+  {t:'> PRESS ANY KEY TO PUSH FRAMES',d:0},
+];
+
+// ═══════════════════════════════════════════════════════
+//  STATE
+// ═══════════════════════════════════════════════════════
+let state='boot',score=0,depth=0,lastTime=0,dt=0,frameCount=0;
+let highScore=parseInt(localStorage.getItem('so-hi')||'0');
+let stack=[];          // placed frames {x,w,yBot,name,file,line,col,perfect,squash}
+let mover=null;        // sliding frame {x,w,dir,spd}
+let debris=[];         // sliced overhangs {x,w,yBot,vy,rot,vr,col,life}
+let cam=0,camTarget=0; // world-height camera offset
+let streak=0,bestStreak=0;
+let floaters=[],rings=[],traceLog=[];
+let screenShake=0,milestoneAnn=0,milestoneText='';
+let overT=-1;          // game-over zoom-out progress (-1 = not over)
+let dropLock=0;        // brief input lockout after a drop
+let bootIdx=0,bootTimer=0,bootDone=false,bootCur=true,bootCurT=0;
+let titleTime=0;
+let initials='',leaderboard=[],lbRank=null;
+let paused=false,pauseReason='';
+let menuTick=false;
+let runId=0;
+let build={active:false,step:'',done:false,ok:true};
+let stats={drops:0,perfects:0,sliced:0}; // sliced = total px of code lost
+let musicMuted=localStorage.getItem('so-music-mute')==='1';
+let sfxMuted=localStorage.getItem('so-sfx-mute')==='1';
+let currentTrack=null;
+let bgStars=[];
+
+const MUSIC=['../debug-protocol/music/chiptune.mp3','../debug-protocol/music/level5.mp3',
+  '../debug-protocol/music/8bit-2.mp3','../debug-protocol/music/cyber.mp3'];
+const MUSIC_VOL=0.18;
+
+// ═══════════════════════════════════════════════════════
+//  UTILITIES
+// ═══════════════════════════════════════════════════════
+const rnd=(a,b)=>b===undefined?Math.random()*a:Math.random()*(b-a)+a;
+const rndI=(a,b)=>Math.floor(rnd(a,b+1));
+const clamp=(v,lo,hi)=>Math.max(lo,Math.min(hi,v));
+const lerp=(a,b,t)=>a+(b-a)*t;
+function hexA(hex,a){
+  const r=parseInt(hex.slice(1,3),16),g=parseInt(hex.slice(3,5),16),b=parseInt(hex.slice(5,7),16);
+  return'rgba('+r+','+g+','+b+','+a+')';
+}
+function sy(worldY){return GROUND_Y-(worldY-cam)} // world height -> screen y
+function towerH(){return stack.length*BH}
+function fmtPx(n){return n>=1000?(n/1000).toFixed(1)+'k':String(Math.round(n))}
+
+// ═══════════════════════════════════════════════════════
+//  AUDIO — synth SFX + shared music pool
+// ═══════════════════════════════════════════════════════
+const ACtx=window.AudioContext||window.webkitAudioContext;
+let actx=null;
+function initAudio(){if(!actx)try{actx=new ACtx()}catch(e){}}
+
+function snd(type){
+  if(!actx||sfxMuted)return;const n=actx.currentTime;
+  function osc(tp,f0,f1,t0,t1,vol,start){
+    const o=actx.createOscillator(),g=actx.createGain();
+    o.connect(g);g.connect(actx.destination);o.type=tp;
+    const s=n+(start||0);
+    o.frequency.setValueAtTime(f0,s);
+    if(f1)o.frequency.exponentialRampToValueAtTime(f1,s+t1);
+    g.gain.setValueAtTime(vol,s);g.gain.exponentialRampToValueAtTime(.001,s+t0);
+    o.start(s);o.stop(s+t0);
+  }
+  // Pentatonic ladder for perfect-streak chimes — each step climbs a note
+  const PENTA=[392,440,523,587,659,784,880,1046,1175,1318];
+  switch(type){
+    case'drop':osc('square',150+rnd(-15,15),60,.09,.09,.09);break;
+    case'slice':osc('sawtooth',900,180,.1,.1,.06);break;
+    case'perfect':{
+      const base=Math.min(streak-1,PENTA.length-3);
+      osc('sine',PENTA[base],null,.12,0,.08);
+      osc('sine',PENTA[base+1],null,.12,0,.07,.05);
+      osc('sine',PENTA[base+2],null,.18,0,.07,.1);
+      break;
+    }
+    case'milestone':[523,659,784,1046].forEach((f,i)=>osc('sine',f,null,.3,0,.06,i*.06));break;
+    case'over':osc('sawtooth',440,28,.9,.9,.13);osc('square',220,30,.7,.7,.08,.1);break;
+    case'ui':osc('square',880,520,.05,.05,.05);break;
+  }
+}
+
+function playMusic(){
+  if(currentTrack){currentTrack.pause();currentTrack=null}
+  const src=MUSIC[Math.floor(Math.random()*MUSIC.length)];
+  const audio=new Audio(src);
+  audio.volume=musicMuted?0:MUSIC_VOL;
+  audio.play().catch(()=>{});
+  audio.onended=()=>playMusic();
+  currentTrack=audio;
+}
+function toggleMusic(){
+  musicMuted=!musicMuted;
+  localStorage.setItem('so-music-mute',musicMuted?'1':'0');
+  if(currentTrack)currentTrack.volume=musicMuted?0:MUSIC_VOL;
+  document.getElementById('btn-music').classList.toggle('muted',musicMuted);
+}
+function toggleAll(){
+  const muting=!sfxMuted;
+  sfxMuted=muting;musicMuted=muting;
+  localStorage.setItem('so-sfx-mute',sfxMuted?'1':'0');
+  localStorage.setItem('so-music-mute',musicMuted?'1':'0');
+  if(currentTrack)currentTrack.volume=musicMuted?0:MUSIC_VOL;
+  const btnAll=document.getElementById('btn-sfx');
+  btnAll.classList.toggle('muted',sfxMuted);
+  btnAll.textContent=sfxMuted?'\u{1F507}':'\u{1F50A}';
+  document.getElementById('btn-music').classList.toggle('muted',musicMuted);
+}
+
+// Pause when hidden — battery first
+document.addEventListener('visibilitychange',()=>{
+  if(document.hidden){
+    if(currentTrack)currentTrack.pause();
+    if(state==='playing'&&!paused){paused=true;pauseReason='hidden'}
+  }else if(currentTrack&&!paused){
+    currentTrack.play().catch(()=>{});
+  }
+});
+function resumeFromPause(){
+  paused=false;pauseReason='';
+  if(currentTrack)currentTrack.play().catch(()=>{});
+}
+
+// ═══════════════════════════════════════════════════════
+//  LEADERBOARD API
+// ═══════════════════════════════════════════════════════
+async function fetchLeaderboard(){
+  try{
+    const input=encodeURIComponent(JSON.stringify({gameId:GAME_ID}));
+    const r=await fetch(API_BASE+'/trpc/arcade.leaderboard?input='+input);
+    const d=await r.json();
+    return d?.result?.data?.entries||[];
+  }catch{return[]}
+}
+async function submitScore(ini,sc,dp){
+  try{
+    const r=await fetch(API_BASE+'/trpc/arcade.submitScore',{
+      method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({gameId:GAME_ID,initials:ini,score:sc,wave:dp})
+    });
+    const d=await r.json();
+    const data=d?.result?.data;
+    if(!data)return{rank:null,entries:[]};
+    return{rank:data.rank,entries:data.entries||[]};
+  }catch{return{rank:null,entries:[]}}
+}
+
+// ═══════════════════════════════════════════════════════
+//  GAME CORE
+// ═══════════════════════════════════════════════════════
+// The sweep is a fixed span centered on the tower — not the whole arena.
+// Full-arena travel meant seconds of dead time waiting for the frame to
+// come back; a tight sweep keeps the drop rhythm at ~1.5s regardless of W.
+const SWEEP=110; // base px of overshoot past each tower edge
+function sweepNow(){return Math.min(300,SWEEP+depth*4)} // widens as you climb
+function moverBounds(w){
+  const s=sweepNow();
+  const lo=Math.max(GUTTER+6,CX2-BASE_W/2-s);
+  const hi=Math.min(W-6-w,CX2+BASE_W/2+s-w);
+  return{lo,hi};
+}
+function newMover(){
+  const w=stack[stack.length-1].w;
+  const fromLeft=depth%2===1;
+  const spd=Math.min(140+depth*6,620);
+  const{lo,hi}=moverBounds(w);
+  mover={w,x:fromLeft?lo:hi,dir:fromLeft?1:-1,spd};
+}
+
+function startGame(){
+  runId++;
+  state='playing';score=0;depth=0;streak=0;bestStreak=0;
+  stack=[];debris=[];floaters=[];rings=[];traceLog=[];
+  cam=0;camTarget=0;screenShake=0;milestoneAnn=0;overT=-1;dropLock=0;
+  stats={drops:0,perfects:0,sliced:0};
+  initials='';lbRank=null;
+  paused=false;pauseReason='';
+  // Base frame: main() sits on the ground at full width
+  stack.push({x:CX2-BASE_W/2,w:BASE_W,yBot:0,name:'main',file:'app.js',line:1,col:bandColor(0),perfect:false,squash:0});
+  traceLog.push('#0 at main (app.js:1)');
+  depth=1;
+  newMover();
+  initBg();
+  playMusic();
+}
+
+function drop(){
+  if(!mover||dropLock>0||overT>=0)return;
+  dropLock=.09;
+  const top=stack[stack.length-1];
+  const mx=mover.x,mw=mover.w;
+  const lo=Math.max(mx,top.x),hi=Math.min(mx+mw,top.x+top.w);
+  const overlap=hi-lo;
+  stats.drops++;
+
+  if(overlap<=0){
+    // Whiffed entirely — the frame plummets past the tower
+    debris.push({x:mx,w:mw,yBot:towerH(),vy:-40,rot:0,vr:rnd(-3,3),col:bandColor(depth),life:3});
+    gameOver();
+    return;
+  }
+
+  const isPerfect=Math.abs(mx-top.x)<Math.max(2.5,PERFECT_EPS-depth*.06);
+  let nx=lo,nw=overlap;
+  if(isPerfect){
+    // Tail call optimized — snap, keep width, maybe regrow
+    nx=top.x;nw=mover.w;
+    streak++;stats.perfects++;
+    bestStreak=Math.max(bestStreak,streak);
+    if(streak>=3)nw=Math.min(BASE_W,nw+4);
+    const pts=100+50*Math.min(streak-1,9);
+    score+=pts;
+    floaters.push({x:CX2,y:sy(towerH())-14,text:'TCO ✓ +'+pts+(streak>1?'  x'+streak:''),col:C.green,life:1,maxLife:1,sz:streak>4?16:13});
+    rings.push({x:CX2,y:sy(towerH())+BH/2,r:8,maxR:90+streak*8,col:C.green,life:.4,maxLife:.4});
+    snd('perfect');
+    screenShake=Math.max(screenShake,2);
+  }else{
+    // Slice the overhang — it falls away as dead code
+    streak=0;
+    const cutW=mw-overlap;
+    stats.sliced+=cutW;
+    const cutX=mx<top.x?mx:hi;
+    debris.push({x:cutX,w:cutW,yBot:towerH(),vy:rnd(20,60),rot:0,vr:(cutX<top.x?-1:1)*rnd(1.5,4),col:bandColor(depth),life:3});
+    const accuracy=overlap/mw;
+    const pts=25+Math.round(75*accuracy*accuracy);
+    score+=pts;
+    floaters.push({x:lo+overlap/2,y:sy(towerH())-14,text:'+'+pts,col:accuracy>.8?C.yellow:C.text,life:.8,maxLife:.8,sz:12});
+    snd('drop');
+    if(cutW>8)snd('slice');
+    screenShake=Math.max(screenShake,Math.min(6,cutW*.08));
+  }
+
+  const name=frameName(depth);
+  const file=FILES[rndI(0,FILES.length-1)];
+  const line=rndI(2,1337);
+  stack.push({x:nx,w:nw,yBot:towerH(),name,file,line,col:bandColor(depth),perfect:isPerfect,squash:.12});
+  traceLog.push('#'+depth+' at '+name+' ('+file+':'+line+')');
+  if(traceLog.length>40)traceLog.shift();
+
+  // Milestones
+  if(MILESTONES[depth]){
+    milestoneAnn=2.2;milestoneText=MILESTONES[depth];
+    score+=500;
+    snd('milestone');
+    rings.push({x:CX2,y:sy(towerH()),r:10,maxR:200,col:bandColor(depth),life:.6,maxLife:.6});
+  }
+
+  depth++;
+  if(score>highScore){highScore=score;localStorage.setItem('so-hi',String(Math.floor(highScore)))}
+  newMover();
+}
+
+function gameOver(){
+  overT=0;
+  snd('over');
+  screenShake=14;
+  if(currentTrack)currentTrack.pause();
+  const myRun=runId;
+  setTimeout(()=>{
+    if(myRun!==runId)return;
+    state='over';
+  },1400);
+}
+
+// ═══════════════════════════════════════════════════════
+//  BACKGROUND
+// ═══════════════════════════════════════════════════════
+function initBg(){
+  bgStars=[];
+  for(let i=0;i<40;i++){
+    bgStars.push({x:rnd(GUTTER,W),y:rnd(0,PH),z:rnd(.2,1),sz:rnd(.4,1.6),br:rnd(.05,.18)});
+  }
+}
+function renderBg(ctx){
+  // Stars drift downward as the camera climbs (parallax by z)
+  for(const s of bgStars){
+    const yy=(s.y+cam*s.z*.4)%PH;
+    ctx.fillStyle='rgba(171,198,230,'+s.br+')';
+    ctx.beginPath();ctx.arc(s.x,yy<0?yy+PH:yy,s.sz,0,Math.PI*2);ctx.fill();
+  }
+}
+
+// ═══════════════════════════════════════════════════════
+//  UPDATE
+// ═══════════════════════════════════════════════════════
+function updateBoot(d){
+  bootCurT+=d;if(bootCurT>.5){bootCurT=0;bootCur=!bootCur}
+  if(bootIdx<BOOT.length){
+    bootTimer+=d*1000;
+    if(bootTimer>=BOOT[bootIdx].d){bootTimer=0;bootIdx++;
+      if(bootIdx>=BOOT.length)bootDone=true}
+  }
+}
+
+function updatePlay(d){
+  frameCount++;
+  if(dropLock>0)dropLock-=d;
+
+  // Mover ping-pong — speed wobbles past depth 15 so rhythm can't be memorized
+  if(mover&&overT<0){
+    const sp=mover.spd*(depth>=15?1+.22*Math.sin(frameCount*.06+depth*1.7):1);
+    mover.x+=mover.dir*sp*d;
+    const{lo,hi}=moverBounds(mover.w);
+    if(mover.x<lo){mover.x=lo;mover.dir=1}
+    if(mover.x>hi){mover.x=hi;mover.dir=-1}
+  }
+
+  // Camera follows the tower top
+  camTarget=Math.max(0,towerH()-PH*.52);
+  cam+=(camTarget-cam)*Math.min(1,d*5);
+
+  // Game-over zoom-out
+  if(overT>=0){
+    overT=Math.min(1,overT+d*.9);
+    cam+=(0-cam)*Math.min(1,d*2.5);
+  }
+
+  // Debris physics
+  for(let i=debris.length-1;i>=0;i--){
+    const q=debris[i];
+    q.vy-=900*d;          // gravity (world heights shrink as it falls)
+    q.yBot+=q.vy*d;
+    q.rot+=q.vr*d;
+    q.life-=d;
+    if(q.life<=0||sy(q.yBot)>H+80)debris.splice(i,1);
+  }
+
+  // Squash easing on the top frames
+  for(const b of stack)if(b.squash>0)b.squash=Math.max(0,b.squash-d*.6);
+
+  // Floaters & rings
+  for(let i=floaters.length-1;i>=0;i--){
+    const f=floaters[i];f.y-=40*d;f.life-=d;
+    if(f.life<=0)floaters.splice(i,1);
+  }
+  for(let i=rings.length-1;i>=0;i--){
+    const r=rings[i];r.life-=d;
+    if(r.life<=0)rings.splice(i,1);
+  }
+
+  if(milestoneAnn>0)milestoneAnn-=d;
+  if(screenShake>0){screenShake*=.86;if(screenShake<.1)screenShake=0}
+}
+
+// ═══════════════════════════════════════════════════════
+//  RENDER
+// ═══════════════════════════════════════════════════════
+function drawBlock(ctx,b,emphasize){
+  const yTop=sy(b.yBot+BH);
+  const squashY=b.squash>0?b.squash*BH*.6:0;
+  const x=b.x,y=yTop+squashY,w=b.w,h=BH-2-squashY*.5;
+  // Body
+  ctx.fillStyle=hexA(b.col,emphasize?.95:.8);
+  ctx.fillRect(x,y,w,h);
+  // Inner shade for depth
+  ctx.fillStyle='rgba(13,17,23,0.35)';
+  ctx.fillRect(x,y+h-5,w,5);
+  // Edge
+  ctx.strokeStyle=b.perfect?C.white:'rgba(13,17,23,0.6)';
+  ctx.lineWidth=b.perfect?1.5:1;
+  ctx.strokeRect(x+.5,y+.5,w-1,h-1);
+  // Frame label, if it fits
+  if(w>56){
+    ctx.fillStyle='rgba(13,17,23,0.85)';
+    ctx.font='10px "Fira Code",monospace';
+    ctx.textBaseline='middle';
+    const label=b.name+'()';
+    const maxChars=Math.floor((w-12)/6.2);
+    ctx.fillText(label.length>maxChars?label.slice(0,maxChars-1)+'…':label,x+6,y+h/2);
+    ctx.textBaseline='alphabetic';
+  }
+}
+
+function renderGame(ctx){
+  renderBg(ctx);
+
+  // Gutter — line numbers ARE stack depth, scrolling with the camera
+  ctx.fillStyle=C.gutter;ctx.fillRect(0,0,GUTTER,PH);
+  ctx.strokeStyle=C.gutterLine;ctx.lineWidth=1;
+  ctx.beginPath();ctx.moveTo(GUTTER,0);ctx.lineTo(GUTTER,PH);ctx.stroke();
+  ctx.font='10px "Fira Code",monospace';ctx.textAlign='right';
+  const firstLine=Math.floor(cam/BH);
+  for(let i=-1;i<Math.ceil(PH/BH)+1;i++){
+    const ln=firstLine+i;
+    if(ln<0)continue;
+    const yy=sy((ln+1)*BH)+BH/2+3;
+    const isTop=ln===depth-1;
+    ctx.fillStyle=isTop?C.gutterAct:C.gutterLine;
+    ctx.fillText(String(ln),GUTTER-5,yy);
+  }
+  ctx.textAlign='left';
+
+  // Ground
+  const gy=sy(0);
+  if(gy<PH+4){
+    ctx.fillStyle=C.gutterLine;
+    ctx.fillRect(GUTTER,gy,PW,2);
+    ctx.font='9px "Fira Code",monospace';ctx.fillStyle=C.dim;
+    ctx.fillText('// bottom of stack — do not pop',GUTTER+10,gy+14);
+  }
+
+  // Game-over zoom-out: scale the world around the tower base
+  ctx.save();
+  if(overT>0){
+    const fit=Math.min(1,(PH*.78)/towerH());
+    const s=lerp(1,fit,Math.min(1,overT*1.4));
+    ctx.translate(CX2,GROUND_Y);ctx.scale(s,s);ctx.translate(-CX2,-GROUND_Y);
+  }
+
+  // Placed frames
+  for(let i=0;i<stack.length;i++){
+    const b=stack[i];
+    const yTop=sy(b.yBot+BH);
+    if(yTop>H+BH||yTop<-BH*2)if(overT<0)continue; // cull offscreen unless zoomed out
+    drawBlock(ctx,b,i===stack.length-1);
+  }
+
+  // Debris
+  for(const q of debris){
+    ctx.save();
+    const yy=sy(q.yBot+BH);
+    ctx.translate(q.x+q.w/2,yy+BH/2);
+    ctx.rotate(q.rot);
+    ctx.globalAlpha=Math.min(1,q.life);
+    ctx.fillStyle=hexA(q.col,.55);
+    ctx.fillRect(-q.w/2,-BH/2,q.w,BH-4);
+    ctx.strokeStyle='rgba(224,108,117,0.5)';ctx.lineWidth=1;
+    ctx.strokeRect(-q.w/2,-BH/2,q.w,BH-4);
+    ctx.globalAlpha=1;
+    ctx.restore();
+  }
+
+  // Mover — glowing, with drop guides
+  if(mover&&overT<0){
+    const yTop=sy(towerH()+BH);
+    const top=stack[stack.length-1];
+    // Alignment guides from the tower top edges
+    ctx.strokeStyle='rgba(92,99,112,0.35)';ctx.lineWidth=1;ctx.setLineDash([3,5]);
+    ctx.beginPath();
+    ctx.moveTo(top.x,sy(top.yBot+BH));ctx.lineTo(top.x,yTop+BH);
+    ctx.moveTo(top.x+top.w,sy(top.yBot+BH));ctx.lineTo(top.x+top.w,yTop+BH);
+    ctx.stroke();ctx.setLineDash([]);
+    // The sliding frame itself
+    ctx.save();
+    ctx.shadowColor=bandColor(depth);ctx.shadowBlur=14;
+    ctx.fillStyle=hexA(bandColor(depth),.92);
+    ctx.fillRect(mover.x,yTop,mover.w,BH-2);
+    ctx.shadowBlur=0;
+    ctx.strokeStyle='rgba(255,255,255,0.5)';ctx.lineWidth=1;
+    ctx.strokeRect(mover.x+.5,yTop+.5,mover.w-1,BH-3);
+    if(mover.w>56){
+      ctx.fillStyle='rgba(13,17,23,0.9)';
+      ctx.font='10px "Fira Code",monospace';ctx.textBaseline='middle';
+      const label=frameName(depth)+'()';
+      const maxChars=Math.floor((mover.w-12)/6.2);
+      ctx.fillText(label.length>maxChars?label.slice(0,maxChars-1)+'…':label,mover.x+6,yTop+(BH-2)/2);
+      ctx.textBaseline='alphabetic';
+    }
+    ctx.restore();
+  }
+
+  ctx.restore(); // zoom
+
+  // Rings
+  for(const r of rings){
+    const t=1-r.life/r.maxLife;
+    ctx.strokeStyle=hexA(r.col,(1-t)*.7);
+    ctx.lineWidth=2;
+    ctx.beginPath();ctx.arc(r.x,r.y,r.r+(r.maxR-r.r)*t,0,Math.PI*2);ctx.stroke();
+  }
+
+  // Floaters
+  ctx.textAlign='center';ctx.textBaseline='middle';
+  for(const f of floaters){
+    ctx.font='bold '+f.sz+'px "Fira Code",monospace';
+    ctx.fillStyle=f.col;ctx.globalAlpha=f.life/f.maxLife;
+    ctx.fillText(f.text,f.x,f.y);
+  }
+  ctx.globalAlpha=1;ctx.textAlign='left';ctx.textBaseline='alphabetic';
+
+  // Desktop call log — the living stack trace down the left margin
+  if(!IS_MOBILE&&state==='playing'){
+    ctx.font='9px "Fira Code",monospace';
+    const logX=GUTTER+10,logY=18;
+    ctx.fillStyle=C.dim;
+    ctx.fillText('CALL LOG',logX,logY);
+    const recent=traceLog.slice(-13).reverse();
+    for(let i=0;i<recent.length;i++){
+      ctx.fillStyle=i===0?C.text:hexA(C.dim,Math.max(.25,1-i*.07));
+      ctx.fillText(recent[i].slice(0,34),logX,logY+14+i*13);
+    }
+  }
+
+  // Milestone announce
+  if(milestoneAnn>0){
+    const a=Math.min(1,milestoneAnn);
+    ctx.textAlign='center';
+    ctx.font='bold 24px "Fira Code",monospace';
+    ctx.fillStyle=hexA(bandColor(depth),a);
+    const gl=Math.random()>.8;
+    ctx.fillText('>> '+milestoneText+' <<',W/2+(gl?rnd(-3,3):0),PH*.22);
+    ctx.font='11px "Fira Code",monospace';ctx.fillStyle='rgba(171,178,191,'+a*.8+')';
+    ctx.fillText('+500',W/2,PH*.22+22);
+    ctx.textAlign='left';
+  }
+
+  // Streak chip — floats near the tower top
+  if(streak>1&&overT<0){
+    ctx.textAlign='center';
+    ctx.font='bold 13px "Fira Code",monospace';
+    ctx.fillStyle=C.green;
+    ctx.fillText('TCO x'+streak,CX2,sy(towerH())-34);
+    ctx.textAlign='left';
+  }
+
+  // Build status from the parent app
+  if(build.active){
+    ctx.font='10px "Fira Code",monospace';
+    ctx.fillStyle='rgba(229,192,123,'+(Math.sin(frameCount*.08)*.25+.6)+')';
+    ctx.fillText('▸ build: '+(build.step||'running').slice(0,28),GUTTER+8,PH-10);
+  }
+
+  renderStatus(ctx);
+}
+
+function renderStatus(ctx){
+  const y=PH;
+  ctx.fillStyle=C.statusBg;ctx.fillRect(0,y,W,STAT_H);
+  ctx.strokeStyle=C.gutterLine;ctx.lineWidth=1;
+  ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke();
+  const fs=IS_MOBILE?12:10;
+  ctx.font=fs+'px "Fira Code",monospace';ctx.textBaseline='middle';
+  const ty=y+STAT_H/2;
+
+  const chipW=IS_MOBILE?86:96;
+  ctx.fillStyle=bandColor(depth);
+  ctx.fillRect(0,y+1,chipW,STAT_H-1);
+  ctx.fillStyle='#0d1117';ctx.fillText('DEPTH '+(depth-1),6,ty);
+
+  let x=chipW+10;
+  ctx.fillStyle=C.green;ctx.fillText(String(Math.floor(score)),x,ty);x+=fs*9;
+  ctx.fillStyle=C.yellow;ctx.fillText('HI:'+Math.floor(highScore),x,ty);x+=fs*11;
+  if(bestStreak>1&&W>560){ctx.fillStyle=C.cyan;ctx.fillText('BEST TCO x'+bestStreak,x,ty)}
+
+  ctx.fillStyle=C.dim;ctx.textAlign='right';
+  ctx.fillText(IS_MOBILE?'TAP = PUSH':'CLICK / SPACE = PUSH',W-6,ty);
+  ctx.textAlign='left';
+}
+
+// ── Boot / title ──────────────────────────────────────
+let titleRain=[];
+function initTitleRain(){
+  titleRain=[];
+  for(let i=0;i<14;i++){
+    const chars=Array.from({length:rndI(8,24)},()=>String.fromCharCode(rndI(33,126)));
+    titleRain.push({x:rnd(0,W),y:rnd(-400,0),chars,spd:rnd(40,110),op:rnd(.03,.07),sz:rnd(9,12),lineH:rnd(10,13)});
+  }
+}
+initTitleRain();
+
+function renderBoot(ctx){
+  titleTime+=dt;
+  ctx.fillStyle=C.bg;ctx.fillRect(0,0,W,H);
+
+  for(const r of titleRain){
+    r.y+=r.spd*dt;
+    if(r.y>H+100){r.y=-300;r.x=rnd(0,W)}
+    ctx.font=r.sz+'px "Fira Code",monospace';
+    for(let j=0;j<r.chars.length;j++){
+      const fade=j===0?.1:r.op*(1-j/r.chars.length);
+      ctx.fillStyle=j===0?'rgba(152,195,121,'+fade+')':'rgba(97,175,239,'+fade+')';
+      ctx.fillText(r.chars[j],r.x,r.y+j*r.lineH);
+    }
+  }
+
+  // Boot log
+  ctx.font='13px "Fira Code",monospace';
+  const lh=20,sx=40,syy=36;
+  for(let i=0;i<bootIdx&&i<BOOT.length;i++){
+    let t=BOOT[i].t.replace(/\x1b\[\d+m/g,'');
+    const raw=BOOT[i].t;
+    if(raw.includes('33m'))ctx.fillStyle=C.yellow;
+    else if(t.includes('PRESS'))ctx.fillStyle=C.green;
+    else ctx.fillStyle='rgba(171,178,191,0.8)';
+    ctx.fillText(t,sx,syy+i*lh);
+  }
+  if(bootCur){
+    const cy=syy+Math.min(bootIdx,BOOT.length-1)*lh;
+    ctx.fillStyle=C.green;ctx.fillRect(sx,cy-10,8,14);
+  }
+
+  if(bootDone){
+    ctx.textAlign='center';
+    const t=titleTime;
+    const TY=Math.floor(H*.42);
+    const gl=Math.sin(t*7)>.92;
+
+    // Title — a tower of stacked letterforms
+    ctx.font='bold 64px "Fira Code",monospace';
+    if(gl){
+      ctx.fillStyle='rgba(224,108,117,0.6)';ctx.fillText('STACK',W/2+4,TY);
+      ctx.fillStyle='rgba(86,182,194,0.6)';ctx.fillText('STACK',W/2-4,TY);
+    }
+    ctx.shadowColor=C.cyan;ctx.shadowBlur=22;
+    ctx.fillStyle=C.cyan;
+    ctx.fillText('STACK',W/2+(gl?rnd(-1,1):0),TY);
+    ctx.shadowBlur=0;
+
+    ctx.font='bold 52px "Fira Code",monospace';
+    ctx.shadowColor=C.red;ctx.shadowBlur=18;
+    ctx.fillStyle=C.red;
+    ctx.fillText('OVERFLOW',W/2,TY+56);
+    ctx.shadowBlur=0;
+
+    ctx.font='12px "Fira Code",monospace';ctx.fillStyle=C.dim;
+    const verText='v1.0 // RangeError as a service';
+    const verLen=Math.min(verText.length,Math.floor((t-1)*30));
+    if(verLen>0)ctx.fillText(verText.substring(0,verLen),W/2,TY+82);
+
+    // Mini tower demo blocks under the title
+    const demoY=TY+108;
+    for(let i=0;i<5;i++){
+      const dw=120-i*16,dx=W/2-dw/2+Math.sin(t*2+i)*4;
+      ctx.fillStyle=hexA(bandColor(i*10),.5);
+      ctx.fillRect(dx,demoY-i*12,dw,9);
+    }
+
+    ctx.font='11px "Fira Code",monospace';ctx.fillStyle=C.dim;
+    ctx.fillText(IS_MOBILE
+      ?'TAP to drop the frame  |  perfect = TCO bonus'
+      :'CLICK or SPACE to drop the frame  |  perfect = TCO bonus',W/2,demoY+44);
+
+    // Top stacks
+    if(leaderboard.length>0){
+      ctx.fillStyle='rgba(92,99,112,0.7)';ctx.font='10px "Fira Code",monospace';
+      ctx.fillText('— TOP STACKS —',W/2,demoY+72);
+      for(let i=0;i<Math.min(3,leaderboard.length);i++){
+        const e=leaderboard[i];
+        ctx.fillStyle=i===0?C.yellow:C.dim;
+        ctx.fillText((i+1)+'. '+(e.initials||'???')+'  '+e.score+'  (depth '+e.wave+')',W/2,demoY+88+i*14);
+      }
+    }
+
+    if(Math.floor(Date.now()/500)%2){
+      ctx.fillStyle=C.green;ctx.font='bold 13px "Fira Code",monospace';
+      ctx.fillText(IS_MOBILE?'>> TAP TO PUSH FRAMES <<':'>> PRESS ANY KEY TO PUSH FRAMES <<',W/2,H-44);
+    }
+    ctx.textAlign='left';
+  }
+}
+
+// ── Game over / initials / leaderboard ────────────────
+function renderOver(ctx){
+  renderGame(ctx); // the zoomed-out tower stays visible behind the trace
+
+  ctx.fillStyle='rgba(0,0,0,0.62)';ctx.fillRect(0,0,W,H);
+  ctx.textAlign='center';
+
+  const oy=Math.floor(PH*.2);
+  ctx.font='bold '+(W<600?34:44)+'px "Fira Code",monospace';
+  const gl=Math.random()>.85;
+  if(gl){ctx.fillStyle=C.cyan;ctx.fillText('STACK OVERFLOW',W/2+rnd(-4,4),oy+rnd(-2,2))}
+  ctx.fillStyle=C.red;ctx.fillText('STACK OVERFLOW',W/2,oy);
+
+  ctx.font='12px "Fira Code",monospace';ctx.fillStyle=C.text;
+  ctx.fillText('Uncaught RangeError: Maximum call stack size exceeded',W/2,oy+30);
+
+  // The honest stack trace of your demise
+  ctx.textAlign='left';
+  const tx=Math.max(GUTTER+14,W/2-200),ty0=oy+58;
+  ctx.fillStyle=C.dim;
+  const tail=traceLog.slice(-6).reverse();
+  for(let i=0;i<tail.length;i++){
+    ctx.fillStyle=i===0?C.red:C.dim;
+    ctx.fillText('    '+tail[i],tx,ty0+i*16);
+  }
+  if(depth>7){
+    ctx.fillStyle=C.dim;
+    ctx.fillText('    ... '+(depth-6)+' more frames',tx,ty0+tail.length*16);
+  }
+  ctx.textAlign='center';
+
+  const sy2=ty0+tail.length*16+40;
+  ctx.font='14px "Fira Code",monospace';ctx.fillStyle=C.text;
+  ctx.fillText('final_score = '+Math.floor(score)+';  // depth '+(depth-1),W/2,sy2);
+  ctx.font='12px "Fira Code",monospace';ctx.fillStyle=C.dim;
+  const acc=stats.drops?Math.round(stats.perfects/stats.drops*100):0;
+  ctx.fillText('perfect '+acc+'% · best TCO x'+bestStreak+' · '+fmtPx(stats.sliced)+'px of code sliced',W/2,sy2+20);
+  if(score>=highScore&&score>0){
+    ctx.fillStyle=C.yellow;ctx.fillText('// NEW HIGH SCORE!',W/2,sy2+40);
+  }
+
+  if(Math.floor(Date.now()/500)%2){
+    ctx.fillStyle=C.green;ctx.font='bold 12px "Fira Code",monospace';
+    ctx.fillText(IS_MOBILE?'>> tap to continue <<':'>> press any key to continue <<',W/2,PH-30);
+  }
+  ctx.textAlign='left';
+}
+
+const KB_ROWS=['ABCDEFG','HIJKLMN','OPQRSTU','VWXYZ⌫'];
+function kbMetrics(){
+  const cw=Math.min(56,Math.floor((W-30)/7)),ch=IS_MOBILE?54:42;
+  return{cw,ch,x0:W/2-cw*3.5,y0:Math.min(IS_MOBILE?410:372,PH-ch*4-8)};
+}
+
+function renderInitials(ctx){
+  ctx.fillStyle='rgba(0,0,0,0.95)';ctx.fillRect(0,0,W,PH);
+  ctx.textAlign='center';
+
+  ctx.font='bold 28px "Fira Code",monospace';
+  ctx.fillStyle=C.red;ctx.fillText('STACK OVERFLOW',W/2,96);
+  ctx.font='14px "Fira Code",monospace';ctx.fillStyle=C.text;
+  ctx.fillText('final_score = '+Math.floor(score)+';  // depth '+(depth-1),W/2,130);
+  if(score>=highScore&&score>0){
+    ctx.fillStyle=C.yellow;ctx.fillText('// NEW HIGH SCORE!',W/2,156);
+  }
+
+  ctx.font='16px "Fira Code",monospace';ctx.fillStyle=C.cyan;
+  ctx.fillText('ENTER INITIALS:',W/2,215);
+
+  ctx.font='bold 48px "Fira Code",monospace';
+  const slotW=60,sx=W/2-(slotW*3+20)/2;
+  const slotY=240,slotH=60,slotCY=slotY+slotH/2;
+  for(let i=0;i<3;i++){
+    const cx=sx+i*(slotW+10)+slotW/2;
+    const ch=initials[i]||'';
+    const active=i===initials.length;
+    ctx.fillStyle=active?'rgba(82,139,255,0.15)':'rgba(33,37,43,0.6)';
+    ctx.fillRect(cx-28,slotY,56,slotH);
+    ctx.strokeStyle=active?C.statusAcc:C.gutterLine;ctx.lineWidth=active?2:1;
+    ctx.strokeRect(cx-28,slotY,56,slotH);
+    if(ch){
+      ctx.textBaseline='middle';
+      ctx.fillStyle=C.blue;ctx.fillText(ch,cx,slotCY);
+      ctx.textBaseline='alphabetic';
+    }else if(active&&Math.floor(Date.now()/400)%2){
+      ctx.fillStyle=C.blue;ctx.fillRect(cx-2,slotCY-17,4,34);
+    }
+  }
+
+  ctx.font='11px "Fira Code",monospace';ctx.fillStyle=C.dim;
+  ctx.fillText(IS_MOBILE?'TAP LETTERS BELOW':'TYPE A-Z  |  BACKSPACE TO UNDO  |  OR CLICK BELOW',W/2,330);
+
+  const kb=kbMetrics();
+  ctx.font='bold '+(IS_MOBILE?20:16)+'px "Fira Code",monospace';
+  ctx.textBaseline='middle';
+  for(let r=0;r<KB_ROWS.length;r++){
+    const row=KB_ROWS[r];
+    for(let c=0;c<row.length;c++){
+      const ch=row[c];
+      const x=kb.x0+c*kb.cw,y=kb.y0+r*kb.ch;
+      ctx.fillStyle='rgba(33,37,43,0.55)';
+      ctx.fillRect(x+3,y+3,kb.cw-6,kb.ch-6);
+      ctx.strokeStyle='rgba(73,81,98,0.5)';ctx.lineWidth=1;
+      ctx.strokeRect(x+3,y+3,kb.cw-6,kb.ch-6);
+      ctx.fillStyle=ch==='⌫'?C.red:C.text;
+      ctx.fillText(ch,x+kb.cw/2,y+kb.ch/2);
+    }
+  }
+  ctx.textBaseline='alphabetic';
+  ctx.textAlign='left';
+}
+
+function renderLeaderboard(ctx){
+  ctx.fillStyle='rgba(0,0,0,0.97)';ctx.fillRect(0,0,W,PH);
+  ctx.textAlign='center';
+
+  ctx.font='bold 24px "Fira Code",monospace';
+  ctx.fillStyle=C.cyan;ctx.fillText('DEEPEST STACKS',W/2,50);
+
+  if(lbRank){
+    ctx.font='14px "Fira Code",monospace';ctx.fillStyle=C.yellow;
+    ctx.fillText('>> '+initials+' ranked #'+lbRank+' with '+Math.floor(score)+' pts <<',W/2,78);
+  }
+
+  const ty=105;
+  ctx.font='11px "Fira Code",monospace';ctx.fillStyle=C.dim;
+  ctx.fillText('RANK   INITIALS     SCORE     DEPTH    DATE',W/2,ty);
+  ctx.strokeStyle=C.gutterLine;ctx.lineWidth=1;
+  ctx.beginPath();ctx.moveTo(W/2-220,ty+6);ctx.lineTo(W/2+220,ty+6);ctx.stroke();
+
+  const entries=leaderboard.slice(0,15);
+  for(let i=0;i<entries.length;i++){
+    const e=entries[i];
+    const y=ty+24+i*22;
+    const isMe=lbRank&&i===lbRank-1;
+    if(isMe){
+      ctx.fillStyle='rgba(82,139,255,0.08)';
+      ctx.fillRect(W/2-220,y-12,440,20);
+    }
+    ctx.font='12px "Fira Code",monospace';
+    ctx.fillStyle=isMe?C.yellow:i<3?C.green:C.text;
+    const line=' '+String(i+1).padStart(2,' ')+'      '+(e.initials||'???')+'     '+String(e.score).padStart(8,' ')+'     '+String(e.wave).padStart(4,' ')+'     '+(e.date?e.date.slice(0,10):'');
+    ctx.fillText(line,W/2,y);
+  }
+  if(entries.length===0){
+    ctx.font='14px "Fira Code",monospace';ctx.fillStyle=C.dim;
+    ctx.fillText('No stacks yet — be the first to overflow!',W/2,ty+60);
+  }
+
+  ctx.font='12px "Fira Code",monospace';ctx.fillStyle=C.green;
+  const promptY=Math.max(ty+24+entries.length*22+30,PH-40);
+  if(Math.floor(Date.now()/550)%2)ctx.fillText(IS_MOBILE?'>> tap to push again <<':'>> press any key to push again <<',W/2,promptY);
+  ctx.textAlign='left';
+}
+
+// ── Pause / build interstitial ─────────────────────────
+const BTN_RETURN={x:W/2-140,y:PH/2-4,w:280,h:44};
+const BTN_RESUME={x:W/2-140,y:PH/2+52,w:280,h:36};
+function inRect(pt,r){return pt.x>=r.x&&pt.x<=r.x+r.w&&pt.y>=r.y&&pt.y<=r.y+r.h}
+function drawBtn(ctx,r,label,col,bold){
+  ctx.fillStyle='rgba(33,37,43,0.9)';ctx.fillRect(r.x,r.y,r.w,r.h);
+  ctx.strokeStyle=col;ctx.lineWidth=bold?2:1;ctx.strokeRect(r.x,r.y,r.w,r.h);
+  ctx.fillStyle=col;ctx.font=(bold?'bold ':'')+'13px "Fira Code",monospace';
+  ctx.textAlign='center';ctx.textBaseline='middle';
+  ctx.fillText(label,r.x+r.w/2,r.y+r.h/2);
+  ctx.textBaseline='alphabetic';ctx.textAlign='left';
+}
+function renderPause(ctx){
+  ctx.fillStyle='rgba(0,0,0,0.8)';ctx.fillRect(0,0,W,H);
+  ctx.textAlign='center';
+  if(pauseReason==='build'){
+    ctx.font='bold 30px "Fira Code",monospace';
+    ctx.fillStyle=build.ok?C.green:C.red;
+    ctx.fillText(build.ok?'BUILD PASSED ✓':'BUILD FAILED ✗',W/2,PH/2-78);
+    ctx.font='13px "Fira Code",monospace';ctx.fillStyle=C.dim;
+    ctx.fillText(build.ok?'// exit 0 — your app is ready':'// non-zero exit — the logs await',W/2,PH/2-48);
+    drawBtn(ctx,BTN_RETURN,build.ok?'< RETURN TO PROJECT />':'< VIEW THE DAMAGE />',C.blue,true);
+    drawBtn(ctx,BTN_RESUME,'keep stacking',C.dim,false);
+  }else{
+    ctx.font='bold 26px "Fira Code",monospace';ctx.fillStyle=C.yellow;
+    ctx.fillText('// PAUSED',W/2,PH/2-20);
+    ctx.font='12px "Fira Code",monospace';ctx.fillStyle=C.dim;
+    ctx.fillText(IS_MOBILE?'tap to resume':'click or press any key to resume',W/2,PH/2+14);
+  }
+  ctx.textAlign='left';
+}
+
+// ── Master render ──────────────────────────────────────
+function render(ctx){
+  ctx.save();
+  if(screenShake>0)ctx.translate(rnd(-screenShake,screenShake),rnd(-screenShake,screenShake));
+
+  if(state==='playing'||state==='over'){
+    // Phosphor persistence — soft trails on the mover and debris
+    ctx.fillStyle='rgba(13,17,23,0.6)';ctx.fillRect(-24,-24,W+48,H+48);
+  }else{
+    ctx.fillStyle=C.bg;ctx.fillRect(0,0,W,H);
+  }
+
+  switch(state){
+    case'boot':renderBoot(ctx);break;
+    case'playing':renderGame(ctx);break;
+    case'over':renderOver(ctx);break;
+    case'initials':renderInitials(ctx);break;
+    case'leaderboard':renderLeaderboard(ctx);break;
+  }
+
+  ctx.restore();
+  if(paused)renderPause(ctx);
+}
+
+// ═══════════════════════════════════════════════════════
+//  MAIN LOOP
+// ═══════════════════════════════════════════════════════
+function loop(ts){
+  if((state!=='playing'||paused)&&(menuTick=!menuTick)){requestAnimationFrame(loop);return}
+  if(!lastTime)lastTime=ts;
+  dt=Math.min((ts-lastTime)/1000,.05);lastTime=ts;
+  if(paused){render(ctx);requestAnimationFrame(loop);return}
+  switch(state){
+    case'boot':updateBoot(dt);break;
+    case'playing':updatePlay(dt);break;
+    case'over':updatePlay(dt);break; // keep physics settling behind the trace
+  }
+  render(ctx);
+  requestAnimationFrame(loop);
+}
+
+// ═══════════════════════════════════════════════════════
+//  INPUT & FLOW
+// ═══════════════════════════════════════════════════════
+const cvs=document.getElementById('g'),ctx=cvs.getContext('2d');
+cvs.width=W*RES;cvs.height=H*RES;
+ctx.setTransform(RES,0,0,RES,0,0);
+
+function advance(){
+  // boot/over/leaderboard transitions on any input
+  initAudio();
+  if(state==='boot'&&bootDone)startGame();
+  else if(state==='over')state='initials';
+  else if(state==='leaderboard')startGame();
+}
+
+function backspaceInitial(){if(initials.length>0)initials=initials.slice(0,-1)}
+function enterInitialChar(ch){
+  if(initials.length>=3)return;
+  initials+=ch.toUpperCase();
+  snd('ui');
+  if(initials.length===3){
+    const finalScore=Math.floor(score);
+    if(finalScore>=MIN_SCORE){
+      submitScore(initials,finalScore,depth-1).then(res=>{
+        leaderboard=res.entries;lbRank=res.rank;
+        state='leaderboard';
+      }).catch(()=>{
+        fetchLeaderboard().then(entries=>{leaderboard=entries});
+        state='leaderboard';
+      });
+    }else{
+      fetchLeaderboard().then(entries=>{leaderboard=entries});
+      lbRank=null;
+      state='leaderboard';
+    }
+  }
+}
+function onInitialKey(e){
+  const key=e.key;
+  if(key==='Backspace'){backspaceInitial();return}
+  if(/^[a-zA-Z]$/.test(key))enterInitialChar(key);
+}
+function initialsTap(pt){
+  const kb=kbMetrics();
+  const c=Math.floor((pt.x-kb.x0)/kb.cw),r=Math.floor((pt.y-kb.y0)/kb.ch);
+  if(r<0||r>=KB_ROWS.length)return;
+  const row=KB_ROWS[r];
+  if(c<0||c>=row.length)return;
+  if(row[c]==='⌫')backspaceInitial();
+  else enterInitialChar(row[c]);
+}
+function pauseTap(pt){
+  if(pauseReason==='build'){
+    if(inRect(pt,BTN_RETURN)){postExit();return}
+    if(inRect(pt,BTN_RESUME))resumeFromPause();
+  }else resumeFromPause();
+}
+function postExit(){try{window.parent.postMessage({type:'arcade:exit'},'*')}catch(err){}}
+
+document.addEventListener('keydown',e=>{
+  if(e.repeat)return;
+  if(paused){if(pauseReason!=='build')resumeFromPause();return}
+  if(state==='initials'){onInitialKey(e);return}
+  if(state==='playing'){initAudio();drop();return}
+  advance();
+});
+
+function toLogical(e){
+  const r=cvs.getBoundingClientRect();
+  return{x:(e.clientX-r.left)*(W/r.width),y:(e.clientY-r.top)*(H/r.height)};
+}
+cvs.addEventListener('pointerdown',e=>{
+  e.preventDefault();initAudio();
+  const pt=toLogical(e);
+  if(paused){pauseTap(pt);return}
+  if(state==='initials'){initialsTap(pt);return}
+  if(state==='playing'){drop();return}
+  advance();
+});
+cvs.addEventListener('contextmenu',e=>e.preventDefault());
+
+// Mute buttons
+document.getElementById('btn-music').addEventListener('click',e=>{e.stopPropagation();toggleMusic()});
+document.getElementById('btn-sfx').addEventListener('click',e=>{e.stopPropagation();toggleAll()});
+if(musicMuted)document.getElementById('btn-music').classList.add('muted');
+if(sfxMuted){document.getElementById('btn-sfx').classList.add('muted');document.getElementById('btn-sfx').textContent='\u{1F507}';}
+
+// ── Parent app bridge — build status in, exit intent out ──
+window.addEventListener('message',ev=>{
+  const m=ev.data;
+  if(!m||typeof m!=='object')return;
+  if(m.type==='arcade:build-progress'){
+    build.active=true;build.done=false;build.step=String(m.step||'');
+  }else if(m.type==='arcade:build-complete'){
+    build.active=false;build.done=true;build.ok=m.ok!==false;
+    if(state==='playing'&&!paused){
+      paused=true;pauseReason='build';
+      if(currentTrack)currentTrack.pause();
+      snd('milestone');
+    }
+  }
+});
+try{window.parent.postMessage({type:'arcade:ready'},'*')}catch(err){}
+
+function resize(){
+  const wr=document.getElementById('w');
+  const s=Math.min(window.innerWidth/W,window.innerHeight/H);
+  wr.style.width=(W*s)+'px';wr.style.height=(H*s)+'px';
+  cvs.style.width=(W*s)+'px';cvs.style.height=(H*s)+'px';
+}
+window.addEventListener('resize',resize);resize();
+
+// Headless-QA hook, only with ?test=1 — never active for players
+if(QS.has('test')){
+  window.__so={
+    get s(){return{state,depth,score,streak,moverX:mover?mover.x:null,moverW:mover?mover.w:null,
+      topX:stack.length?stack[stack.length-1].x:null,topW:stack.length?stack[stack.length-1].w:null,paused}},
+    drop,
+  };
+}
+
+initBg();
+fetchLeaderboard().then(entries=>{leaderboard=entries}).catch(()=>{});
+requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+---
+title: Codebase Docs
+description: Guides for building, automating, and deploying with Codebase.
+---
+
+Codebase lets you describe an app, watch the build run in the workspace, then keep control of the generated source and deployment path.
+
+## Start here
+
+- [Quickstart](/docs/quickstart) covers the first workspace build flow.
+- [API overview](/docs/api) explains the versioned REST API and authentication options.
+- [Deploys and secrets](/docs/deploy-secrets) covers deployment requests and project secret handling.
+- [Build limits](/docs/builds) documents concurrency, queue, timeout, ownership, and deploy expectations.
+
+## Existing reference surfaces
+
+The Swagger UI proxy is available at [/api-docs/](/api-docs/) when the backend docs server is reachable.
+
+## Current status
+
+The web workspace, public API, API-key authentication, OAuth bearer-token authentication, build queue, and deploy endpoints exist in the app today. The official CLI binary is still gated on the CLI release track, so scripts should call the API directly for now.

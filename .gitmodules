@@ -1,0 +1,9 @@
+[submodule "convex-backend"]
+	path = convex-backend
+	url = https://github.com/get-convex/convex-backend.git
+[submodule "contracts/base-kit/lib/forge-std"]
+	path = contracts/base-kit/lib/forge-std
+	url = https://github.com/foundry-rs/forge-std.git
+[submodule "contracts/base-kit/lib/openzeppelin-contracts"]
+	path = contracts/base-kit/lib/openzeppelin-contracts
+	url = https://github.com/OpenZeppelin/openzeppelin-contracts.git

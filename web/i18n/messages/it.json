@@ -1,0 +1,2469 @@
+{
+  "common": {
+    "loading": "Caricamento…",
+    "save": "Salva",
+    "cancel": "Annulla",
+    "close": "Chiudi",
+    "back": "Indietro",
+    "next": "Avanti",
+    "continue": "Continua",
+    "confirm": "Conferma",
+    "delete": "Elimina",
+    "edit": "Modifica",
+    "settings": "Impostazioni"
+  },
+  "appShell": {
+    "sidebar": {
+      "newChat": "Nuova chat",
+      "collapseSidebar": "Comprimi la barra laterale",
+      "expandSidebar": "Espandi la barra laterale",
+      "searchPlaceholder": "Cerca...",
+      "searchShortcut": "Cerca (⌘K)",
+      "searchCommandAria": "Cerca (Command+K)",
+      "currentProject": "Progetto attuale",
+      "building": "creazione...",
+      "untitled": "Senza titolo",
+      "settings": "Impostazioni",
+      "connected": "Connesso",
+      "reconnecting": "Riconnessione...",
+      "reconnectingWithCount": "Riconnessione... ({count})",
+      "retryNow": "Riconnessione... clicca per riprovare",
+      "retryNowWithCount": "Riconnessione (tentativo {count}) - clicca per riprovare",
+      "reconnect": "Riconnetti",
+      "nav": {
+        "build": "Crea",
+        "home": "Pagina iniziale",
+        "projects": "Progetti",
+        "templates": "Modelli",
+        "chat": "Messaggistica",
+        "referrals": "Inviti"
+      },
+      "community": {
+        "gallery": "Galleria"
+      },
+      "sections": {
+        "favorites": "Preferiti",
+        "recentProjects": "Progetti recenti"
+      },
+      "empty": {
+        "gallery": "Nessun elemento in galleria",
+        "favorites": "Nessun preferito al momento",
+        "recentProjects": "Nessun progetto recente"
+      }
+    }
+  },
+  "settings": {
+    "status": {
+      "loadingAccountSettings": "Caricamento impostazioni account",
+      "authRequiredTitle": "Autenticazione richiesta",
+      "authRequiredBody": "Le impostazioni dell’account sono disponibili solo per gli utenti autenticati."
+    },
+    "language": {
+      "title": "Lingua",
+      "description": "Scegli la lingua usata nell’app. Le stringhe non tradotte rimangono in inglese.",
+      "label": "Lingua di visualizzazione",
+      "saved": "Lingua aggiornata",
+      "saveError": "Impossibile aggiornare la lingua. Riprova."
+    },
+    "tabs": {
+      "profile": {
+        "title": "Profilo",
+        "description": "Identità e dati base dell’account",
+        "pageDescription": "La tua identità e i metadati dell’account."
+      },
+      "development": {
+        "title": "Sviluppo",
+        "description": "Valori predefiniti per il tuo flusso di build",
+        "pageDescription": "Valori predefiniti per editing, scelta del modello e comportamento dell’interfaccia."
+      },
+      "billing": {
+        "title": "Fatturazione",
+        "description": "Piano, crediti e contesto di utilizzo",
+        "pageDescription": "Piano corrente e stato dei crediti dal sistema di fatturazione."
+      },
+      "security": {
+        "title": "Sicurezza",
+        "description": "Stato attuale di autenticazione e wallet",
+        "pageDescription": "Stato attuale dell’autenticazione, del wallet e dell’account."
+      },
+      "team": {
+        "title": "Team",
+        "description": "Postazioni, ruoli, titolare della fatturazione e trasferimenti",
+        "pageDescription": "Reserve team seats, roles, billing-owner, shared credential, team API-key, and project-transfer controls."
+      },
+      "usage": {
+        "title": "Usage",
+        "description": "Live build, token, and invoice telemetry",
+        "pageDescription": "Track live token, billing, rate-limit, and build-queue telemetry for this account."
+      },
+      "notifications": {
+        "title": "Notifications",
+        "description": "Deploy, domain, billing, and incident email",
+        "pageDescription": "Choose which deployment, domain, billing, security, and incident emails reach your inbox."
+      },
+      "privacy": {
+        "title": "Privacy",
+        "description": "Data export and account deletion",
+        "pageDescription": "Export your account data or request reviewed account deletion with billing, project, referral, and audit-log warnings."
+      },
+      "domains": {
+        "title": "Domains",
+        "description": "DNS, TLS, and custom hostname status",
+        "pageDescription": "Inspect DNS, verification, and TLS state for Codebase-managed and custom hostnames."
+      },
+      "api-keys": {
+        "title": "API Keys",
+        "description": "Scoped access for CLI and integrations",
+        "pageDescription": "Create, rotate, and revoke scoped credentials for integrations and automation."
+      },
+      "credentials": {
+        "title": "Credentials",
+        "description": "Encrypted deploy and service secrets",
+        "pageDescription": "Store encrypted deploy and service secrets for first-party and third-party integrations."
+      },
+      "webhooks": {
+        "title": "Webhooks",
+        "description": "Build, deploy, and billing event delivery",
+        "pageDescription": "Review the supported event catalog, delivery semantics, retry schedule, and signing requirements."
+      },
+      "referrals": {
+        "title": "Inviti",
+        "description": "Condividi il tuo codice, guadagna crediti",
+        "pageDescription": "Invita amici e guadagna crediti quando creano."
+      },
+      "legal": {
+        "title": "Legale",
+        "description": "Termini di servizio e Informativa sulla privacy",
+        "pageDescription": "Termini di servizio, Informativa sulla privacy e diritti sui tuoi dati."
+      },
+      "invites": {
+        "title": "Inviti",
+        "description": "I tuoi codici di invito per gli amici",
+        "pageDescription": "Condividi i codici di invito per far entrare altri in Codebase."
+      }
+    },
+    "profile": {
+      "accountInformation": {
+        "title": "Informazioni dell’account",
+        "description": "Gestisci i campi di identità principali attualmente memorizzati per il tuo account.",
+        "unnamedAccount": "Account senza nome",
+        "noEmail": "Nessuna email registrata",
+        "memberSince": "Membro dal {date}",
+        "developmentPreview": "Anteprima di sviluppo"
+      },
+      "fields": {
+        "displayName": "Nome visualizzato",
+        "email": "Indirizzo email",
+        "avatarUrl": "URL avatar",
+        "accountId": "ID account"
+      },
+      "errors": {
+        "displayNameRequired": "Il nome visualizzato è obbligatorio.",
+        "avatarProtocol": "L’URL dell’avatar deve usare http o https.",
+        "avatarInvalid": "L’URL dell’avatar deve essere valido."
+      },
+      "actions": {
+        "saveProfile": "Salva profilo"
+      },
+      "notifications": {
+        "savedTitle": "Profilo salvato",
+        "savedMessage": "Il profilo dell’account è stato aggiornato.",
+        "saveFailedTitle": "Salvataggio non riuscito",
+        "saveFailedMessage": "Impossibile salvare il profilo."
+      }
+    },
+    "referrals": {
+      "panel": {
+        "authRequired": "Accedi per visualizzare la dashboard dei referral.",
+        "code": {
+          "currentLabel": "Il tuo codice referral",
+          "changeTitle": "Cambia il codice referral",
+          "generateTitle": "Genera il codice referral",
+          "formatDescription": "Formato: nome-cifre (es. josh-42069). I codici vanity senza cifre sono riservati agli amministratori.",
+          "claim": "Richiedi",
+          "autoGenerate": "Genera automaticamente",
+          "cancel": "Annulla",
+          "generateError": "Impossibile generare il codice ({status})",
+          "networkError": "Errore di rete",
+          "invalidFormat": "Format: letters, digits, and hyphens. 3–24 chars."
+        },
+        "copy": {
+          "copied": "Copiato!",
+          "copyLink": "Copia link",
+          "editCode": "Modifica codice",
+          "copyReferralLink": "Copia link referral"
+        },
+        "share": {
+          "share": "Condividi",
+          "title": "Condividi il tuo link",
+          "navigatorTitle": "Unisciti a Codebase",
+          "xText": "Cambia tutto. Questo strumento mi ha fatto risparmiare 9 mesi e migliaia in sviluppo in meno di un'ora — senza scrivere una sola riga di codice.",
+          "onX": "Condividi su X",
+          "onLinkedIn": "Condividi su LinkedIn",
+          "onReddit": "Condividi su Reddit",
+          "redditTitle": "Crea app senza scrivere codice",
+          "helper": "Condividi il link ovunque. Ogni clic ti avvicina al livello successivo."
+        },
+        "metrics": {
+          "clicks": "Clic",
+          "signups": "Iscrizioni",
+          "conversions": "Conversioni",
+          "hosting": "Hosting"
+        },
+        "events": {
+          "title": "Attività recente",
+          "empty": "Nessun evento. Condividi il codice per iniziare!",
+          "headers": {
+            "event": "Evento",
+            "when": "Quando"
+          }
+        },
+        "rewards": {
+          "title": "Crediti guadagnati",
+          "note": "Tutti i premi maturano dopo 30 giorni (Net 30). I premi in sospeso possono essere verificati per frode prima del pagamento.",
+          "headers": {
+            "type": "Tipo",
+            "credits": "Crediti",
+            "status": "Stato",
+            "when": "Quando"
+          },
+          "statuses": {
+            "paid": "Pagato",
+            "pending": "In sospeso",
+            "vesting": "Maturazione · {days}g"
+          },
+          "vestsOn": "Matura il {date}",
+          "types": {
+            "tierBonus": "Bonus livello {tier}"
+          }
+        },
+        "network": {
+          "title": "Rete di referral",
+          "empty": "La tua rete di referral crescerà qui man mano che le persone usano il codice. Ogni persona attraversa le fasi: clic → iscrizione → conversione → hosting.",
+          "count": "{count, plural, =1 {1 utente referenziato nella tua rete} other {# utenti referenziati nella tua rete}}",
+          "more": "+{count} altri nella tua rete",
+          "userFallback": "Utente {id}",
+          "stageDescriptions": {
+            "click": "Ha visitato il link",
+            "signup": "Ha creato l'account",
+            "conversion": "Primo build a pagamento",
+            "hosting": "Progetto distribuito"
+          },
+          "headers": {
+            "user": "Utente",
+            "stage": "Fase",
+            "joined": "Iscritto"
+          }
+        },
+        "stages": {
+          "click": "Clic",
+          "signup": "Iscrizione",
+          "conversion": "Conversione",
+          "hosting": "Hosting"
+        },
+        "tiers": {
+          "title": "Progresso livello",
+          "none": "Nessun livello",
+          "conversionCount": "{count, plural, =1 {1 conversione} other {# conversioni}}",
+          "maxReached": "Livello massimo raggiunto!",
+          "next": "Prossimo: {label} a {threshold} ({credits} crediti bonus)",
+          "start": "Condividi il codice per iniziare a salire di livello",
+          "threshold": "{count} conversioni",
+          "bonusCredits": "+{credits} crediti",
+          "labels": {
+            "referrer": "Referente",
+            "connector": "Connettore",
+            "superReferrer": "Super referente",
+            "communityBuilder": "Costruttore di community",
+            "foundingPartner": "Partner fondatore"
+          }
+        },
+        "chart": {
+          "title": "Attività di referral (60 giorni)",
+          "empty": "Nessun evento di referral. Condividi il codice per vedere l'attività qui.",
+          "series": {
+            "clicks": "Clic",
+            "signups": "Iscrizioni",
+            "conversions": "Conversioni",
+            "hosting": "Hosting"
+          }
+        },
+        "errors": {
+          "genericTitle": "Couldn't load this section",
+          "retry": "Try again"
+        }
+      }
+    },
+    "saveStatus": {
+      "saving": "Salvataggio…",
+      "saved": "Salvato",
+      "error": "Salvataggio non riuscito"
+    },
+    "billing": {
+      "usageDashboard": {
+        "tabs": {
+          "usage": "Utilizzo",
+          "invoices": "Fatture ({count})"
+        },
+        "summary": {
+          "totalTokens": "Token totali",
+          "totalCost": "Costo totale",
+          "builds30d": "Build (30 gg)",
+          "modelsUsed": "Modelli usati"
+        },
+        "charts": {
+          "dailyTokensTitle": "Token giornalieri",
+          "dailyCostTitle": "Costo giornaliero",
+          "noUsage": "Nessun utilizzo registrato negli ultimi 30 giorni.",
+          "noCost": "Nessun costo registrato negli ultimi 30 giorni.",
+          "tokens": "Token",
+          "cost": "Costo",
+          "dateLabel": "{label}"
+        },
+        "models": {
+          "title": "Consumo per modello",
+          "empty": "Ancora nessun utilizzo dei modelli.",
+          "headers": {
+            "model": "Modello",
+            "inputTokens": "Token in ingresso",
+            "outputTokens": "Token in uscita",
+            "cost": "Costo",
+            "builds": "Build"
+          }
+        },
+        "invoiceFilters": {
+          "all": "Tutte ({count})",
+          "current": "In corso",
+          "closed": "Chiuse"
+        },
+        "invoiceStatuses": {
+          "current": "In corso",
+          "currentInProgress": "In corso (in elaborazione)",
+          "closed": "Chiusa"
+        },
+        "invoices": {
+          "download": "Scarica",
+          "successFailure": "{success} riuscite · {failed} non riuscite",
+          "empty": {
+            "noInvoices": "Ancora nessuna fattura. Compaiono alla chiusura del primo periodo di fatturazione.",
+            "noFilteredInvoices": "Nessuna fattura corrisponde al filtro {filter}."
+          },
+          "headers": {
+            "period": "Periodo",
+            "status": "Stato",
+            "builds": "Build",
+            "models": "Modelli",
+            "tokens": "Token",
+            "grossCost": "Costo lordo",
+            "due": "Importo dovuto"
+          }
+        },
+        "statement": {
+          "title": "ESTRATTO DI UTILIZZO CODEBASE",
+          "period": "Periodo: {period}",
+          "builds": "Build: {count}",
+          "successful": "Riuscite: {count}",
+          "failed": "Non riuscite: {count}",
+          "tokens": "Token: {tokens}",
+          "modelsUsed": "Modelli usati: {count}",
+          "costSummary": "RIEPILOGO COSTI",
+          "grossCost": "Costo lordo: {cost}",
+          "creditsApplied": "Crediti applicati: -{cost}",
+          "researchDiscount": "Sconto programma di ricerca: 100%",
+          "amountDue": "Importo dovuto: $0.00",
+          "status": "Stato: {status}",
+          "generated": "Generato: {date}",
+          "researchNote": "L’utilizzo durante il programma di ricerca non viene addebitato.",
+          "portalNote": "Per fatture fiscali e cronologia dei pagamenti, apri il portale di fatturazione Stripe."
+        }
+      }
+    }
+  },
+  "projects": {
+    "metadata": {
+      "title": "Progetti",
+      "description": "Gestisci i tuoi progetti. Organizzali in cartelle, cerca, ordina e monitora lo stato dei build."
+    },
+    "table": {
+      "name": "Nome",
+      "status": "Stato",
+      "model": "Modello",
+      "created": "Creato",
+      "updated": "Aggiornato",
+      "files": "File",
+      "builds": "Build"
+    },
+    "status": {
+      "created": "Creato",
+      "building": "In creazione",
+      "completed": "Completato",
+      "failed": "Fallito"
+    },
+    "time": {
+      "justNow": "ora",
+      "minutesAgo": "{count} min fa",
+      "hoursAgo": "{count} h fa",
+      "daysAgo": "{count} g fa",
+      "monthsAgo": "{count} mesi fa"
+    },
+    "folders": {
+      "title": "Cartelle",
+      "live": "In diretta",
+      "allProjects": "Tutti i progetti",
+      "newFolder": "Nuova cartella",
+      "folderName": "Nome cartella",
+      "rename": "Rinomina",
+      "delete": "Elimina",
+      "create": "Crea"
+    },
+    "page": {
+      "title": "Progetti",
+      "projectCount": "{count, plural, one {# progetto} other {# progetti}}",
+      "inThisFolder": "in questa cartella",
+      "untitled": "Progetto senza titolo"
+    },
+    "sections": {
+      "favorites": "Preferiti",
+      "recent": "Recenti",
+      "showLess": "Mostra meno",
+      "more": "altri...",
+      "allProjects": "Tutti i progetti"
+    },
+    "controls": {
+      "searchPlaceholder": "Cerca progetti...",
+      "visibilityAll": "Tutti",
+      "visibilityPrivate": "Privati",
+      "visibilityPublic": "Pubblici",
+      "sortUpdatedAt": "Ultimo aggiornamento",
+      "sortCreatedAt": "Data di creazione",
+      "sortName": "Nome",
+      "sortStatus": "Stato",
+      "newProject": "Nuovo progetto",
+      "openFolders": "Apri cartelle"
+    },
+    "empty": {
+      "noProjectsFound": "Nessun progetto trovato",
+      "connecting": "Connessione...",
+      "tryDifferentSearch": "Prova un altro termine di ricerca",
+      "noPrivateProjects": "Nessun progetto privato",
+      "noPublicProjects": "Nessun progetto pubblico",
+      "createFirst": "Crea il tuo primo progetto per iniziare",
+      "waitingForDatabase": "In attesa della connessione al database",
+      "createProject": "Crea un progetto"
+    },
+    "actions": {
+      "openWorkspace": "Apri nello spazio di lavoro",
+      "downloading": "Download in corso...",
+      "download": "Scarica",
+      "rename": "Rinomina",
+      "moveToFolder": "Sposta in cartella",
+      "makePublic": "Rendi pubblico",
+      "makePrivate": "Rendi privato",
+      "removeTemplate": "Rimuovi modello",
+      "setAsTemplate": "Imposta come modello",
+      "copyLink": "Copia link",
+      "delete": "Elimina",
+      "renameProject": "Rinomina progetto",
+      "projectName": "Nome progetto",
+      "moveTitle": "Sposta in cartella",
+      "selectFolder": "Seleziona cartella",
+      "chooseFolder": "Scegli una cartella",
+      "rootFolder": "Tutti i progetti (radice)",
+      "templateTitle": "Imposta come modello",
+      "templateDescription": "Trasformare questo progetto in modello lo renderà pubblico e permetterà ad altri di usarlo come punto di partenza per i loro build.",
+      "templateDescriptionLabel": "Descrizione del modello (facoltativa)",
+      "templateDescriptionPlaceholder": "Descrivi cosa crea questo modello...",
+      "deleteTitle": "Elimina progetto",
+      "deleteDescriptionBefore": "Vuoi davvero eliminare ",
+      "deleteDescriptionAfter": "? Questa azione è irreversibile."
+    }
+  },
+  "workspace": {
+    "redirect": {
+      "creating": "Creazione dello spazio di lavoro..."
+    },
+    "notifications": {
+      "exportStartedTitle": "Esportazione avviata",
+      "exportStartedMessage": "Il file ZIP del tuo progetto è in download.",
+      "downloadFailedTitle": "Download non riuscito",
+      "downloadFailedMessage": "Si è verificato un problema durante l’esportazione del progetto.",
+      "downloadSignInRequired": "Accedi per scaricare questo progetto come ZIP.",
+      "connectionLostTitle": "Connessione persa",
+      "connectionLostMessage": "Impossibile raggiungere il backend. Riprova.",
+      "couldNotGoBackTitle": "Impossibile tornare indietro",
+      "couldNotGoBackMessage": "Connessione interrotta - riconnettiti e riprova."
+    },
+    "advanced": {
+      "progress": {
+        "analyzing": "Analisi della tua richiesta...",
+        "revisingPlan": "Revisione del piano...",
+        "startingBuild": "Avvio del build...",
+        "startingFromPlan": "Avvio del build dal piano...",
+        "loadingPreviousQuestion": "Caricamento della domanda precedente...",
+        "fixingPreviewErrors": "Correzione errori di anteprima..."
+      },
+      "messages": {
+        "uploadedPlan": "Caricato plan.md"
+      }
+    },
+    "easy": {
+      "headlines": [
+        "Crea tutto ciò che puoi immaginare",
+        "Costruiscilo dal vivo. Possiedi ogni riga.",
+        "Dall’idea all’app in pochi minuti",
+        "Descrivila. La creiamo noi."
+      ],
+      "subtitle": "Inizia con un prompt semplice e guarda la tua app prendere vita.",
+      "describeNext": "Descrivi cosa creare dopo...",
+      "describeChanges": "Descrivi le modifiche...",
+      "openMenu": "Apri menu",
+      "planName": "Piano {planName}",
+      "creditsRemaining": "{count} crediti rimanenti",
+      "buildLog": "Log del build",
+      "closeLog": "Chiudi pannello log",
+      "waitingForActivity": "In attesa di attività di build...",
+      "stepsCompleted": "{count, plural, one {# passaggio completato} other {# passaggi completati}}",
+      "tapForDetails": "tocca per vedere cosa sta succedendo",
+      "viewDetails": "Vedi dettagli",
+      "yourApp": "La tua app",
+      "toolbar": {
+        "mobile": "Cellulare",
+        "tablet": "Tavoletta",
+        "desktop": "Computer",
+        "openNewTab": "Apri in una nuova scheda",
+        "downloadZip": "Scarica ZIP",
+        "download": "Scarica",
+        "publishGallery": "Pubblica in galleria",
+        "unpublish": "Rimuovi pubblicazione",
+        "published": "Pubblicato",
+        "publish": "Pubblica",
+        "advanced": "Avanzata",
+        "appPreview": "Anteprima dell’app"
+      },
+      "connecting": "Connessione al server..."
+    },
+    "tabBar": {
+      "files": "File",
+      "settings": "Impostazioni"
+    },
+    "bottomPanel": {
+      "logs": "Log",
+      "history": "Cronologia"
+    },
+    "logsPanel": {
+      "building": "Build in corso",
+      "waitingActivity": "In attesa di attività",
+      "eventCount": "{count, plural, one {# evento} other {# eventi}}",
+      "waitingEvents": "In attesa degli eventi di build...",
+      "eventsStream": "Gli eventi vengono trasmessi in tempo reale",
+      "buildLogsAppear": "I log del build appariranno qui",
+      "copy": "Copia",
+      "copied": "Copiato",
+      "sendToChat": "Invia in chat"
+    },
+    "editPanel": {
+      "fileUpdated": "File aggiornato.",
+      "applyingEdits": "Applicazione delle modifiche al file...",
+      "backendFailed": "Impossibile raggiungere il backend di edit. Riprova.",
+      "selectFilePrefix": "Seleziona un file e clicca",
+      "aiSuggestions": "Suggerimenti IA",
+      "selectFileSuffix": "per iniziare a modificare.",
+      "editingFile": "Modifica di {path}",
+      "emptyFile": "Descrivi la modifica da apportare a questo file.",
+      "you": "Tu",
+      "ai": "IA",
+      "thinking": "Sto pensando...",
+      "placeholder": "Chiedi una modifica...",
+      "send": "Invia"
+    },
+    "promptBar": {
+      "placeholder": "Chatta per creare un’app...",
+      "clearInput": "Cancella input",
+      "selectModel": "Seleziona modello",
+      "selectAiModel": "Seleziona modello IA",
+      "free": "Gratis",
+      "usePlan": "Usa plan.md",
+      "enhancePrompt": "Migliora il prompt",
+      "expandEditor": "Espandi editor",
+      "expandPromptEditor": "Espandi editor del prompt",
+      "create": "Crea",
+      "editPrompt": "Modifica prompt",
+      "enhanceWithAi": "Migliora con l’IA",
+      "charCount": "{count} caratteri",
+      "undo": "Annulla",
+      "errors": {
+        "rateLimit": "Troppe richieste. Riprova tra un attimo.",
+        "enhancementUnavailable": "Il miglioramento del prompt non è disponibile.",
+        "alreadyGood": "Questo prompt è già abbastanza specifico."
+      }
+    },
+    "planImport": {
+      "title": "Usa plan.md",
+      "upload": "Carica",
+      "charCount": "{count} caratteri",
+      "placeholder": "Incolla qui il tuo plan.md...",
+      "textareaAria": "Contenuto del piano Markdown",
+      "cancel": "Annulla",
+      "startBuild": "Avvia build"
+    },
+    "filesPanel": {
+      "confirmDelete": "Eliminare {name}?",
+      "filePlaceholder": "nome-file.tsx",
+      "folderPlaceholder": "nome-cartella",
+      "newFile": "Nuovo file",
+      "newFolder": "Nuova cartella",
+      "rename": "Rinomina",
+      "delete": "Elimina",
+      "projectFiles": "File del progetto",
+      "documentation": "Documentazione",
+      "emptyTitle": "Nessun file al momento",
+      "emptyBody": "I file appariranno qui dopo il build."
+    },
+    "completionCard": {
+      "ready": "Pronto"
+    }
+  },
+  "gallery": {
+    "metadata": {
+      "title": "Galleria",
+      "description": "Esplora le app create dalla community. Anteprima, fork e usa qualsiasi progetto come punto di partenza per il tuo.",
+      "breadcrumbs": {
+        "home": "Home",
+        "gallery": "Galleria"
+      }
+    },
+    "hero": {
+      "title": "Galleria",
+      "subtitle": "App create dalla community. Esplora, anteprima e usa qualsiasi progetto come punto di partenza per il tuo."
+    },
+    "search": {
+      "placeholder": "Cerca progetti...",
+      "aria": "Cerca progetti nella galleria"
+    },
+    "sort": {
+      "aria": "Ordina progetti",
+      "recent": "Recenti",
+      "views": "Più visti",
+      "forks": "Più forkati"
+    },
+    "filters": {
+      "openAria": "Filtra progetti",
+      "tagPlaceholder": "Filtra per tag...",
+      "allProjects": "Tutti i progetti",
+      "groupAria": "Filtra per tag",
+      "showAllAria": "Mostra tutti i progetti",
+      "all": "Tutti",
+      "byTagAria": "Filtra per {tag}"
+    },
+    "results": {
+      "project": "{count, plural, one {progetto} other {progetti}}",
+      "count": "{formattedCount} {countLabel}",
+      "tagged": "con tag \"{tag}\"",
+      "matching": "corrispondenti a \"{search}\""
+    },
+    "empty": {
+      "title": "Nessun progetto al momento",
+      "description": "Crea qualcosa nello spazio di lavoro e pubblicalo per condividerlo con la community.",
+      "filteredTitle": "Nessun progetto corrispondente",
+      "filteredDescription": "Prova un’altra ricerca o cancella i filtri."
+    },
+    "actions": {
+      "clearFilters": "Cancella filtri",
+      "buildSomething": "Crea qualcosa",
+      "loadMore": "Carica altri"
+    },
+    "card": {
+      "useAsTemplate": "Usa come modello"
+    },
+    "trustBadges": {
+      "source": "Codice sorgente incluso",
+      "sourceTooltip": "Ogni progetto della galleria include il codice sorgente completo. Usalo come modello o esportalo dal tuo workspace.",
+      "sast": "SAST pulito",
+      "sastTooltip": "Ha superato la nostra scansione automatica dei pattern di sicurezza prima della pubblicazione",
+      "publisher": "Publisher verificato",
+      "publisherTooltip": "Identità del publisher verificata",
+      "scaffold": "Scaffold conosciuto",
+      "scaffoldTooltip": "Costruito sullo scaffold {scaffold}"
+    },
+    "notifications": {
+      "forkFailedTitle": "Fork non riuscito",
+      "unknownError": "Errore sconosciuto"
+    },
+    "detail": {
+      "metadata": {
+        "title": "Progetto {id}",
+        "description": "Un’app creata con Codebase, il builder di app IA open source. Anteprima, fork o usalo come punto di partenza."
+      },
+      "breadcrumbs": {
+        "home": "Pagina iniziale",
+        "gallery": "Galleria",
+        "project": "Progetto"
+      },
+      "structuredData": {
+        "projectName": "Progetto Codebase {id}"
+      },
+      "actions": {
+        "gallery": "Galleria",
+        "backToGallery": "Torna alla galleria",
+        "useAsTemplate": "Usa come modello"
+      },
+      "notFound": {
+        "title": "Progetto non trovato"
+      },
+      "notifications": {
+        "forkFailedTitle": "Fork non riuscito",
+        "unknownError": "Errore sconosciuto"
+      }
+    }
+  },
+  "templates": {
+    "metadata": {
+      "title": "Modelli",
+      "description": "Modelli di app pronti per la produzione. Scegli un punto di partenza, personalizzalo e rilascia in pochi minuti."
+    },
+    "tabs": {
+      "community": "Modelli della community",
+      "yours": "I tuoi modelli"
+    },
+    "hero": {
+      "title": "Inizia con un modello",
+      "subtitle": "Scopri app, componenti e starter pronti per la produzione, creati dalla community."
+    },
+    "search": {
+      "placeholder": "Cerca modelli..."
+    },
+    "sections": {
+      "categories": "Categorie",
+      "featured": "Modelli in evidenza",
+      "allTemplates": "Tutti i modelli",
+      "keyFeatures": "Funzionalità chiave"
+    },
+    "categories": {
+      "all": "Tutti",
+      "landing-page": "Landing page",
+      "dashboard": "Dashboard",
+      "e-commerce": "E-commerce",
+      "saas": "SaaS",
+      "portfolio": "Portfolio creativo",
+      "ai-chat": "IA / Chat",
+      "blog": "Blog tematico",
+      "productivity": "Produttività",
+      "game": "Giochi",
+      "internal-tool": "Strumenti interni",
+      "documentation": "Documentazione",
+      "api": "API",
+      "social": "Rete sociale",
+      "web3": "Web3"
+    },
+    "complexity": {
+      "beginner": "Principiante",
+      "intermediate": "Intermedio",
+      "advanced": "Avanzato"
+    },
+    "sort": {
+      "trending": "Tendenze",
+      "newest": "Più recenti"
+    },
+    "actions": {
+      "browseAll": "Sfoglia tutti",
+      "quickBuild": "Build rapido",
+      "use": "Usa",
+      "useTemplate": "Usa modello",
+      "viewDetails": "Vedi dettagli",
+      "getStarted": "Inizia",
+      "createProject": "Crea un progetto"
+    },
+    "counts": {
+      "templates": "{formattedCount} {count, plural, one {modello} other {modelli}}",
+      "forks": "{formattedCount} {count, plural, one {fork} other {fork}}",
+      "files": "{formattedCount} {count, plural, one {file} other {file}}",
+      "tools": "{formattedCount} {count, plural, one {strumento} other {strumenti}}"
+    },
+    "price": {
+      "free": "Gratis"
+    },
+    "badges": {
+      "verified": "Verificato"
+    },
+    "empty": {
+      "filtered": "Nessun modello corrisponde ai tuoi filtri. Prova un’altra ricerca o categoria."
+    },
+    "yourTemplates": {
+      "title": "I tuoi modelli",
+      "subtitle": "I progetti che hai pubblicato come modelli riutilizzabili.",
+      "signInDescription": "Accedi per creare e gestire i tuoi modelli.",
+      "emptyTitle": "Non hai ancora pubblicato nessun modello.",
+      "emptyDescription": "Crea un progetto, poi contrassegnalo come modello nelle impostazioni per condividerlo con la community."
+    },
+    "notifications": {
+      "usingTitle": "Uso di \"{title}\"",
+      "usingMessage": "Apertura dello spazio di lavoro con il modello...",
+      "quickBuildingTitle": "Build rapido di \"{title}\"",
+      "quickBuildingMessage": "Avvio immediato del build...",
+      "linkCopiedTitle": "Link copiato",
+      "linkCopiedMessage": "Link del modello copiato negli appunti."
+    },
+    "detail": {
+      "metadata": {
+        "notFoundTitle": "Modello non trovato",
+        "notFoundDescription": "Il modello cercato non esiste."
+      },
+      "breadcrumbs": {
+        "home": "Pagina iniziale"
+      },
+      "notFound": {
+        "title": "Modello non trovato",
+        "description": "Il modello \"{slug}\" non esiste."
+      },
+      "actions": {
+        "backToTemplates": "Torna ai modelli",
+        "report": "Segnala",
+        "like": "Mi piace",
+        "unlike": "Rimuovi mi piace",
+        "copied": "Copiato!",
+        "copyFileContent": "Copia contenuto del file",
+        "copyFilePath": "Copia percorso del file",
+        "copyLink": "Copia link",
+        "shareOnX": "Condividi su X",
+        "shareOnFacebook": "Condividi su Facebook"
+      },
+      "previewComingSoon": "Anteprima in arrivo",
+      "selectFile": "Seleziona un file da visualizzare",
+      "lastUpdated": "Ultimo aggiornamento: di recente",
+      "stats": {
+        "files": "File",
+        "stack": "Stack tecnologico",
+        "complexity": "Complessità",
+        "license": "Licenza",
+        "licenseValue": "MIT · Gratis"
+      },
+      "sections": {
+        "about": "Informazioni",
+        "included": "Cosa include",
+        "files": "File ({formattedCount})",
+        "tags": "Tag",
+        "share": "Condividi",
+        "related": "Modelli correlati"
+      }
+    },
+    "untitled": "Senza titolo",
+    "author": {
+      "codebaseTeam": "Team Codebase"
+    },
+    "preview": {
+      "todo": {
+        "title": "Le mie attività",
+        "add": "+ Aggiungi",
+        "filters": [
+          "Tutte",
+          "Attive",
+          "Completate"
+        ],
+        "tasks": [
+          {
+            "title": "Progettare la landing page",
+            "priority": "🔴"
+          },
+          {
+            "title": "Scrivere la doc API",
+            "priority": "🟡"
+          },
+          {
+            "title": "Configurare CI/CD",
+            "priority": "🟢"
+          },
+          {
+            "title": "Test utente",
+            "priority": "🟡"
+          }
+        ]
+      }
+    },
+    "items": {
+      "saas-landing": {
+        "title": "Landing page SaaS",
+        "description": "Landing page moderna con hero, griglia di funzionalità, tabella prezzi, testimonianze e CTA nel footer.",
+        "longDescription": "Landing page moderna con hero, griglia di funzionalità, tabella prezzi, testimonianze e CTA nel footer. Funzionalità incluse: Hero responsive, Tabella prezzi a 3 livelli, Carosello testimonianze, Modalità chiara/scura, Menu hamburger mobile, Navigazione fluida, Iscrizione newsletter, Animazioni gradient.",
+        "features": [
+          "Hero responsive",
+          "Tabella prezzi a 3 livelli",
+          "Carosello testimonianze",
+          "Modalità chiara/scura",
+          "Menu hamburger mobile",
+          "Navigazione fluida",
+          "Iscrizione newsletter",
+          "Animazioni gradient"
+        ]
+      },
+      "analytics-dashboard": {
+        "title": "Dashboard analytics",
+        "description": "Dashboard data-driven con card metriche, grafici, tabella filtrabile e navigazione laterale.",
+        "longDescription": "Dashboard data-driven con card metriche, grafici, tabella filtrabile e navigazione laterale. Funzionalità incluse: 4 card KPI, Grafici ad area e a barre, Tabella con paginazione, Sidebar comprimibile, Selettore di periodo, Export CSV, Integrazione Chart.js, Layout responsive a griglia.",
+        "features": [
+          "4 card KPI",
+          "Grafici ad area e a barre",
+          "Tabella con paginazione",
+          "Sidebar comprimibile",
+          "Selettore di periodo",
+          "Export CSV",
+          "Integrazione Chart.js",
+          "Layout responsive a griglia"
+        ]
+      },
+      "kanban-board": {
+        "title": "Bacheca Kanban",
+        "description": "Bacheca di attività drag-and-drop con colonne, creazione di card ed etichette di priorità.",
+        "longDescription": "Bacheca di attività drag-and-drop con colonne, creazione di card ed etichette di priorità. Funzionalità incluse: Drag-and-drop, 3 colonne predefinite, Etichette di priorità colorate, Modale di aggiunta attività, Persistenza locale, Badge contatore, Layout responsive.",
+        "features": [
+          "Trascina e rilascia",
+          "3 colonne predefinite",
+          "Etichette di priorità colorate",
+          "Modale di aggiunta attività",
+          "Persistenza locale",
+          "Badge contatore",
+          "Layout responsive"
+        ]
+      },
+      "ecommerce-storefront": {
+        "title": "Vetrina e-commerce",
+        "description": "Catalogo prodotti con ricerca, filtri, sidebar carrello e flusso di checkout.",
+        "longDescription": "Catalogo prodotti con ricerca, filtri, sidebar carrello e flusso di checkout. Funzionalità incluse: Griglia prodotti, Filtri per categoria, Sidebar carrello, Form di checkout, Ricerca con autocompletamento, Modale dettaglio prodotto, Filtro per fascia di prezzo, Griglia responsive.",
+        "features": [
+          "Griglia prodotti",
+          "Filtri per categoria",
+          "Sidebar carrello",
+          "Form di checkout",
+          "Ricerca con autocompletamento",
+          "Modale dettaglio prodotto",
+          "Filtro per fascia di prezzo",
+          "Griglia responsive"
+        ]
+      },
+      "developer-portfolio": {
+        "title": "Portfolio sviluppatore",
+        "description": "Portfolio personale con griglia di progetti, sezione informazioni, barre di progresso skill e form di contatto.",
+        "longDescription": "Portfolio personale con griglia di progetti, sezione informazioni, barre di progresso skill e form di contatto. Funzionalità incluse: Sezione hero, Griglia di skill, Vetrina progetti, Form di contatto, Scroll fluido, Modalità scura, Animazioni allo scroll, Link social.",
+        "features": [
+          "Sezione hero",
+          "Griglia di skill",
+          "Vetrina progetti",
+          "Form di contatto",
+          "Scroll fluido",
+          "Modalità scura",
+          "Animazioni allo scroll",
+          "Link social"
+        ]
+      },
+      "chat-interface": {
+        "title": "Interfaccia chat",
+        "description": "UI chat in tempo reale con cronologia, indicatori di scrittura, avatar e sidebar delle stanze.",
+        "longDescription": "UI chat in tempo reale con cronologia, indicatori di scrittura, avatar e sidebar delle stanze. Funzionalità incluse: Bolle di messaggi, Indicatore di scrittura, Avatar utente, Sidebar stanze, Auto-scroll, Supporto emoji, Stato online, Allegati file.",
+        "features": [
+          "Bolle di messaggi",
+          "Indicatore di scrittura",
+          "Avatar utente",
+          "Sidebar stanze",
+          "Scorrimento automatico",
+          "Supporto emoji",
+          "Stato online",
+          "Allegati file"
+        ]
+      },
+      "admin-panel": {
+        "title": "Pannello admin",
+        "description": "Pannello admin completo con tabella CRUD, gestione utenti, controlli ruoli e impostazioni.",
+        "longDescription": "Pannello admin completo con tabella CRUD, gestione utenti, controlli ruoli e impostazioni. Funzionalità incluse: Tabella CRUD utenti, UI di accesso basato sui ruoli, Log attività, Pagina impostazioni, Navigazione laterale annidata, Breadcrumb, Notifiche toast, Ricerca e filtri.",
+        "features": [
+          "Tabella CRUD utenti",
+          "UI di accesso basato sui ruoli",
+          "Log attività",
+          "Pagina impostazioni",
+          "Navigazione laterale annidata",
+          "Breadcrumb",
+          "Notifiche toast",
+          "Ricerca e filtri"
+        ]
+      },
+      "blog-cms": {
+        "title": "Blog / Gestione contenuti",
+        "description": "Blog orientato ai contenuti con liste articoli, categorie, tempo di lettura e bio degli autori.",
+        "longDescription": "Blog orientato ai contenuti con liste articoli, categorie, tempo di lettura e bio degli autori. Funzionalità incluse: Lista articoli, Filtro categorie, Indice dei contenuti, Bio autore, Tempo di lettura, Condivisione social, Articoli correlati, Tipografia responsive.",
+        "features": [
+          "Lista articoli",
+          "Filtro categorie",
+          "Indice dei contenuti",
+          "Bio autore",
+          "Tempo di lettura",
+          "Condivisione social",
+          "Articoli correlati",
+          "Tipografia responsive"
+        ]
+      },
+      "quiz-game": {
+        "title": "Quiz / gioco a indovinelli",
+        "description": "Quiz interattivo con punteggio, timer, risposta multipla e analisi dei risultati.",
+        "longDescription": "Quiz interattivo con punteggio, timer, risposta multipla e analisi dei risultati. Funzionalità incluse: Visualizzazione domande, Tracciamento punteggio, Timer, Riepilogo risultati, Salvataggio dei record, Selezione categoria, Barra di progresso, Animazioni di feedback.",
+        "features": [
+          "Visualizzazione domande",
+          "Tracciamento punteggio",
+          "Cronometro",
+          "Riepilogo risultati",
+          "Salvataggio dei record",
+          "Selezione categoria",
+          "Barra di progresso",
+          "Animazioni di feedback"
+        ]
+      },
+      "form-builder": {
+        "title": "Form builder",
+        "description": "Form builder drag-and-drop con tipi di campo, regole di validazione e anteprima live.",
+        "longDescription": "Form builder drag-and-drop con tipi di campo, regole di validazione e anteprima live. Funzionalità incluse: Campi drag-and-drop, Pannello di configurazione, Anteprima live, Export JSON, Validazione, Più tipi di campo, Layout responsive, Anteprima invio.",
+        "features": [
+          "Campi drag-and-drop",
+          "Pannello di configurazione",
+          "Anteprima live",
+          "Export JSON",
+          "Validazione",
+          "Più tipi di campo",
+          "Layout responsive",
+          "Anteprima invio"
+        ]
+      },
+      "realtime-monitor": {
+        "title": "Dashboard in tempo reale",
+        "description": "Dashboard di monitoraggio live con grafici in streaming, indicatori e feed di alert.",
+        "longDescription": "Dashboard di monitoraggio live con grafici in streaming, indicatori e feed di alert. Funzionalità incluse: Contatori live, Grafico in streaming, Indicatori di salute, Indicatori di sistema, Feed di alert, Controlli di refresh, Visualizzazione uptime, Logica di riconnessione.",
+        "features": [
+          "Contatori live",
+          "Grafico in streaming",
+          "Indicatori di salute",
+          "Indicatori di sistema",
+          "Feed di alert",
+          "Controlli di refresh",
+          "Visualizzazione uptime",
+          "Logica di riconnessione"
+        ]
+      },
+      "docs-site": {
+        "title": "Sito di documentazione",
+        "description": "Sito di documentazione pulito con sidebar di navigazione, ricerca, blocchi di codice e selettore di versione.",
+        "longDescription": "Sito di documentazione pulito con sidebar di navigazione, ricerca, blocchi di codice e selettore di versione. Funzionalità incluse: Navigazione laterale, Ricerca (Cmd+K), Evidenziazione del codice, Pulsante copia codice, Modalità chiara/scura, Selettore di versione, Navigazione precedente/successiva, Navigazione mobile.",
+        "features": [
+          "Navigazione laterale",
+          "Ricerca (Cmd+K)",
+          "Evidenziazione del codice",
+          "Pulsante copia codice",
+          "Modalità chiara/scura",
+          "Selettore di versione",
+          "Navigazione precedente/successiva",
+          "Navigazione mobile"
+        ]
+      },
+      "saas-starter": {
+        "title": "Starter SaaS",
+        "description": "Shell SaaS completo con auth, dashboard, impostazioni e UI di fatturazione.",
+        "longDescription": "Shell SaaS completo con auth, dashboard, impostazioni e UI di fatturazione. Funzionalità incluse: Flusso auth login/registrazione, Dashboard con sidebar, Pagina impostazioni, UI abbonamento/fatturazione, Gestione team, Centro notifiche, Route protette, Layout responsive.",
+        "features": [
+          "Flusso auth login/registrazione",
+          "Dashboard con sidebar",
+          "Pagina impostazioni",
+          "UI abbonamento/fatturazione",
+          "Gestione team",
+          "Centro notifiche",
+          "Route protette",
+          "Layout responsive"
+        ]
+      },
+      "todo-app": {
+        "title": "App attività",
+        "description": "App di gestione attività pulita con categorie, priorità, scadenze e persistenza locale.",
+        "longDescription": "App di gestione attività pulita con categorie, priorità, scadenze e persistenza locale. Funzionalità incluse: CRUD attività, Livelli di priorità, Scadenze, Tag categoria, Riordino con drag-and-drop, Ricerca e filtro, Statistiche di progresso, Storage locale.",
+        "features": [
+          "CRUD attività",
+          "Livelli di priorità",
+          "Scadenze",
+          "Tag categoria",
+          "Riordino con drag-and-drop",
+          "Ricerca e filtro",
+          "Statistiche di progresso",
+          "Storage locale"
+        ]
+      },
+      "rest-api-starter": {
+        "title": "Starter API REST",
+        "description": "Esploratore API interattivo con elenco endpoint, request builder e visualizzatore risposte.",
+        "longDescription": "Esploratore API interattivo con elenco endpoint, request builder e visualizzatore risposte. Funzionalità incluse: Esploratore endpoint, Request builder, Visualizzatore risposte, Selettore di metodo, Editor JSON, Export cURL, Cronologia richieste, Server mock.",
+        "features": [
+          "Esploratore endpoint",
+          "Costruttore di richieste",
+          "Visualizzatore risposte",
+          "Selettore di metodo",
+          "Editor JSON",
+          "Export cURL",
+          "Cronologia richieste",
+          "Server mock"
+        ]
+      },
+      "product-launch": {
+        "title": "Lancio prodotto / waitlist",
+        "description": "Pagina di lancio con conto alla rovescia, raccolta email, barra di progresso e prova sociale.",
+        "longDescription": "Pagina di lancio con conto alla rovescia, raccolta email, barra di progresso e prova sociale. Funzionalità incluse: Timer conto alla rovescia, Form raccolta email, Barra di progresso waitlist, Sezione prova sociale, Teaser di funzionalità, Condivisione social, Livelli early access, Layout responsive.",
+        "features": [
+          "Timer conto alla rovescia",
+          "Form raccolta email",
+          "Barra di progresso waitlist",
+          "Sezione prova sociale",
+          "Teaser di funzionalità",
+          "Condivisione social",
+          "Livelli early access",
+          "Layout responsive"
+        ]
+      },
+      "weather-dashboard": {
+        "title": "Dashboard meteo",
+        "description": "App meteo con ricerca città, previsioni a 5 giorni e icone meteo animate.",
+        "longDescription": "App meteo con ricerca città, previsioni a 5 giorni e icone meteo animate. Funzionalità incluse: Ricerca città, Condizioni attuali, Icone meteo animate, Previsioni 5 giorni, Grafico orario, Cambio unità di temperatura, Arco alba/tramonto, Città recenti.",
+        "features": [
+          "Ricerca città",
+          "Condizioni attuali",
+          "Icone meteo animate",
+          "Previsioni 5 giorni",
+          "Grafico orario",
+          "Cambio unità di temperatura",
+          "Arco alba/tramonto",
+          "Città recenti"
+        ]
+      },
+      "photography-portfolio": {
+        "title": "Portfolio fotografico",
+        "description": "Galleria a griglia masonry con lightbox, categorie e visualizzazione dei dati EXIF.",
+        "longDescription": "Galleria a griglia masonry con lightbox, categorie e visualizzazione dei dati EXIF. Funzionalità incluse: Griglia masonry, Lightbox, Filtri di categoria, Visualizzazione dati EXIF, Caricamento lazy, Pagina informazioni, Form di contatto, Effetti hover.",
+        "features": [
+          "Griglia masonry",
+          "Lightbox",
+          "Filtri di categoria",
+          "Visualizzazione dati EXIF",
+          "Caricamento lazy",
+          "Pagina informazioni",
+          "Form di contatto",
+          "Effetti hover"
+        ]
+      },
+      "markdown-blog": {
+        "title": "Blog Markdown",
+        "description": "Blog personale semplice con rendering markdown, tag e struttura pronta per RSS.",
+        "longDescription": "Blog personale semplice con rendering markdown, tag e struttura pronta per RSS. Funzionalità incluse: Rendering Markdown, Evidenziazione del codice, Filtro per tag, Indice dei contenuti, Tempo di lettura, Card autore, Feed pronto per RSS, Design minimalista.",
+        "features": [
+          "Rendering Markdown",
+          "Evidenziazione del codice",
+          "Filtro per tag",
+          "Indice dei contenuti",
+          "Tempo di lettura",
+          "Card autore",
+          "Feed pronto per RSS",
+          "Design minimalista"
+        ]
+      },
+      "ai-doc-reader": {
+        "title": "Lettore documenti IA",
+        "description": "Carica documenti e fai domande con un’interfaccia Q&A basata su IA.",
+        "longDescription": "Carica documenti e fai domande con un’interfaccia Q&A basata su IA. Funzionalità incluse: Upload drag-and-drop, Visualizzatore documenti, Interfaccia chat Q&A, Riferimenti delle risposte, Cronologia conversazioni, Riassunto automatico, Punti chiave, Layout split-pane.",
+        "features": [
+          "Upload drag-and-drop",
+          "Visualizzatore documenti",
+          "Interfaccia chat Q&A",
+          "Riferimenti delle risposte",
+          "Cronologia conversazioni",
+          "Riassunto automatico",
+          "Punti chiave",
+          "Layout split-pane"
+        ]
+      },
+      "product-catalog": {
+        "title": "Catalogo prodotti",
+        "description": "Griglia prodotti in sola consultazione con navigazione, vista rapida e confronto.",
+        "longDescription": "Griglia prodotti in sola consultazione con navigazione, vista rapida e confronto. Funzionalità incluse: Navigazione categorie, Griglia prodotti, Modale vista rapida, Confronto prodotti, Filtro per fascia di prezzo, Controlli di ordinamento, Visualizzati di recente, Breadcrumb.",
+        "features": [
+          "Navigazione categorie",
+          "Griglia prodotti",
+          "Modale vista rapida",
+          "Confronto prodotti",
+          "Filtro per fascia di prezzo",
+          "Controlli di ordinamento",
+          "Visualizzati di recente",
+          "Breadcrumb"
+        ]
+      },
+      "crm-dashboard": {
+        "title": "Dashboard CRM",
+        "description": "Gestione clienti con vista pipeline, contatti e tracciamento opportunità.",
+        "longDescription": "Gestione clienti con vista pipeline, contatti e tracciamento opportunità. Funzionalità incluse: Pipeline opportunità (Kanban), Gestione contatti, Timeline attività, Previsione ricavi, Funnel di conversione, Classifica team, Drawer dettaglio opportunità, Totali pipeline.",
+        "features": [
+          "Pipeline opportunità (Kanban)",
+          "Gestione contatti",
+          "Timeline attività",
+          "Previsione ricavi",
+          "Funnel di conversione",
+          "Classifica team",
+          "Drawer dettaglio opportunità",
+          "Totali pipeline"
+        ]
+      },
+      "multi-tenant-app": {
+        "title": "App multi-tenant",
+        "description": "Shell SaaS multi-tenant con cambio workspace, ruoli del team e impostazioni dell’organizzazione.",
+        "longDescription": "Shell SaaS multi-tenant con cambio workspace, ruoli del team e impostazioni dell’organizzazione. Funzionalità incluse: Selettore workspace, Gestione team, Accesso basato sui ruoli, Impostazioni organizzazione, Feature flag per workspace, Log di audit, Wizard di creazione, Fatturazione per workspace.",
+        "features": [
+          "Selettore workspace",
+          "Gestione team",
+          "Accesso basato sui ruoli",
+          "Impostazioni organizzazione",
+          "Feature flag per workspace",
+          "Log di audit",
+          "Wizard di creazione",
+          "Fatturazione per workspace"
+        ]
+      },
+      "graphql-api-starter": {
+        "title": "Starter API GraphQL",
+        "description": "Playground GraphQL con esploratore di schema, query builder e subscription in tempo reale.",
+        "longDescription": "Playground GraphQL con esploratore di schema, query builder e subscription in tempo reale. Funzionalità incluse: Editor di query, Esploratore di schema, Autocompletamento, Cronologia delle query, Editor variabili, Visualizzatore subscription, Browser della documentazione, Server GraphQL mock.",
+        "features": [
+          "Editor di query",
+          "Esploratore di schema",
+          "Autocompletamento",
+          "Cronologia delle query",
+          "Editor variabili",
+          "Visualizzatore subscription",
+          "Browser della documentazione",
+          "Server GraphQL mock"
+        ]
+      },
+      "social-feed": {
+        "title": "Feed social",
+        "description": "Feed social con post, like, commenti e profili utente.",
+        "longDescription": "Feed social con post, like, commenti e profili utente. Funzionalità incluse: Feed di post, Animazione like, Commenti a thread, Composer di post, Profili utente, Sidebar tendenze, Scroll infinito, Notifiche.",
+        "features": [
+          "Feed di post",
+          "Animazione like",
+          "Commenti a thread",
+          "Composer di post",
+          "Profili utente",
+          "Sidebar tendenze",
+          "Scroll infinito",
+          "Notifiche"
+        ]
+      },
+      "calendar-scheduler": {
+        "title": "Calendario / agenda",
+        "description": "Calendario interattivo con viste mese/settimana/giorno, creazione di eventi e ridimensionamento.",
+        "longDescription": "Calendario interattivo con viste mese/settimana/giorno, creazione di eventi e ridimensionamento. Funzionalità incluse: Viste mese/settimana/giorno, Modale creazione evento, Drag-and-drop, Ridimensionamento con drag, Categorie a colori, Mini calendario, Eventi ricorrenti, Storage locale.",
+        "features": [
+          "Viste mese/settimana/giorno",
+          "Modale creazione evento",
+          "Trascina e rilascia",
+          "Ridimensionamento con drag",
+          "Categorie a colori",
+          "Mini calendario",
+          "Eventi ricorrenti",
+          "Storage locale"
+        ]
+      },
+      "memory-card-game": {
+        "title": "Gioco di memoria",
+        "description": "Gioco di abbinamento carte con animazioni, punteggio, livelli di difficoltà e temi.",
+        "longDescription": "Gioco di abbinamento carte con animazioni, punteggio, livelli di difficoltà e temi. Funzionalità incluse: Animazione di rotazione carta, Livelli di difficoltà, Più temi, Contatore mosse, Valutazione a stelle, Timer di gioco, Record, Celebrazione vittoria.",
+        "features": [
+          "Animazione di rotazione carta",
+          "Livelli di difficoltà",
+          "Più temi",
+          "Contatore mosse",
+          "Valutazione a stelle",
+          "Timer di gioco",
+          "Record",
+          "Celebrazione vittoria"
+        ]
+      },
+      "markdown-editor": {
+        "title": "Editor Markdown",
+        "description": "Editor Markdown split-pane con anteprima live, toolbar, evidenziazione sintassi ed export.",
+        "longDescription": "Editor Markdown split-pane con anteprima live, toolbar, evidenziazione sintassi ed export. Funzionalità incluse: Layout split-pane, Anteprima live, Toolbar di formattazione, Evidenziazione sintassi, Sincronizzazione scroll, Export HTML/PDF, Scorciatoie da tastiera, Supporto GFM.",
+        "features": [
+          "Layout split-pane",
+          "Anteprima live",
+          "Toolbar di formattazione",
+          "Evidenziazione sintassi",
+          "Sincronizzazione scroll",
+          "Esportazione HTML/PDF",
+          "Scorciatoie da tastiera",
+          "Supporto GFM"
+        ]
+      },
+      "api-reference-docs": {
+        "title": "Documentazione di riferimento API",
+        "description": "Documentazione API in stile OpenAPI con elenco endpoint, prova interattiva ed esempi di codice.",
+        "longDescription": "Documentazione API in stile OpenAPI con elenco endpoint, prova interattiva ed esempi di codice. Funzionalità incluse: Layout a tre colonne, Badge dei metodi, Builder di prova, Esempi di codice, Tabelle dei parametri, Schemi di risposta, Sezione auth, Changelog.",
+        "features": [
+          "Layout a tre colonne",
+          "Badge dei metodi",
+          "Builder di prova",
+          "Esempi di codice",
+          "Tabelle dei parametri",
+          "Schemi di risposta",
+          "Sezione auth",
+          "Registro modifiche"
+        ]
+      },
+      "checkout-flow": {
+        "title": "Flusso di checkout",
+        "description": "Checkout multi-step con riepilogo carrello, spedizione, form di pagamento e conferma ordine.",
+        "longDescription": "Checkout multi-step con riepilogo carrello, spedizione, form di pagamento e conferma ordine. Funzionalità incluse: Form multi-step, Riepilogo carrello, Form di spedizione, Form di pagamento, Formattazione carta, Codici sconto, Conferma ordine, Stepper di progresso.",
+        "features": [
+          "Form multi-step",
+          "Riepilogo carrello",
+          "Form di spedizione",
+          "Form di pagamento",
+          "Formattazione carta",
+          "Codici sconto",
+          "Conferma ordine",
+          "Stepper di progresso"
+        ]
+      },
+      "devops-monitor": {
+        "title": "Monitoraggio DevOps",
+        "description": "Monitoraggio infrastruttura con board di stato, grafici uptime e timeline incidenti.",
+        "longDescription": "Monitoraggio infrastruttura con board di stato, grafici uptime e timeline incidenti. Funzionalità incluse: Board di stato dei servizi, Grafici uptime, Timeline incidenti, Cronologia deployment, Indicatori risorse, Visualizzatore stream di log, Regole di alert, Pagina di stato pubblica.",
+        "features": [
+          "Board di stato dei servizi",
+          "Grafici uptime",
+          "Timeline incidenti",
+          "Cronologia deployment",
+          "Indicatori risorse",
+          "Visualizzatore stream di log",
+          "Regole di alert",
+          "Pagina di stato pubblica"
+        ]
+      },
+      "pomodoro-timer": {
+        "title": "Timer Pomodoro",
+        "description": "Timer di concentrazione con cicli lavoro/pausa, cronologia delle sessioni e suoni ambientali.",
+        "longDescription": "Timer di concentrazione con cicli lavoro/pausa, cronologia delle sessioni e suoni ambientali. Funzionalità incluse: Anello di progresso circolare, Cicli lavoro/pausa, Cronologia sessioni, Suoni ambientali, Notifiche del browser, Contatore di serie, Scorciatoie da tastiera, Statistiche giornaliere.",
+        "features": [
+          "Anello di progresso circolare",
+          "Cicli lavoro/pausa",
+          "Cronologia sessioni",
+          "Suoni ambientali",
+          "Notifiche del browser",
+          "Contatore di serie",
+          "Scorciatoie da tastiera",
+          "Statistiche giornaliere"
+        ]
+      },
+      "nft-gallery": {
+        "title": "Galleria NFT",
+        "description": "Vetrina NFT con connessione wallet, visualizzazione token, browser di collezioni e metadati.",
+        "longDescription": "Vetrina NFT con connessione wallet, visualizzazione token, browser di collezioni e metadati. Funzionalità incluse: UI di connessione wallet, Griglia di visualizzazione token, Browser di collezioni, Metadati NFT, Feed di attività, Vista portfolio, Grafici floor price, Estetica crypto scura.",
+        "features": [
+          "UI di connessione wallet",
+          "Griglia di visualizzazione token",
+          "Browser di collezioni",
+          "Metadati NFT",
+          "Feed di attività",
+          "Vista portfolio",
+          "Grafici floor price",
+          "Estetica crypto scura"
+        ]
+      },
+      "dao-voting": {
+        "title": "Votazione DAO",
+        "description": "UI di governance con card di proposta, conteggio voti, delega e tracciamento del quorum.",
+        "longDescription": "UI di governance con card di proposta, conteggio voti, delega e tracciamento del quorum. Funzionalità incluse: Card di proposta, Conteggio voti, Pannello di delega, Tracciamento quorum, Potere di voto, Creazione proposta, Statistiche di governance, Integrazione wallet.",
+        "features": [
+          "Card di proposta",
+          "Conteggio voti",
+          "Pannello di delega",
+          "Tracciamento quorum",
+          "Potere di voto",
+          "Creazione proposta",
+          "Statistiche di governance",
+          "Integrazione wallet"
+        ]
+      },
+      "token-dashboard": {
+        "title": "Dashboard token",
+        "description": "Tracker portfolio crypto con grafici di prezzo, saldo wallet e cronologia transazioni.",
+        "longDescription": "Tracker portfolio crypto con grafici di prezzo, saldo wallet e cronologia transazioni. Funzionalità incluse: Panoramica saldo wallet, Lista holdings token, Grafici di prezzo, Cronologia transazioni, Posizioni DeFi, Gas tracker, Watchlist, Supporto multi-wallet.",
+        "features": [
+          "Panoramica saldo wallet",
+          "Lista holdings token",
+          "Grafici di prezzo",
+          "Cronologia transazioni",
+          "Posizioni DeFi",
+          "Tracker del gas",
+          "Lista di osservazione",
+          "Supporto multi-wallet"
+        ]
+      },
+      "event-landing": {
+        "title": "Landing page evento",
+        "description": "Pagina conferenza/evento con conto alla rovescia, speaker, programma e form di registrazione.",
+        "longDescription": "Pagina conferenza/evento con conto alla rovescia, speaker, programma e form di registrazione. Funzionalità incluse: Timer conto alla rovescia, Card speaker, Programma/agenda, Livelli di biglietto, Form di registrazione, FAQ ad accordion, Logo sponsor, Sezione location.",
+        "features": [
+          "Timer conto alla rovescia",
+          "Card speaker",
+          "Programma/agenda",
+          "Livelli di biglietto",
+          "Form di registrazione",
+          "FAQ ad accordion",
+          "Logo sponsor",
+          "Sezione location"
+        ]
+      },
+      "agency-portfolio": {
+        "title": "Portfolio agenzia",
+        "description": "Sito agenzia digitale con case study, griglia team, servizi e testimonianze clienti.",
+        "longDescription": "Sito agenzia digitale con case study, griglia team, servizi e testimonianze clienti. Funzionalità incluse: Griglia case study, Sezione team, Card servizi, Testimonianze clienti, Timeline di processo, Form di contatto, Logo clienti, Hero video.",
+        "features": [
+          "Griglia case study",
+          "Sezione team",
+          "Card servizi",
+          "Testimonianze clienti",
+          "Timeline di processo",
+          "Form di contatto",
+          "Logo clienti",
+          "Hero video"
+        ]
+      }
+    }
+  },
+  "downloads": {
+    "metadata": {
+      "title": "Scarica Codebase — app desktop, mobile e browser",
+      "description": "Client nativi Codebase per macOS, Windows, Linux, iOS, Android e browser Chromium. Stesso account, stessa API, stessa chat, ovunque crei."
+    },
+    "breadcrumbs": {
+      "home": "Pagina iniziale",
+      "downloads": "Download"
+    },
+    "structuredData": {
+      "desktopName": "Codebase Desktop — macOS Apple Silicon",
+      "desktopDescription": "Build QA desktop macOS nativa per Mac Apple Silicon, con chat Codebase, build e handoff agente locale.",
+      "extensionName": "Codebase Chat — estensione Chrome",
+      "extensionDescription": "Chat semplice e avanzata per Codebase, nel tuo browser. Popup per controlli rapidi, pannello laterale per la lista completa delle stanze, composer e reazioni."
+    },
+    "versionMenu": {
+      "olderAria": "Mostra versioni precedenti",
+      "pastVersions": "Versioni precedenti",
+      "versionNotes": "Note di rilascio {version}",
+      "allReleaseNotes": "Tutte le note di rilascio"
+    },
+    "status": {
+      "available": "Disponibile",
+      "comingSoon": "Prossimamente"
+    },
+    "hero": {
+      "badge": "App native · v0.1",
+      "title": "Codebase, dove sei tu.",
+      "subtitleBeforeSkills": "Scarica i client pacchettizzati o collega direttamente il tuo agente. Desktop, mobile, browser, MCP e",
+      "subtitleAfterSkills": "i workflow viaggiano tutti sulla stessa API pubblica e sullo stesso modello di account.",
+      "releaseNoteBeforeCode": "Le release vengono distribuite come",
+      "releaseNoteAfterCode": "Installa manualmente tramite la modalità sviluppatore (passaggi nella card Browser)."
+    },
+    "actions": {
+      "getChromeExtension": "Ottieni l’estensione Chrome",
+      "seeAllPlatforms": "Vedi tutte le piattaforme ↓",
+      "viewSource": "Vedi sorgente",
+      "downloadZip": "Scarica .zip",
+      "source": "Sorgente",
+      "readApiDocs": "Leggi la doc API",
+      "chatReference": "Riferimento chat",
+      "mintKey": "Crea una chiave nelle impostazioni",
+      "apiKeyDocs": "Doc chiavi API",
+      "chatApiReference": "Riferimento API chat"
+    },
+    "platforms": {
+      "desktop": {
+        "title": "Computer fisso",
+        "badge": "QA Apple Silicon",
+        "description": "Un punto d’ingresso desktop dedicato per la chat Codebase, i build e l’handoff agente locale. Usa l’app direttamente o connetti strumenti compatibili MCP allo stesso account e alla stessa API.",
+        "bullets": [
+          "Accesso rapido a stanze, build e contesto dell’account",
+          "Handoff compatibile MCP per agenti IDE locali",
+          "Contesto API + SKILLS.md per modelli più efficaci"
+        ],
+        "appleSilicon": "Apple Silicon .dmg",
+        "linuxAria": "Scarica per Linux — scegli il formato del pacchetto",
+        "packageFormat": "Formato pacchetto",
+        "qaNote": "La build QA Desktop {version} è pronta per Apple Silicon. Windows, Linux e macOS Intel restano in coda."
+      },
+      "mobile": {
+        "title": "Cellulare",
+        "description": "Tieni in movimento i build dal telefono o dal tablet. Cattura prompt, rivedi i progressi e passa contesto utile ai workflow degli agenti senza cambiare l’integrazione sottostante.",
+        "bullets": [
+          "Workflow vocali e di condivisione per i prompt di build",
+          "Progressi dei build, menzioni e momenti di revisione",
+          "Stesso percorso di integrazione API + SKILLS.md"
+        ]
+      },
+      "browser": {
+        "title": "Estensione browser",
+        "descriptionBeforeSkills": "Chrome ed Edge oggi; Firefox in seguito. Porta Codebase nel browser, poi abbinalo all’API,",
+        "descriptionAfterSkills": ", o ai workflow MCP quando un agente ha bisogno di un contesto più ricco.",
+        "features": [
+          "Modalità semplice",
+          "Pannello laterale avanzato",
+          "Contesto pronto per gli agenti"
+        ],
+        "chromeSteps": [
+          "Decomprimi la release.",
+          "Apri chrome://extensions.",
+          "Attiva la modalità sviluppatore.",
+          "Carica non pacchettizzata, scegli la cartella.",
+          "Fissa dal menu puzzle."
+        ],
+        "edgeSteps": [
+          "Decomprimi la release.",
+          "Apri edge://extensions.",
+          "Attiva la modalità sviluppatore.",
+          "Carica non pacchettizzata, scegli la cartella.",
+          "Fissa dal menu delle estensioni."
+        ]
+      },
+      "api": {
+        "title": "API + SKILLS.md",
+        "descriptionBeforeSkills": "Il livello di integrazione duraturo per modelli più intelligenti. Dai a un agente una guida compatta",
+        "descriptionAfterSkills": "insieme alla superficie API tipizzata, poi lascia che costruisca con le stesse capacità delle app.",
+        "bullets": [
+          "Superficie REST + SSE tipizzata con OpenAPI 3.1",
+          "Istruzioni SKILLS.md per l’integrazione lato modello",
+          "Funziona insieme ai client desktop, mobile, estensione e MCP"
+        ]
+      }
+    },
+    "apiKey": {
+      "title": "Accedi con una chiave API",
+      "descriptionBeforeScopes": "Dopo l’installazione, fai clic destro sull’icona della toolbar → Opzioni. Incolla una chiave v1 con gli scope",
+      "and": "e",
+      "descriptionAfterScopes": ". Lo stesso modello di chiave funziona per chiamate API, bridge MCP e workflow di agente che seguono le tue",
+      "instructions": "istruzioni."
+    },
+    "trust": {
+      "verify": {
+        "title": "Verifica il tuo download",
+        "description": "Ogni release include un checksum SHA256 e una firma cosign. Gli artefatti nativi avranno anche la provenienza di build SLSA v1."
+      },
+      "auth": {
+        "title": "Auth solo locale",
+        "description": "Le credenziali restano limitate al tuo account Codebase e al client che scegli. Nessuna telemetria di terze parti, nessuna condivisione di cookie."
+      },
+      "openSource": {
+        "title": "Codice aperto",
+        "beforeLink": "Le superfici client e gli esempi di integrazione si trovano sotto",
+        "afterLink": "Issue e PR sono benvenute."
+      }
+    },
+    "footer": {
+      "source": "Sorgente:",
+      "track": "Segui i progressi desktop, iOS, Android e Firefox su"
+    }
+  },
+  "legalDocs": {
+    "notice": {
+      "title": "Bozza — non costituisce parere legale",
+      "bodyBeforeEntity": "Questo documento è una bozza in revisione legale. Contiene segnaposto non compilati (ad es.",
+      "bodyAfterEntity": ") e può cambiare prima della pubblicazione finale. Non fare affidamento su questa versione per scopi legali."
+    },
+    "terms": {
+      "title": "Termini di servizio",
+      "fallbackMarkdown": "# Termini di servizio\n\nBozza non disponibile. Attesa in `web/content/legal/terms-of-service.draft.md`.",
+      "metadata": {
+        "title": "Termini di servizio",
+        "description": "Termini di servizio di Codebase (bozza in revisione legale)."
+      }
+    },
+    "privacy": {
+      "title": "Informativa sulla privacy",
+      "fallbackMarkdown": "# Informativa sulla privacy\n\nBozza non disponibile. Attesa in `web/content/legal/privacy-policy.draft.md`.",
+      "metadata": {
+        "title": "Informativa sulla privacy",
+        "description": "Informativa sulla privacy di Codebase (bozza in revisione legale). Copre GDPR, CCPA/CPRA e gestione dei dati."
+      }
+    },
+    "dpa": {
+      "title": "Addendum sul trattamento dei dati",
+      "fallbackMarkdown": "# Addendum sul trattamento dei dati\n\nBozza non disponibile. Attesa in `web/content/legal/dpa.draft.md`.",
+      "metadata": {
+        "title": "Addendum sul trattamento dei dati",
+        "description": "Addendum di Codebase sul trattamento dei dati (bozza in revisione legale)."
+      }
+    }
+  },
+  "pricing": {
+    "metadata": {
+      "title": "Prezzi",
+      "description": "Prezzi trasparenti per il builder di app IA open source. Piano gratuito, mensile o annuale. I crediti non scadono mai.",
+      "breadcrumbs": {
+        "home": "Pagina iniziale",
+        "pricing": "Prezzi"
+      }
+    },
+    "hero": {
+      "eyebrow": "Prezzi",
+      "title": "Paga meno. Crea di più.",
+      "subtitle": "Every plan is a monthly credit grant: 1 credit = $0.001 at each model's retail rate. Free covers your first builds; pick a bigger model when you want and watch the meter."
+    },
+    "beta": {
+      "badge": "v0.1.0 Versione beta",
+      "aria": "v0.1.0 Beta — passa il mouse per vedere lo stato di sviluppo",
+      "title": "Siamo in sviluppo attivo",
+      "description": "Codebase è in v0.1.0 Beta. Prezzi, funzionalità dei piani e comportamento della piattaforma possono cambiare mentre cresciamo. Le funzionalità etichettate Beta non sono ancora completamente rilasciate — passa il mouse su una funzionalità per vederne lo stato."
+    },
+    "badges": {
+      "popular": "Popolare",
+      "beta": "Versione beta",
+      "betaAria": "{label} — beta, passa il mouse per i dettagli"
+    },
+    "promo": {
+      "title": "Promo fondatore",
+      "copy": "I primi utenti ottengono uno sconto del 40-50% su ogni piano a pagamento, bloccato per tutta la durata dell’abbonamento.",
+      "copyTooltip": "Clicca per copiare",
+      "copiedTooltip": "Copiato negli appunti",
+      "copyAria": "Copia codice promo",
+      "codeLabel": "Codice",
+      "copied": "Copiato!"
+    },
+    "billing": {
+      "annual": "Annuale",
+      "monthly": "Mensile",
+      "perMonth": "/mese",
+      "monthlySavingsLabel": "Risparmia il 25%",
+      "annualDiscountCopy": "Save about 25% + get {annualBonusPct}% more credits with annual",
+      "discountWithCode": "{discountPct}% di sconto con il codice {promoCode}",
+      "billedAnnually": "Fatturato annualmente a ${amount}",
+      "billedMonthlySwitch": "Fatturato mensilmente · passa all’annuale per risparmiare",
+      "billedAnnuallyPerSeatCompact": "Fatturato annualmente a ${amount} · ~${seatPrice}/posto",
+      "billedMonthlyPerSeatCompact": "Fatturato mensilmente · ~${seatPrice}/posto",
+      "billedAnnuallyPerSeat": "Fatturato annualmente a ${amount} · ~${seatPrice} per posto",
+      "billedMonthlyPerSeat": "Fatturato mensilmente · ~${seatPrice} per posto"
+    },
+    "metrics": {
+      "projects": "Progetti",
+      "unlimited": "Illimitati",
+      "credits": "Credits / month",
+      "builds": "≈ Builds / month"
+    },
+    "slots": {
+      "label": "Posti fondatore",
+      "left": "{count} rimasti",
+      "tooltip": "{remaining} di {total} posti fondatore rimanenti per questo piano. Una volta esauriti, i nuovi abbonati {tierName} pagheranno la tariffa standard.",
+      "aria": "Posti fondatore rimanenti"
+    },
+    "tooltips": {
+      "projectsUnlimited": "Unlimited active projects. Deleting a project frees up the slot instantly.",
+      "projectsLimited": "Fino a {count} progetti attivi. Eliminare un progetto libera subito il posto.",
+      "credits": "Credits pay for the model tokens every build uses. 1 credit = $0.001 at each model's retail rate. Purchased credits never expire. Builds that fail final automated QA are not charged.",
+      "builds": "A typical Codebase Auto build is about {credits} credits. Larger models use more — the model table below shows each one."
+    },
+    "tiers": {
+      "free": {
+        "name": "Gratis",
+        "cta": "Inizia a creare",
+        "note": "Prima crei, poi crei l’account. Ti chiederemo di registrarti una volta che l’IA avrà preparato il tuo piano di build.",
+        "features": {
+          "credits": {
+            "label": "1,000 credits a month"
+          },
+          "mistakes": {
+            "label": "Gli errori dell’LLM sono a carico nostro — le correzioni sono gratis"
+          },
+          "livePreview": {
+            "label": "Anteprima live"
+          },
+          "downloadSource": {
+            "label": "Scarica il sorgente tramite il CLI"
+          }
+        }
+      },
+      "starter": {
+        "name": "Indie",
+        "cta": "Abbonati",
+        "features": {
+          "credits": {
+            "label": "2,000 credits a month"
+          },
+          "models": {
+            "label": "Tutti i modelli disponibili"
+          },
+          "deploy": {
+            "label": "Deploy con un clic",
+            "wip": "Distribuisci il tuo build sul nostro CDN con un solo clic. La pipeline di deploy principale è cablata; l’interfaccia è in sviluppo attivo."
+          }
+        }
+      },
+      "builder": {
+        "name": "Builder",
+        "cta": "Abbonati",
+        "features": {
+          "credits": {
+            "label": "8,000 credits a month"
+          },
+          "models": {
+            "label": "Tutti i modelli disponibili"
+          },
+          "domains": {
+            "label": "Domini personalizzati",
+            "wip": "Porta il tuo dominio e distribuisci i build su di esso. L’infrastruttura Cloudflare + CDN è attiva; l’interfaccia self-service è in sviluppo."
+          }
+        }
+      },
+      "pro": {
+        "name": "Pro",
+        "cta": "Passa a Pro",
+        "features": {
+          "credits": {
+            "label": "25,000 credits a month"
+          },
+          "domains": {
+            "label": "Domini personalizzati",
+            "wip": "Porta il tuo dominio. Infrastruttura attiva; interfaccia self-service in sviluppo."
+          },
+          "earlyAccess": {
+            "label": "Accesso anticipato ai nuovi modelli",
+            "wip": "Priorità sulle nuove integrazioni dei provider. Aggiungiamo modelli continuamente; il programma di accesso anticipato formale è in sviluppo."
+          }
+        }
+      }
+    },
+    "teams": {
+      "name": "Teams",
+      "badge": "Per B2B",
+      "description": "Cinque posti. Crediti condivisi. Progetti condivisi. Fatturazione centralizzata. Pensato per piccoli team che rilasciano insieme — risparmia circa 100 $/mese rispetto a cinque account Pro individuali.",
+      "slotsTooltip": "{remaining} di {total} posti fondatore Teams rimanenti. Una volta esauriti, i nuovi abbonati Teams pagheranno la tariffa standard.",
+      "slotsAria": "Posti fondatore Teams rimanenti",
+      "cta": "Abbonati a Teams",
+      "enterprise": "Hai bisogno di più di 5 posti, SSO o termini personalizzati? Sono disponibili piani Enterprise — contattaci.",
+      "metrics": {
+        "seats": "Posti",
+        "upToSeats": "Fino a {count}",
+        "unlimitedShared": "Illimitato · Condiviso",
+        "builds": "≈ Builds / month",
+        "credits": "Shared credits / month"
+      },
+      "tooltips": {
+        "projects": "Unlimited projects across the whole team — every seat draws from the same shared credit balance.",
+        "builds": "A typical Codebase Auto build is about {credits} credits; the whole team draws from one balance.",
+        "credits": "One shared credit balance for the whole team. Credit use varies with the model and the tokens a build consumes."
+      },
+      "features": {
+        "pro": {
+          "label": "Tutto ciò che è in Pro"
+        },
+        "credits": {
+          "label": "125,000 shared credits a month"
+        },
+        "workspace": {
+          "label": "Spazio di lavoro condiviso del team"
+        },
+        "collaboration": {
+          "label": "Collaborazione in tempo reale"
+        },
+        "creditPool": {
+          "label": "Pool di crediti condiviso tra i posti"
+        },
+        "billing": {
+          "label": "Fatturazione centralizzata",
+          "wip": "Una sola fattura per tutto il team, gestita dall’admin. In sviluppo attivo — oggi la fatturazione funziona per account."
+        },
+        "admin": {
+          "label": "Controlli admin e gestione membri",
+          "wip": "Invita, rimuovi e assegna ruoli ai membri del team. Il framework RBAC è in fase di progettazione; l’interfaccia è in sviluppo attivo."
+        },
+        "audit": {
+          "label": "Log di audit",
+          "wip": "Vedi chi ha fatto cosa e quando nello spazio di lavoro del team. L’infrastruttura di logging è parziale; la vista admin è in sviluppo."
+        },
+        "domains": {
+          "label": "Domini personalizzati",
+          "wip": "Porta il tuo dominio. Infrastruttura attiva; interfaccia self-service in sviluppo."
+        }
+      }
+    },
+    "payments": {},
+    "billingExplainer": {
+      "eyebrow": "Come funziona la fatturazione",
+      "title": "One balance: credits.",
+      "description": "Every build is paid for in credits by the model tokens it uses. A build starts when your balance covers that model's estimate, and builds that fail final automated QA are not charged.",
+      "rule": "Credit figures below are for a typical build (about 200k tokens in, 20k out). Your total varies with model and task.",
+      "steps": {
+        "project": {
+          "kicker": "Progetto",
+          "title": "La tua app",
+          "body": "Ciò che stai costruendo. Crealo una volta, poi continua a lavorarci."
+        },
+        "build": {
+          "kicker": "Compilazione",
+          "title": "Una sessione di lavoro",
+          "body": "Un ciclo di modifiche, composto da turni con l’IA."
+        },
+        "turn": {
+          "kicker": "Turno",
+          "title": "Uno scambio con l’IA",
+          "body": "One internal AI exchange inside a build. Its tokens are what the build's credits pay for."
+        }
+      }
+    },
+    "modelCosts": {
+      "title": "Credits per typical build",
+      "description": "Estimated credits for a typical build on each model, computed live from retail rates. Your total varies with the task.",
+      "columns": {
+        "model": "Modello",
+        "provider": "Fornitore",
+        "credits": "Credits / typical build",
+        "tier": "Categoria"
+      },
+      "tiers": {
+        "auto": "Auto",
+        "openWeight": "Pesi aperti",
+        "corporate": "Aziendale"
+      }
+    },
+    "faq": {
+      "eyebrow": "Domande",
+      "title": "Risposte dirette",
+      "items": {
+        "usage": {
+          "q": "How do projects, builds, and credits work?",
+          "a": "A project is your app. Each request starts a build, and a build is paid for in credits by the model tokens it uses (1 credit = $0.001). A typical Codebase Auto build is about 140 credits. If final automated QA fails, the build is not charged."
+        },
+        "openWeight": {
+          "q": "Perché i modelli open-weight sono molto più economici?",
+          "a": "Two reasons. First, open-weight models like MiniMax, GLM, Qwen, and DeepSeek cost us roughly 10-20x less wholesale than Claude or GPT, and that gap flows straight through to the credits a build costs — see the live table above. Second, we don't just resell raw models — we augment the harness around each open-weight backbone to lift accuracy and output quality. The result: frontier-comparable builds without the frontier price tag."
+        },
+        "auto": {
+          "q": "Cos’è Codebase Auto?",
+          "a": "Codebase Auto is our in-house default and the cheapest option on the platform — a typical build is about 140 credits. It smart-routes between the best-fit open-weight backbone for each task, then applies reinforcement training on our own build data to hit a consistent quality baseline. For most build tasks, Auto is the right choice."
+        },
+        "models": {
+          "q": "Posso usare qualsiasi modello con qualsiasi piano?",
+          "a": "Any plan can select any model. Larger models use credits faster; a build starts only when your balance covers that model's estimate, so use the table as a comparison rather than a fixed quote."
+        },
+        "credits": {
+          "q": "Cosa succede quando finisco i crediti?",
+          "a": "Buy a credit pack (purchased credits never expire), upgrade, or wait for the monthly reset. Existing projects remain available."
+        },
+        "mistakes": {
+          "q": "E se l’IA fa un errore e devo chiederle di sistemare il build?",
+          "a": "If final automated QA fails, the build's credits are not charged. A later request after a QA-passed build is a new build, including visual changes and redesigns."
+        },
+        "payments": {
+          "q": "Come funzionano i pagamenti?"
+        },
+        "data": {
+          "q": "I miei dati sono al sicuro?",
+          "a": "Piattaforma open source. I file dei tuoi progetti restano nel tuo spazio di lavoro — non li condividiamo né ci addestriamo sul tuo codice. Raccogliamo solo ciò che serve per far funzionare il tuo account (fatturazione, crediti, sessioni di auth) e nulla di più."
+        },
+        "promo": {
+          "q": "Cos’è il codice promo “based”?",
+          "a": "È il nostro sconto per fondatori/primi utenti. Applica il codice based al checkout per ottenere il 40-50% di sconto su qualsiasi piano a pagamento. Lo sconto è il nostro grazie agli utenti che ci raggiungono mentre stiamo ancora rifinendo il prodotto — è bloccato per tutta la durata dell’abbonamento, ma decade se annulli e torni più tardi. I posti fondatore sono limitati per piano; una volta esauriti, i nuovi abbonati pagano la tariffa standard."
+        },
+        "upgrade": {
+          "q": "Cosa succede se ho lo sconto fondatore e il piano a cui voglio passare ha esaurito i posti fondatore?",
+          "a": "Il tuo status fondatore è portabile tra i piani. Quando passi a un piano superiore o inferiore, mantieni la tariffa fondatore sul nuovo piano — anche se il limite di posti per quel piano è già stato raggiunto per le nuove iscrizioni. Lo status fondatore è legato al tuo account, non al posto di un piano specifico."
+        },
+        "annualMonthly": {
+          "q": "Annuale o mensile — qual è la differenza?",
+          "a": "Monthly is the default and has no annual commitment. Annual is optional: you pay the full year upfront for a lower effective monthly price and 20% more monthly credits."
+        },
+        "beta": {
+          "q": "Perché c’è scritto v0.1.0 Beta? Cosa potrebbe cambiare?",
+          "a": "Siamo in sviluppo attivo e preferiamo dirlo apertamente piuttosto che fingere di aver finito. I piani tariffari, gli elenchi di funzionalità e il comportamento della piattaforma possono cambiare mentre impariamo cosa funziona. Se sei su un piano a pagamento e cambiamo qualcosa di rilevante, onoreremo i tuoi termini attuali per il periodo di fatturazione già pagato e ti avviseremo prima del ciclo successivo."
+        }
+      }
+    },
+    "finalCta": {
+      "description": "Termina gratis il tuo primo build. Nessuna carta richiesta.",
+      "button": "Inizia a creare"
+    }
+  },
+  "marketing": {
+    "hero": {
+      "headlinePrimary": "Descrivila. Guardala nascere.",
+      "headlineAccent": "Ogni riga è tua.",
+      "subtitle": "Modelli open-weight costruiscono la tua app davanti a te, la pubblicano e ti consegnano il codice sorgente completo. Le persone accedono; gli agenti chiamano l'API e pagano ogni build in USDC, senza account.",
+      "ctaPrimary": "Inizia a costruire — gratis",
+      "ctaSecondary": "Prova il CLI coder gratuito",
+      "ctaAgents": "Costruisci come agente? Paga ogni build con x402",
+      "ctaDisclaimer": "Nessuna carta di credito. Nessun addestramento sul tuo codice. Il primo build è gratis.",
+      "screenshotAlt": "Spazio di lavoro Codebase con una dashboard di analytics avanzata che mostra trend dei ricavi, sorgenti di traffico e metriche di performance"
+    },
+    "logoCloud": {
+      "eyebrow": "Alimentato dai migliori modelli open-weight e corporate"
+    },
+    "features": {
+      "howItWorks": {
+        "eyebrow": "Come funziona",
+        "title": "Tre passaggi. Nessuna configurazione.",
+        "stepLabel": "PASSAGGIO {step}",
+        "items": {
+          "describe": {
+            "title": "Descrivila",
+            "description": "Di’ all’IA cosa vuoi creare. Testo o voce — non serve codice."
+          },
+          "watch": {
+            "title": "Guardala creare",
+            "description": "L’IA scrive il codice, crea i file e ti mostra un’anteprima live in tempo reale."
+          },
+          "iterate": {
+            "title": "Itera e rilascia",
+            "description": "Chiedi modifiche in linguaggio naturale. Scarica il sorgente o distribuisci quando sei pronto."
+          }
+        }
+      },
+      "grid": {
+        "eyebrow": "Funzionalità",
+        "title": "Tutto ciò che serve per rilasciare",
+        "items": {
+          "openModels": {
+            "title": "Modelli open-weight",
+            "description": "MiniMax, GLM, Qwen, DeepSeek — modelli che rivaleggiano con i migliori a una frazione del costo."
+          },
+          "livePreview": {
+            "title": "Anteprima live",
+            "description": "Guarda la tua app prendere forma in tempo reale. Ogni file, ogni cambiamento, anteprima istantanea."
+          },
+          "edits": {
+            "title": "Modifiche conversazionali",
+            "description": "“Rendi l’header sticky.” “Aggiungi la modalità scura.” Di’ semplicemente cosa vuoi cambiare."
+          },
+          "stack": {
+            "title": "Qualsiasi stack tecnologico",
+            "description": "HTML vanilla, React, Vue, Svelte, TypeScript — l’IA sceglie ciò che si adatta o scegli tu."
+          },
+          "data": {
+            "title": "I tuoi dati restano tuoi",
+            "description": "Open source. Nessuna telemetria. Nessun training sul tuo codice. Non vediamo mai i tuoi dati."
+          },
+          "gallery": {
+            "title": "Galleria della community",
+            "description": "Esplora e fai il fork di progetti reali creati dalla community. Parti da un modello funzionante."
+          }
+        }
+      },
+      "comparison": {
+        "eyebrow": "Perché Codebase",
+        "title": "Costruito diversamente",
+        "subtitle": "Nessun lock-in del fornitore. Nessuna fregatura.",
+        "columns": {
+          "feature": "Funzionalità",
+          "others": "Altri"
+        },
+        "values": {
+          "eightProviders": "8+ provider",
+          "singleVendor": "Un solo fornitore",
+          "alwaysFree": "Sempre gratis",
+          "paidPlans": "Piani a pagamento",
+          "none": "Nessuno",
+          "yes": "Sì"
+        },
+        "rows": {
+          "openModels": {
+            "feature": "Modelli open-weight",
+            "usDetail": "Funzioniamo su LLM open-weight come DeepSeek, Qwen e GLM. Ispeziona i pesi, audita il comportamento, fai self-hosting se vuoi.",
+            "themDetail": "Solo modelli proprietari chiusi. Non puoi vedere cosa gira né ospitarlo tu stesso."
+          },
+          "modelChoice": {
+            "feature": "Scelta del modello",
+            "usDetail": "Scegli tra Anthropic, OpenAI, Google, Groq, MiniMax, Z.AI, Qwen e vLLM. Il fallback automatico aggira i disservizi così i tuoi build continuano a girare.",
+            "themDetail": "Bolt si blocca su Claude, v0 su OpenAI, Lovable su Anthropic. Il disservizio di un provider è il tuo disservizio."
+          },
+          "cliDownload": {
+            "feature": "Download del sorgente con CLI Codebase",
+            "usDetail": "Il CLI Codebase è gratuito da installare e usare. Clona il tuo progetto, eseguilo offline, automatizza i build dal terminale — nessun account richiesto.",
+            "themDetail": "Esportare il sorgente di solito è dietro un piano a pagamento. Alcune piattaforme non ti permettono mai di portarti via il codice."
+          },
+          "openSource": {
+            "feature": "Piattaforma open source",
+            "usDetail": "La piattaforma stessa è pubblica su GitHub. Audita la codebase, fai self-hosting o forka la tua versione.",
+            "themDetail": "Codice chiuso. Non puoi vedere cosa esegue il tuo build, come vengono gestiti i prompt, né perché si comporta in un certo modo."
+          },
+          "lockIn": {
+            "feature": "Lock-in del fornitore",
+            "usDetail": "Output standard React, Next.js e web. Distribuisci su qualsiasi host — Vercel, Netlify, il tuo server. Nessun runtime proprietario.",
+            "themDetail": "I progetti vivono nel cloud e nel formato del fornitore. Migrare significa ricostruire dagli screenshot."
+          },
+          "governed": {
+            "feature": "Governato dalla community",
+            "usDetail": "Roadmap, priorità delle feature e decisioni di piattaforma sono modellate alla luce del sole. Contributor e power user hanno voce.",
+            "themDetail": "La direzione del prodotto si decide a porte chiuse da un’unica azienda che ottimizza per i suoi investitori."
+          },
+          "voice": {
+            "feature": "Input vocale",
+            "usDetail": "Detta i prompt a mani libere. Integrato direttamente nel composer tramite la Web Speech API — nessuna estensione, nessuna configurazione extra.",
+            "themDetail": "Solo digitazione. Nessun workflow vocale in Bolt, v0, Lovable o Replit Agent."
+          },
+          "api": {
+            "feature": "API di build",
+            "usDetail": "POST a /api/agent/build e attiva un build da CI, da un altro agente o dalla tua interfaccia. Restituisce l’ID progetto, l’URL live e l’intero albero dei file.",
+            "themDetail": "L’interfaccia web è l’unico modo per entrare. Nessun punto d’ingresso programmatico per CI/CD o strumenti di terze parti."
+          }
+        }
+      },
+      "stats": {
+        "providers": "Provider IA",
+        "prompts": "Prompt della community",
+        "start": "Per iniziare",
+        "fees": "Costo per posto"
+      }
+    },
+    "onBase": {
+      "eyebrow": "Build on Base",
+      "title": "Real onchain apps, from a sentence.",
+      "description": "Describe the app. Codebase wires the wallet with Base Account, previews the onchain flow on Base Sepolia, publishes it to your own codebase.guru address on Base mainnet, and hands you the source — then you list it on Base.dev.",
+      "cta": "Build on Base",
+      "agentsLead": "Agents build the same apps over",
+      "agentsLink": "REST or MCP"
+    },
+    "techStack": {
+      "eyebrow": "Crea con qualsiasi stack",
+      "title": "I tuoi strumenti. A modo tuo."
+    },
+    "highlights": {
+      "eyebrow": "Perché Codebase",
+      "title": "Rilascia più velocemente senza compromessi",
+      "items": {
+        "models": {
+          "title": "Libertà multi-modello",
+          "description": "Scegli tra oltre 8 modelli open-weight e frontier. Cambia a metà progetto. Se un provider va giù, le catene di fallback mantengono il tuo build attivo."
+        },
+        "code": {
+          "title": "Il tuo codice, le tue regole",
+          "description": "Scarica l’intero sorgente in qualsiasi momento. Eseguilo localmente, distribuiscilo ovunque, forkalo liberamente. Nessun lock-in del fornitore, nessun walled garden."
+        },
+        "builders": {
+          "title": "Pensato per i builder",
+          "description": "Dal prompt alla produzione in pochi minuti. Anteprima in tempo reale, loop di build agentico e una galleria per condividere ciò che rilasci."
+        }
+      }
+    },
+    "cta": {
+      "headline": "Pronto a creare?",
+      "subtitle": "Nessuna carta di credito. Non addestriamo modelli sul tuo codice. Inizia con 5 turni di build gratuiti e scopri cosa può fare l’IA open-weight.",
+      "ctaPrimary": "Inizia a creare — gratis",
+      "ctaSecondary": "Vedi i piani"
+    },
+    "nav": {
+      "openMenu": "Apri menu di navigazione",
+      "homeAria": "Home Codebase",
+      "promos": "Promo",
+      "viewPromosAria": "Vedi le promo",
+      "signIn": "Accedi",
+      "openApp": "Apri app",
+      "headings": {
+        "product": "Prodotto",
+        "community": "Comunità",
+        "legal": "Legale"
+      },
+      "product": {
+        "pricing": "Prezzi",
+        "baseBuilder": "Base Builder",
+        "downloads": "Download",
+        "agents": "Agenti",
+        "proof": "Prove",
+        "models": "Modelli"
+      },
+      "community": {
+        "gallery": "Galleria",
+        "templates": "Modelli"
+      },
+      "legal": {
+        "terms": "Termini",
+        "privacy": "Riservatezza",
+        "dpa": "DPA"
+      }
+    },
+    "footer": {
+      "tagline": "Modelli IA open-weight all’altezza dei migliori modelli di coding aziendali — a una frazione del costo.",
+      "tooltipComingSoon": "{label} — link in arrivo",
+      "copyright": "© {year} Codebase Design. Tutti i diritti riservati.",
+      "legalDisclaimer": "I documenti legali sono bozze in revisione legale.",
+      "headings": {
+        "product": "Prodotto",
+        "legal": "Legale",
+        "community": "Comunità"
+      },
+      "product": {
+        "pricing": "Prezzi",
+        "gallery": "Galleria",
+        "templates": "Modelli",
+        "downloads": "Download",
+        "agents": "Agenti"
+      },
+      "legal": {
+        "terms": "Termini di servizio",
+        "privacy": "Informativa sulla privacy",
+        "dpa": "Addendum sul trattamento dei dati",
+        "gdpr": "GDPR",
+        "doNotSell": "Non vendere o condividere i miei dati"
+      },
+      "community": {}
+    }
+  },
+  "chat": {
+    "metadata": {
+      "title": "Messaggistica",
+      "description": "Chat di team per la collaborazione sui progetti, stanze, menzioni e coordinamento dei build."
+    },
+    "page": {
+      "errors": {
+        "tooManyRequests": "Troppe richieste. Attendi un momento e riprova.",
+        "signInCreateRoom": "Accedi per creare una stanza.",
+        "createRoomFailed": "Impossibile creare la stanza. Il server di chat è in esecuzione?",
+        "sendInviteFailed": "Impossibile inviare l’invito",
+        "updateTopicFailed": "Impossibile aggiornare l’argomento."
+      },
+      "toasts": {
+        "inviteSentTitle": "Invito inviato",
+        "inviteSentMessage": "{email} è stato invitato in questa stanza.",
+        "inviteFailedTitle": "Invito non riuscito",
+        "fallbackError": "Qualcosa è andato storto",
+        "roleChangeUnsupportedTitle": "Cambio di ruolo non supportato",
+        "roleChangeUnsupportedMessage": "Passa alla chat nativa per gestire i ruoli.",
+        "roleChangeFailedTitle": "Cambio di ruolo non riuscito",
+        "roleChangeFailedMessage": "Impossibile aggiornare il ruolo.",
+        "roleUpdatedTitle": "Ruolo aggiornato",
+        "roleUpdatedMessage": "{userId} ora è {role}.",
+        "removeUnsupportedTitle": "Rimozione non supportata",
+        "removeUnsupportedMessage": "Passa alla chat nativa per rimuovere membri.",
+        "removeFailedTitle": "Rimozione non riuscita",
+        "removeFailedMessage": "Impossibile rimuovere il membro.",
+        "memberRemovedTitle": "Membro rimosso",
+        "memberRemovedMessage": "{userId} è stato rimosso.",
+        "topicUpdatedTitle": "Argomento aggiornato",
+        "topicCleared": "Argomento cancellato.",
+        "roomLinkCopiedTitle": "Link della stanza copiato"
+      },
+      "states": {
+        "signInTitle": "Accedi per chattare",
+        "signInBody": "Chatta con altri sviluppatori, condividi snippet di codice e collabora in tempo reale.",
+        "signInButton": "Accedi",
+        "unavailable": "La chat al momento non è disponibile.",
+        "unavailableTitle": "Chat non disponibile",
+        "retry": "Riprova",
+        "connecting": "Connessione alla chat..."
+      }
+    },
+    "sidebar": {
+      "title": "Messaggistica",
+      "adminStats": "Statistiche admin",
+      "newRoom": "Nuova stanza",
+      "searchPlaceholder": "Cerca stanze...",
+      "searchAria": "Cerca stanze",
+      "filters": {
+        "all": "Tutte",
+        "unread": "Non lette",
+        "mentions": "Menzioni"
+      },
+      "empty": {
+        "noSearchMatch": "Nessuna stanza corrisponde alla tua ricerca",
+        "caughtUp": "Sei aggiornato",
+        "noMentions": "Nessuna menzione",
+        "noRoomsInView": "Nessuna stanza in questa vista",
+        "startTitle": "Avvia una conversazione",
+        "startBody": "Le stanze sono dove il tuo team e gli agenti lavorano insieme: collega progetti, registra decisioni, rilascia.",
+        "createRoom": "Crea una stanza"
+      },
+      "room": {
+        "invited": "Invitato",
+        "noMessagesYet": "Nessun messaggio al momento"
+      }
+    },
+    "view": {
+      "selectRoom": "Seleziona una stanza per iniziare a chattare",
+      "backToRooms": "Torna alle stanze",
+      "memberCount": "{count, plural, one {# membro} other {# membri}}",
+      "noTopicSet": "Nessun argomento impostato",
+      "searchInRoom": "Cerca nella stanza",
+      "roomInfo": "Info stanza",
+      "members": "Membri",
+      "moreRoomActions": "Altre azioni della stanza",
+      "muteNotifications": "Silenzia notifiche",
+      "copyRoomLink": "Copia link della stanza",
+      "leaveRoom": "Esci dalla stanza",
+      "confirmations": {
+        "leaveTitle": "Uscire da #{roomName}?",
+        "leaveOnlyMember": "Sei l’unico membro. Uscire lascerà la stanza vuota, ma altri potranno comunque essere invitati in seguito.",
+        "leaveDescription": "Non vedrai più i nuovi messaggi qui finché non sarai invitato di nuovo.",
+        "leaveConfirm": "Esci dalla stanza",
+        "removeTitle": "Rimuovere {userName} da questa stanza?",
+        "removeDescription": "Perderà l’accesso immediatamente. Potrai re-invitarlo in seguito.",
+        "removeConfirm": "Rimuovi",
+        "banTitle": "Bannare {userName}?",
+        "banDescription": "Sarà rimosso dalla stanza e non potrà rientrare finché non verrà sbannato. Le sue reazioni e i pin saranno cancellati.",
+        "banConfirm": "Banna",
+        "banTypedHint": "Digita \"{userName}\" per confermare il ban"
+      },
+      "notices": {
+        "deletionNativeOnly": "L’eliminazione dei messaggi è disponibile nella chat nativa.",
+        "reactionsNativeOnly": "Le reazioni ai messaggi sono disponibili nella chat nativa.",
+        "pinningNativeOnly": "Il pin dei messaggi è disponibile nella chat nativa.",
+        "operatorsOnlyPin": "Solo gli operatori della stanza possono fissare i messaggi.",
+        "privateBuilderNativeOnly": "I comandi builder privati richiedono la chat nativa."
+      },
+      "composerContext": {
+        "replyingTo": "Risposta a {name}",
+        "editingMessage": "Modifica del messaggio",
+        "cancel": "Annulla"
+      }
+    },
+    "composer": {
+      "placeholder": "Messaggio - digita @ per menzionare, / per i comandi",
+      "preview": "Anteprima",
+      "hidePreview": "Nascondi anteprima",
+      "showPreviewAria": "Mostra anteprima Markdown",
+      "hidePreviewAria": "Nascondi anteprima Markdown",
+      "inputAria": "Campo messaggio",
+      "sendTooltip": "Invia (Invio)",
+      "sendAria": "Invia messaggio",
+      "hints": {
+        "mention": "menziona",
+        "commands": "comandi",
+        "send": "invia",
+        "newline": "nuova riga",
+        "typingOne": "{name} sta scrivendo...",
+        "typingTwo": "{first} e {second} stanno scrivendo...",
+        "typingMany": "{first} e altri {count} stanno scrivendo..."
+      },
+      "toolbar": {
+        "bold": "Grassetto (Ctrl+B)",
+        "italic": "Corsivo (Ctrl+I)",
+        "code": "Codice",
+        "quote": "Citazione",
+        "bulletList": "Elenco puntato",
+        "numberedList": "Elenco numerato",
+        "link": "Collegamento (Ctrl+K)",
+        "heading": "Titolo",
+        "inlineCode": "Codice inline",
+        "codeBlock": "Blocco di codice"
+      }
+    },
+    "messages": {
+      "logAria": "Messaggi della chat",
+      "jumpNew": "{count} nuovi - vai in fondo",
+      "jumpBottom": "Vai in fondo",
+      "jumpLatest": "Vai all’ultimo messaggio",
+      "edited": "(modificato)",
+      "pinned": "Fissato",
+      "jumpToReply": "Vai al messaggio citato",
+      "replyFallback": "Risposta",
+      "genericMessage": "Messaggio",
+      "deleted": "Messaggio eliminato",
+      "reactionAria": "{count, plural, one {# reazione} other {# reazioni}} con {emoji}",
+      "failedSend": "Invio non riuscito",
+      "retry": "Riprova",
+      "readBy": "Letto da {count}",
+      "readByUser": "Letto da {name}",
+      "system": {
+        "join": "è entrato nella stanza",
+        "leave": "ha lasciato la stanza",
+        "invite": "è stato invitato",
+        "ban": "è stato bannato",
+        "knock": "ha richiesto di entrare"
+      },
+      "pinnedRegion": "Messaggi fissati",
+      "pinnedCount": "{count, plural, one {# messaggio fissato} other {# messaggi fissati}}",
+      "hidePinned": "Nascondi fissati",
+      "showPinned": "Mostra tutti i fissati",
+      "hidePinnedAria": "Nascondi messaggi fissati",
+      "showPinnedAria": "Mostra messaggi fissati",
+      "unpin": "Rimuovi fissaggio",
+      "copied": "Copiato",
+      "copyCode": "Copia codice",
+      "codeCopied": "Codice copiato",
+      "copyCodeAria": "Copia codice negli appunti",
+      "clickToCopy": "Clicca per copiare"
+    },
+    "messageActions": {
+      "toolbarAria": "Azioni del messaggio",
+      "reply": "Rispondi",
+      "editMessage": "Modifica messaggio",
+      "edit": "Modifica",
+      "copied": "Copiato!",
+      "copyText": "Copia testo",
+      "more": "Altro",
+      "pin": "Fissa messaggio",
+      "unpin": "Rimuovi fissaggio",
+      "delete": "Elimina messaggio",
+      "deleteConfirmTitle": "Eliminare questo messaggio?",
+      "deleteConfirmDescription": "Questo nasconderà il messaggio per tutti i membri della stanza. Le sue reazioni saranno cancellate.",
+      "deleteConfirmLabel": "Elimina"
+    },
+    "createRoom": {
+      "title": "Crea stanza di chat",
+      "nameLabel": "Nome stanza",
+      "namePlaceholder": "es. #generale, #revisione-design",
+      "topicLabel": "Argomento (facoltativo)",
+      "topicPlaceholder": "Di cosa si parla in questa stanza?",
+      "topicAria": "Argomento della stanza",
+      "linkWorkspaceAria": "Collega la stanza allo spazio di lavoro corrente",
+      "linkWorkspace": "Collega allo spazio di lavoro corrente",
+      "cancel": "Annulla",
+      "submit": "Crea stanza",
+      "errors": {
+        "nameRequired": "Il nome della stanza è obbligatorio",
+        "nameTooLong": "Il nome della stanza deve avere {max} caratteri o meno",
+        "topicTooLong": "L’argomento deve avere {max} caratteri o meno",
+        "createFailed": "Impossibile creare la stanza. Riprova."
+      }
+    },
+    "roomIntro": {
+      "aria": "Introduzione della stanza",
+      "private": "Privata",
+      "open": "Aperta",
+      "justYou": "Per ora solo tu: invita i tuoi colleghi per iniziare a collaborare.",
+      "memberStart": "{count, plural, one {# membro. Inizio della conversazione.} other {# membri. Inizio della conversazione.}}",
+      "noTopic": "Nessun argomento impostato. Un argomento aiuta tutti a capire a cosa serve la stanza.",
+      "invitePeople": "Invita persone",
+      "editTopic": "Modifica argomento",
+      "setTopic": "Imposta un argomento",
+      "auditNote": "I messaggi di questa stanza sono registrati nel tuo spazio di lavoro e collegati a Matrix quando configurato."
+    },
+    "rightPanel": {
+      "aria": "Pannello laterale della stanza",
+      "closePanel": "Chiudi pannello",
+      "tabs": {
+        "members": "Membri",
+        "pinned": "Fissati",
+        "info": "Informazioni"
+      },
+      "invite": {
+        "addToRoom": "Aggiungi colleghi a #{roomName}",
+        "invite": "Invita",
+        "placeholder": "alice@example.com, @bruno:matrix.org",
+        "alreadyAdded": "Già aggiunto",
+        "sendInvite": "Invia invito",
+        "sendCount": "Invia {count}",
+        "cancel": "Annulla",
+        "errors": {
+          "required": "Aggiungi almeno un’email o un id utente.",
+          "invalid": "Email o id utente non valido: {values}",
+          "failed": "Invito non riuscito."
+        }
+      },
+      "roles": {
+        "member": "Membro",
+        "moderator": "Moderatore",
+        "admin": "Amministratore",
+        "owner": "Proprietario",
+        "operator": "Operatore"
+      },
+      "members": {
+        "empty": "Nessun membro al momento",
+        "you": "tu",
+        "banned": "bannato",
+        "actionsFor": "Azioni per {name}",
+        "viewProfile": "Vedi profilo",
+        "sendDirectMessage": "Invia messaggio diretto",
+        "changeRole": "Cambia ruolo",
+        "removeFromRoom": "Rimuovi dalla stanza",
+        "banFromRoom": "Banna dalla stanza",
+        "unban": "Sbanna"
+      },
+      "pinned": {
+        "empty": "Nessun messaggio fissato",
+        "unpin": "Rimuovi fissaggio"
+      },
+      "info": {
+        "roomName": "Nome stanza",
+        "topic": "Argomento",
+        "editTopic": "Modifica argomento",
+        "setTopic": "Imposta un argomento",
+        "topicPlaceholder": "Un breve riassunto dello scopo di questa stanza.",
+        "noTopicEditable": "Nessun argomento: clicca sulla matita per aggiungerne uno.",
+        "noTopic": "Nessun argomento impostato",
+        "identifiers": "Identificatori",
+        "roomId": "ID stanza",
+        "matrix": "Matrix",
+        "workspace": "Spazio di lavoro",
+        "created": "Creato",
+        "members": "Membri",
+        "invitePeople": "Invita persone",
+        "copyLink": "Copia link",
+        "cancel": "Annulla",
+        "save": "Salva",
+        "errors": {
+          "topicTooLong": "L’argomento deve avere {max} caratteri o meno.",
+          "updateFailed": "Impossibile aggiornare l’argomento."
+        }
+      }
+    },
+    "errorBoundary": {
+      "title": "Qualcosa è andato storto",
+      "description": "La chat ha riscontrato un errore inatteso. Puoi provare ad aggiornare la pagina.",
+      "reload": "Ricarica chat"
+    },
+    "adminStats": {
+      "title": "Statistiche admin della chat",
+      "loading": "Caricamento...",
+      "generated": "Generato il {date}",
+      "refresh": "Aggiorna",
+      "rooms": "Stanze",
+      "workspaceRooms": "{count} spazio di lavoro",
+      "members": "Membri",
+      "uniqueUsers": "{count} utenti unici",
+      "messagesWindow": "Messaggi (finestra)",
+      "deletedMessages": "{count} eliminati",
+      "active24h": "Attivi 24 h",
+      "bridgedRooms": "Stanze ponte",
+      "matrixLinked": "Collegato a Matrix",
+      "topRooms": "Stanze principali",
+      "topSenders": "Mittenti principali",
+      "slashCommands": "Comandi slash",
+      "messagesByDay": "Messaggi per giorno",
+      "noRoomActivity": "Nessuna attività di stanza in questa finestra.",
+      "noSenders": "Nessun mittente in questa finestra.",
+      "noSlashCommands": "Nessun uso di comandi slash in questa finestra.",
+      "noDailyActivity": "Nessuna attività giornaliera."
+    },
+    "emoji": {
+      "emoji": "Emoticon",
+      "searchPlaceholder": "Cerca emoji...",
+      "categories": {
+        "Frequent": "Frequenti",
+        "Smileys": "Smiley",
+        "Hands": "Mani",
+        "Dev": "Sviluppo",
+        "Objects": "Oggetti",
+        "Symbols": "Simboli"
+      }
+    },
+    "confirmAction": {
+      "typeToConfirm": "Digita \"{value}\" per confermare",
+      "cannotUndo": "Questa azione è irreversibile.",
+      "cancel": "Annulla",
+      "confirm": "Conferma"
+    },
+    "shortcuts": {
+      "title": "Scorciatoie da tastiera",
+      "sections": {
+        "composer": "Editor messaggi",
+        "navigation": "Navigazione",
+        "messages": "Messaggi"
+      },
+      "labels": {
+        "sendMessage": "Invia messaggio",
+        "newLine": "Nuova riga",
+        "slashCommand": "Comando slash",
+        "mentionSomeone": "Menziona qualcuno",
+        "editLast": "Modifica il tuo ultimo messaggio",
+        "cancelReplyEdit": "Annulla risposta o modifica",
+        "quickSwitch": "Cambio rapido / ricerca",
+        "markRead": "Segna stanza come letta",
+        "closePanel": "Chiudi pannello",
+        "showOverlay": "Mostra questa schermata",
+        "revealActions": "Mostra rispondi / reagisci / modifica / elimina",
+        "copySelected": "Copia il testo del messaggio selezionato",
+        "jumpLatest": "Vai all’ultimo messaggio"
+      }
+    }
+  }
+}

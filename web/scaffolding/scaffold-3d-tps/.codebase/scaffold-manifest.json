@@ -1,0 +1,160 @@
+{
+  "$schema": "../../scaffold-manifest.schema.json",
+  "scaffoldId": "scaffold-3d-tps",
+  "version": "1.0.0",
+  "framework": "threejs-vite",
+  "projectType": "built-frontend",
+  "routing": {
+    "family": "game",
+    "kind": "game",
+    "tier": "bundled",
+    "label": "3D third-person action (Three.js + cannon-es)",
+    "use": "A visible character the player steers in 3D with a chase camera: action-adventure, platforming between islands, exploration, collect-and-traverse. Ships a physics character controller with jump and ground detection.",
+    "avoid": "First-person games, and games with no character (arena/abstract).",
+    "order": 13
+  },
+  "prompt": {
+    "orientation": ".codebase/ORIENTATION.md",
+    "conventions": ".codebase/CONVENTIONS.md",
+    "digest": {
+      "files": [
+        "package.json",
+        "index.html",
+        "src/main.js",
+        "ART.md"
+      ],
+      "required": [
+        "package.json",
+        "index.html",
+        "src/main.js"
+      ],
+      "byteCap": 28000
+    }
+  },
+  "workflow": {
+    "mode": "planned",
+    "prebuildPlan": true
+  },
+  "check": {
+    "rules": [
+      {
+        "id": "vite-build",
+        "options": {
+          "dependencies": [
+            "three",
+            "cannon-es"
+          ]
+        }
+      },
+      {
+        "id": "binary-assets",
+        "options": {
+          "medium": "generated geometry/textures + synth SFX",
+          "hint": "See ART.md: CanvasTexture and composed geometry replace image and model files."
+        }
+      },
+      {
+        "id": "typed-js"
+      },
+      {
+        "id": "bare-imports",
+        "options": {
+          "mode": "package"
+        }
+      },
+      {
+        "id": "frame-loop",
+        "options": {
+          "mode": "three",
+          "extraRaf": "src/engine.js already owns renderer.setAnimationLoop. Register work with engine.onFrame(dt => ...)."
+        }
+      },
+      {
+        "id": "three-physics"
+      },
+      {
+        "id": "svg-path-syntax"
+      },
+      {
+        "id": "missing-named-export"
+      }
+    ]
+  },
+  "kit": {
+    "files": [
+      {
+        "from": "game/sfx.js",
+        "to": "src/sfx.js"
+      },
+      {
+        "from": "game/physics.js",
+        "to": "src/physics.js"
+      },
+      {
+        "from": "game/hiscore-3d.js",
+        "to": "src/hiscore.js"
+      },
+      {
+        "from": "game/engine-three.js",
+        "to": "src/engine.js"
+      },
+      {
+        "from": "game/input.js",
+        "to": "src/input.js"
+      }
+    ]
+  },
+  "node": "22.x",
+  "packageManager": "npm@10",
+  "buildCommand": "npm run build",
+  "lintCommand": "npx tsc --noEmit",
+  "buildOutput": "dist",
+  "previewMode": "static",
+  "previewCommand": "npm run dev -- --host 0.0.0.0 --port $PORT --strictPort",
+  "previewCwd": ".",
+  "previewReadyPath": "/",
+  "previewPortEnv": "PORT",
+  "checkCommand": "npm run codebase:check",
+  "expectedEntry": "dist/index.html",
+  "entryFiles": [
+    "index.html",
+    "src/main.js",
+    "src/engine.js",
+    "src/physics.js",
+    "vite.config.js",
+    "package.json",
+    ".codebase/codebase-check.mjs"
+  ],
+  "editableFiles": [
+    "src/**/*.js",
+    "styles/**/*.css",
+    "index.html"
+  ],
+  "guardedFiles": [
+    "vite.config.js",
+    "tsconfig.json",
+    "package.json",
+    ".codebase/scaffold-manifest.json",
+    ".codebase/codebase-check.mjs",
+    "dist/**/*",
+    "RULES.md",
+    "ART.md",
+    "CONTEXT.md"
+  ],
+  "preinstalledModules": false,
+  "needsInstall": true,
+  "smokeTest": {
+    "command": "npm run build",
+    "expectedExitCode": 0,
+    "expectedDistCount": ">=3"
+  },
+  "lastTestedAt": "2026-10-03T07:21:40.555Z",
+  "lastTestedSha": "39735fa3",
+  "lastTestedStages": [
+    "build",
+    "check",
+    "install",
+    "play",
+    "typecheck"
+  ]
+}

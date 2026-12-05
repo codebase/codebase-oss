@@ -1,0 +1,71 @@
+name: Promote Guard
+
+# Blocks a merge into master unless every changed path has been explicitly
+# cleared in .github/promotion-allowlist.yml.
+#
+# The problem this solves: `dev` is the deploy branch, so everything lands there
+# first and master then receives whatever dev happens to contain. Code that was
+# never meant for release rides along. Requiring a written entry per scope makes
+# promotion a decision instead of a side effect.
+#
+# IMPORTANT — this workflow reports a status; it does not enforce anything on
+# its own. Someone with admin rights must ALSO switch on branch protection for
+# master and mark `promote-guard` (and the CI jobs) as required status checks.
+# Without that, a red check is just a red tick next to a merge button.
+
+on:
+  pull_request:
+    branches: [master]
+
+concurrency:
+  group: promote-guard-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  allowlist:
+    name: Promotion allowlist
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Check changed paths against the allowlist
+        run: node .github/scripts/promote-guard.mjs
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+
+  verify:
+    name: Full suite before promotion
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.16.0'
+          cache: 'npm'
+          cache-dependency-path: web/package-lock.json
+
+      - run: npm ci
+        working-directory: web
+
+      # The suites that would have caught the Game Studio breakage: the Convex
+      # route allowlist test derives its routes from disk, so a shell route
+      # missing a client fails here instead of in production.
+      - run: npx vitest run
+        working-directory: web
+
+      - run: npx vitest run
+        working-directory: web/backend
+
+      - run: node --test scripts/*.test.mjs
+        working-directory: web
+
+      - run: npx next build
+        working-directory: web
+        env:
+          NEXT_TELEMETRY_DISABLED: '1'

@@ -1,0 +1,160 @@
+{
+  "$schema": "../../scaffold-manifest.schema.json",
+  "scaffoldId": "scaffold-3d-physics",
+  "version": "1.0.0",
+  "framework": "threejs-vite",
+  "projectType": "built-frontend",
+  "routing": {
+    "family": "game",
+    "kind": "game",
+    "tier": "bundled",
+    "label": "3D rigid-body physics (Three.js + cannon-es)",
+    "use": "Games where simulated physics IS the mechanic — the player wins or loses by how objects fall, roll, topple, swing or collide. Marble runs, demolition and wrecking balls, domino and stacking puzzles, ragdoll toys, physics sandboxes. The test: if the objects moved on fixed paths instead of reacting to force, would the game still work? If yes, this is the wrong scaffold.",
+    "avoid": "Do NOT pick this just because a prompt says 3D, realistic, or collision — every 3D game has collisions. A game about steering a character, collecting things, racing, or shooting is NOT a physics game: use scaffold-3d-tps for a controllable character, scaffold-3d-arena for collect-and-dodge, scaffold-3d-drive for racing. This tier also costs an npm install, so it must earn it.",
+    "order": 12
+  },
+  "prompt": {
+    "orientation": ".codebase/ORIENTATION.md",
+    "conventions": ".codebase/CONVENTIONS.md",
+    "digest": {
+      "files": [
+        "package.json",
+        "index.html",
+        "src/main.js",
+        "ART.md"
+      ],
+      "required": [
+        "package.json",
+        "index.html",
+        "src/main.js"
+      ],
+      "byteCap": 28000
+    }
+  },
+  "workflow": {
+    "mode": "planned",
+    "prebuildPlan": true
+  },
+  "check": {
+    "rules": [
+      {
+        "id": "vite-build",
+        "options": {
+          "dependencies": [
+            "three",
+            "cannon-es"
+          ]
+        }
+      },
+      {
+        "id": "binary-assets",
+        "options": {
+          "medium": "generated geometry/textures + synth SFX",
+          "hint": "See ART.md: CanvasTexture and composed geometry replace image and model files."
+        }
+      },
+      {
+        "id": "typed-js"
+      },
+      {
+        "id": "bare-imports",
+        "options": {
+          "mode": "package"
+        }
+      },
+      {
+        "id": "frame-loop",
+        "options": {
+          "mode": "three",
+          "extraRaf": "src/engine.js already owns renderer.setAnimationLoop. Register work with engine.onFrame(dt => ...)."
+        }
+      },
+      {
+        "id": "three-physics"
+      },
+      {
+        "id": "svg-path-syntax"
+      },
+      {
+        "id": "missing-named-export"
+      }
+    ]
+  },
+  "kit": {
+    "files": [
+      {
+        "from": "game/sfx.js",
+        "to": "src/sfx.js"
+      },
+      {
+        "from": "game/physics.js",
+        "to": "src/physics.js"
+      },
+      {
+        "from": "game/hiscore-3d.js",
+        "to": "src/hiscore.js"
+      },
+      {
+        "from": "game/engine-three.js",
+        "to": "src/engine.js"
+      },
+      {
+        "from": "game/input.js",
+        "to": "src/input.js"
+      }
+    ]
+  },
+  "node": "22.x",
+  "packageManager": "npm@10",
+  "buildCommand": "npm run build",
+  "lintCommand": "npx tsc --noEmit",
+  "buildOutput": "dist",
+  "previewMode": "static",
+  "previewCommand": "npm run dev -- --host 0.0.0.0 --port $PORT --strictPort",
+  "previewCwd": ".",
+  "previewReadyPath": "/",
+  "previewPortEnv": "PORT",
+  "checkCommand": "npm run codebase:check",
+  "expectedEntry": "dist/index.html",
+  "entryFiles": [
+    "index.html",
+    "src/main.js",
+    "src/engine.js",
+    "src/physics.js",
+    "vite.config.js",
+    "package.json",
+    ".codebase/codebase-check.mjs"
+  ],
+  "editableFiles": [
+    "src/**/*.js",
+    "styles/**/*.css",
+    "index.html"
+  ],
+  "guardedFiles": [
+    "vite.config.js",
+    "tsconfig.json",
+    "package.json",
+    ".codebase/scaffold-manifest.json",
+    ".codebase/codebase-check.mjs",
+    "dist/**/*",
+    "RULES.md",
+    "ART.md",
+    "CONTEXT.md"
+  ],
+  "preinstalledModules": false,
+  "needsInstall": true,
+  "smokeTest": {
+    "command": "npm run build",
+    "expectedExitCode": 0,
+    "expectedDistCount": ">=3"
+  },
+  "lastTestedAt": "2026-10-03T07:21:40.555Z",
+  "lastTestedSha": "39735fa3",
+  "lastTestedStages": [
+    "build",
+    "check",
+    "install",
+    "play",
+    "typecheck"
+  ]
+}

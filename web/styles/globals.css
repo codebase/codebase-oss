@@ -1,0 +1,490 @@
+/* Global Styles for Codebase */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+.font-silkscreen-local {
+  --font-silkscreen: "Silkscreen", "Pixelify Sans", "Press Start 2P",
+    "SFMono-Regular", "Cascadia Code", Monaco, Consolas, monospace;
+}
+
+/* SkipLink (WCAG 2.4.1 Bypass Blocks) — dark-mode aware, no JS dependency.
+   The link is off-screen by default and slides into place only when it
+   receives keyboard focus. Rendered above every provider, so it must not
+   rely on Mantine / a color context. */
+.codebase-skip-link {
+  position: absolute;
+  left: 12px;
+  top: -48px;
+  padding: 10px 16px;
+  background: #ffffff;
+  color: #0c0816;
+  border: 1px solid #3b82f6;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1;
+  z-index: 10000;
+  transition: top 120ms ease;
+  text-decoration: none;
+}
+.codebase-skip-link:focus,
+.codebase-skip-link:focus-visible {
+  top: 12px;
+  outline: none;
+}
+@media (prefers-color-scheme: dark) {
+  .codebase-skip-link {
+    background: #0c0816;
+    color: #ffffff;
+  }
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: none;
+  outline: none;
+}
+
+/* Marketing header — honors iOS safe-area insets for notched/dynamic-island
+   devices. WKWebView (Tauri) sometimes reports env(safe-area-inset-top) as 0
+   even on notched devices, so on mobile widths we clamp to a 44px floor that
+   covers the iOS status bar. Desktop keeps env() only (which is 0). */
+.marketing-header {
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-left: env(safe-area-inset-left, 0px);
+  padding-right: env(safe-area-inset-right, 0px);
+}
+@media (max-width: 768px) {
+  .marketing-header {
+    padding-top: max(env(safe-area-inset-top, 0px), 44px);
+  }
+}
+
+/* ──────────────────────────────────────────────────────────────────────────
+   iOS HIG (Apple Human Interface Guidelines)
+   Activated by `<PlatformClass>` adding `.is-ios` to <html> when running in
+   the Tauri iOS shell, mobile Safari iOS, or iPadOS desktop-mode. These
+   rules cover the most common HIG violations for a WKWebView-hosted app:
+   16pt input floor (no zoom-on-focus), 44×44pt tap targets, system font
+   stack (Dynamic Type-friendly), kill 300ms tap delay + gray tap highlight,
+   momentum scrolling, safe-area utilities. Per-component density toolbars
+   opt out with `data-compact`.
+   ────────────────────────────────────────────────────────────────────────── */
+
+.is-ios body {
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text",
+    "Helvetica Neue", system-ui, sans-serif;
+}
+
+/* iOS Safari auto-zooms when an input has font-size < 16px on focus. Force a
+   16px floor on every text input so the viewport doesn't snap. !important
+   is intentional — Mantine ships per-component styles via emotion classes
+   that would otherwise win the cascade and re-introduce the zoom. */
+.is-ios input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]),
+.is-ios textarea,
+.is-ios select {
+  font-size: max(16px, 1rem) !important;
+}
+
+/* Kill the 300ms tap delay and the gray tap-highlight overlay that iOS draws
+   by default on every interactive element. */
+.is-ios button,
+.is-ios [role="button"],
+.is-ios a,
+.is-ios input,
+.is-ios select,
+.is-ios textarea,
+.is-ios summary,
+.is-ios label[for] {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* HIG §Layout: 44×44pt minimum tap target. Scoped to standalone <button> and
+   link-buttons so dense toolbars (Mantine ActionIcon, CloseButton, Burger,
+   Switch track) keep their visual size. Components that intentionally render
+   a small button can opt out with `data-compact`. */
+.is-ios button:not([data-compact]):not(.mantine-ActionIcon-root):not(.mantine-CloseButton-root):not(.mantine-Switch-track):not(.mantine-Burger-root):not(.mantine-UnstyledButton-root),
+.is-ios a[role="button"]:not([data-compact]) {
+  min-height: 44px;
+}
+.is-ios a[role="button"]:not([data-compact]) {
+  display: inline-flex;
+  align-items: center;
+}
+
+/* Momentum scrolling on iOS — opt-in for any scrollable container plus the
+   common Mantine ScrollArea viewport. Mantine's transform-based scroll
+   already works; the WebKit hint helps plain `overflow: auto` regions. */
+.is-ios .mantine-ScrollArea-viewport,
+.is-ios [data-ios-scroll],
+.is-ios .ios-scroll {
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Safe-area utility classes — additive to env() so notched devices and the
+   home-indicator gutter are honored on any fixed/sticky surface. The
+   .marketing-header rule above is the prototype; these generalize it. */
+.is-ios .ios-safe-top    { padding-top: max(env(safe-area-inset-top, 0px), 44px); }
+.is-ios .ios-safe-bottom { padding-bottom: max(env(safe-area-inset-bottom, 0px), 0px); }
+.is-ios .ios-safe-x {
+  padding-left: env(safe-area-inset-left, 0px);
+  padding-right: env(safe-area-inset-right, 0px);
+}
+
+/* Workspace/chat surfaces use absolute layouts — kill the document-level
+   rubber-band so users can't pull the entire app off the top. Opt in by
+   setting `data-no-bounce` on the layout root. */
+.is-ios [data-no-bounce] {
+  overscroll-behavior: contain;
+}
+
+/* Kill rogue lines from injected dev elements */
+body > script[style*="display: block"] {
+  display: none !important;
+}
+
+/* Ensure no element creates unexpected visible borders */
+next-route-announcer {
+  display: none !important;
+}
+
+#__next {
+  height: 100%;
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Brand-aware text selection */
+::selection {
+  background: rgba(59, 130, 246, 0.3);
+  color: inherit;
+}
+::-moz-selection {
+  background: rgba(59, 130, 246, 0.3);
+  color: inherit;
+}
+
+/* Custom scrollbar — thin, dark-aware */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(128, 128, 128, 0.25) transparent;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(128, 128, 128, 0.25);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(128, 128, 128, 0.45);
+}
+
+/* Code blocks styling enhancement */
+pre {
+  border-radius: 8px;
+  padding: 1rem;
+  overflow-x: auto;
+}
+
+code {
+  font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', 'Consolas', 'source-code-pro', monospace;
+  font-size: 0.9em;
+}
+
+/* App feel — prevent text selection except in content areas */
+*,
+*::before,
+*::after {
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* Allow selection in content areas */
+pre, code,
+textarea,
+input,
+[contenteditable="true"],
+.selectable,
+.mantine-ScrollArea-viewport p,
+.mantine-ScrollArea-viewport span,
+.mantine-Modal-body pre,
+.mantine-Modal-body code {
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+/* Chat message copy button — show on hover */
+.chat-message-bubble:hover .chat-copy-btn,
+.log-entry:hover .log-copy-btn {
+  opacity: 1 !important;
+}
+
+/* Animated gradient text — must be CSS class, not inline styles */
+.gradient-text-animated {
+  display: inline-block;
+  background: var(--gt-gradient, linear-gradient(90deg, #3b82f6, #06b6d4, #8b5cf6, #3b82f6));
+  background-size: 300% 100%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: gradient-slide var(--gt-duration, 4s) linear infinite;
+}
+
+/* Mobile WebKit can intermittently drop background-clipped text during the
+   hero entrance animation. Keep the accent visible even when compositing. */
+.marketing-hero {
+  padding-top: clamp(3rem, 5vw, 5rem);
+  padding-bottom: 8rem;
+}
+
+@media (max-width: 48em) {
+  .marketing-hero {
+    padding-top: 3rem;
+    padding-bottom: 4rem;
+  }
+
+  .marketing-hero-disclaimer {
+    margin-bottom: 24px !important;
+  }
+
+  .hero-gradient-headline {
+    background: none !important;
+    color: #8b5cf6 !important;
+    -webkit-text-fill-color: #8b5cf6 !important;
+  }
+}
+
+@keyframes gradient-slide {
+  0% { background-position-x: 0%; }
+  100% { background-position-x: 300%; }
+}
+
+/* Shimmer loading animation for card thumbnails */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+/* Global focus-visible ring for interactive elements */
+.focus-visible-ring:focus {
+  outline: none;
+}
+.focus-visible-ring:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.5);
+  border-radius: inherit;
+}
+
+/* Interactive question option — hover + focus-visible states */
+.iq-option:not([aria-checked='true']):hover {
+  background-color: var(--iq-option-hover-bg) !important;
+}
+.iq-option:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--iq-option-focus-ring);
+}
+
+/* Build log entry slide-in animation */
+@keyframes log-slide-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.log-entry {
+  animation: log-slide-in 0.2s ease-out both;
+}
+
+/* Preview skeleton animations (from PreviewTabPanel) */
+@keyframes shimmerSweep {
+  0%   { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+@keyframes orbFloat {
+  0%   { transform: translate(0, 0) scale(1); opacity: 0.6; }
+  50%  { transform: translate(12px, -18px) scale(1.08); opacity: 1; }
+  100% { transform: translate(-8px, 10px) scale(0.95); opacity: 0.7; }
+}
+@keyframes fadeSlideUp {
+  0%   { opacity: 0; transform: translateY(12px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+@keyframes statusPulse {
+  0%, 100% { opacity: 0.4; transform: scale(0.9); }
+  50%      { opacity: 1;   transform: scale(1.1); }
+}
+
+/* Build error fallback animations (from PreviewTabPanel) */
+@keyframes orb-drift {
+  0% { transform: translate(-50%, -50%) scale(1); }
+  100% { transform: translate(-45%, -55%) scale(1.1); }
+}
+@keyframes pulse-ring {
+  0%, 100% { opacity: 0.3; transform: scale(1); }
+  50% { opacity: 0.6; transform: scale(1.04); }
+}
+
+/* Live building view animations (from LiveBuildingView) */
+@keyframes skeletonSlide {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(0.8); }
+}
+@keyframes cursorBlink {
+  0%, 100% { opacity: 0.8; }
+  50% { opacity: 0; }
+}
+@keyframes fadeInLine {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-animated-content] {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+    transition: none !important;
+  }
+}
+
+.hero-primary-cta {
+  background-color: #1d4ed8 !important;
+  color: #fff !important;
+}
+
+.hero-primary-cta:hover {
+  background-color: #1e40af !important;
+  box-shadow: 0 0 40px rgba(59, 130, 246, 0.6), 0 8px 20px rgba(59, 130, 246, 0.3) !important;
+  transform: translateY(-2px);
+}
+
+/* Consent banner space reservation.
+   ConsentGatedAnalytics renders a position:fixed bar and publishes its height
+   as --consent-banner-h. Without reserving that space the bar lands on top of
+   whatever sits at the bottom of a short viewport — at 320px that buried the
+   chat room search and its New-room button outright. The app shell subtracts
+   the same variable from its own height, so this rule stays scoped to
+   body-scrolled (marketing/legal) pages and the two never double-count. */
+html[data-consent-banner] body {
+  padding-bottom: var(--consent-banner-h, 0px);
+}
+
+/* Touch hardening for every finger-driven device, not just iOS.
+   The .is-ios block above is gated on a UA sniff, so an Android phone got
+   none of it — no 44px tap targets, no touch-action, and 13-15px form fields
+   on /create, /projects and /gallery where iOS was corrected to 16px. These
+   rules are about the *pointer*, not about Safari, so they key off .is-touch
+   (set by PlatformClass). The genuinely iOS-only pieces — momentum scrolling
+   and the safe-area utilities — stay above. !important for the same reason
+   the iOS rule needs it: Mantine's emotion classes otherwise win the cascade. */
+.is-touch button:not([data-compact]):not(.mantine-ActionIcon-root):not(.mantine-CloseButton-root):not(.mantine-Switch-track):not(.mantine-Burger-root):not(.mantine-UnstyledButton-root),
+.is-touch a[role="button"]:not([data-compact]) {
+  min-height: 44px;
+}
+
+.is-touch a[role="button"]:not([data-compact]) {
+  display: inline-flex;
+  align-items: center;
+}
+
+.is-touch button,
+.is-touch [role="button"],
+.is-touch a,
+.is-touch input,
+.is-touch select,
+.is-touch textarea,
+.is-touch summary,
+.is-touch label[for] {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.is-touch input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]),
+.is-touch textarea,
+.is-touch select {
+  font-size: max(16px, 1rem) !important;
+}
+
+/* Burger hit area.
+   The 44px rule above deliberately exempts .mantine-Burger-root to preserve
+   dense toolbar proportions, which leaves the primary — and on a phone the
+   only — navigation control at 34x34 in the header and 28x28 in the
+   workspace. Grow the touch region with a pseudo-element instead, so the
+   glyph keeps its size and nothing reflows. */
+.is-touch .mantine-Burger-root {
+  position: relative;
+}
+
+.is-touch .mantine-Burger-root::after {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 44px;
+  height: 44px;
+  content: '';
+  transform: translate(-50%, -50%);
+}
+
+/* Header/nav chrome hit areas.
+   The 44px rule exempts ActionIcon so dense in-app toolbars keep their
+   proportions, but in the site header those same exempt controls are the
+   search, sign-in, pricing and open-app affordances, measured at 22-32px.
+   Scoped to header/nav so only site chrome is affected, and expanded with a
+   pseudo-element so the glyph and the layout are untouched. */
+.is-touch :is(header, nav) :is(.mantine-ActionIcon-root, .mantine-CloseButton-root):not([data-compact]) {
+  position: relative;
+}
+
+.is-touch :is(header, nav) :is(.mantine-ActionIcon-root, .mantine-CloseButton-root):not([data-compact])::after {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: max(100%, 44px);
+  height: max(100%, 44px);
+  content: '';
+  transform: translate(-50%, -50%);
+}
+
+/* Text links in the header sit at ~18-19px tall. They cannot grow a 44px-wide
+   hit box without colliding with their neighbours, so take the vertical axis
+   only — that is where the whole shortfall is. */
+.is-touch :is(header, nav) a:not([data-compact]) {
+  position: relative;
+}
+
+.is-touch :is(header, nav) a:not([data-compact])::after {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  height: max(100%, 44px);
+  content: '';
+  transform: translateY(-50%);
+}

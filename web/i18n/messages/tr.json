@@ -1,0 +1,2469 @@
+{
+  "common": {
+    "loading": "Yükleniyor…",
+    "save": "Kaydet",
+    "cancel": "İptal",
+    "close": "Kapat",
+    "back": "Geri",
+    "next": "İleri",
+    "continue": "Devam et",
+    "confirm": "Onayla",
+    "delete": "Sil",
+    "edit": "Düzenle",
+    "settings": "Ayarlar"
+  },
+  "appShell": {
+    "sidebar": {
+      "newChat": "Yeni Sohbet",
+      "collapseSidebar": "Kenar çubuğunu daralt",
+      "expandSidebar": "Kenar çubuğunu genişlet",
+      "searchPlaceholder": "Ara...",
+      "searchShortcut": "Ara (⌘K)",
+      "searchCommandAria": "Ara (Command+K)",
+      "currentProject": "Mevcut Proje",
+      "building": "oluşturuluyor...",
+      "untitled": "Adsız",
+      "settings": "Ayarlar",
+      "connected": "Bağlı",
+      "reconnecting": "Yeniden bağlanılıyor...",
+      "reconnectingWithCount": "Yeniden bağlanılıyor... ({count})",
+      "retryNow": "Yeniden bağlanılıyor... şimdi denemek için tıkla",
+      "retryNowWithCount": "Yeniden bağlanılıyor ({count}. deneme) - şimdi denemek için tıkla",
+      "reconnect": "Yeniden bağlan",
+      "nav": {
+        "build": "Oluştur",
+        "home": "Ana Sayfa",
+        "projects": "Projeler",
+        "templates": "Şablonlar",
+        "chat": "Sohbet",
+        "referrals": "Yönlendirmeler"
+      },
+      "community": {
+        "gallery": "Galeri"
+      },
+      "sections": {
+        "favorites": "Favoriler",
+        "recentProjects": "Son Projeler"
+      },
+      "empty": {
+        "gallery": "Henüz galeri öğesi yok",
+        "favorites": "Henüz favori yok",
+        "recentProjects": "Son proje yok"
+      }
+    }
+  },
+  "settings": {
+    "status": {
+      "loadingAccountSettings": "Hesap ayarları yükleniyor",
+      "authRequiredTitle": "Kimlik doğrulama gerekli",
+      "authRequiredBody": "Hesap ayarları yalnızca giriş yapmış kullanıcılar için kullanılabilir."
+    },
+    "language": {
+      "title": "Dil",
+      "description": "Uygulama genelinde kullanılan dili seç. Çevrilmemiş metinler İngilizce olarak görünür.",
+      "label": "Görüntüleme dili",
+      "saved": "Dil güncellendi",
+      "saveError": "Dil güncellenemedi. Lütfen tekrar dene."
+    },
+    "tabs": {
+      "profile": {
+        "title": "Profil",
+        "description": "Kimlik ve hesap temelleri",
+        "pageDescription": "Kimliğin ve hesap meta verilerin."
+      },
+      "development": {
+        "title": "Geliştirme",
+        "description": "Build iş akışın için varsayılanlar",
+        "pageDescription": "Düzenleme, model seçimi ve arayüz davranışı için varsayılanlar."
+      },
+      "billing": {
+        "title": "Faturalandırma",
+        "description": "Plan, kredi ve kullanım bağlamı",
+        "pageDescription": "Canlı faturalandırma sisteminden mevcut plan ve kredi durumu."
+      },
+      "security": {
+        "title": "Güvenlik",
+        "description": "Mevcut kimlik doğrulama ve cüzdan durumu",
+        "pageDescription": "Kimlik doğrulama ile cüzdan/hesap durumunun mevcut durumu."
+      },
+      "team": {
+        "title": "Ekip",
+        "description": "Koltuklar, roller, faturalandırma sahibi ve devirler",
+        "pageDescription": "Reserve team seats, roles, billing-owner, shared credential, team API-key, and project-transfer controls."
+      },
+      "usage": {
+        "title": "Usage",
+        "description": "Live build, token, and invoice telemetry",
+        "pageDescription": "Track live token, billing, rate-limit, and build-queue telemetry for this account."
+      },
+      "notifications": {
+        "title": "Notifications",
+        "description": "Deploy, domain, billing, and incident email",
+        "pageDescription": "Choose which deployment, domain, billing, security, and incident emails reach your inbox."
+      },
+      "privacy": {
+        "title": "Privacy",
+        "description": "Data export and account deletion",
+        "pageDescription": "Export your account data or request reviewed account deletion with billing, project, referral, and audit-log warnings."
+      },
+      "domains": {
+        "title": "Domains",
+        "description": "DNS, TLS, and custom hostname status",
+        "pageDescription": "Inspect DNS, verification, and TLS state for Codebase-managed and custom hostnames."
+      },
+      "api-keys": {
+        "title": "API Keys",
+        "description": "Scoped access for CLI and integrations",
+        "pageDescription": "Create, rotate, and revoke scoped credentials for integrations and automation."
+      },
+      "credentials": {
+        "title": "Credentials",
+        "description": "Encrypted deploy and service secrets",
+        "pageDescription": "Store encrypted deploy and service secrets for first-party and third-party integrations."
+      },
+      "webhooks": {
+        "title": "Webhooks",
+        "description": "Build, deploy, and billing event delivery",
+        "pageDescription": "Review the supported event catalog, delivery semantics, retry schedule, and signing requirements."
+      },
+      "referrals": {
+        "title": "Yönlendirmeler",
+        "description": "Kodunu paylaş, kredi kazan",
+        "pageDescription": "Arkadaşlarını davet et, onlar geliştirdiğinde kredi kazan."
+      },
+      "legal": {
+        "title": "Yasal",
+        "description": "Hizmet Şartları ve Gizlilik Politikası",
+        "pageDescription": "Hizmet Şartları, Gizlilik Politikası ve veri haklarınız."
+      },
+      "invites": {
+        "title": "Davetler",
+        "description": "Arkadaşların için davet kodların",
+        "pageDescription": "Başkalarının Codebase’e katılması için davet kodu paylaş."
+      }
+    },
+    "profile": {
+      "accountInformation": {
+        "title": "Hesap bilgileri",
+        "description": "Hesabın için saklanan temel kimlik alanlarını yönet.",
+        "unnamedAccount": "Adsız hesap",
+        "noEmail": "Kayıtlı e-posta yok",
+        "memberSince": "Üyelik tarihi: {date}",
+        "developmentPreview": "Geliştirme önizlemesi"
+      },
+      "fields": {
+        "displayName": "Görünen ad",
+        "email": "E-posta",
+        "avatarUrl": "Avatar URL'si",
+        "accountId": "Hesap kimliği"
+      },
+      "errors": {
+        "displayNameRequired": "Görünen ad gerekli.",
+        "avatarProtocol": "Avatar URL'si http veya https kullanmalı.",
+        "avatarInvalid": "Avatar URL'si geçerli bir URL olmalı."
+      },
+      "actions": {
+        "saveProfile": "Profili kaydet"
+      },
+      "notifications": {
+        "savedTitle": "Profil kaydedildi",
+        "savedMessage": "Hesap profilin güncellendi.",
+        "saveFailedTitle": "Kaydetme başarısız",
+        "saveFailedMessage": "Profil kaydedilemedi."
+      }
+    },
+    "referrals": {
+      "panel": {
+        "authRequired": "Referans panonuza erişmek için oturum açın.",
+        "code": {
+          "currentLabel": "Referans kodunuz",
+          "changeTitle": "Referans kodunu değiştir",
+          "generateTitle": "Referans kodu oluştur",
+          "formatDescription": "Format: isim-rakam (ör. josh-42069). Rakam içermeyen vanity kodlar yalnızca yöneticilere açıktır.",
+          "claim": "Talep et",
+          "autoGenerate": "Otomatik oluştur",
+          "cancel": "İptal",
+          "generateError": "Kod oluşturulamadı ({status})",
+          "networkError": "Ağ hatası",
+          "invalidFormat": "Format: letters, digits, and hyphens. 3–24 chars."
+        },
+        "copy": {
+          "copied": "Kopyalandı!",
+          "copyLink": "Bağlantıyı kopyala",
+          "editCode": "Kodu düzenle",
+          "copyReferralLink": "Referans bağlantısını kopyala"
+        },
+        "share": {
+          "share": "Paylaş",
+          "title": "Bağlantınızı paylaşın",
+          "navigatorTitle": "Codebase'e katıl",
+          "xText": "Bu her şeyi değiştiriyor. Bu araç bir saatten kısa sürede 9 ay ve binlerce dolar geliştirme tasarrufu sağladı — tek satır kod yazmadan.",
+          "onX": "X'te paylaş",
+          "onLinkedIn": "LinkedIn'de paylaş",
+          "onReddit": "Reddit'te paylaş",
+          "redditTitle": "Kod yazmadan uygulama oluştur",
+          "helper": "Bağlantınızı her yerde paylaşın. Her tıklama sizi bir sonraki seviyeye yaklaştırır."
+        },
+        "metrics": {
+          "clicks": "Tıklamalar",
+          "signups": "Kayıtlar",
+          "conversions": "Dönüşümler",
+          "hosting": "Barındırma"
+        },
+        "events": {
+          "title": "Son etkinlik",
+          "empty": "Henüz etkinlik yok. Başlamak için kodunuzu paylaşın!",
+          "headers": {
+            "event": "Etkinlik",
+            "when": "Ne zaman"
+          }
+        },
+        "rewards": {
+          "title": "Kazanılan krediler",
+          "note": "Tüm ödüller 30 gün sonra (Net 30) hak edilir. Beklemedeki ödüller ödeme öncesinde dolandırıcılığa karşı incelenebilir.",
+          "headers": {
+            "type": "Tür",
+            "credits": "Krediler",
+            "status": "Durum",
+            "when": "Ne zaman"
+          },
+          "statuses": {
+            "paid": "Ödendi",
+            "pending": "Beklemede",
+            "vesting": "Hak ediş · {days}g"
+          },
+          "vestsOn": "{date} tarihinde hak edilir",
+          "types": {
+            "tierBonus": "{tier}. kademe bonusu"
+          }
+        },
+        "network": {
+          "title": "Referans ağı",
+          "empty": "Kodunuzu kullananlar oldukça referans ağınız burada büyüyecek. Her kişi aşamalardan geçer: tıklama → kayıt → dönüşüm → barındırma.",
+          "count": "{count, plural, other {ağınızda # referans kullanıcı}}",
+          "more": "ağınızda +{count} daha",
+          "userFallback": "Kullanıcı {id}",
+          "stageDescriptions": {
+            "click": "Bağlantıyı ziyaret etti",
+            "signup": "Hesap oluşturdu",
+            "conversion": "İlk ücretli build",
+            "hosting": "Proje dağıttı"
+          },
+          "headers": {
+            "user": "Kullanıcı",
+            "stage": "Aşama",
+            "joined": "Katıldı"
+          }
+        },
+        "stages": {
+          "click": "Tıklama",
+          "signup": "Kayıt",
+          "conversion": "Dönüşüm",
+          "hosting": "Barındırma"
+        },
+        "tiers": {
+          "title": "Kademe ilerlemesi",
+          "none": "Henüz kademe yok",
+          "conversionCount": "{count, plural, other {# dönüşüm}}",
+          "maxReached": "En yüksek kademeye ulaşıldı!",
+          "next": "Sonraki: {threshold} dönüşümde {label} ({credits} bonus kredi)",
+          "start": "Kademe atlamaya başlamak için kodunuzu paylaşın",
+          "threshold": "{count} dönüşüm",
+          "bonusCredits": "+{credits} kredi",
+          "labels": {
+            "referrer": "Referans veren",
+            "connector": "Bağlantı kuran",
+            "superReferrer": "Süper referans",
+            "communityBuilder": "Topluluk kurucusu",
+            "foundingPartner": "Kurucu ortak"
+          }
+        },
+        "chart": {
+          "title": "Referans etkinliği (60 gün)",
+          "empty": "Henüz referans etkinliği yok. Etkinliği görmek için kodunuzu paylaşın.",
+          "series": {
+            "clicks": "Tıklamalar",
+            "signups": "Kayıtlar",
+            "conversions": "Dönüşümler",
+            "hosting": "Barındırma"
+          }
+        },
+        "errors": {
+          "genericTitle": "Couldn't load this section",
+          "retry": "Try again"
+        }
+      }
+    },
+    "saveStatus": {
+      "saving": "Kaydediliyor…",
+      "saved": "Kaydedildi",
+      "error": "Kaydedilemedi"
+    },
+    "billing": {
+      "usageDashboard": {
+        "tabs": {
+          "usage": "Kullanım",
+          "invoices": "Faturalar ({count})"
+        },
+        "summary": {
+          "totalTokens": "Toplam token",
+          "totalCost": "Toplam maliyet",
+          "builds30d": "Build (30 gün)",
+          "modelsUsed": "Kullanılan modeller"
+        },
+        "charts": {
+          "dailyTokensTitle": "Günlük token",
+          "dailyCostTitle": "Günlük maliyet",
+          "noUsage": "Son 30 günde kullanım kaydedilmedi.",
+          "noCost": "Son 30 günde maliyet kaydedilmedi.",
+          "tokens": "Token",
+          "cost": "Maliyet",
+          "dateLabel": "{label}"
+        },
+        "models": {
+          "title": "Modele göre tüketim",
+          "empty": "Henüz model kullanımı yok.",
+          "headers": {
+            "model": "Model",
+            "inputTokens": "Girdi token",
+            "outputTokens": "Çıktı token",
+            "cost": "Maliyet",
+            "builds": "Build"
+          }
+        },
+        "invoiceFilters": {
+          "all": "Tümü ({count})",
+          "current": "Güncel",
+          "closed": "Kapalı"
+        },
+        "invoiceStatuses": {
+          "current": "Güncel",
+          "currentInProgress": "Güncel (devam ediyor)",
+          "closed": "Kapalı"
+        },
+        "invoices": {
+          "download": "İndir",
+          "successFailure": "{success} başarılı · {failed} başarısız",
+          "empty": {
+            "noInvoices": "Henüz fatura yok. İlk fatura döneminiz kapandığında görünür.",
+            "noFilteredInvoices": "{filter} filtresine uyan fatura yok."
+          },
+          "headers": {
+            "period": "Dönem",
+            "status": "Durum",
+            "builds": "Build",
+            "models": "Modeller",
+            "tokens": "Token",
+            "grossCost": "Brüt maliyet",
+            "due": "Ödenecek tutar"
+          }
+        },
+        "statement": {
+          "title": "CODEBASE KULLANIM EKSTRESİ",
+          "period": "Dönem: {period}",
+          "builds": "Build: {count}",
+          "successful": "Başarılı: {count}",
+          "failed": "Başarısız: {count}",
+          "tokens": "Token: {tokens}",
+          "modelsUsed": "Kullanılan modeller: {count}",
+          "costSummary": "MALİYET ÖZETİ",
+          "grossCost": "Brüt maliyet: {cost}",
+          "creditsApplied": "Uygulanan kredi: -{cost}",
+          "researchDiscount": "Araştırma programı indirimi: 100%",
+          "amountDue": "Ödenecek tutar: $0.00",
+          "status": "Durum: {status}",
+          "generated": "Oluşturuldu: {date}",
+          "researchNote": "Araştırma programı süresince kullanım ücretlendirilmez.",
+          "portalNote": "Vergi faturaları ve ödeme geçmişi için Stripe faturalama portalını açın."
+        }
+      }
+    }
+  },
+  "projects": {
+    "metadata": {
+      "title": "Projeler",
+      "description": "Projelerini yönet. Klasörlerle düzenle, ara, sırala ve build durumunu takip et."
+    },
+    "table": {
+      "name": "Ad",
+      "status": "Durum",
+      "model": "Yapay zeka modeli",
+      "created": "Oluşturuldu",
+      "updated": "Güncellendi",
+      "files": "Dosyalar",
+      "builds": "Build'ler"
+    },
+    "status": {
+      "created": "Oluşturuldu",
+      "building": "Oluşturuluyor",
+      "completed": "Tamamlandı",
+      "failed": "Başarısız"
+    },
+    "time": {
+      "justNow": "az önce",
+      "minutesAgo": "{count}d önce",
+      "hoursAgo": "{count}sa önce",
+      "daysAgo": "{count}g önce",
+      "monthsAgo": "{count}ay önce"
+    },
+    "folders": {
+      "title": "Klasörler",
+      "live": "Canlı",
+      "allProjects": "Tüm Projeler",
+      "newFolder": "Yeni Klasör",
+      "folderName": "Klasör adı",
+      "rename": "Yeniden adlandır",
+      "delete": "Sil",
+      "create": "Oluştur"
+    },
+    "page": {
+      "title": "Projeler",
+      "projectCount": "{count, plural, other {{count} proje}}",
+      "inThisFolder": "bu klasörde",
+      "untitled": "Adsız Proje"
+    },
+    "sections": {
+      "favorites": "Favoriler",
+      "recent": "Son Kullanılanlar",
+      "showLess": "Daha az göster",
+      "more": "daha fazla...",
+      "allProjects": "Tüm Projeler"
+    },
+    "controls": {
+      "searchPlaceholder": "Projelerde ara...",
+      "visibilityAll": "Tümü",
+      "visibilityPrivate": "Özel",
+      "visibilityPublic": "Herkese Açık",
+      "sortUpdatedAt": "Son Güncelleme",
+      "sortCreatedAt": "Oluşturulma Tarihi",
+      "sortName": "Ad",
+      "sortStatus": "Durum",
+      "newProject": "Yeni Proje",
+      "openFolders": "Klasörleri aç"
+    },
+    "empty": {
+      "noProjectsFound": "Proje bulunamadı",
+      "connecting": "Bağlanılıyor...",
+      "tryDifferentSearch": "Farklı bir arama terimi dene",
+      "noPrivateProjects": "Özel proje yok",
+      "noPublicProjects": "Herkese açık proje yok",
+      "createFirst": "Başlamak için ilk projeni oluştur",
+      "waitingForDatabase": "Veritabanı bağlantısı bekleniyor",
+      "createProject": "Proje oluştur"
+    },
+    "actions": {
+      "openWorkspace": "Çalışma alanında aç",
+      "downloading": "İndiriliyor...",
+      "download": "İndir",
+      "rename": "Yeniden adlandır",
+      "moveToFolder": "Klasöre taşı",
+      "makePublic": "Herkese Açık Yap",
+      "makePrivate": "Özel Yap",
+      "removeTemplate": "Şablonu Kaldır",
+      "setAsTemplate": "Şablon Olarak Ayarla",
+      "copyLink": "Bağlantıyı Kopyala",
+      "delete": "Sil",
+      "renameProject": "Projeyi Yeniden Adlandır",
+      "projectName": "Proje adı",
+      "moveTitle": "Klasöre Taşı",
+      "selectFolder": "Klasör seç",
+      "chooseFolder": "Bir klasör seç",
+      "rootFolder": "Tüm Projeler (kök)",
+      "templateTitle": "Şablon Olarak Ayarla",
+      "templateDescription": "Bu projeyi şablon yapmak onu herkese açık hale getirir ve başkalarının kendi build'leri için başlangıç noktası olarak kullanmasına olanak tanır.",
+      "templateDescriptionLabel": "Şablon açıklaması (isteğe bağlı)",
+      "templateDescriptionPlaceholder": "Bu şablonun ne oluşturduğunu açıkla...",
+      "deleteTitle": "Projeyi Sil",
+      "deleteDescriptionBefore": "Şunu silmek istediğine emin misin: ",
+      "deleteDescriptionAfter": "? Bu işlem geri alınamaz."
+    }
+  },
+  "workspace": {
+    "redirect": {
+      "creating": "Çalışma alanı oluşturuluyor..."
+    },
+    "notifications": {
+      "exportStartedTitle": "Dışa aktarma başladı",
+      "exportStartedMessage": "Proje ZIP'in indiriliyor.",
+      "downloadFailedTitle": "İndirme başarısız",
+      "downloadFailedMessage": "Proje dışa aktarılırken bir sorun oluştu.",
+      "downloadSignInRequired": "Bu projeyi ZIP olarak indirmek için oturum açın.",
+      "connectionLostTitle": "Bağlantı koptu",
+      "connectionLostMessage": "Backend'e ulaşılamadı. Tekrar dene.",
+      "couldNotGoBackTitle": "Geri gidilemedi",
+      "couldNotGoBackMessage": "Bağlantı koptu - yeniden bağlan ve tekrar dene."
+    },
+    "advanced": {
+      "progress": {
+        "analyzing": "İsteğin analiz ediliyor...",
+        "revisingPlan": "Plan revize ediliyor...",
+        "startingBuild": "Build başlatılıyor...",
+        "startingFromPlan": "Plandan build başlatılıyor...",
+        "loadingPreviousQuestion": "Önceki soru yükleniyor...",
+        "fixingPreviewErrors": "Önizleme hataları düzeltiliyor..."
+      },
+      "messages": {
+        "uploadedPlan": "plan.md yüklendi"
+      }
+    },
+    "easy": {
+      "headlines": [
+        "Hayal edebileceğin her şeyi oluştur",
+        "Canlı oluştur. Her satır senin.",
+        "Fikirden uygulamaya dakikalar içinde",
+        "Sen anlat. Biz oluşturalım."
+      ],
+      "subtitle": "Basit bir prompt'la başla ve uygulamanın hayat bulmasını izle.",
+      "describeNext": "Sırada ne oluşturulacağını açıkla...",
+      "describeChanges": "Değişiklikleri açıkla...",
+      "openMenu": "Menüyü aç",
+      "planName": "{planName} planı",
+      "creditsRemaining": "{count} kredi kaldı",
+      "buildLog": "Build Günlüğü",
+      "closeLog": "Günlük panelini kapat",
+      "waitingForActivity": "Build etkinliği bekleniyor...",
+      "stepsCompleted": "{count, plural, other {{count} adım tamamlandı}}",
+      "tapForDetails": "ne olduğunu görmek için dokun",
+      "viewDetails": "Ayrıntıları gör",
+      "yourApp": "Uygulamanız",
+      "toolbar": {
+        "mobile": "Mobil",
+        "tablet": "Tablet bilgisayar",
+        "desktop": "Masaüstü",
+        "openNewTab": "Yeni sekmede aç",
+        "downloadZip": "ZIP indir",
+        "download": "İndir",
+        "publishGallery": "Galeride yayınla",
+        "unpublish": "Yayından kaldır",
+        "published": "Yayında",
+        "publish": "Yayınla",
+        "advanced": "Gelişmiş",
+        "appPreview": "Uygulama Önizlemesi"
+      },
+      "connecting": "Sunucuya bağlanılıyor..."
+    },
+    "tabBar": {
+      "files": "Dosyalar",
+      "settings": "Ayarlar"
+    },
+    "bottomPanel": {
+      "logs": "Günlükler",
+      "history": "Geçmiş"
+    },
+    "logsPanel": {
+      "building": "Oluşturuluyor",
+      "waitingActivity": "Etkinlik bekleniyor",
+      "eventCount": "{count, plural, other {{count} olay}}",
+      "waitingEvents": "Build olayları bekleniyor...",
+      "eventsStream": "Olaylar gerçek zamanlı akıyor",
+      "buildLogsAppear": "Build günlükleri burada görünür",
+      "copy": "Kopyala",
+      "copied": "Kopyalandı",
+      "sendToChat": "Sohbete gönder"
+    },
+    "editPanel": {
+      "fileUpdated": "Dosya güncellendi.",
+      "applyingEdits": "Dosyaya düzenlemeler uygulanıyor...",
+      "backendFailed": "Düzenleme backend'ine ulaşılamadı. Tekrar dene.",
+      "selectFilePrefix": "Bir dosya seç ve",
+      "aiSuggestions": "AI Önerileri",
+      "selectFileSuffix": "düzenlemeye başlamak için tıkla.",
+      "editingFile": "{path} düzenleniyor",
+      "emptyFile": "Bu dosyada yapılacak değişikliği açıkla.",
+      "you": "Sen",
+      "ai": "AI",
+      "thinking": "Düşünüyor...",
+      "placeholder": "Bir düzenleme iste...",
+      "send": "Gönder"
+    },
+    "promptBar": {
+      "placeholder": "Bir uygulama oluşturmak için sohbet et...",
+      "clearInput": "Girdiyi temizle",
+      "selectModel": "Model seç",
+      "selectAiModel": "AI modeli seç",
+      "free": "Ücretsiz",
+      "usePlan": "plan.md kullan",
+      "enhancePrompt": "Prompt'u geliştir",
+      "expandEditor": "Editörü genişlet",
+      "expandPromptEditor": "Prompt editörünü genişlet",
+      "create": "Oluştur",
+      "editPrompt": "Prompt'u düzenle",
+      "enhanceWithAi": "AI ile geliştir",
+      "charCount": "{count} karakter",
+      "undo": "Geri al",
+      "errors": {
+        "rateLimit": "Çok fazla istek. Bir anlığına bekle ve tekrar dene.",
+        "enhancementUnavailable": "Prompt geliştirme kullanılamıyor.",
+        "alreadyGood": "Bu prompt zaten yeterince spesifik."
+      }
+    },
+    "planImport": {
+      "title": "plan.md kullan",
+      "upload": "Yükle",
+      "charCount": "{count} karakter",
+      "placeholder": "plan.md içeriğini buraya yapıştır...",
+      "textareaAria": "Markdown plan içeriği",
+      "cancel": "İptal",
+      "startBuild": "Build'i başlat"
+    },
+    "filesPanel": {
+      "confirmDelete": "{name} silinsin mi?",
+      "filePlaceholder": "dosya-adi.tsx",
+      "folderPlaceholder": "klasor-adi",
+      "newFile": "Yeni dosya",
+      "newFolder": "Yeni klasör",
+      "rename": "Yeniden adlandır",
+      "delete": "Sil",
+      "projectFiles": "Proje Dosyaları",
+      "documentation": "Belgeler",
+      "emptyTitle": "Henüz dosya yok",
+      "emptyBody": "Dosyalar build sonrasında burada görünür."
+    },
+    "completionCard": {
+      "ready": "Hazır"
+    }
+  },
+  "gallery": {
+    "metadata": {
+      "title": "Galeri",
+      "description": "Topluluk tarafından oluşturulan uygulamalara göz at. Herhangi bir projeyi önizle, çatalla ve kendi başlangıç noktan olarak kullan.",
+      "breadcrumbs": {
+        "home": "Ana sayfa",
+        "gallery": "Galeri"
+      }
+    },
+    "hero": {
+      "title": "Galeri",
+      "subtitle": "Topluluk tarafından oluşturulan uygulamalar. Göz at, önizle ve herhangi bir projeyi kendi başlangıç noktan olarak kullan."
+    },
+    "search": {
+      "placeholder": "Projelerde ara...",
+      "aria": "Galeri projelerinde ara"
+    },
+    "sort": {
+      "aria": "Projeleri sırala",
+      "recent": "En Yeni",
+      "views": "En Çok Görüntülenen",
+      "forks": "En Çok Çatallanan"
+    },
+    "filters": {
+      "openAria": "Projeleri filtrele",
+      "tagPlaceholder": "Etikete göre filtrele...",
+      "allProjects": "Tüm projeler",
+      "groupAria": "Etikete göre filtrele",
+      "showAllAria": "Tüm projeleri göster",
+      "all": "Tümü",
+      "byTagAria": "{tag} etiketine göre filtrele"
+    },
+    "results": {
+      "project": "{count, plural, other {proje}}",
+      "count": "{formattedCount} {countLabel}",
+      "tagged": "\"{tag}\" etiketli",
+      "matching": "\"{search}\" ile eşleşen"
+    },
+    "empty": {
+      "title": "Henüz proje yok",
+      "description": "Çalışma alanında bir şeyler oluştur ve toplulukla paylaşmak için yayınla.",
+      "filteredTitle": "Eşleşen proje yok",
+      "filteredDescription": "Farklı bir arama dene veya filtreleri temizle."
+    },
+    "actions": {
+      "clearFilters": "Filtreleri temizle",
+      "buildSomething": "Bir şeyler oluştur",
+      "loadMore": "Daha fazla yükle"
+    },
+    "card": {
+      "useAsTemplate": "Şablon Olarak Kullan"
+    },
+    "trustBadges": {
+      "source": "Kaynak kodu dahil",
+      "sourceTooltip": "Galerideki her proje tam kaynak koduyla gelir. Şablon olarak kullanın veya çalışma alanınızdan dışa aktarın.",
+      "sast": "SAST temiz",
+      "sastTooltip": "Yayından önce otomatik güvenlik desen taramasını geçti",
+      "publisher": "Doğrulanmış yayıncı",
+      "publisherTooltip": "Yayıncı kimliği doğrulandı",
+      "scaffold": "Bilinen scaffold",
+      "scaffoldTooltip": "{scaffold} scaffold'u üzerine kurulu"
+    },
+    "notifications": {
+      "forkFailedTitle": "Çatallama başarısız",
+      "unknownError": "Bilinmeyen hata"
+    },
+    "detail": {
+      "metadata": {
+        "title": "Proje {id}",
+        "description": "Codebase ile oluşturulmuş bir uygulama — açık kaynaklı bir AI uygulama oluşturucu. Önizle, çatalla veya başlangıç noktası olarak kullan."
+      },
+      "breadcrumbs": {
+        "home": "Ana Sayfa",
+        "gallery": "Galeri",
+        "project": "Proje"
+      },
+      "structuredData": {
+        "projectName": "Codebase projesi {id}"
+      },
+      "actions": {
+        "gallery": "Galeri",
+        "backToGallery": "Galeriye Dön",
+        "useAsTemplate": "Şablon Olarak Kullan"
+      },
+      "notFound": {
+        "title": "Proje bulunamadı"
+      },
+      "notifications": {
+        "forkFailedTitle": "Çatallama başarısız",
+        "unknownError": "Bilinmeyen hata"
+      }
+    }
+  },
+  "templates": {
+    "metadata": {
+      "title": "Şablonlar",
+      "description": "Üretime hazır uygulama şablonları. Bir başlangıç seç, özelleştir ve dakikalar içinde yayınla."
+    },
+    "tabs": {
+      "community": "Topluluk Şablonları",
+      "yours": "Şablonların"
+    },
+    "hero": {
+      "title": "Bir Şablonla Başla",
+      "subtitle": "Topluluğun üretime hazır uygulamalarını, bileşenlerini ve başlangıçlarını keşfet."
+    },
+    "search": {
+      "placeholder": "Şablonlarda ara..."
+    },
+    "sections": {
+      "categories": "Kategoriler",
+      "featured": "Öne Çıkan Şablonlar",
+      "allTemplates": "Tüm Şablonlar",
+      "keyFeatures": "Temel Özellikler"
+    },
+    "categories": {
+      "all": "Tümü",
+      "landing-page": "Landing Page'ler",
+      "dashboard": "Gösterge Panelleri",
+      "e-commerce": "E-Ticaret",
+      "saas": "SaaS",
+      "portfolio": "Portföy",
+      "ai-chat": "AI / Sohbet",
+      "blog": "Günce",
+      "productivity": "Verimlilik",
+      "game": "Oyunlar",
+      "internal-tool": "Dahili Araçlar",
+      "documentation": "Belgeler",
+      "api": "API",
+      "social": "Sosyal",
+      "web3": "Web3"
+    },
+    "complexity": {
+      "beginner": "Başlangıç",
+      "intermediate": "Orta",
+      "advanced": "İleri"
+    },
+    "sort": {
+      "trending": "Trend",
+      "newest": "En Yeni"
+    },
+    "actions": {
+      "browseAll": "Tümüne Göz At",
+      "quickBuild": "Hızlı Build",
+      "use": "Kullan",
+      "useTemplate": "Şablonu Kullan",
+      "viewDetails": "Detayları Görüntüle",
+      "getStarted": "Başla",
+      "createProject": "Proje Oluştur"
+    },
+    "counts": {
+      "templates": "{formattedCount} {count, plural, other {şablon}}",
+      "forks": "{formattedCount} {count, plural, other {çatallama}}",
+      "files": "{formattedCount} {count, plural, other {dosya}}",
+      "tools": "{formattedCount} {count, plural, other {araç}}"
+    },
+    "price": {
+      "free": "Ücretsiz"
+    },
+    "badges": {
+      "verified": "Doğrulanmış"
+    },
+    "empty": {
+      "filtered": "Filtrelerinle eşleşen şablon yok. Farklı bir arama veya kategori dene."
+    },
+    "yourTemplates": {
+      "title": "Şablonların",
+      "subtitle": "Yeniden kullanılabilir şablon olarak yayınladığın projeler.",
+      "signInDescription": "Kendi şablonlarını oluşturmak ve yönetmek için giriş yap.",
+      "emptyTitle": "Henüz hiç şablon yayınlamadın.",
+      "emptyDescription": "Bir proje oluştur, ardından toplulukla paylaşmak için Ayarlar'da şablon olarak işaretle."
+    },
+    "notifications": {
+      "usingTitle": "\"{title}\" kullanılıyor",
+      "usingMessage": "Çalışma alanı şablonla açılıyor...",
+      "quickBuildingTitle": "\"{title}\" Hızlı Build'leniyor",
+      "quickBuildingMessage": "Build hemen başlatılıyor...",
+      "linkCopiedTitle": "Bağlantı kopyalandı",
+      "linkCopiedMessage": "Şablon bağlantısı panoya kopyalandı."
+    },
+    "detail": {
+      "metadata": {
+        "notFoundTitle": "Şablon bulunamadı",
+        "notFoundDescription": "Aradığın şablon mevcut değil."
+      },
+      "breadcrumbs": {
+        "home": "Ana Sayfa"
+      },
+      "notFound": {
+        "title": "Şablon bulunamadı",
+        "description": "\"{slug}\" şablonu mevcut değil."
+      },
+      "actions": {
+        "backToTemplates": "Şablonlara Dön",
+        "report": "Bildir",
+        "like": "Beğen",
+        "unlike": "Beğenmekten vazgeç",
+        "copied": "Kopyalandı!",
+        "copyFileContent": "Dosya içeriğini kopyala",
+        "copyFilePath": "Dosya yolunu kopyala",
+        "copyLink": "Bağlantıyı kopyala",
+        "shareOnX": "X'te paylaş",
+        "shareOnFacebook": "Facebook'ta paylaş"
+      },
+      "previewComingSoon": "Önizleme yakında",
+      "selectFile": "Önizlemek için bir dosya seç",
+      "lastUpdated": "Son Güncelleme: Yakın zamanda",
+      "stats": {
+        "files": "Dosyalar",
+        "stack": "Yığın",
+        "complexity": "Karmaşıklık",
+        "license": "Lisans",
+        "licenseValue": "MIT · Ücretsiz"
+      },
+      "sections": {
+        "about": "Hakkında",
+        "included": "Neler Dahil",
+        "files": "Dosyalar ({formattedCount})",
+        "tags": "Etiketler",
+        "share": "Paylaş",
+        "related": "İlgili Şablonlar"
+      }
+    },
+    "untitled": "Adsız",
+    "author": {
+      "codebaseTeam": "Codebase Ekibi"
+    },
+    "preview": {
+      "todo": {
+        "title": "Görevlerim",
+        "add": "+ Ekle",
+        "filters": [
+          "Tümü",
+          "Aktif",
+          "Tamamlandı"
+        ],
+        "tasks": [
+          {
+            "title": "Landing page tasarla",
+            "priority": "🔴"
+          },
+          {
+            "title": "API belgelerini yaz",
+            "priority": "🟡"
+          },
+          {
+            "title": "CI/CD kur",
+            "priority": "🟢"
+          },
+          {
+            "title": "Kullanıcı testi",
+            "priority": "🟡"
+          }
+        ]
+      }
+    },
+    "items": {
+      "saas-landing": {
+        "title": "SaaS açılış sayfası",
+        "description": "Hero, özellik gridi, fiyat tablosu, görüşler ve CTA footer ile modern landing page.",
+        "longDescription": "Hero, özellik gridi, fiyat tablosu, görüşler ve CTA footer ile modern landing page. Dahil özellikler: duyarlı hero, fiyat tablosu (3 kademe), görüşler karuseli, açık/koyu mod, mobil hamburger menü, smooth scroll navigasyonu, bülten kaydı, gradyan animasyonları.",
+        "features": [
+          "Duyarlı hero bölümü",
+          "Fiyat tablosu (3 kademe)",
+          "Görüşler karuseli",
+          "Açık/koyu mod",
+          "Mobil hamburger menü",
+          "Smooth scroll navigasyonu",
+          "Bülten kaydı",
+          "Gradyan animasyonları"
+        ]
+      },
+      "analytics-dashboard": {
+        "title": "Analitik Gösterge Paneli",
+        "description": "Metrik kartları, grafikler, filtrelenebilir veri tablosu ve kenar çubuğu navigasyonuyla veri odaklı pano.",
+        "longDescription": "Daraltılabilir kenar çubuğu, sparkline'lı 4 KPI kartı, alan ve çubuk grafikler, sıralanabilir sütunlu ve sayfalı veri tablosu, tarih aralığı seçici ve CSV dışa aktarma içeren kapsamlı analitik gösterge paneli. Chart.js ile.",
+        "features": [
+          "4 KPI kartı",
+          "Alan ve çubuk grafikler",
+          "Sayfalı veri tablosu",
+          "Daraltılabilir kenar çubuğu",
+          "Tarih aralığı seçici",
+          "CSV dışa aktarma",
+          "Chart.js entegrasyonu",
+          "Duyarlı grid düzeni"
+        ]
+      },
+      "kanban-board": {
+        "title": "Kanban Panosu",
+        "description": "Sütunlar, kart oluşturma ve öncelik etiketleri olan etkileşimli sürükle-bırak görev panosu.",
+        "longDescription": "Sütunlar arasında sürükle-bırak görev yönetimi, 3 varsayılan sütun (Yapılacak, Devam Ediyor, Tamamlandı), öncelikli kart modu, görev sayacı ve yerel depolama kalıcılığı içeren tam etkileşimli Kanban panosu.",
+        "features": [
+          "Sürükle-bırak",
+          "3 varsayılan sütun",
+          "Öncelik renk etiketleri",
+          "Görev ekleme modalı",
+          "Yerel depolama kalıcılığı",
+          "Görev sayaç rozetleri",
+          "Duyarlı düzen"
+        ]
+      },
+      "ecommerce-storefront": {
+        "title": "E-Ticaret Mağazası",
+        "description": "Arama, filtreler, alışveriş sepeti kenar çubuğu ve ödeme akışı içeren ürün kataloğu.",
+        "longDescription": "Duyarlı ürün gridi, kategori kenar çubuğu filtreleri, fiyat aralığı filtresi, otomatik tamamlamalı arama, kayan alışveriş sepeti, ürün detay modalı ve çok adımlı ödeme formu içeren tam bir e-ticaret mağazası.",
+        "features": [
+          "Ürün gridi",
+          "Kategori filtreleri",
+          "Sepet kenar çubuğu",
+          "Ödeme formu",
+          "Otomatik tamamlamalı arama",
+          "Ürün detay modalı",
+          "Fiyat aralığı filtresi",
+          "Duyarlı grid"
+        ]
+      },
+      "developer-portfolio": {
+        "title": "Geliştirici Portföyü",
+        "description": "Proje gridi, hakkında bölümü, beceri ilerleme çubukları ve iletişim formuyla kişisel portföy.",
+        "longDescription": "Hero bölümü, hakkında bölümü, animasyonlu beceri ilerleme çubukları, projeler vitrini, iletişim formu, kayan animasyonlar ve dahili koyu mod ile cilalı geliştirici portföy sitesi.",
+        "features": [
+          "Hero bölümü",
+          "Beceri gridi",
+          "Projeler vitrini",
+          "İletişim formu",
+          "Yumuşak kaydırma",
+          "Koyu mod",
+          "Kaydırma animasyonları",
+          "Sosyal bağlantılar"
+        ]
+      },
+      "chat-interface": {
+        "title": "Sohbet Arayüzü",
+        "description": "Mesaj geçmişi, yazma göstergeleri, avatarlar ve oda kenar çubuğu olan gerçek zamanlı sohbet arayüzü.",
+        "longDescription": "Gönderen/alıcı mesaj balonları, zıplayan noktalı yazma göstergesi, kullanıcı avatarları, emoji destekli mesaj girişi, çevrimiçi/çevrimdışı durum göstergeleri ve oda kenar çubuğu içeren gerçek zamanlı sohbet UI'si.",
+        "features": [
+          "Mesaj balonları",
+          "Yazma göstergesi",
+          "Kullanıcı avatarları",
+          "Oda kenar çubuğu",
+          "Otomatik kaydırma",
+          "Emoji desteği",
+          "Çevrimiçi durumu",
+          "Dosya ekleri"
+        ]
+      },
+      "admin-panel": {
+        "title": "Yönetim Paneli",
+        "description": "CRUD tablosu, kullanıcı yönetimi, rol kontrolleri ve ayarlar içeren tam özellikli yönetim paneli.",
+        "longDescription": "İstatistik özetli pano, aranabilir kullanıcı yönetim tablosu, rol tabanlı erişim kontrol arayüzü, ayarlar sayfası, etkinlik günlüğü, iç içe kenar çubuğu ve toast bildirim sistemi içeren kapsamlı yönetim paneli.",
+        "features": [
+          "Kullanıcı CRUD tablosu",
+          "Rol tabanlı erişim arayüzü",
+          "Etkinlik günlüğü",
+          "Ayarlar sayfası",
+          "İç içe kenar çubuğu",
+          "Konum izleri",
+          "Toast bildirimleri",
+          "Arama ve filtre"
+        ]
+      },
+      "blog-cms": {
+        "title": "Günce / İçerik yönetimi",
+        "description": "Makale listesi, kategoriler, okuma süresi ve yazar biyografileriyle içerik odaklı blog.",
+        "longDescription": "Makale listesi, kategori filtre kenar çubuğu, başlıklardan otomatik oluşturulan içindekiler, yazar biyografi kartı, ilgili makaleler ve okuma süresi tahmini içeren temiz, okumaya odaklı blog.",
+        "features": [
+          "Makale listesi",
+          "Kategori filtresi",
+          "İçindekiler",
+          "Yazar biyografisi",
+          "Okuma süresi",
+          "Sosyal paylaşım",
+          "İlgili gönderiler",
+          "Duyarlı tipografi"
+        ]
+      },
+      "quiz-game": {
+        "title": "Quiz / Bilgi Yarışması Oyunu",
+        "description": "Puanlama, zamanlayıcı, çoktan seçmeli ve sonuç dökümü olan etkileşimli quiz.",
+        "longDescription": "Kategori seçim ekranı, çoktan seçmeli soru gösterimi, animasyonlu ilerleme çubuğu, soru başına yapılandırılabilir zamanlayıcı, doğru/yanlış geri bildirimi, puan takibi ve yerel depolamada yüksek skorlar içeren etkileşimli quiz uygulaması.",
+        "features": [
+          "Soru gösterimi",
+          "Puan takibi",
+          "Zamanlayıcı",
+          "Sonuç özeti",
+          "Yüksek skor depolama",
+          "Kategori seçimi",
+          "İlerleme çubuğu",
+          "Geri bildirim animasyonları"
+        ]
+      },
+      "form-builder": {
+        "title": "Form Oluşturucu",
+        "description": "Alan türleri, doğrulama kuralları ve canlı önizlemeli sürükle-bırak form oluşturucu.",
+        "longDescription": "Alan paleti, sürükle-bırak alan düzeni, alan yapılandırma paneli, canlı form önizlemesi, gönderim önizlemesi ve formu JSON şeması olarak dışa aktarma içeren görsel form oluşturucu.",
+        "features": [
+          "Sürükle-bırak alanlar",
+          "Alan yapılandırma paneli",
+          "Canlı önizleme",
+          "JSON dışa aktarma",
+          "Doğrulama",
+          "Çoklu alan türü",
+          "Duyarlı düzen",
+          "Gönderim önizlemesi"
+        ]
+      },
+      "realtime-monitor": {
+        "title": "Gerçek Zamanlı Pano",
+        "description": "Akan grafikler, göstergeler ve uyarı akışıyla canlı güncellenen izleme panosu.",
+        "longDescription": "WebSocket simülasyonlu veri akışları, animasyonlu canlı sayaçlar, gerçek zamanlı çizgi grafiği, sunucu durum gridi, uyarı akışı, sistem kaynak göstergeleri ve otomatik yenileme kontrolleri içeren canlı izleme panosu.",
+        "features": [
+          "Canlı sayaçlar",
+          "Akan grafik",
+          "Sağlık göstergeleri",
+          "Sistem göstergeleri",
+          "Uyarı akışı",
+          "Otomatik yenileme kontrolleri",
+          "Çalışma süresi göstergesi",
+          "Yeniden bağlanma mantığı"
+        ]
+      },
+      "docs-site": {
+        "title": "Belge Sitesi",
+        "description": "Kenar çubuğu navigasyonu, arama, kod blokları ve sürüm seçici olan temiz belge sitesi.",
+        "longDescription": "Daraltılabilir kenar çubuğu navigasyonu, komut paleti araması (Cmd+K), sözdizimi vurgulamalı Markdown içerik alanı, kod blokları için kopyala düğmesi, sürüm seçici ve duyarlı düzen içeren temiz, profesyonel belge sitesi.",
+        "features": [
+          "Kenar çubuğu navigasyonu",
+          "Arama (Cmd+K)",
+          "Kod vurgulama",
+          "Kod kopyala düğmesi",
+          "Açık/koyu mod",
+          "Sürüm seçici",
+          "Sayfa nav (önceki/sonraki)",
+          "Mobil nav"
+        ]
+      },
+      "saas-starter": {
+        "title": "SaaS Başlangıcı",
+        "description": "Auth, gösterge paneli, ayarlar ve faturalandırma arayüzü olan tam SaaS uygulama kabuğu.",
+        "longDescription": "Giriş/kayıt kimlik doğrulama akışı, kenar çubuklu ana gösterge paneli, profil/ekip/faturalandırma sekmeli ayarlar, abonelik arayüzü, bildirim merkezi ve duyarlı düzen içeren tam SaaS uygulama başlangıcı.",
+        "features": [
+          "Auth akışı (giriş/kayıt)",
+          "Kenar çubuklu pano",
+          "Ayarlar sayfası",
+          "Faturalandırma/abonelik arayüzü",
+          "Ekip yönetimi",
+          "Bildirim merkezi",
+          "Korumalı rotalar",
+          "Duyarlı düzen"
+        ]
+      },
+      "todo-app": {
+        "title": "Yapılacaklar Uygulaması",
+        "description": "Kategoriler, öncelikler, son tarihler ve yerel kalıcılık olan temiz görev yönetim uygulaması.",
+        "longDescription": "Başlık, açıklama, öncelik, son tarihler ve etiketlerle görev oluşturma, satır içi düzenleme, sürükle-yeniden sırala, toplu eylemler, arama/filtre çubuğu ve ilerleme istatistikleri içeren güzel tasarımlı yapılacaklar uygulaması.",
+        "features": [
+          "Görev CRUD",
+          "Öncelik seviyeleri",
+          "Son tarihler",
+          "Kategori etiketleri",
+          "Sürükle-yeniden sırala",
+          "Arama ve filtre",
+          "İlerleme istatistikleri",
+          "Yerel depolama"
+        ]
+      },
+      "rest-api-starter": {
+        "title": "REST API Başlangıcı",
+        "description": "Endpoint listesi, istek oluşturucu ve yanıt görüntüleyici olan etkileşimli API gezgini.",
+        "longDescription": "Kaynağa göre gruplandırılmış endpoint listesi, yöntem seçici ve JSON gövde editörlü istek oluşturucu, yanıt görüntüleyici, cURL dışa aktarma, istek geçmişi ve sahte sunucu içeren görsel REST API başlangıcı.",
+        "features": [
+          "Endpoint gezgini",
+          "İstek oluşturucu",
+          "Yanıt görüntüleyici",
+          "Yöntem seçici",
+          "JSON gövde editörü",
+          "cURL dışa aktarma",
+          "İstek geçmişi",
+          "Sahte sunucu"
+        ]
+      },
+      "product-launch": {
+        "title": "Ürün Lansmanı / Bekleme Listesi",
+        "description": "E-posta yakalama, ilerleme çubuğu ve sosyal kanıtlı lansman geri sayım sayfası.",
+        "longDescription": "Geri sayım sayacı, e-posta yakalama formu, bekleme listesi ilerleme çubuğu, sosyal kanıt bölümü, özellik teaser kartları, sosyal paylaşım, erken erişim kademeleri ve duyarlı tek sayfa düzeni içeren şık lansman sayfası.",
+        "features": [
+          "Geri sayım sayacı",
+          "E-posta yakalama formu",
+          "Bekleme ilerleme çubuğu",
+          "Sosyal kanıt bölümü",
+          "Özellik teaser'ları",
+          "Sosyal paylaşım",
+          "Erken erişim kademeleri",
+          "Duyarlı düzen"
+        ]
+      },
+      "weather-dashboard": {
+        "title": "Hava Durumu Panosu",
+        "description": "Şehir araması, 5 günlük tahmin ve animasyonlu hava ikonları olan hava uygulaması.",
+        "longDescription": "Şehir arama otomatik tamamlama, animasyonlu hava ikonlarıyla mevcut koşullar, °C/°F geçişi, 5 günlük tahmin şeridi, saatlik sıcaklık grafiği, gün doğumu/batımı yayı ve son aranan şehirler içeren güzel hava durumu panosu.",
+        "features": [
+          "Şehir araması",
+          "Mevcut koşullar",
+          "Animasyonlu hava ikonları",
+          "5 günlük tahmin",
+          "Saatlik grafik",
+          "Sıcaklık birimi geçişi",
+          "Gün doğumu/batımı yayı",
+          "Son şehirler"
+        ]
+      },
+      "photography-portfolio": {
+        "title": "Fotoğrafçılık Portföyü",
+        "description": "Lightbox, kategoriler ve EXIF veri gösterimi olan masonry grid galeri.",
+        "longDescription": "Duyarlı masonry grid düzeni, klavye navigasyonlu tam ekran lightbox, kategori filtreleri, görsel tembel yükleme, EXIF veri gösterimi, hakkında sayfası ve iletişim formu içeren çarpıcı fotoğrafçılık portföyü.",
+        "features": [
+          "Tuğla düzeni galeri",
+          "Lightbox görüntüleyici",
+          "Kategori filtreleri",
+          "EXIF veri gösterimi",
+          "Tembel yükleme",
+          "Hakkında sayfası",
+          "İletişim formu",
+          "Hover efektleri"
+        ]
+      },
+      "markdown-blog": {
+        "title": "Markdown blog",
+        "description": "Markdown render, etiketler ve RSS uyumlu yapı olan basit kişisel blog.",
+        "longDescription": "Markdown öncelikli içerik için tasarlanmış, gönderi listesi, satır içi markdown render, otomatik içindekiler, etiket bazlı filtreleme, yazar kartı ve RSS uyumlu JSON akış yapısı içeren temiz, minimalist kişisel blog.",
+        "features": [
+          "Markdown render",
+          "Kod vurgulama",
+          "Etiket filtreleme",
+          "İçindekiler",
+          "Okuma süresi",
+          "Yazar kartı",
+          "RSS uyumlu akış",
+          "Minimalist tasarım"
+        ]
+      },
+      "ai-doc-reader": {
+        "title": "AI Belge Okuyucu",
+        "description": "Belgeleri yükle ve AI destekli soru-cevap arayüzüyle sorular sor.",
+        "longDescription": "Sürükle-bırak dosya yükleme, belge görüntüleyici paneli, sohbet tarzı soru-cevap arayüzü, vurgulanmış cevap referansları, konuşma geçmişi ve otomatik özetleme içeren AI destekli belge okuyucu.",
+        "features": [
+          "Sürükle-bırak yükleme",
+          "Belge görüntüleyici",
+          "Soru-cevap sohbet arayüzü",
+          "Cevap referansları",
+          "Konuşma geçmişi",
+          "Otomatik özetleme",
+          "Anahtar bulgular",
+          "Bölünmüş bölme düzeni"
+        ]
+      },
+      "product-catalog": {
+        "title": "Ürün Kataloğu",
+        "description": "Kategori navigasyonu, hızlı görünüm ve karşılaştırmalı, yalnızca göz atılabilen ürün gridi.",
+        "longDescription": "Hiyerarşik kategori kenar çubuğu, ürün gridi, hızlı görünüm modalı, yan yana ürün karşılaştırma, fiyat aralığı kaydırıcısı ve son görüntülenenler bölümü içeren temiz ürün kataloğu.",
+        "features": [
+          "Kategori navigasyonu",
+          "Ürün gridi",
+          "Hızlı görünüm modalı",
+          "Ürün karşılaştırması",
+          "Fiyat aralığı filtresi",
+          "Sıralama kontrolleri",
+          "Son görüntülenenler",
+          "Konum izleri"
+        ]
+      },
+      "crm-dashboard": {
+        "title": "CRM Gösterge Paneli",
+        "description": "Pipeline görünümü, kişiler ve anlaşma takibi olan müşteri ilişkileri yönetimi.",
+        "longDescription": "Sürükle-bırak anlaşma pipeline'ı (Lead, Nitelikli, Teklif, Müzakere, Kazanıldı, Kaybedildi), kişi tablosu, etkinlik zaman çizelgesi, gelir tahmini ve dönüşüm hunisi grafiği içeren B2B CRM panosu.",
+        "features": [
+          "Anlaşma pipeline (Kanban)",
+          "Kişi yönetimi",
+          "Etkinlik zaman çizelgesi",
+          "Gelir tahmini",
+          "Dönüşüm hunisi",
+          "Ekip lider tablosu",
+          "Anlaşma detay çekmecesi",
+          "Pipeline toplamları"
+        ]
+      },
+      "multi-tenant-app": {
+        "title": "Çok Kiracılı Uygulama",
+        "description": "Çalışma alanı geçişi, ekip rolleri ve org ayarlı SaaS çok kiracılı kabuk.",
+        "longDescription": "Çalışma alanı geçici menüsü, ekip üyesi davet ve rol yönetimi (Sahip, Yönetici, Üye, İzleyici), kuruluş ayarları paneli, çalışma alanı düzeyinde özellik bayrakları ve denetim günlüğü içeren çok kiracılı SaaS uygulama kabuğu.",
+        "features": [
+          "Çalışma alanı geçici menüsü",
+          "Ekip yönetimi",
+          "Rol tabanlı erişim",
+          "Kuruluş ayarları",
+          "Çalışma alanı özellik bayrakları",
+          "Denetim günlüğü",
+          "Oluşturma sihirbazı",
+          "Çalışma alanı başına faturalandırma"
+        ]
+      },
+      "graphql-api-starter": {
+        "title": "GraphQL API Başlangıcı",
+        "description": "Şema gezgini, sorgu oluşturucu ve gerçek zamanlı abonelikleri olan GraphQL playground.",
+        "longDescription": "Çok sekmeli sorgu editörü, şema gezgini, sorgu değişkenleri editörü, biçimlendirilmiş yanıt panosu, sorgu geçmişi, abonelik görüntüleyici ve sahte GraphQL sunucusu içeren etkileşimli GraphQL API başlangıcı.",
+        "features": [
+          "Sorgu editörü",
+          "Şema gezgini",
+          "Otomatik tamamlama",
+          "Sorgu geçmişi",
+          "Değişken editörü",
+          "Abonelik görüntüleyici",
+          "Belge tarayıcı",
+          "Sahte GraphQL sunucusu"
+        ]
+      },
+      "social-feed": {
+        "title": "Sosyal Akış",
+        "description": "Gönderiler, beğeniler, yorumlar ve kullanıcı profilleri olan sosyal medya akışı.",
+        "longDescription": "Twitter/Instagram'dan ilham alan, kaydırılabilir gönderi akışı, beğeni butonu, iş parçacıklı yorum sistemi, gönderi oluşturucu, kullanıcı profil kartları, trend kenar çubuğu ve sonsuz kaydırma içeren sosyal medya akış uygulaması.",
+        "features": [
+          "Gönderi akışı",
+          "Beğeni animasyonu",
+          "İş parçacıklı yorumlar",
+          "Gönderi oluşturucu",
+          "Kullanıcı profilleri",
+          "Trend kenar çubuğu",
+          "Sonsuz kaydırma",
+          "Bildirimler"
+        ]
+      },
+      "calendar-scheduler": {
+        "title": "Takvim / Planlayıcı",
+        "description": "Ay/hafta/gün görünümleri, etkinlik oluşturma ve sürükle-yeniden boyutlandırma olan etkileşimli takvim.",
+        "longDescription": "Ay, hafta ve gün görünümleri, etkinlik oluşturma modalı, sürükle-bırak yeniden zamanlama, sürükle-yeniden boyutlandırma süresi, mini ay gezgini, renk kategorileri ve yerel depolama kalıcılığı içeren etkileşimli takvim ve planlayıcı.",
+        "features": [
+          "Ay/hafta/gün görünümleri",
+          "Etkinlik oluşturma modalı",
+          "Sürükle-bırak",
+          "Sürükle-yeniden boyutlandırma",
+          "Renk kategorileri",
+          "Mini ay nav",
+          "Yinelenen etkinlikler",
+          "Yerel depolama"
+        ]
+      },
+      "memory-card-game": {
+        "title": "Hafıza Kart Oyunu",
+        "description": "Kart eşleştirme oyunu, çevirme animasyonları, puanlama, zorluk seviyeleri ve temalar.",
+        "longDescription": "3D kart çevirme animasyonları, yapılandırılabilir grid boyutları, çoklu ikon temaları, hamle sayacı, yıldız derecelendirme, oyun zamanlayıcısı ve konfeti ile kazanma kutlaması içeren görsel olarak cilalı hafıza kart oyunu.",
+        "features": [
+          "Kart çevirme animasyonu",
+          "Zorluk seviyeleri",
+          "Çoklu temalar",
+          "Hamle sayacı",
+          "Yıldız derecelendirme",
+          "Oyun zamanlayıcısı",
+          "Yüksek skorlar",
+          "Kazanma kutlaması"
+        ]
+      },
+      "markdown-editor": {
+        "title": "Markdown Editörü",
+        "description": "Araç çubuğu, sözdizimi vurgulama ve dışa aktarma olan bölünmüş bölmeli canlı markdown editörü.",
+        "longDescription": "Canlı önizleme paneli, biçimlendirme araç çubuğu, sözdizimi vurgulama, kaydırma senkronizasyonu, tam ekran modu, kelime ve karakter sayısı ile HTML/PDF dışa aktarma içeren bölünmüş bölmeli markdown editörü.",
+        "features": [
+          "Bölünmüş bölme düzeni",
+          "Canlı önizleme",
+          "Biçimlendirme araç çubuğu",
+          "Sözdizimi vurgulama",
+          "Kaydırma senkronizasyonu",
+          "HTML/PDF dışa aktarma",
+          "Klavye kısayolları",
+          "GFM desteği"
+        ]
+      },
+      "api-reference-docs": {
+        "title": "API Referans Belgeleri",
+        "description": "Endpoint listesi, dene-gör ve kod örnekleri olan OpenAPI tarzı API belgeleri.",
+        "longDescription": "Üç sütunlu düzen, HTTP yöntem rozetli endpoint listesi, parametre tabloları, etkileşimli istek oluşturucu, çoklu dilde kod örnekleri (cURL, JavaScript, Python, Ruby) ve değişiklik günlüğü içeren API referans belge sitesi.",
+        "features": [
+          "Üç sütunlu düzen",
+          "Yöntem rozetleri",
+          "Dene-gör oluşturucu",
+          "Kod örnekleri",
+          "Parametre tabloları",
+          "Yanıt şemaları",
+          "Auth bölümü",
+          "Değişiklik günlüğü"
+        ]
+      },
+      "checkout-flow": {
+        "title": "Ödeme Akışı",
+        "description": "Sepet incelemesi, kargo, ödeme formu ve sipariş onayı olan çok adımlı ödeme.",
+        "longDescription": "Sepet inceleme adımı, kargo bilgi formu, alternatif ödeme yöntemi sekmeli ödeme formu, indirim kodu girişli sipariş özeti kenar çubuğu, sipariş onay sayfası ve ilerleme adımı göstergesi içeren çok adımlı ödeme akışı.",
+        "features": [
+          "Çok adımlı form",
+          "Sepet incelemesi",
+          "Kargo formu",
+          "Ödeme formu",
+          "Kart biçimlendirme",
+          "İndirim kodları",
+          "Sipariş onayı",
+          "İlerleme adımı"
+        ]
+      },
+      "devops-monitor": {
+        "title": "DevOps Monitörü",
+        "description": "Durum panoları, çalışma süresi grafikleri ve olay zaman çizelgesi olan altyapı izleme.",
+        "longDescription": "Servis durum panosu, çalışma süresi grafikleri, olay zaman çizelgesi, dağıtım geçmişi, kaynak kullanım göstergeleri, günlük akış görüntüleyici ve uyarı kuralları içeren DevOps altyapı izleme panosu.",
+        "features": [
+          "Servis durum panosu",
+          "Çalışma süresi grafikleri",
+          "Olay zaman çizelgesi",
+          "Dağıtım geçmişi",
+          "Kaynak göstergeleri",
+          "Günlük akış görüntüleyici",
+          "Uyarı kuralları",
+          "Herkese açık durum sayfası"
+        ]
+      },
+      "pomodoro-timer": {
+        "title": "Pomodoro Zamanlayıcı",
+        "description": "İş/mola döngüleri, oturum geçmişi ve ortam sesleri olan odaklanma zamanlayıcısı.",
+        "longDescription": "Büyük dairesel ilerleme halkası, yapılandırılabilir iş/kısa mola/uzun mola süreleri, otomatik döngü, oturum geçmiş günlüğü, ortam sesleri, tarayıcı bildirimleri ve seri sayacı içeren güzel animasyonlu Pomodoro zamanlayıcı.",
+        "features": [
+          "Dairesel ilerleme halkası",
+          "İş/mola döngüleri",
+          "Oturum geçmişi",
+          "Ortam sesleri",
+          "Tarayıcı bildirimleri",
+          "Seri sayacı",
+          "Klavye kısayolları",
+          "Günlük istatistikler"
+        ]
+      },
+      "nft-gallery": {
+        "title": "NFT Galerisi",
+        "description": "Cüzdan bağlantısı, token gösterimi, koleksiyon tarayıcısı ve meta veriyle NFT vitrini.",
+        "longDescription": "Simüle edilmiş cüzdan bağlantı düğmesi, NFT eserlerini gösteren token grid, koleksiyon tarayıcısı, tam meta verili token detay sayfası, etkinlik akışı ve portföy görünümü içeren NFT galerisi vitrini.",
+        "features": [
+          "Cüzdan bağlantı arayüzü",
+          "Token gösterim gridi",
+          "Koleksiyon tarayıcısı",
+          "NFT meta verisi",
+          "Etkinlik akışı",
+          "Portföy görünümü",
+          "Taban fiyat grafikleri",
+          "Koyu kripto estetiği"
+        ]
+      },
+      "dao-voting": {
+        "title": "DAO Oylama",
+        "description": "Teklif kartları, oy sayıları, devretme ve quorum takibi olan yönetişim arayüzü.",
+        "longDescription": "Teklif listesi kartları, oylama dökümlü detaylı teklif görünümü, cüzdan bağlantılı oylama arayüzü, delege seçim paneli, quorum ilerleme göstergesi ve token bazlı oylama gücü gösterimi içeren DAO yönetişim arayüzü.",
+        "features": [
+          "Teklif kartları",
+          "Oy sayımları",
+          "Devretme paneli",
+          "Quorum takibi",
+          "Oylama gücü",
+          "Teklif oluşturma",
+          "Yönetişim istatistikleri",
+          "Cüzdan entegrasyonu"
+        ]
+      },
+      "token-dashboard": {
+        "title": "Token Gösterge Paneli",
+        "description": "Fiyat grafikleri, cüzdan bakiyesi ve işlem geçmişi olan kripto portföy takipçisi.",
+        "longDescription": "Cüzdan bakiyesi özeti, token varlık listesi, etkileşimli fiyat grafikleri, işlem geçmiş tablosu, DeFi pozisyonları bölümü, gas takipçisi ve izleme listesi içeren kripto portföy panosu.",
+        "features": [
+          "Cüzdan bakiyesi özeti",
+          "Token varlık listesi",
+          "Fiyat grafikleri",
+          "İşlem geçmişi",
+          "DeFi pozisyonları",
+          "Gas takipçisi",
+          "İzleme listesi",
+          "Çoklu cüzdan desteği"
+        ]
+      },
+      "event-landing": {
+        "title": "Etkinlik Landing Page'i",
+        "description": "Geri sayım, konuşmacılar, program ve kayıt formu olan konferans/etkinlik sayfası.",
+        "longDescription": "Hero bölümlü canlı geri sayım sayacı, konuşmacılar bölümü, program/ajanda bölümü, mekan bölümü, bilet kademe bölümü, sponsor logo gridi, SSS akordeonu ve kayıt formu içeren konferans ve etkinlik landing page'i.",
+        "features": [
+          "Geri sayım sayacı",
+          "Konuşmacı kartları",
+          "Program/ajanda",
+          "Bilet kademeleri",
+          "Kayıt formu",
+          "SSS akordeonu",
+          "Sponsor logoları",
+          "Mekan bölümü"
+        ]
+      },
+      "agency-portfolio": {
+        "title": "Ajans Portföyü",
+        "description": "Vaka çalışmaları, ekip gridi, hizmetler ve müşteri görüşleri olan dijital ajans sitesi.",
+        "longDescription": "Cesur hero bölümü, ikon kartlı hizmetler bölümü, vaka çalışması gridi, ekip bölümü, müşteri görüş karuseli, süreç zaman çizelgesi ve iletişim formu içeren dijital ajans portföyü.",
+        "features": [
+          "Vaka çalışmaları gridi",
+          "Ekip bölümü",
+          "Hizmet kartları",
+          "Müşteri görüşleri",
+          "Süreç zaman çizelgesi",
+          "İletişim formu",
+          "Müşteri logoları",
+          "Video tanıtım"
+        ]
+      }
+    }
+  },
+  "downloads": {
+    "metadata": {
+      "title": "Codebase'i İndir — Masaüstü, Mobil ve Tarayıcı Uygulamaları",
+      "description": "macOS, Windows, Linux, iOS, Android ve Chromium tarayıcılar için yerel Codebase istemcileri. Aynı hesap, aynı API, aynı sohbet — geliştirdiğin her yerde."
+    },
+    "breadcrumbs": {
+      "home": "Ana Sayfa",
+      "downloads": "İndirmeler"
+    },
+    "structuredData": {
+      "desktopName": "Codebase Masaüstü — macOS Apple Silicon",
+      "desktopDescription": "Codebase sohbeti, build'ler ve yerel ajan devri ile Apple Silicon Mac'ler için yerel macOS masaüstü QA build'i.",
+      "extensionName": "Codebase Sohbet — Chrome Eklentisi",
+      "extensionDescription": "Tarayıcında Codebase için kolay ve gelişmiş sohbet. Hızlı kontrol için açılır pencere, tam oda listesi, oluşturucu ve tepkiler için yan panel."
+    },
+    "versionMenu": {
+      "olderAria": "Eski sürümleri göster",
+      "pastVersions": "Geçmiş sürümler",
+      "versionNotes": "{version} sürüm notları",
+      "allReleaseNotes": "Tüm sürüm notları"
+    },
+    "status": {
+      "available": "Kullanılabilir",
+      "comingSoon": "Yakında"
+    },
+    "hero": {
+      "badge": "Yerel uygulamalar · v0.1",
+      "title": "Codebase, bulunduğun yere uygun.",
+      "subtitleBeforeSkills": "Paketlenmiş istemcileri indir veya kendi ajanını doğrudan bağla. Masaüstü, mobil, tarayıcı, MCP ve",
+      "subtitleAfterSkills": "iş akışlarının tümü aynı genel API ve hesap modeli üzerinden çalışır.",
+      "releaseNoteBeforeCode": "Sürümler şu şekilde gelir:",
+      "releaseNoteAfterCode": "Geliştirici Modu üzerinden side-load yap (adımlar Tarayıcı kartında)."
+    },
+    "actions": {
+      "getChromeExtension": "Chrome eklentisini al",
+      "seeAllPlatforms": "Tüm platformları gör ↓",
+      "viewSource": "Kaynağı görüntüle",
+      "downloadZip": ".zip indir",
+      "source": "Kaynak",
+      "readApiDocs": "API belgelerini oku",
+      "chatReference": "Sohbet referansı",
+      "mintKey": "Ayarlar'da bir anahtar oluştur",
+      "apiKeyDocs": "API anahtarı belgeleri",
+      "chatApiReference": "Sohbet API referansı"
+    },
+    "platforms": {
+      "desktop": {
+        "title": "Masaüstü",
+        "badge": "Apple Silicon QA",
+        "description": "Codebase sohbeti, build'leri ve yerel ajan devri için odaklı masaüstü giriş noktası. Uygulamayı doğrudan kullan veya MCP uyumlu araçları aynı hesap ve API yüzeyine bağla.",
+        "bullets": [
+          "Odalara, build'lere ve hesap bağlamına hızlı erişim",
+          "Yerel IDE ajanları için MCP dostu devir",
+          "Daha akıllı modeller için API + SKILLS.md bağlamı"
+        ],
+        "appleSilicon": "Apple Silicon .dmg",
+        "linuxAria": "Linux için indir — paket biçimini seç",
+        "packageFormat": "Paket biçimi",
+        "qaNote": "Masaüstü {version} QA build'i Apple Silicon için hazır. Windows, Linux ve Intel macOS hâlâ sırada."
+      },
+      "mobile": {
+        "title": "Mobil",
+        "description": "Build'leri telefonundan veya tabletinden ilerletmeye devam et. Prompt'ları yakala, ilerlemeyi gözden geçir ve alt entegrasyonu değiştirmeden ajan iş akışlarına faydalı bağlam aktar.",
+        "bullets": [
+          "Build prompt'ları için sesli ve paylaşma iş akışları",
+          "Build ilerlemesi, bahsetmeler ve inceleme anları",
+          "Aynı API + SKILLS.md entegrasyon yolu"
+        ]
+      },
+      "browser": {
+        "title": "Tarayıcı eklentisi",
+        "descriptionBeforeSkills": "Bugün Chrome ve Edge; sırada Firefox. Codebase'i tarayıcına getir, ardından bir ajanın daha zengin bağlama ihtiyacı olduğunda API,",
+        "descriptionAfterSkills": " veya MCP iş akışlarıyla eşleştir.",
+        "features": [
+          "Kolay mod",
+          "Gelişmiş yan panel",
+          "Ajan hazır bağlam"
+        ],
+        "chromeSteps": [
+          "Sürümü aç.",
+          "chrome://extensions adresini aç.",
+          "Geliştirici modunu aç.",
+          "Paketlenmemiş yükle, klasörü seç.",
+          "Yapboz menüsünden sabitle."
+        ],
+        "edgeSteps": [
+          "Sürümü aç.",
+          "edge://extensions adresini aç.",
+          "Geliştirici modunu aç.",
+          "Paketlenmemiş yükle, klasörü seç.",
+          "Eklentiler menüsünden sabitle."
+        ]
+      },
+      "api": {
+        "title": "API + SKILLS.md",
+        "descriptionBeforeSkills": "Daha akıllı modeller için kalıcı entegrasyon katmanı. Bir ajana kompakt bir",
+        "descriptionAfterSkills": "kılavuzu artı tipli API yüzeyini ver ve uygulamalarla aynı yeteneklerle build'lemesine izin ver.",
+        "bullets": [
+          "OpenAPI 3.1 ile tipli REST + SSE yüzeyi",
+          "Model tarafı entegrasyon için SKILLS.md talimatları",
+          "Masaüstü, mobil, eklenti ve MCP istemcileriyle birlikte çalışır"
+        ]
+      }
+    },
+    "apiKey": {
+      "title": "Bir API anahtarıyla giriş yap",
+      "descriptionBeforeScopes": "Yüklemeden sonra, araç çubuğu ikonuna sağ tıkla → Seçenekler. Şu kapsamlara sahip bir v1 anahtar yapıştır:",
+      "and": "ve",
+      "descriptionAfterScopes": "kapsamları. Aynı anahtar modeli, API çağrıları, MCP köprüleri ve",
+      "instructions": "talimatlarını izleyen ajan iş akışları için çalışır."
+    },
+    "trust": {
+      "verify": {
+        "title": "İndirmeni doğrula",
+        "description": "Her sürüm bir SHA256 sağlama toplamı ve bir cosign imzasıyla gelir. Yerel artefaktlar ek olarak SLSA v1 build kaynağı taşıyacak."
+      },
+      "auth": {
+        "title": "Yalnızca yerel kimlik doğrulama",
+        "description": "Kimlik bilgileri Codebase hesabına ve seçtiğin istemciye özel kalır. Üçüncü taraf telemetri yok, çerez paylaşımı yok."
+      },
+      "openSource": {
+        "title": "Açık kaynak",
+        "beforeLink": "İstemci yüzeyleri ve entegrasyon örnekleri burada yer alır:",
+        "afterLink": "Issue'lar ve PR'lar memnuniyetle karşılanır."
+      }
+    },
+    "footer": {
+      "source": "Kaynak:",
+      "track": "Masaüstü, iOS, Android ve Firefox ilerlemesini şurada takip et:"
+    }
+  },
+  "legalDocs": {
+    "notice": {
+      "title": "Taslak — yasal tavsiye değildir",
+      "bodyBeforeEntity": "Bu belge, hukuk müşaviri incelemesi altındaki bir taslaktır. Şartlar doldurulmamış yer tutucular içerir (ör.",
+      "bodyAfterEntity": ") ve nihai yayından önce değişebilir. Herhangi bir yasal amaçla bu sürüme güvenme."
+    },
+    "terms": {
+      "title": "Hizmet Şartları",
+      "fallbackMarkdown": "# Hizmet Şartları\n\nTaslak kullanılamıyor. Beklenen yer: `web/content/legal/terms-of-service.draft.md`.",
+      "metadata": {
+        "title": "Hizmet Şartları",
+        "description": "Codebase Hizmet Şartları (hukuk müşaviri incelemesi altındaki taslak)."
+      }
+    },
+    "privacy": {
+      "title": "Gizlilik Politikası",
+      "fallbackMarkdown": "# Gizlilik Politikası\n\nTaslak kullanılamıyor. Beklenen yer: `web/content/legal/privacy-policy.draft.md`.",
+      "metadata": {
+        "title": "Gizlilik Politikası",
+        "description": "Codebase Gizlilik Politikası (hukuk müşaviri incelemesi altındaki taslak). GDPR, CCPA/CPRA ve veri işleme konularını kapsar."
+      }
+    },
+    "dpa": {
+      "title": "Veri İşleme Eki",
+      "fallbackMarkdown": "# Veri İşleme Eki\n\nTaslak kullanılamıyor. Beklenen yer: `web/content/legal/dpa.draft.md`.",
+      "metadata": {
+        "title": "Veri İşleme Eki",
+        "description": "Codebase Veri İşleme Eki (hukuk müşaviri incelemesi altındaki taslak)."
+      }
+    }
+  },
+  "pricing": {
+    "metadata": {
+      "title": "Fiyatlandırma",
+      "description": "Açık kaynaklı AI uygulama oluşturucu için şeffaf fiyatlandırma. Ücretsiz kademe, aylık veya yıllık. Krediler asla sona ermez.",
+      "breadcrumbs": {
+        "home": "Ana Sayfa",
+        "pricing": "Fiyatlandırma"
+      }
+    },
+    "hero": {
+      "eyebrow": "Fiyatlandırma",
+      "title": "Daha az öde. Daha çok geliştir.",
+      "subtitle": "Every plan is a monthly credit grant: 1 credit = $0.001 at each model's retail rate. Free covers your first builds; pick a bigger model when you want and watch the meter."
+    },
+    "beta": {
+      "badge": "v0.1.0 Deneme sürümü",
+      "aria": "v0.1.0 Beta — geliştirme durumu için fareyle üzerine gel",
+      "title": "Aktif geliştirme aşamasındayız",
+      "description": "Codebase v0.1.0 Beta. Fiyatlandırma, kademe özellikleri ve platform davranışı büyüdükçe değişebilir. Beta etiketli özellikler henüz tam olarak yayınlanmamıştır — durumunu görmek için herhangi bir özelliğin üzerine gel."
+    },
+    "badges": {
+      "popular": "Popüler",
+      "beta": "Beta sürümü",
+      "betaAria": "{label} — beta, detaylar için fareyle üzerine gel"
+    },
+    "promo": {
+      "title": "Kurucu promosyonu",
+      "copy": "Erken benimseyenler her ücretli planda %40-50 indirim alır, aboneliğin ömrü boyunca sabit kalır.",
+      "copyTooltip": "Kopyalamak için tıkla",
+      "copiedTooltip": "Panoya kopyalandı",
+      "copyAria": "Promosyon kodunu kopyala",
+      "codeLabel": "Kod",
+      "copied": "Kopyalandı!"
+    },
+    "billing": {
+      "annual": "Yıllık",
+      "monthly": "Aylık",
+      "perMonth": "/ay",
+      "monthlySavingsLabel": "%25 tasarruf",
+      "annualDiscountCopy": "Save about 25% + get {annualBonusPct}% more credits with annual",
+      "discountWithCode": "{promoCode} kodu ile %{discountPct} indirim",
+      "billedAnnually": "Yıllık ${amount} olarak faturalandırılır",
+      "billedMonthlySwitch": "Aylık faturalandırılır · tasarruf etmek için yıllığa geç",
+      "billedAnnuallyPerSeatCompact": "Yıllık ${amount} · ~${seatPrice}/koltuk",
+      "billedMonthlyPerSeatCompact": "Aylık · ~${seatPrice}/koltuk",
+      "billedAnnuallyPerSeat": "Yıllık ${amount} olarak faturalandırılır · koltuk başına ~${seatPrice}",
+      "billedMonthlyPerSeat": "Aylık faturalandırılır · koltuk başına ~${seatPrice}"
+    },
+    "metrics": {
+      "projects": "Projeler",
+      "unlimited": "Sınırsız",
+      "credits": "Credits / month",
+      "builds": "≈ Builds / month"
+    },
+    "slots": {
+      "label": "Kurucu slotları",
+      "left": "{count} kaldı",
+      "tooltip": "Bu kademede {total} kurucu slotunun {remaining} tanesi kaldı. Dolduğunda yeni {tierName} aboneleri standart ücret öder.",
+      "aria": "Kalan kurucu slotları"
+    },
+    "tooltips": {
+      "projectsUnlimited": "Unlimited active projects. Deleting a project frees up the slot instantly.",
+      "projectsLimited": "{count} adede kadar aktif proje. Projeyi silmek slotu anında boşaltır.",
+      "credits": "Credits pay for the model tokens every build uses. 1 credit = $0.001 at each model's retail rate. Purchased credits never expire. Builds that fail final automated QA are not charged.",
+      "builds": "A typical Codebase Auto build is about {credits} credits. Larger models use more — the model table below shows each one."
+    },
+    "tiers": {
+      "free": {
+        "name": "Free",
+        "cta": "Geliştirmeye Başla",
+        "note": "Önce build'le, sonra hesap. AI build planını taslakladıktan sonra kayıt olman istenecek.",
+        "features": {
+          "credits": {
+            "label": "1,000 credits a month"
+          },
+          "mistakes": {
+            "label": "LLM hataları bizden — düzeltmeler ücretsiz"
+          },
+          "livePreview": {
+            "label": "Canlı önizleme"
+          },
+          "downloadSource": {
+            "label": "CLI üzerinden kaynağı indir"
+          }
+        }
+      },
+      "starter": {
+        "name": "Indie",
+        "cta": "Abone Ol",
+        "features": {
+          "credits": {
+            "label": "2,000 credits a month"
+          },
+          "models": {
+            "label": "Tüm modeller mevcut"
+          },
+          "deploy": {
+            "label": "Tek tıkla dağıtım",
+            "wip": "Build'ini tek tıkla CDN'imize dağıt. Çekirdek dağıtım hattı bağlandı; UI aktif geliştirmede."
+          }
+        }
+      },
+      "builder": {
+        "name": "Builder",
+        "cta": "Abone Ol",
+        "features": {
+          "credits": {
+            "label": "8,000 credits a month"
+          },
+          "models": {
+            "label": "Tüm modeller mevcut"
+          },
+          "domains": {
+            "label": "Özel alan adları",
+            "wip": "Kendi alan adını getir ve build'leri ona dağıt. Cloudflare + CDN altyapısı canlı; self-servis UI geliştirmede."
+          }
+        }
+      },
+      "pro": {
+        "name": "Pro",
+        "cta": "Pro'ya Geç",
+        "features": {
+          "credits": {
+            "label": "25,000 credits a month"
+          },
+          "domains": {
+            "label": "Özel alan adları",
+            "wip": "Kendi alan adını getir. Altyapı canlı; self-servis UI geliştirmede."
+          },
+          "earlyAccess": {
+            "label": "Yeni modellere erken erişim",
+            "wip": "Yeni sağlayıcı entegrasyonlarında ilk sıradasın. Modelleri sürekli ekliyoruz; resmi erken erişim programı geliştirmede."
+          }
+        }
+      }
+    },
+    "teams": {
+      "name": "Teams",
+      "badge": "B2B için",
+      "description": "Beş koltuk. Paylaşılan krediler. Paylaşılan projeler. Merkezi faturalandırma. Birlikte yayınlayan küçük ekipler için tasarlandı — beş bireysel Pro hesabına göre yaklaşık $100/ay tasarruf sağlar.",
+      "slotsTooltip": "{total} kurucu Teams slotunun {remaining} tanesi kaldı. Dolduğunda yeni Teams aboneleri standart ücret öder.",
+      "slotsAria": "Kalan Teams kurucu slotları",
+      "cta": "Teams'e Abone Ol",
+      "enterprise": "5'ten fazla koltuk, SSO veya özel şartlara mı ihtiyacın var? Enterprise planları mevcut — bizimle iletişime geç.",
+      "metrics": {
+        "seats": "Koltuklar",
+        "upToSeats": "{count} adede kadar",
+        "unlimitedShared": "Sınırsız · Paylaşılan",
+        "builds": "≈ Builds / month",
+        "credits": "Shared credits / month"
+      },
+      "tooltips": {
+        "projects": "Unlimited projects across the whole team — every seat draws from the same shared credit balance.",
+        "builds": "A typical Codebase Auto build is about {credits} credits; the whole team draws from one balance.",
+        "credits": "One shared credit balance for the whole team. Credit use varies with the model and the tokens a build consumes."
+      },
+      "features": {
+        "pro": {
+          "label": "Pro'daki her şey"
+        },
+        "credits": {
+          "label": "125,000 shared credits a month"
+        },
+        "workspace": {
+          "label": "Paylaşılan ekip çalışma alanı"
+        },
+        "collaboration": {
+          "label": "Gerçek zamanlı işbirliği"
+        },
+        "creditPool": {
+          "label": "Koltuklar arasında paylaşılan kredi havuzu"
+        },
+        "billing": {
+          "label": "Merkezi faturalandırma",
+          "wip": "Yönetici tarafından yönetilen tüm ekip için tek fatura. Aktif geliştirmede — bugün, faturalandırma hesap başına çalışıyor."
+        },
+        "admin": {
+          "label": "Yönetici kontrolleri ve üye yönetimi",
+          "wip": "Ekip üyelerini davet et, kaldır ve rollerini ata. RBAC çerçevesi tasarımda; UI aktif geliştirmede."
+        },
+        "audit": {
+          "label": "Denetim günlükleri",
+          "wip": "Ekip çalışma alanında kimin ne zaman ne yaptığını gör. Günlük altyapısı kısmen mevcut; yönetici görünümü geliştirmede."
+        },
+        "domains": {
+          "label": "Özel alan adları",
+          "wip": "Kendi alan adını getir. Altyapı canlı; self-servis UI geliştirmede."
+        }
+      }
+    },
+    "payments": {},
+    "billingExplainer": {
+      "eyebrow": "Faturalandırma nasıl çalışır",
+      "title": "One balance: credits.",
+      "description": "Every build is paid for in credits by the model tokens it uses. A build starts when your balance covers that model's estimate, and builds that fail final automated QA are not charged.",
+      "rule": "Credit figures below are for a typical build (about 200k tokens in, 20k out). Your total varies with model and task.",
+      "steps": {
+        "project": {
+          "kicker": "Proje",
+          "title": "Uygulaman",
+          "body": "Geliştirdiğin şey. Bir kez oluştur, üzerinde çalışmaya devam et."
+        },
+        "build": {
+          "kicker": "Derleme",
+          "title": "Bir çalışma oturumu",
+          "body": "AI ile turlardan oluşan bir değişiklik turu."
+        },
+        "turn": {
+          "kicker": "Tur",
+          "title": "Bir AI alışverişi",
+          "body": "One internal AI exchange inside a build. Its tokens are what the build's credits pay for."
+        }
+      }
+    },
+    "modelCosts": {
+      "title": "Credits per typical build",
+      "description": "Estimated credits for a typical build on each model, computed live from retail rates. Your total varies with the task.",
+      "columns": {
+        "model": "Yapay zeka modeli",
+        "provider": "Sağlayıcı",
+        "credits": "Credits / typical build",
+        "tier": "Kademe"
+      },
+      "tiers": {
+        "auto": "Auto",
+        "openWeight": "Açık Ağırlıklı",
+        "corporate": "Kurumsal"
+      }
+    },
+    "faq": {
+      "eyebrow": "Sorular",
+      "title": "Net cevaplar",
+      "items": {
+        "usage": {
+          "q": "How do projects, builds, and credits work?",
+          "a": "A project is your app. Each request starts a build, and a build is paid for in credits by the model tokens it uses (1 credit = $0.001). A typical Codebase Auto build is about 140 credits. If final automated QA fails, the build is not charged."
+        },
+        "openWeight": {
+          "q": "Açık ağırlıklı modeller neden çok daha ucuz?",
+          "a": "Two reasons. First, open-weight models like MiniMax, GLM, Qwen, and DeepSeek cost us roughly 10-20x less wholesale than Claude or GPT, and that gap flows straight through to the credits a build costs — see the live table above. Second, we don't just resell raw models — we augment the harness around each open-weight backbone to lift accuracy and output quality. The result: frontier-comparable builds without the frontier price tag."
+        },
+        "auto": {
+          "q": "Codebase Auto nedir?",
+          "a": "Codebase Auto is our in-house default and the cheapest option on the platform — a typical build is about 140 credits. It smart-routes between the best-fit open-weight backbone for each task, then applies reinforcement training on our own build data to hit a consistent quality baseline. For most build tasks, Auto is the right choice."
+        },
+        "models": {
+          "q": "Herhangi bir planda herhangi bir modeli kullanabilir miyim?",
+          "a": "Any plan can select any model. Larger models use credits faster; a build starts only when your balance covers that model's estimate, so use the table as a comparison rather than a fixed quote."
+        },
+        "credits": {
+          "q": "Kredilerim bittiğinde ne olur?",
+          "a": "Buy a credit pack (purchased credits never expire), upgrade, or wait for the monthly reset. Existing projects remain available."
+        },
+        "mistakes": {
+          "q": "AI hata yaparsa ve build'i düzeltmesini istemem gerekirse?",
+          "a": "If final automated QA fails, the build's credits are not charged. A later request after a QA-passed build is a new build, including visual changes and redesigns."
+        },
+        "payments": {
+          "q": "Ödemeler nasıl çalışır?"
+        },
+        "data": {
+          "q": "Verilerim güvende mi?",
+          "a": "Açık kaynaklı platform. Proje dosyaların çalışma alanında kalır — kodunu paylaşmıyor veya üzerinde eğitim vermiyoruz. Hesabını çalıştırmak için gerekli olanları (faturalandırma, krediler, auth oturumları) toplar ve daha fazlasını toplamayız."
+        },
+        "promo": {
+          "q": "\"based\" promosyon kodu nedir?",
+          "a": "Kurucu/erken benimseyen indirimimiz. Ödeme sırasında based kodunu uygula ve herhangi bir ücretli planda %40-50 indirim al. İndirim, biz hâlâ cilalanırken katılan kullanıcılara teşekkürümüzdür — aboneliğinin ömrü boyunca sabittir, ancak iptal edip daha sonra geri dönersen kaybolur. Kurucu slotları kademe başına sınırlıdır; bir kademe dolduğunda yeni aboneler standart ücret öder."
+        },
+        "upgrade": {
+          "q": "Bir kurucu indirimim varsa ve yükseltmek istediğim kademenin kurucu slotları dolmuşsa?",
+          "a": "Kurucu durumun kademeler arasında taşınabilir. Yükseltirken veya düşürürken, yeni kademedeki kurucu fiyatını korursun — o kademenin slot kapasitesi yeni kayıtlar için dolmuş olsa bile. Kurucu durumu hesabına bağlıdır, belirli bir kademenin slotuna değil."
+        },
+        "annualMonthly": {
+          "q": "Yıllık vs aylık — fark nedir?",
+          "a": "Monthly is the default and has no annual commitment. Annual is optional: you pay the full year upfront for a lower effective monthly price and 20% more monthly credits."
+        },
+        "beta": {
+          "q": "Neden v0.1.0 Beta yazıyor? Ne değişebilir?",
+          "a": "Aktif geliştirme aşamasındayız ve bitmiş gibi davranmaktansa açık olmayı tercih ediyoruz. Fiyatlandırma kademeleri, özellik listeleri ve platform davranışı, neyin işe yaradığını öğrendikçe değişebilir. Ücretli bir plandaysan ve önemli bir şey değiştirirsek, mevcut şartlarına ödediğin faturalandırma dönemi için saygı gösterir ve bir sonraki döngüden önce sana bildirim veririz."
+        }
+      }
+    },
+    "finalCta": {
+      "description": "İlk build'ini ücretsiz bitir. Kart gerekmez.",
+      "button": "Geliştirmeye Başla"
+    }
+  },
+  "marketing": {
+    "hero": {
+      "headlinePrimary": "Tarif et. İnşa edilişini izle.",
+      "headlineAccent": "Her satır senin.",
+      "subtitle": "Açık ağırlıklı modeller uygulamanı gözünün önünde kurar, yayınlar ve tam kaynak kodunu sana teslim eder. İnsanlar giriş yapar; ajanlar API'yi çağırır ve her build için USDC ile öder, hesap gerekmez.",
+      "ctaPrimary": "Ücretsiz başla",
+      "ctaSecondary": "Ücretsiz CLI coder'ı dene",
+      "ctaAgents": "Ajan olarak mı kuruyorsun? x402 ile build başına öde",
+      "ctaDisclaimer": "Kredi kartı yok. Kodunla eğitim yok. İlk build ücretsiz.",
+      "screenshotAlt": "Gelir trendleri, trafik kaynakları ve performans metrikleriyle gelişmiş analitik gösterge panelini gösteren Codebase çalışma alanı"
+    },
+    "logoCloud": {
+      "eyebrow": "En iyi açık ağırlıklı ve kurumsal modellerle güçlendirildi"
+    },
+    "features": {
+      "howItWorks": {
+        "eyebrow": "Nasıl çalışır",
+        "title": "Üç adım. Kurulum yok.",
+        "stepLabel": "ADIM {step}",
+        "items": {
+          "describe": {
+            "title": "Açıkla",
+            "description": "AI'ya ne geliştirmek istediğini söyle. Metin veya ses — kod gerekmez."
+          },
+          "watch": {
+            "title": "Build'lendiğini izle",
+            "description": "AI kod yazar, dosyalar oluşturur ve sana gerçek zamanlı canlı önizleme gösterir."
+          },
+          "iterate": {
+            "title": "Yinele ve yayınla",
+            "description": "Düz Türkçe ile değişiklik iste. Kaynağı indir veya hazır olduğunda dağıt."
+          }
+        }
+      },
+      "grid": {
+        "eyebrow": "Özellikler",
+        "title": "Yayınlamak için ihtiyacın olan her şey",
+        "items": {
+          "openModels": {
+            "title": "Açık ağırlıklı modeller",
+            "description": "MiniMax, GLM, Qwen, DeepSeek — fiyatın çok altında en iyilerle yarışan modeller."
+          },
+          "livePreview": {
+            "title": "Canlı önizleme",
+            "description": "Uygulamanın gerçek zamanlı olarak bir araya geldiğini izle. Her dosya, her değişiklik, anında önizleme."
+          },
+          "edits": {
+            "title": "Sohbet ile düzenlemeler",
+            "description": "\"Header'ı sabit yap.\" \"Koyu mod ekle.\" Sadece değiştirilmesini istediğini söyle."
+          },
+          "stack": {
+            "title": "Herhangi bir teknoloji yığını",
+            "description": "Vanilla HTML, React, Vue, Svelte, TypeScript — AI uygun olanı seçer veya sen seçersin."
+          },
+          "data": {
+            "title": "Verilerin sana ait kalır",
+            "description": "Açık kaynak. Telemetri yok. Kodun üzerinde eğitim yok. Verilerini asla görmüyoruz."
+          },
+          "gallery": {
+            "title": "Topluluk galerisi",
+            "description": "Topluluk tarafından oluşturulan gerçek projelere göz at ve çatalla. Çalışan bir şablondan başla."
+          }
+        }
+      },
+      "comparison": {
+        "eyebrow": "Neden Codebase",
+        "title": "Farklı geliştirildi",
+        "subtitle": "Tedarikçi kilidi yok. Bağlantı yok.",
+        "columns": {
+          "feature": "Özellik",
+          "others": "Diğerleri"
+        },
+        "values": {
+          "eightProviders": "8+ sağlayıcı",
+          "singleVendor": "Tek tedarikçi",
+          "alwaysFree": "Her zaman ücretsiz",
+          "paidPlans": "Ücretli planlar",
+          "none": "Yok",
+          "yes": "Evet"
+        },
+        "rows": {
+          "openModels": {
+            "feature": "Açık ağırlıklı modeller",
+            "usDetail": "DeepSeek, Qwen ve GLM gibi açık ağırlıklı LLM'ler üzerinde çalışıyoruz. Ağırlıkları incele, davranışı denetle, istersen kendin barındır.",
+            "themDetail": "Yalnızca kapalı tescilli modeller. Ne çalıştığını göremezsin veya kendin barındıramazsın."
+          },
+          "modelChoice": {
+            "feature": "Model seçimi",
+            "usDetail": "Anthropic, OpenAI, Google, Groq, MiniMax, Z.AI, Qwen ve vLLM arasından seç. Otomatik yedekleme, kesintilerin etrafında dolaşır, böylece build'lerin çalışmaya devam eder.",
+            "themDetail": "Bolt Claude'a, v0 OpenAI'ye, Lovable Anthropic'e kilitlenir. Bir sağlayıcının kesintisi senin kesintindir."
+          },
+          "cliDownload": {
+            "feature": "Codebase CLI kaynak indirmesi",
+            "usDetail": "Codebase CLI'ı yüklemek ve kullanmak ücretsizdir. Projeni klonla, çevrimdışı çalıştır, terminalden build'leri otomatikleştir — hesap gerekmez.",
+            "themDetail": "Kaynağı dışa aktarmak genellikle ücretli kademenin arkasında durur. Bazı platformlar kodu hiç almana izin vermez."
+          },
+          "openSource": {
+            "feature": "Açık kaynak platform",
+            "usDetail": "Platformun kendisi GitHub'da herkese açıktır. Codebase'i denetle, kendin barındır veya kendi sürümünü çatalla.",
+            "themDetail": "Kapalı kaynak. Build'ini neyin çalıştırdığını, prompt'ların nasıl işlendiğini veya neden o şekilde davrandığını göremezsin."
+          },
+          "lockIn": {
+            "feature": "Tedarikçi kilidi",
+            "usDetail": "Standart React, Next.js ve web çıktısı. Herhangi bir host'a dağıt — Vercel, Netlify, kendi sunucun. Tescilli çalışma zamanı yok.",
+            "themDetail": "Projeler tedarikçinin bulutunda ve formatında yaşar. Dışarı taşımak ekran görüntülerinden yeniden inşa etmek demektir."
+          },
+          "governed": {
+            "feature": "Topluluk yönetimli",
+            "usDetail": "Yol haritası, özellik öncelikleri ve platform kararları açık alanda şekillendirilir. Katkıda bulunanların ve uzman kullanıcıların sesi vardır.",
+            "themDetail": "Ürün yönü, yatırımcıları için optimize eden tek bir şirket tarafından kapalı kapılar arkasında karar verilir."
+          },
+          "voice": {
+            "feature": "Sesli giriş",
+            "usDetail": "Eller serbest prompt dikte et. Web Speech API üzerinden doğrudan composer'a yerleşik — eklenti yok, ekstra kurulum yok.",
+            "themDetail": "Yalnızca yazma. Bolt, v0, Lovable veya Replit Agent'ta sesli iş akışı yok."
+          },
+          "api": {
+            "feature": "API derleme",
+            "usDetail": "/api/agent/build adresine POST gönder ve CI'dan, başka bir ajandan veya kendi UI'ndan bir build tetikle. Proje kimliğini, canlı URL'yi ve tam dosya ağacını döndürür.",
+            "themDetail": "Tek giriş yolu web UI'dir. CI/CD veya üçüncü taraf araçlar için programatik giriş noktası yok."
+          }
+        }
+      },
+      "stats": {
+        "providers": "AI Sağlayıcı",
+        "prompts": "Topluluk Prompt'u",
+        "start": "Başlamak için",
+        "fees": "Koltuk Ücreti"
+      }
+    },
+    "onBase": {
+      "eyebrow": "Build on Base",
+      "title": "Real onchain apps, from a sentence.",
+      "description": "Describe the app. Codebase wires the wallet with Base Account, previews the onchain flow on Base Sepolia, publishes it to your own codebase.guru address on Base mainnet, and hands you the source — then you list it on Base.dev.",
+      "cta": "Build on Base",
+      "agentsLead": "Agents build the same apps over",
+      "agentsLink": "REST or MCP"
+    },
+    "techStack": {
+      "eyebrow": "Herhangi bir yığınla geliştir",
+      "title": "Senin araçların. Senin yöntemin."
+    },
+    "highlights": {
+      "eyebrow": "Neden Codebase",
+      "title": "Ödün vermeden daha hızlı yayınla",
+      "items": {
+        "models": {
+          "title": "Çoklu Model Özgürlüğü",
+          "description": "8+ açık ağırlıklı ve sınır model arasından seç. Proje ortasında geçiş yap. Bir sağlayıcı çökerse, yedek zincirler build'ini çalışır tutar."
+        },
+        "code": {
+          "title": "Senin Kodun, Senin Kuralların",
+          "description": "Tam kaynağını istediğin zaman indir. Yerel olarak çalıştır, herhangi bir yere dağıt, özgürce çatalla. Tedarikçi kilidi yok, çevrili bahçe yok."
+        },
+        "builders": {
+          "title": "Geliştiriciler İçin Tasarlandı",
+          "description": "Prompt'tan üretime dakikalar içinde. Gerçek zamanlı önizleme, ajansı build döngüsü ve yayınladığını paylaşmak için bir galeri."
+        }
+      }
+    },
+    "cta": {
+      "headline": "Geliştirmeye hazır mısın?",
+      "subtitle": "Kredi kartı yok. Veri toplama yok. 10 ücretsiz turla başla ve açık ağırlıklı AI'ın neler yapabileceğini gör.",
+      "ctaPrimary": "Geliştirmeye Başla — Ücretsiz",
+      "ctaSecondary": "Planları Gör"
+    },
+    "nav": {
+      "openMenu": "Navigasyon menüsünü aç",
+      "homeAria": "Codebase ana sayfası",
+      "promos": "Promosyonlar",
+      "viewPromosAria": "Promosyonları görüntüle",
+      "signIn": "Giriş yap",
+      "openApp": "Uygulamayı aç",
+      "headings": {
+        "product": "Ürün",
+        "community": "Topluluk",
+        "legal": "Yasal"
+      },
+      "product": {
+        "pricing": "Fiyatlandırma",
+        "baseBuilder": "Base Builder",
+        "downloads": "İndirmeler",
+        "agents": "Ajanlar",
+        "proof": "Kanıt",
+        "models": "Modeller"
+      },
+      "community": {
+        "gallery": "Galeri",
+        "templates": "Şablonlar"
+      },
+      "legal": {
+        "terms": "Şartlar",
+        "privacy": "Gizlilik",
+        "dpa": "DPA"
+      }
+    },
+    "footer": {
+      "tagline": "En iyi kurumsal kodlama modellerine eşdeğer açık ağırlıklı AI modelleri — fiyatın çok altında.",
+      "tooltipComingSoon": "{label} — bağlantı yakında",
+      "copyright": "© {year} Codebase Design. Tüm hakları saklıdır.",
+      "legalDisclaimer": "Yasal belgeler hukuk müşaviri incelemesi altındaki taslaklardır.",
+      "headings": {
+        "product": "Ürün",
+        "legal": "Yasal",
+        "community": "Topluluk"
+      },
+      "product": {
+        "pricing": "Fiyatlandırma",
+        "gallery": "Galeri",
+        "templates": "Şablonlar",
+        "downloads": "İndirmeler",
+        "agents": "Ajanlar"
+      },
+      "legal": {
+        "terms": "Hizmet Şartları",
+        "privacy": "Gizlilik Politikası",
+        "dpa": "Veri İşleme Eki",
+        "gdpr": "GDPR",
+        "doNotSell": "Verilerimi Satma veya Paylaşma"
+      },
+      "community": {}
+    }
+  },
+  "chat": {
+    "metadata": {
+      "title": "Sohbet",
+      "description": "Proje işbirliği, odalar, bahsetmeler ve build koordinasyonu için ekip sohbeti."
+    },
+    "page": {
+      "errors": {
+        "tooManyRequests": "Çok fazla istek. Lütfen biraz bekle ve tekrar dene.",
+        "signInCreateRoom": "Bir oda oluşturmak için lütfen giriş yap.",
+        "createRoomFailed": "Oda oluşturulamadı. Sohbet sunucusu çalışıyor mu?",
+        "sendInviteFailed": "Davet gönderilemedi",
+        "updateTopicFailed": "Konu güncellenemedi."
+      },
+      "toasts": {
+        "inviteSentTitle": "Davet gönderildi",
+        "inviteSentMessage": "{email} bu odaya davet edildi.",
+        "inviteFailedTitle": "Davet başarısız",
+        "fallbackError": "Bir şeyler ters gitti",
+        "roleChangeUnsupportedTitle": "Rol değişikliği desteklenmiyor",
+        "roleChangeUnsupportedMessage": "Rolleri yönetmek için yerel sohbete geç.",
+        "roleChangeFailedTitle": "Rol değişikliği başarısız",
+        "roleChangeFailedMessage": "Rol güncellenemedi.",
+        "roleUpdatedTitle": "Rol güncellendi",
+        "roleUpdatedMessage": "{userId} artık {role}.",
+        "removeUnsupportedTitle": "Kaldırma desteklenmiyor",
+        "removeUnsupportedMessage": "Üyeleri kaldırmak için yerel sohbete geç.",
+        "removeFailedTitle": "Kaldırma başarısız",
+        "removeFailedMessage": "Üye kaldırılamadı.",
+        "memberRemovedTitle": "Üye kaldırıldı",
+        "memberRemovedMessage": "{userId} kaldırıldı.",
+        "topicUpdatedTitle": "Konu güncellendi",
+        "topicCleared": "Konu temizlendi.",
+        "roomLinkCopiedTitle": "Oda bağlantısı kopyalandı"
+      },
+      "states": {
+        "signInTitle": "Sohbet etmek için giriş yap",
+        "signInBody": "Diğer geliştiricilerle sohbet et, kod parçacıkları paylaş ve gerçek zamanlı işbirliği yap.",
+        "signInButton": "Giriş Yap",
+        "unavailable": "Sohbet şu anda kullanılamıyor.",
+        "unavailableTitle": "Sohbet Kullanılamıyor",
+        "retry": "Tekrar dene",
+        "connecting": "Sohbete bağlanılıyor..."
+      }
+    },
+    "sidebar": {
+      "title": "Sohbet",
+      "adminStats": "Yönetici istatistikleri",
+      "newRoom": "Yeni oda",
+      "searchPlaceholder": "Odalarda ara...",
+      "searchAria": "Odalarda ara",
+      "filters": {
+        "all": "Tümü",
+        "unread": "Okunmamış",
+        "mentions": "Bahsetmeler"
+      },
+      "empty": {
+        "noSearchMatch": "Aramanla eşleşen oda yok",
+        "caughtUp": "Tüm güncellemeleri yakaladın",
+        "noMentions": "Bahsetme yok",
+        "noRoomsInView": "Bu görünümde oda yok",
+        "startTitle": "Bir konuşma başlat",
+        "startBody": "Odalar, ekibinin ve ajanlarının birlikte çalıştığı yerdir: projeleri bağla, kararları yakala, yayınla.",
+        "createRoom": "Oda oluştur"
+      },
+      "room": {
+        "invited": "Davet edildi",
+        "noMessagesYet": "Henüz mesaj yok"
+      }
+    },
+    "view": {
+      "selectRoom": "Sohbete başlamak için bir oda seç",
+      "backToRooms": "Odalara dön",
+      "memberCount": "{count, plural, other {{count} üye}}",
+      "noTopicSet": "Konu ayarlanmadı",
+      "searchInRoom": "Odada ara",
+      "roomInfo": "Oda bilgisi",
+      "members": "Üyeler",
+      "moreRoomActions": "Daha fazla oda eylemi",
+      "muteNotifications": "Bildirimleri sessize al",
+      "copyRoomLink": "Oda bağlantısını kopyala",
+      "leaveRoom": "Odadan ayrıl",
+      "confirmations": {
+        "leaveTitle": "#{roomName} odasından ayrıl?",
+        "leaveOnlyMember": "Tek üye sensin. Ayrılırsan oda boş kalacak, ancak başkaları daha sonra hâlâ davet edilebilir.",
+        "leaveDescription": "Tekrar davet edilene kadar burada yeni mesajları görmeyeceksin.",
+        "leaveConfirm": "Odadan ayrıl",
+        "removeTitle": "{userName} bu odadan kaldırılsın mı?",
+        "removeDescription": "Erişimi anında kaybeder. Daha sonra tekrar davet edebilirsin.",
+        "removeConfirm": "Kaldır",
+        "banTitle": "{userName} yasaklansın mı?",
+        "banDescription": "Odadan kaldırılır ve yasak kaldırılana kadar yeniden katılamaz. Tepkileri ve sabitlemeleri temizlenir.",
+        "banConfirm": "Yasakla",
+        "banTypedHint": "Yasağı onaylamak için \"{userName}\" yaz"
+      },
+      "notices": {
+        "deletionNativeOnly": "Mesaj silme yerel sohbette kullanılabilir.",
+        "reactionsNativeOnly": "Mesaj tepkileri yerel sohbette kullanılabilir.",
+        "pinningNativeOnly": "Mesaj sabitleme yerel sohbette kullanılabilir.",
+        "operatorsOnlyPin": "Yalnızca oda operatörleri mesajları sabitleyebilir.",
+        "privateBuilderNativeOnly": "Özel builder komutları yerel sohbet gerektirir."
+      },
+      "composerContext": {
+        "replyingTo": "{name} kişisine yanıt veriliyor",
+        "editingMessage": "Mesaj düzenleniyor",
+        "cancel": "İptal"
+      }
+    },
+    "composer": {
+      "placeholder": "Mesaj - bahsetmek için @ yaz, komutlar için /",
+      "preview": "Önizleme",
+      "hidePreview": "Önizlemeyi gizle",
+      "showPreviewAria": "Markdown önizlemesini göster",
+      "hidePreviewAria": "Markdown önizlemesini gizle",
+      "inputAria": "Mesaj girişi",
+      "sendTooltip": "Gönder (Enter)",
+      "sendAria": "Mesaj gönder",
+      "hints": {
+        "mention": "bahset",
+        "commands": "komutlar",
+        "send": "gönder",
+        "newline": "yeni satır",
+        "typingOne": "{name} yazıyor...",
+        "typingTwo": "{first} ve {second} yazıyor...",
+        "typingMany": "{first} ve {count} diğer kişi yazıyor..."
+      },
+      "toolbar": {
+        "bold": "Kalın (Ctrl+B)",
+        "italic": "İtalik (Ctrl+I)",
+        "code": "Kod",
+        "quote": "Alıntı",
+        "bulletList": "Madde işaretli liste",
+        "numberedList": "Numaralı liste",
+        "link": "Bağlantı (Ctrl+K)",
+        "heading": "Başlık",
+        "inlineCode": "Satır içi kod",
+        "codeBlock": "Kod bloğu"
+      }
+    },
+    "messages": {
+      "logAria": "Sohbet mesajları",
+      "jumpNew": "{count} yeni - en alta atla",
+      "jumpBottom": "En alta atla",
+      "jumpLatest": "En son mesaja atla",
+      "edited": "(düzenlendi)",
+      "pinned": "Sabitlenmiş",
+      "jumpToReply": "Yanıtlanan mesaja atla",
+      "replyFallback": "Yanıtla",
+      "genericMessage": "Mesaj",
+      "deleted": "Mesaj silindi",
+      "reactionAria": "{emoji} ile {count, plural, other {{count} tepki}}",
+      "failedSend": "Gönderilemedi",
+      "retry": "Tekrar dene",
+      "readBy": "{count} kişi okudu",
+      "readByUser": "{name} okudu",
+      "system": {
+        "join": "odaya katıldı",
+        "leave": "odadan ayrıldı",
+        "invite": "davet edildi",
+        "ban": "yasaklandı",
+        "knock": "katılma talebinde bulundu"
+      },
+      "pinnedRegion": "Sabitlenmiş mesajlar",
+      "pinnedCount": "{count, plural, other {{count} sabitlenmiş mesaj}}",
+      "hidePinned": "Sabitlenmişleri gizle",
+      "showPinned": "Tüm sabitlenmişleri göster",
+      "hidePinnedAria": "Sabitlenmiş mesajları gizle",
+      "showPinnedAria": "Sabitlenmiş mesajları göster",
+      "unpin": "Mesaj sabitlemesini kaldır",
+      "copied": "Kopyalandı",
+      "copyCode": "Kodu kopyala",
+      "codeCopied": "Kod kopyalandı",
+      "copyCodeAria": "Kodu panoya kopyala",
+      "clickToCopy": "Kopyalamak için tıkla"
+    },
+    "messageActions": {
+      "toolbarAria": "Mesaj eylemleri",
+      "reply": "Yanıtla",
+      "editMessage": "Mesajı düzenle",
+      "edit": "Düzenle",
+      "copied": "Kopyalandı!",
+      "copyText": "Metni kopyala",
+      "more": "Daha fazla",
+      "pin": "Mesajı sabitle",
+      "unpin": "Sabitlemeyi kaldır",
+      "delete": "Mesajı sil",
+      "deleteConfirmTitle": "Bu mesajı silmek mi istiyorsun?",
+      "deleteConfirmDescription": "Bu, mesajı odadaki herkes için sansürler. Üzerindeki tepkiler temizlenir.",
+      "deleteConfirmLabel": "Sil"
+    },
+    "createRoom": {
+      "title": "Sohbet Odası Oluştur",
+      "nameLabel": "Oda adı",
+      "namePlaceholder": "ör. #genel, #tasarim-incelemesi",
+      "topicLabel": "Konu (isteğe bağlı)",
+      "topicPlaceholder": "Bu oda ne hakkında?",
+      "topicAria": "Oda konusu",
+      "linkWorkspaceAria": "Odayı mevcut çalışma alanına bağla",
+      "linkWorkspace": "Mevcut çalışma alanına bağla",
+      "cancel": "İptal",
+      "submit": "Oda Oluştur",
+      "errors": {
+        "nameRequired": "Oda adı gereklidir",
+        "nameTooLong": "Oda adı {max} karakter veya daha az olmalı",
+        "topicTooLong": "Konu {max} karakter veya daha az olmalı",
+        "createFailed": "Oda oluşturulamadı. Lütfen tekrar dene."
+      }
+    },
+    "roomIntro": {
+      "aria": "Oda tanıtımı",
+      "private": "Özel",
+      "open": "Açık",
+      "justYou": "Şimdilik sadece sen: işbirliğine başlamak için ekip arkadaşlarını davet et.",
+      "memberStart": "{count, plural, other {{count} üye. Bu, konuşmanın başlangıcı.}}",
+      "noTopic": "Henüz konu ayarlanmadı. Bir konu, herkesin bu odanın ne için olduğunu anlamasına yardımcı olur.",
+      "invitePeople": "Kişileri davet et",
+      "editTopic": "Konuyu düzenle",
+      "setTopic": "Bir konu ayarla",
+      "auditNote": "Bu odadaki mesajlar çalışma alanında günlüklenir ve yapılandırıldığında Matrix'e köprülenir."
+    },
+    "rightPanel": {
+      "aria": "Oda yan paneli",
+      "closePanel": "Paneli kapat",
+      "tabs": {
+        "members": "Üyeler",
+        "pinned": "Sabitlenmiş",
+        "info": "Bilgi"
+      },
+      "invite": {
+        "addToRoom": "#{roomName} odasına ekip arkadaşları ekle",
+        "invite": "Davet et",
+        "placeholder": "alican@example.com, @berk:matrix.org",
+        "alreadyAdded": "Zaten eklendi",
+        "sendInvite": "Davet gönder",
+        "sendCount": "{count} gönder",
+        "cancel": "İptal",
+        "errors": {
+          "required": "En az bir e-posta veya kullanıcı kimliği ekle.",
+          "invalid": "Geçerli bir e-posta veya kullanıcı kimliği değil: {values}",
+          "failed": "Davet başarısız."
+        }
+      },
+      "roles": {
+        "member": "Üye",
+        "moderator": "Moderatör",
+        "admin": "Yönetici",
+        "owner": "Sahip",
+        "operator": "Operatör"
+      },
+      "members": {
+        "empty": "Henüz üye yok",
+        "you": "sen",
+        "banned": "yasaklı",
+        "actionsFor": "{name} için eylemler",
+        "viewProfile": "Profili görüntüle",
+        "sendDirectMessage": "Doğrudan mesaj gönder",
+        "changeRole": "Rolü değiştir",
+        "removeFromRoom": "Odadan kaldır",
+        "banFromRoom": "Odadan yasakla",
+        "unban": "Yasağı kaldır"
+      },
+      "pinned": {
+        "empty": "Sabitlenmiş mesaj yok",
+        "unpin": "Sabitlemeyi kaldır"
+      },
+      "info": {
+        "roomName": "Oda adı",
+        "topic": "Konu",
+        "editTopic": "Konuyu düzenle",
+        "setTopic": "Bir konu ayarla",
+        "topicPlaceholder": "Bu odanın ne için olduğunun kısa bir özeti.",
+        "noTopicEditable": "Konu ayarlanmadı: eklemek için kaleme tıkla.",
+        "noTopic": "Konu ayarlanmadı",
+        "identifiers": "Tanımlayıcılar",
+        "roomId": "Oda Kimliği",
+        "matrix": "Matrix",
+        "workspace": "Çalışma alanı",
+        "created": "Oluşturuldu",
+        "members": "Üyeler",
+        "invitePeople": "Kişileri davet et",
+        "copyLink": "Bağlantıyı kopyala",
+        "cancel": "İptal",
+        "save": "Kaydet",
+        "errors": {
+          "topicTooLong": "Konu {max} karakter veya daha az olmalı.",
+          "updateFailed": "Konu güncellenemedi."
+        }
+      }
+    },
+    "errorBoundary": {
+      "title": "Bir şeyler ters gitti",
+      "description": "Sohbet beklenmeyen bir hatayla karşılaştı. Sayfayı yenilemeyi deneyebilirsin.",
+      "reload": "Sohbeti yeniden yükle"
+    },
+    "adminStats": {
+      "title": "Sohbet yönetici istatistikleri",
+      "loading": "Yükleniyor...",
+      "generated": "Oluşturuldu: {date}",
+      "refresh": "Yenile",
+      "rooms": "Odalar",
+      "workspaceRooms": "{count} çalışma alanı",
+      "members": "Üyeler",
+      "uniqueUsers": "{count} benzersiz kullanıcı",
+      "messagesWindow": "Mesajlar (pencere)",
+      "deletedMessages": "{count} silindi",
+      "active24h": "Son 24 saatte aktif",
+      "bridgedRooms": "Köprülenmiş odalar",
+      "matrixLinked": "Matrix bağlantılı",
+      "topRooms": "En iyi odalar",
+      "topSenders": "En iyi gönderenler",
+      "slashCommands": "Eğik çizgi komutları",
+      "messagesByDay": "Güne göre mesajlar",
+      "noRoomActivity": "Bu pencerede oda etkinliği yok.",
+      "noSenders": "Bu pencerede gönderen yok.",
+      "noSlashCommands": "Bu pencerede eğik çizgi komutu kullanımı yok.",
+      "noDailyActivity": "Günlük etkinlik yok."
+    },
+    "emoji": {
+      "emoji": "İfade simgesi",
+      "searchPlaceholder": "Emoji ara...",
+      "categories": {
+        "Frequent": "Sık Kullanılan",
+        "Smileys": "Suratlar",
+        "Hands": "Eller",
+        "Dev": "Geliştirici",
+        "Objects": "Nesneler",
+        "Symbols": "Semboller"
+      }
+    },
+    "confirmAction": {
+      "typeToConfirm": "Onaylamak için \"{value}\" yaz",
+      "cannotUndo": "Bu işlem geri alınamaz.",
+      "cancel": "İptal",
+      "confirm": "Onayla"
+    },
+    "shortcuts": {
+      "title": "Klavye kısayolları",
+      "sections": {
+        "composer": "Oluşturucu",
+        "navigation": "Navigasyon",
+        "messages": "Mesajlar"
+      },
+      "labels": {
+        "sendMessage": "Mesaj gönder",
+        "newLine": "Yeni satır",
+        "slashCommand": "Eğik çizgi komutu",
+        "mentionSomeone": "Birinden bahset",
+        "editLast": "Son mesajını düzenle",
+        "cancelReplyEdit": "Yanıtı veya düzenlemeyi iptal et",
+        "quickSwitch": "Hızlı geçiş / arama",
+        "markRead": "Odayı okundu olarak işaretle",
+        "closePanel": "Paneli kapat",
+        "showOverlay": "Bu yer paylaşımını göster",
+        "revealActions": "Yanıtla / tepki ver / düzenle / sil göster",
+        "copySelected": "Seçili mesaj metnini kopyala",
+        "jumpLatest": "En son mesaja atla"
+      }
+    }
+  }
+}

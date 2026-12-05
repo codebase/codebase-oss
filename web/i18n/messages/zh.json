@@ -1,0 +1,2469 @@
+{
+  "common": {
+    "loading": "加载中…",
+    "save": "保存",
+    "cancel": "取消",
+    "close": "关闭",
+    "back": "返回",
+    "next": "下一步",
+    "continue": "继续",
+    "confirm": "确认",
+    "delete": "删除",
+    "edit": "编辑",
+    "settings": "设置"
+  },
+  "appShell": {
+    "sidebar": {
+      "newChat": "新建聊天",
+      "collapseSidebar": "收起侧边栏",
+      "expandSidebar": "展开侧边栏",
+      "searchPlaceholder": "搜索...",
+      "searchShortcut": "搜索（⌘K）",
+      "searchCommandAria": "搜索（Command+K）",
+      "currentProject": "当前项目",
+      "building": "构建中...",
+      "untitled": "未命名",
+      "settings": "设置",
+      "connected": "已连接",
+      "reconnecting": "重新连接中...",
+      "reconnectingWithCount": "重新连接中...（{count}）",
+      "retryNow": "重新连接中...点击立即重试",
+      "retryNowWithCount": "重新连接中（第 {count} 次）- 点击立即重试",
+      "reconnect": "重新连接",
+      "nav": {
+        "build": "构建",
+        "home": "首页",
+        "projects": "项目",
+        "templates": "模板",
+        "chat": "聊天",
+        "referrals": "推荐"
+      },
+      "community": {
+        "gallery": "作品库"
+      },
+      "sections": {
+        "favorites": "收藏",
+        "recentProjects": "最近的项目"
+      },
+      "empty": {
+        "gallery": "作品库暂无内容",
+        "favorites": "暂无收藏",
+        "recentProjects": "暂无最近项目"
+      }
+    }
+  },
+  "settings": {
+    "status": {
+      "loadingAccountSettings": "正在加载账户设置",
+      "authRequiredTitle": "需要登录",
+      "authRequiredBody": "账户设置仅对已登录用户开放。"
+    },
+    "language": {
+      "title": "语言",
+      "description": "选择应用使用的语言。未翻译的内容将回退为英文。",
+      "label": "显示语言",
+      "saved": "语言已更新",
+      "saveError": "无法更新语言，请重试。"
+    },
+    "tabs": {
+      "profile": {
+        "title": "个人资料",
+        "description": "身份与账户基础信息",
+        "pageDescription": "你的身份信息与账户元数据。"
+      },
+      "development": {
+        "title": "开发",
+        "description": "构建工作流的默认设置",
+        "pageDescription": "编辑、模型选择与界面行为的默认设置。"
+      },
+      "billing": {
+        "title": "账单",
+        "description": "计划、积分与使用情况",
+        "pageDescription": "来自实时计费系统的当前计划与积分状态。"
+      },
+      "security": {
+        "title": "安全",
+        "description": "当前认证与钱包状态",
+        "pageDescription": "当前认证状态与钱包/账户状态。"
+      },
+      "team": {
+        "title": "团队",
+        "description": "席位、角色、账单所有者和转移",
+        "pageDescription": "Reserve team seats, roles, billing-owner, shared credential, team API-key, and project-transfer controls."
+      },
+      "usage": {
+        "title": "Usage",
+        "description": "Live build, token, and invoice telemetry",
+        "pageDescription": "Track live token, billing, rate-limit, and build-queue telemetry for this account."
+      },
+      "notifications": {
+        "title": "Notifications",
+        "description": "Deploy, domain, billing, and incident email",
+        "pageDescription": "Choose which deployment, domain, billing, security, and incident emails reach your inbox."
+      },
+      "privacy": {
+        "title": "Privacy",
+        "description": "Data export and account deletion",
+        "pageDescription": "Export your account data or request reviewed account deletion with billing, project, referral, and audit-log warnings."
+      },
+      "domains": {
+        "title": "Domains",
+        "description": "DNS, TLS, and custom hostname status",
+        "pageDescription": "Inspect DNS, verification, and TLS state for Codebase-managed and custom hostnames."
+      },
+      "api-keys": {
+        "title": "API Keys",
+        "description": "Scoped access for CLI and integrations",
+        "pageDescription": "Create, rotate, and revoke scoped credentials for integrations and automation."
+      },
+      "credentials": {
+        "title": "Credentials",
+        "description": "Encrypted deploy and service secrets",
+        "pageDescription": "Store encrypted deploy and service secrets for first-party and third-party integrations."
+      },
+      "webhooks": {
+        "title": "Webhooks",
+        "description": "Build, deploy, and billing event delivery",
+        "pageDescription": "Review the supported event catalog, delivery semantics, retry schedule, and signing requirements."
+      },
+      "referrals": {
+        "title": "推荐",
+        "description": "分享你的推荐码，赢取积分",
+        "pageDescription": "邀请好友，他们使用构建时你将获得积分。"
+      },
+      "legal": {
+        "title": "法律",
+        "description": "服务条款与隐私政策",
+        "pageDescription": "服务条款、隐私政策以及你的数据权利。"
+      },
+      "invites": {
+        "title": "邀请",
+        "description": "你的好友邀请码",
+        "pageDescription": "分享邀请码，让其他人加入 Codebase。"
+      }
+    },
+    "profile": {
+      "accountInformation": {
+        "title": "账户信息",
+        "description": "管理当前为你的账户保存的核心身份字段。",
+        "unnamedAccount": "未命名账户",
+        "noEmail": "未填写邮箱",
+        "memberSince": "注册于 {date}",
+        "developmentPreview": "开发预览"
+      },
+      "fields": {
+        "displayName": "显示名称",
+        "email": "邮箱",
+        "avatarUrl": "头像 URL",
+        "accountId": "账户 ID"
+      },
+      "errors": {
+        "displayNameRequired": "请填写显示名称。",
+        "avatarProtocol": "头像 URL 必须使用 http 或 https。",
+        "avatarInvalid": "头像 URL 必须是有效的 URL。"
+      },
+      "actions": {
+        "saveProfile": "保存资料"
+      },
+      "notifications": {
+        "savedTitle": "资料已保存",
+        "savedMessage": "你的账户资料已更新。",
+        "saveFailedTitle": "保存失败",
+        "saveFailedMessage": "无法保存资料。"
+      }
+    },
+    "referrals": {
+      "panel": {
+        "authRequired": "登录以访问您的推荐看板。",
+        "code": {
+          "currentLabel": "您的推荐码",
+          "changeTitle": "更改推荐码",
+          "generateTitle": "生成推荐码",
+          "formatDescription": "格式：名称-数字（例如 josh-42069）。不带数字的虚荣码仅限管理员。",
+          "claim": "认领",
+          "autoGenerate": "自动生成",
+          "cancel": "取消",
+          "generateError": "生成代码失败 ({status})",
+          "networkError": "网络错误",
+          "invalidFormat": "Format: letters, digits, and hyphens. 3–24 chars."
+        },
+        "copy": {
+          "copied": "已复制！",
+          "copyLink": "复制链接",
+          "editCode": "编辑代码",
+          "copyReferralLink": "复制推荐链接"
+        },
+        "share": {
+          "share": "分享",
+          "title": "分享您的链接",
+          "navigatorTitle": "加入 Codebase",
+          "xText": "这改变了一切。这个工具让我在不到一小时内节省了 9 个月和数千美元的开发成本 — 而且不需要写一行代码。",
+          "onX": "在 X 上分享",
+          "onLinkedIn": "在 LinkedIn 上分享",
+          "onReddit": "在 Reddit 上分享",
+          "redditTitle": "无需写代码即可构建应用",
+          "helper": "随时随地分享您的链接。每次点击都让您离下一个等级更近。"
+        },
+        "metrics": {
+          "clicks": "点击",
+          "signups": "注册",
+          "conversions": "转化",
+          "hosting": "托管"
+        },
+        "events": {
+          "title": "最近活动",
+          "empty": "暂无事件。分享您的代码开始吧！",
+          "headers": {
+            "event": "事件",
+            "when": "时间"
+          }
+        },
+        "rewards": {
+          "title": "已获得积分",
+          "note": "所有奖励在 30 天（Net 30）后归属。待处理的奖励在支付前可以接受欺诈审核。",
+          "headers": {
+            "type": "类型",
+            "credits": "积分",
+            "status": "状态",
+            "when": "时间"
+          },
+          "statuses": {
+            "paid": "已支付",
+            "pending": "待处理",
+            "vesting": "归属中 · {days} 天"
+          },
+          "vestsOn": "{date} 归属",
+          "types": {
+            "tierBonus": "{tier} 级奖励"
+          }
+        },
+        "network": {
+          "title": "推荐网络",
+          "empty": "当有人使用您的代码时，您的推荐网络将在此处增长。每个人都会经历以下阶段：点击 → 注册 → 转化 → 托管。",
+          "count": "{count, plural, other {网络中有 # 位推荐用户}}",
+          "more": "网络中还有 +{count} 位",
+          "userFallback": "用户 {id}",
+          "stageDescriptions": {
+            "click": "访问了链接",
+            "signup": "创建了账户",
+            "conversion": "首次付费构建",
+            "hosting": "已部署项目"
+          },
+          "headers": {
+            "user": "用户",
+            "stage": "阶段",
+            "joined": "加入"
+          }
+        },
+        "stages": {
+          "click": "点击",
+          "signup": "注册",
+          "conversion": "转化",
+          "hosting": "托管"
+        },
+        "tiers": {
+          "title": "等级进度",
+          "none": "暂无等级",
+          "conversionCount": "{count, plural, other {# 次转化}}",
+          "maxReached": "已达到最高等级！",
+          "next": "下一个: 在 {threshold} 时为 {label}（{credits} 奖励积分）",
+          "start": "分享您的代码开始升级吧",
+          "threshold": "{count} 次转化",
+          "bonusCredits": "+{credits} 积分",
+          "labels": {
+            "referrer": "推荐者",
+            "connector": "连接者",
+            "superReferrer": "超级推荐者",
+            "communityBuilder": "社区建设者",
+            "foundingPartner": "创始合伙人"
+          }
+        },
+        "chart": {
+          "title": "推荐活动（60 天）",
+          "empty": "暂无推荐事件。分享您的代码即可在此查看活动。",
+          "series": {
+            "clicks": "点击",
+            "signups": "注册",
+            "conversions": "转化",
+            "hosting": "托管"
+          }
+        },
+        "errors": {
+          "genericTitle": "Couldn't load this section",
+          "retry": "Try again"
+        }
+      }
+    },
+    "saveStatus": {
+      "saving": "保存中…",
+      "saved": "已保存",
+      "error": "保存失败"
+    },
+    "billing": {
+      "usageDashboard": {
+        "tabs": {
+          "usage": "用量",
+          "invoices": "账单 ({count})"
+        },
+        "summary": {
+          "totalTokens": "总 token 数",
+          "totalCost": "总费用",
+          "builds30d": "构建次数 (30 天)",
+          "modelsUsed": "使用的模型数"
+        },
+        "charts": {
+          "dailyTokensTitle": "每日 token",
+          "dailyCostTitle": "每日费用",
+          "noUsage": "过去 30 天没有用量记录。",
+          "noCost": "过去 30 天没有费用记录。",
+          "tokens": "Token",
+          "cost": "费用",
+          "dateLabel": "{label}"
+        },
+        "models": {
+          "title": "按模型统计消耗",
+          "empty": "尚无模型使用记录。",
+          "headers": {
+            "model": "模型",
+            "inputTokens": "输入 token",
+            "outputTokens": "输出 token",
+            "cost": "费用",
+            "builds": "构建"
+          }
+        },
+        "invoiceFilters": {
+          "all": "全部 ({count})",
+          "current": "当前",
+          "closed": "已结算"
+        },
+        "invoiceStatuses": {
+          "current": "当前",
+          "currentInProgress": "当前（进行中）",
+          "closed": "已结算"
+        },
+        "invoices": {
+          "download": "下载",
+          "successFailure": "成功 {success} · 失败 {failed}",
+          "empty": {
+            "noInvoices": "暂无账单。首个计费周期结束后会显示。",
+            "noFilteredInvoices": "没有符合 {filter} 筛选条件的账单。"
+          },
+          "headers": {
+            "period": "周期",
+            "status": "状态",
+            "builds": "构建",
+            "models": "模型",
+            "tokens": "Token",
+            "grossCost": "总费用",
+            "due": "应付金额"
+          }
+        },
+        "statement": {
+          "title": "CODEBASE 用量对账单",
+          "period": "周期：{period}",
+          "builds": "构建：{count}",
+          "successful": "成功：{count}",
+          "failed": "失败：{count}",
+          "tokens": "Token：{tokens}",
+          "modelsUsed": "使用的模型数：{count}",
+          "costSummary": "费用汇总",
+          "grossCost": "总费用：{cost}",
+          "creditsApplied": "已抵扣额度：-{cost}",
+          "researchDiscount": "研究计划折扣：100%",
+          "amountDue": "应付金额：$0.00",
+          "status": "状态：{status}",
+          "generated": "生成时间：{date}",
+          "researchNote": "研究计划期间的用量不计费。",
+          "portalNote": "如需税务发票和付款记录，请打开 Stripe 计费门户。"
+        }
+      }
+    }
+  },
+  "projects": {
+    "metadata": {
+      "title": "项目",
+      "description": "管理你的项目。使用文件夹组织、搜索、排序，并跟踪构建状态。"
+    },
+    "table": {
+      "name": "名称",
+      "status": "状态",
+      "model": "模型",
+      "created": "创建时间",
+      "updated": "更新时间",
+      "files": "文件",
+      "builds": "构建"
+    },
+    "status": {
+      "created": "已创建",
+      "building": "构建中",
+      "completed": "已完成",
+      "failed": "失败"
+    },
+    "time": {
+      "justNow": "刚刚",
+      "minutesAgo": "{count} 分钟前",
+      "hoursAgo": "{count} 小时前",
+      "daysAgo": "{count} 天前",
+      "monthsAgo": "{count} 个月前"
+    },
+    "folders": {
+      "title": "文件夹",
+      "live": "在线",
+      "allProjects": "所有项目",
+      "newFolder": "新建文件夹",
+      "folderName": "文件夹名称",
+      "rename": "重命名",
+      "delete": "删除",
+      "create": "创建"
+    },
+    "page": {
+      "title": "项目",
+      "projectCount": "{count, plural, other {{count} 个项目}}",
+      "inThisFolder": "在此文件夹中",
+      "untitled": "未命名项目"
+    },
+    "sections": {
+      "favorites": "收藏",
+      "recent": "最近",
+      "showLess": "收起",
+      "more": "更多...",
+      "allProjects": "所有项目"
+    },
+    "controls": {
+      "searchPlaceholder": "搜索项目...",
+      "visibilityAll": "全部",
+      "visibilityPrivate": "私有",
+      "visibilityPublic": "公开",
+      "sortUpdatedAt": "最近更新",
+      "sortCreatedAt": "创建时间",
+      "sortName": "名称",
+      "sortStatus": "状态",
+      "newProject": "新建项目",
+      "openFolders": "打开文件夹"
+    },
+    "empty": {
+      "noProjectsFound": "未找到项目",
+      "connecting": "连接中...",
+      "tryDifferentSearch": "尝试其他搜索词",
+      "noPrivateProjects": "没有私有项目",
+      "noPublicProjects": "没有公开项目",
+      "createFirst": "创建你的第一个项目以开始",
+      "waitingForDatabase": "正在等待数据库连接",
+      "createProject": "创建项目"
+    },
+    "actions": {
+      "openWorkspace": "在工作区中打开",
+      "downloading": "下载中...",
+      "download": "下载",
+      "rename": "重命名",
+      "moveToFolder": "移至文件夹",
+      "makePublic": "设为公开",
+      "makePrivate": "设为私有",
+      "removeTemplate": "移除模板",
+      "setAsTemplate": "设为模板",
+      "copyLink": "复制链接",
+      "delete": "删除",
+      "renameProject": "重命名项目",
+      "projectName": "项目名称",
+      "moveTitle": "移至文件夹",
+      "selectFolder": "选择文件夹",
+      "chooseFolder": "请选择一个文件夹",
+      "rootFolder": "所有项目（根目录）",
+      "templateTitle": "设为模板",
+      "templateDescription": "将此项目设为模板将把它设为公开，并允许他人将其作为构建起点。",
+      "templateDescriptionLabel": "模板描述（可选）",
+      "templateDescriptionPlaceholder": "描述此模板能创建什么...",
+      "deleteTitle": "删除项目",
+      "deleteDescriptionBefore": "确定要删除 ",
+      "deleteDescriptionAfter": " 吗？此操作无法撤销。"
+    }
+  },
+  "workspace": {
+    "redirect": {
+      "creating": "正在创建工作区..."
+    },
+    "notifications": {
+      "exportStartedTitle": "导出已开始",
+      "exportStartedMessage": "你的项目 ZIP 正在下载。",
+      "downloadFailedTitle": "下载失败",
+      "downloadFailedMessage": "导出项目时出现问题。",
+      "downloadSignInRequired": "登录后即可将此项目下载为 ZIP。",
+      "connectionLostTitle": "连接已断开",
+      "connectionLostMessage": "无法连接到后端，请重试。",
+      "couldNotGoBackTitle": "无法返回",
+      "couldNotGoBackMessage": "连接已断开 - 重新连接后再试。"
+    },
+    "advanced": {
+      "progress": {
+        "analyzing": "正在分析你的请求...",
+        "revisingPlan": "正在修订计划...",
+        "startingBuild": "正在启动构建...",
+        "startingFromPlan": "正在从计划启动构建...",
+        "loadingPreviousQuestion": "正在加载上一个问题...",
+        "fixingPreviewErrors": "正在修复预览错误..."
+      },
+      "messages": {
+        "uploadedPlan": "已上传 plan.md"
+      }
+    },
+    "easy": {
+      "headlines": [
+        "构建你能想到的一切",
+        "实时构建。每行代码归你。",
+        "几分钟从想法到应用",
+        "你来描述，我们来构建。"
+      ],
+      "subtitle": "从一个简单的提示词开始，看着你的应用变为现实。",
+      "describeNext": "描述下一步要构建什么...",
+      "describeChanges": "描述需要的改动...",
+      "openMenu": "打开菜单",
+      "planName": "{planName} 计划",
+      "creditsRemaining": "剩余 {count} 积分",
+      "buildLog": "构建日志",
+      "closeLog": "关闭日志面板",
+      "waitingForActivity": "等待构建活动...",
+      "stepsCompleted": "{count, plural, other {已完成 {count} 个步骤}}",
+      "tapForDetails": "点击查看详情",
+      "viewDetails": "查看详情",
+      "yourApp": "你的应用",
+      "toolbar": {
+        "mobile": "手机",
+        "tablet": "平板",
+        "desktop": "桌面",
+        "openNewTab": "在新标签页中打开",
+        "downloadZip": "下载 ZIP",
+        "download": "下载",
+        "publishGallery": "发布到作品库",
+        "unpublish": "取消发布",
+        "published": "已发布",
+        "publish": "发布",
+        "advanced": "高级",
+        "appPreview": "应用预览"
+      },
+      "connecting": "正在连接服务器..."
+    },
+    "tabBar": {
+      "files": "文件",
+      "settings": "设置"
+    },
+    "bottomPanel": {
+      "logs": "日志",
+      "history": "历史"
+    },
+    "logsPanel": {
+      "building": "构建中",
+      "waitingActivity": "等待活动",
+      "eventCount": "{count, plural, other {{count} 个事件}}",
+      "waitingEvents": "正在等待构建事件...",
+      "eventsStream": "事件实时流式呈现",
+      "buildLogsAppear": "构建日志会显示在这里",
+      "copy": "复制",
+      "copied": "已复制",
+      "sendToChat": "发送到聊天"
+    },
+    "editPanel": {
+      "fileUpdated": "文件已更新。",
+      "applyingEdits": "正在应用对该文件的编辑...",
+      "backendFailed": "无法连接到编辑后端。请重试。",
+      "selectFilePrefix": "选择一个文件并点击",
+      "aiSuggestions": "AI 建议",
+      "selectFileSuffix": "以开始编辑。",
+      "editingFile": "正在编辑 {path}",
+      "emptyFile": "描述要在此文件中做的改动。",
+      "you": "你",
+      "ai": "AI",
+      "thinking": "思考中...",
+      "placeholder": "请求一次编辑...",
+      "send": "发送"
+    },
+    "promptBar": {
+      "placeholder": "聊天来构建一个应用...",
+      "clearInput": "清空输入",
+      "selectModel": "选择模型",
+      "selectAiModel": "选择 AI 模型",
+      "free": "免费",
+      "usePlan": "使用 plan.md",
+      "enhancePrompt": "增强提示词",
+      "expandEditor": "展开编辑器",
+      "expandPromptEditor": "展开提示词编辑器",
+      "create": "创建",
+      "editPrompt": "编辑提示词",
+      "enhanceWithAi": "用 AI 增强",
+      "charCount": "{count} 个字符",
+      "undo": "撤销",
+      "errors": {
+        "rateLimit": "请求过多。请稍后再试。",
+        "enhancementUnavailable": "提示词增强不可用。",
+        "alreadyGood": "这条提示词已经足够具体。"
+      }
+    },
+    "planImport": {
+      "title": "使用 plan.md",
+      "upload": "上传",
+      "charCount": "{count} 个字符",
+      "placeholder": "将你的 plan.md 粘贴到此处...",
+      "textareaAria": "Markdown 计划内容",
+      "cancel": "取消",
+      "startBuild": "启动构建"
+    },
+    "filesPanel": {
+      "confirmDelete": "删除 {name}？",
+      "filePlaceholder": "file-name.tsx",
+      "folderPlaceholder": "folder-name",
+      "newFile": "新建文件",
+      "newFolder": "新建文件夹",
+      "rename": "重命名",
+      "delete": "删除",
+      "projectFiles": "项目文件",
+      "documentation": "文档",
+      "emptyTitle": "暂无文件",
+      "emptyBody": "构建完成后，文件会显示在这里。"
+    },
+    "completionCard": {
+      "ready": "就绪"
+    }
+  },
+  "gallery": {
+    "metadata": {
+      "title": "作品库",
+      "description": "浏览社区构建的应用。预览、分叉，并将任意项目作为你自己项目的起点。",
+      "breadcrumbs": {
+        "home": "首页",
+        "gallery": "作品库"
+      }
+    },
+    "hero": {
+      "title": "作品库",
+      "subtitle": "由社区构建的应用。浏览、预览，并将任意项目作为你自己项目的起点。"
+    },
+    "search": {
+      "placeholder": "搜索项目...",
+      "aria": "搜索作品库项目"
+    },
+    "sort": {
+      "aria": "排序项目",
+      "recent": "最近",
+      "views": "浏览最多",
+      "forks": "分叉最多"
+    },
+    "filters": {
+      "openAria": "筛选项目",
+      "tagPlaceholder": "按标签筛选...",
+      "allProjects": "所有项目",
+      "groupAria": "按标签筛选",
+      "showAllAria": "显示所有项目",
+      "all": "全部",
+      "byTagAria": "按 {tag} 筛选"
+    },
+    "results": {
+      "project": "{count, plural, other {项目}}",
+      "count": "{formattedCount} {countLabel}",
+      "tagged": "标签为「{tag}」",
+      "matching": "匹配「{search}」"
+    },
+    "empty": {
+      "title": "暂无项目",
+      "description": "在工作区里构建一些内容并发布，与社区分享。",
+      "filteredTitle": "没有匹配的项目",
+      "filteredDescription": "尝试其他搜索词或清除筛选条件。"
+    },
+    "actions": {
+      "clearFilters": "清除筛选",
+      "buildSomething": "去构建些什么",
+      "loadMore": "加载更多"
+    },
+    "card": {
+      "useAsTemplate": "用作模板"
+    },
+    "trustBadges": {
+      "source": "包含源代码",
+      "sourceTooltip": "画廊中的每个项目都附带完整源代码。可用作模板，或从工作区导出。",
+      "sast": "SAST 通过",
+      "sastTooltip": "发布前已通过自动化安全模式扫描",
+      "publisher": "已认证发布者",
+      "publisherTooltip": "发布者身份已验证",
+      "scaffold": "已知脚手架",
+      "scaffoldTooltip": "基于 {scaffold} 脚手架构建"
+    },
+    "notifications": {
+      "forkFailedTitle": "分叉失败",
+      "unknownError": "未知错误"
+    },
+    "detail": {
+      "metadata": {
+        "title": "项目 {id}",
+        "description": "由 Codebase 构建的应用 — 一个开源的 AI 应用构建器。预览、分叉，或将其作为起点。"
+      },
+      "breadcrumbs": {
+        "home": "首页",
+        "gallery": "作品库",
+        "project": "项目"
+      },
+      "structuredData": {
+        "projectName": "Codebase 项目 {id}"
+      },
+      "actions": {
+        "gallery": "作品库",
+        "backToGallery": "返回作品库",
+        "useAsTemplate": "用作模板"
+      },
+      "notFound": {
+        "title": "未找到项目"
+      },
+      "notifications": {
+        "forkFailedTitle": "分叉失败",
+        "unknownError": "未知错误"
+      }
+    }
+  },
+  "templates": {
+    "metadata": {
+      "title": "模板",
+      "description": "可投入生产的应用模板。挑一个起点，自定义后即可在几分钟内上线。"
+    },
+    "tabs": {
+      "community": "社区模板",
+      "yours": "你的模板"
+    },
+    "hero": {
+      "title": "从模板开始",
+      "subtitle": "发现来自社区的可投入生产的应用、组件与起点。"
+    },
+    "search": {
+      "placeholder": "搜索模板..."
+    },
+    "sections": {
+      "categories": "分类",
+      "featured": "精选模板",
+      "allTemplates": "所有模板",
+      "keyFeatures": "核心功能"
+    },
+    "categories": {
+      "all": "全部",
+      "landing-page": "落地页",
+      "dashboard": "仪表盘",
+      "e-commerce": "电商",
+      "saas": "SaaS",
+      "portfolio": "作品集",
+      "ai-chat": "AI / 聊天",
+      "blog": "博客",
+      "productivity": "效率工具",
+      "game": "游戏",
+      "internal-tool": "内部工具",
+      "documentation": "文档",
+      "api": "API",
+      "social": "社交",
+      "web3": "Web3"
+    },
+    "complexity": {
+      "beginner": "入门",
+      "intermediate": "中级",
+      "advanced": "高级"
+    },
+    "sort": {
+      "trending": "热门",
+      "newest": "最新"
+    },
+    "actions": {
+      "browseAll": "浏览全部",
+      "quickBuild": "快速构建",
+      "use": "使用",
+      "useTemplate": "使用模板",
+      "viewDetails": "查看详情",
+      "getStarted": "开始使用",
+      "createProject": "创建项目"
+    },
+    "counts": {
+      "templates": "{formattedCount} 个模板",
+      "forks": "{formattedCount} 次分叉",
+      "files": "{formattedCount} 个文件",
+      "tools": "{formattedCount} 个工具"
+    },
+    "price": {
+      "free": "免费"
+    },
+    "badges": {
+      "verified": "已认证"
+    },
+    "empty": {
+      "filtered": "没有匹配你筛选条件的模板。请尝试其他搜索词或分类。"
+    },
+    "yourTemplates": {
+      "title": "你的模板",
+      "subtitle": "你已发布为可复用模板的项目。",
+      "signInDescription": "登录以创建并管理你自己的模板。",
+      "emptyTitle": "你还没有发布任何模板。",
+      "emptyDescription": "构建一个项目，然后在设置中将其标记为模板，与社区分享。"
+    },
+    "notifications": {
+      "usingTitle": "正在使用「{title}」",
+      "usingMessage": "正在使用模板打开工作区...",
+      "quickBuildingTitle": "正在快速构建「{title}」",
+      "quickBuildingMessage": "立即启动构建...",
+      "linkCopiedTitle": "链接已复制",
+      "linkCopiedMessage": "模板链接已复制到剪贴板。"
+    },
+    "detail": {
+      "metadata": {
+        "notFoundTitle": "未找到模板",
+        "notFoundDescription": "你查找的模板不存在。"
+      },
+      "breadcrumbs": {
+        "home": "首页"
+      },
+      "notFound": {
+        "title": "未找到模板",
+        "description": "模板「{slug}」不存在。"
+      },
+      "actions": {
+        "backToTemplates": "返回模板",
+        "report": "举报",
+        "like": "点赞",
+        "unlike": "取消点赞",
+        "copied": "已复制！",
+        "copyFileContent": "复制文件内容",
+        "copyFilePath": "复制文件路径",
+        "copyLink": "复制链接",
+        "shareOnX": "分享到 X",
+        "shareOnFacebook": "分享到 Facebook"
+      },
+      "previewComingSoon": "预览即将推出",
+      "selectFile": "选择一个文件以预览",
+      "lastUpdated": "最近更新：近期",
+      "stats": {
+        "files": "文件",
+        "stack": "技术栈",
+        "complexity": "复杂度",
+        "license": "许可证",
+        "licenseValue": "MIT · 免费"
+      },
+      "sections": {
+        "about": "关于",
+        "included": "包含内容",
+        "files": "文件（{formattedCount}）",
+        "tags": "标签",
+        "share": "分享",
+        "related": "相关模板"
+      }
+    },
+    "untitled": "未命名",
+    "author": {
+      "codebaseTeam": "Codebase 团队"
+    },
+    "preview": {
+      "todo": {
+        "title": "我的任务",
+        "add": "+ 添加",
+        "filters": [
+          "全部",
+          "进行中",
+          "已完成"
+        ],
+        "tasks": [
+          {
+            "title": "设计落地页",
+            "priority": "🔴"
+          },
+          {
+            "title": "撰写 API 文档",
+            "priority": "🟡"
+          },
+          {
+            "title": "搭建 CI/CD",
+            "priority": "🟢"
+          },
+          {
+            "title": "用户测试",
+            "priority": "🟡"
+          }
+        ]
+      }
+    },
+    "items": {
+      "saas-landing": {
+        "title": "SaaS 落地页",
+        "description": "带有英雄区、功能网格、定价表、用户评价与底部 CTA 的现代落地页。",
+        "longDescription": "一个精致、可投入生产的 SaaS 产品落地页，使用语义化 HTML、现代 CSS（自定义属性、grid、flexbox）与原生 JavaScript 构建。包含带动画 CTA 的渐变英雄区，三列功能网格（带悬停浮起图标），三档（Free、Pro、Enterprise）响应式定价表，自动轮播的用户评价区，页脚的邮件订阅，平滑滚动导航，移动端汉堡菜单，以及内置的深色/浅色模式切换。即可发布 — 替换文案与配色即可。",
+        "features": [
+          "响应式英雄区",
+          "三档定价表",
+          "用户评价轮播",
+          "深色/浅色模式",
+          "移动端汉堡菜单",
+          "平滑滚动导航",
+          "邮件订阅",
+          "渐变动画"
+        ]
+      },
+      "analytics-dashboard": {
+        "title": "数据分析仪表盘",
+        "description": "数据驱动的仪表盘，包含指标卡、图表、可筛选的数据表和侧边导航。",
+        "longDescription": "一款全面的数据分析仪表盘，配备可折叠侧边栏与图标导航、4 个嵌入迷你折线图的 KPI 指标卡、带渐变填充的面积图、柱状图对比视图、可搜索筛选与分页的数据表（带可排序列），用于按时间分析的日期范围选择器，以及 CSV 导出按钮。使用 Chart.js 实现数据可视化，并通过响应式 CSS grid 布局。非常适合 SaaS 管理后台、分析工具或内部报表仪表盘。",
+        "features": [
+          "4 个 KPI 指标卡",
+          "面积图与柱状图",
+          "带分页的数据表",
+          "可折叠侧边栏",
+          "日期范围选择器",
+          "CSV 导出",
+          "Chart.js 集成",
+          "响应式网格布局"
+        ]
+      },
+      "kanban-board": {
+        "title": "看板",
+        "description": "可拖放的交互式任务看板，包含分栏、卡片创建与优先级标签。",
+        "longDescription": "一款完全可交互的看板，支持任务在列之间拖放管理。预设三列（待办、进行中、已完成），可通过模态框新增任务（含标题、描述、优先级、负责人字段），按颜色区分的优先级标签（低、中、高、紧急），每列任务计数，移动端自动堆叠的响应式列布局，以及通过本地存储持久化任务，刷新浏览器后任务依然保留。",
+        "features": [
+          "拖放支持",
+          "三个默认列",
+          "优先级颜色标签",
+          "新增任务模态框",
+          "本地存储持久化",
+          "任务计数徽章",
+          "响应式布局"
+        ]
+      },
+      "ecommerce-storefront": {
+        "title": "电商店铺",
+        "description": "带搜索、筛选、购物车侧边栏与结账流程的商品目录。",
+        "longDescription": "一个完整的电商店铺，包含响应式商品网格（图片、标题、价格、评分），分类侧边栏筛选器，价格区间筛选，带自动补全的搜索，滑出式购物车侧边栏（含数量控件与订单总计），带图片画廊的商品详情模态框，以及含账单/送货模块和订单概要的多步结账表单。响应式网格根据视口自动在 1-4 列之间调整。",
+        "features": [
+          "商品网格",
+          "分类筛选",
+          "购物车侧边栏",
+          "结账表单",
+          "带自动补全的搜索",
+          "商品详情模态框",
+          "价格区间筛选",
+          "响应式网格"
+        ]
+      },
+      "developer-portfolio": {
+        "title": "开发者作品集",
+        "description": "包含项目网格、关于我、技能进度条与联系表单的个人作品集。",
+        "longDescription": "一个精致的开发者作品集站点，英雄区呈现姓名、职位与社交链接，关于我区域含个人简介，技能网格带动画进度条，项目展示采用瀑布流或网格布局并附带显示截图的项目详情模态框，带客户端校验的联系表单，滚动触发的区块过渡动画，内置深色模式切换，以及通往各区域的平滑滚动导航。",
+        "features": [
+          "英雄区",
+          "技能网格",
+          "项目展示",
+          "联系表单",
+          "平滑滚动",
+          "深色模式",
+          "滚动动画",
+          "社交链接"
+        ]
+      },
+      "chat-interface": {
+        "title": "聊天界面",
+        "description": "实时聊天 UI，包含消息历史、输入指示器、头像和房间侧边栏。",
+        "longDescription": "一款实时聊天应用 UI，含发送/接收方消息气泡、跳动圆点的输入指示器动画、用户头像系统、支持表情符号的消息输入框、按时间分组（今天、昨天）、在线/离线状态指示、用于切换频道的聊天房间侧边栏、文件附件占位符，以及自动滚动到最新消息。架构面向 WebSocket 设计，干净易用。",
+        "features": [
+          "消息气泡",
+          "输入指示器",
+          "用户头像",
+          "房间侧边栏",
+          "自动滚动",
+          "表情符号支持",
+          "在线状态",
+          "文件附件"
+        ]
+      },
+      "admin-panel": {
+        "title": "管理后台",
+        "description": "功能完备的管理后台，包含 CRUD 表格、用户管理、角色控制与设置。",
+        "longDescription": "一款全面的管理后台，含展示统计的仪表盘、带搜索筛选与分页的用户管理表、含权限开关的基于角色的访问控制 UI、用户的新增/编辑/删除模态框、带切换开关与表单字段的设置页、活动日志表、嵌套导航的侧边栏、面包屑导航以及 toast 通知系统。非常适合用于构建内部工具与管理界面。",
+        "features": [
+          "用户 CRUD 表",
+          "基于角色的访问 UI",
+          "活动日志",
+          "设置页",
+          "嵌套侧边导航",
+          "面包屑",
+          "Toast 通知",
+          "搜索与筛选"
+        ]
+      },
+      "blog-cms": {
+        "title": "博客 / CMS",
+        "description": "内容驱动的博客，包含文章列表、分类、阅读时间和作者简介。",
+        "longDescription": "一个干净、聚焦阅读的博客，文章列表中含一个英雄文章、分类筛选侧边栏、带优雅排版的文章详情视图、根据标题自动生成的目录、作者简介卡片、相关文章区、阅读时间预估、社交分享按钮以及响应式的字号比例。内容以 Markdown 渲染，便于撰稿。",
+        "features": [
+          "文章列表",
+          "分类筛选",
+          "目录",
+          "作者简介",
+          "阅读时间",
+          "社交分享",
+          "相关文章",
+          "响应式排版"
+        ]
+      },
+      "quiz-game": {
+        "title": "答题 / 知识竞赛",
+        "description": "带计分、计时、多选题与结果分析的互动答题。",
+        "longDescription": "一款引人入胜的互动答题应用，含可选择分类的欢迎页、显示多项选择答案的题目页、带动画进度条与题目计数器、可配置的每题倒计时、带颜色高亮的对/错反馈动画、实时计分跟踪、按分类显示准确率的成绩汇总页、重玩选项以及通过本地存储持久化的高分榜。",
+        "features": [
+          "题目展示",
+          "计分追踪",
+          "计时器",
+          "结果汇总",
+          "高分存储",
+          "分类选择",
+          "进度条",
+          "反馈动画"
+        ]
+      },
+      "form-builder": {
+        "title": "表单构建器",
+        "description": "可拖放的表单构建器，含字段类型、校验规则与实时预览。",
+        "longDescription": "一款可视化表单构建器，提供字段面板（文本、邮箱、数字、日期、下拉、复选框、单选、文本域），支持字段拖放排列，配置面板可设置标签、占位符、是否必填以及自定义校验规则，分屏的实时表单预览，提交预览可查看捕获到的数据，可将表单导出为 JSON Schema，响应式表单布局，以及校验错误展示系统。",
+        "features": [
+          "拖放字段",
+          "字段配置面板",
+          "实时预览",
+          "JSON 导出",
+          "校验",
+          "多种字段类型",
+          "响应式布局",
+          "提交预览"
+        ]
+      },
+      "realtime-monitor": {
+        "title": "实时仪表盘",
+        "description": "实时刷新的监控仪表盘，含流式图表、仪表盘和告警源。",
+        "longDescription": "一款带 WebSocket 模拟数据流的实时监控仪表盘。包含动画实时指标计数器、带流式数据的实时折线图、用红/绿/琥珀三色健康指示器的服务器状态网格、按严重程度分级的告警/通知源、带动画进度弧的系统资源仪表（CPU、内存、磁盘）、运行时长百分比展示、自动刷新间隔控制（1 秒、5 秒、30 秒），以及带重连逻辑的连接状态指示器。",
+        "features": [
+          "实时计数器",
+          "流式图表",
+          "健康指示器",
+          "系统仪表",
+          "告警源",
+          "自动刷新控制",
+          "运行时长展示",
+          "重连逻辑"
+        ]
+      },
+      "docs-site": {
+        "title": "文档站点",
+        "description": "干净的文档站，含侧边导航、搜索、代码块与版本选择器。",
+        "longDescription": "一个干净、专业的文档站点，含可折叠的侧边导航（含分组与子页面）、命令面板搜索（Cmd+K）、带语法高亮的 Markdown 渲染内容区、代码块上的复制代码按钮、根据页面标题生成的目录侧栏、上一页/下一页导航、版本选择下拉、深色/浅色模式切换以及移动端友好的响应式汉堡导航。",
+        "features": [
+          "侧边导航",
+          "搜索（Cmd+K）",
+          "代码高亮",
+          "复制代码按钮",
+          "深色/浅色模式",
+          "版本选择器",
+          "页面导航（上/下）",
+          "移动端导航"
+        ]
+      },
+      "saas-starter": {
+        "title": "SaaS 起步模板",
+        "description": "完整的 SaaS 应用骨架，包含认证、仪表盘、设置和账单 UI。",
+        "longDescription": "一个完整的 SaaS 应用起步模板，包含登录/注册认证流程、带侧边导航的主仪表盘、含个人资料、团队与账单选项卡的设置页、显示订阅档位与用量计的账单订阅 UI、含 toast 与下拉的通知中心、面包屑导航以及响应式布局。包含模拟的认证状态机、受保护路由结构和团队邀请流程。任何 SaaS 产品的完美基底 — 只需补充业务逻辑。",
+        "features": [
+          "认证流程（登录/注册）",
+          "带侧边栏的仪表盘",
+          "设置页",
+          "订阅/账单 UI",
+          "团队管理",
+          "通知中心",
+          "受保护的路由",
+          "响应式布局"
+        ]
+      },
+      "todo-app": {
+        "title": "Todo 应用",
+        "description": "干净的任务管理应用，包含分类、优先级、截止日期与本地持久化。",
+        "longDescription": "一款设计精美的 Todo 应用，创建任务时可设置标题、描述、优先级（低、中、高）、截止日期与分类标签。包含内联编辑、拖动排序、批量操作（全部完成、清除已完成）、搜索/筛选栏、按分类分组、带进度环的完成统计以及本地存储持久化。为高效用户提供键盘快捷键（Ctrl+N 新增任务、Ctrl+F 搜索）。支持深色/浅色模式。",
+        "features": [
+          "任务 CRUD",
+          "优先级分级",
+          "截止日期",
+          "分类标签",
+          "拖动排序",
+          "搜索与筛选",
+          "进度统计",
+          "本地存储"
+        ]
+      },
+      "rest-api-starter": {
+        "title": "REST API 起步模板",
+        "description": "交互式 API 浏览器，包含端点列表、请求构建器与响应查看器。",
+        "longDescription": "一款可视化的 REST API 起步与文档工具，含交互式端点浏览器。按资源分组列出端点（用户、商品、订单），请求构建器可选择方法（GET、POST、PUT、DELETE）、URL 参数、请求头编辑器、带语法高亮的 JSON 请求体编辑器，响应查看器显示状态码、响应时间、响应头与格式化 JSON。包含 cURL 导出、请求历史以及一个能模拟真实响应（含可配置延迟）的 mock 服务器。",
+        "features": [
+          "端点浏览器",
+          "请求构建器",
+          "响应查看器",
+          "方法选择器",
+          "JSON 请求体编辑器",
+          "cURL 导出",
+          "请求历史",
+          "Mock 服务器"
+        ]
+      },
+      "product-launch": {
+        "title": "产品发布 / 等候名单",
+        "description": "带邮件收集、进度条与社交证明的产品倒计时页。",
+        "longDescription": "一款时尚的产品发布与等候名单落地页，含至发布日期的倒计时、带校验与成功状态的动画邮箱收集表单、显示报名进度的等候名单进度条、含订阅人数与用户证言的社交证明区、带显现动画的功能预告卡片、社交分享按钮、Early Access 档位说明（Free 与 Founding Member），以及完全响应式的单页布局与平滑滚动分区。",
+        "features": [
+          "倒计时",
+          "邮箱收集表单",
+          "等候名单进度条",
+          "社交证明区",
+          "功能预告",
+          "社交分享",
+          "Early Access 档位",
+          "响应式布局"
+        ]
+      },
+      "weather-dashboard": {
+        "title": "天气仪表盘",
+        "description": "天气应用，支持城市搜索、5 天预报与动画天气图标。",
+        "longDescription": "一款精美的天气仪表盘，含城市搜索自动补全、当前天气状况展示（含动画天气图标，包括太阳、云、雨、雪），°C/°F 温度切换，湿度、风速与风向、UV 指数、带每日最高/最低温度的 5 天预报条、小时温度图、带视觉弧线的日出日落时间，以及最近搜索过的城市列表（一键切换）。使用模拟天气 API，可为任意城市返回真实数据。",
+        "features": [
+          "城市搜索",
+          "当前天气状况",
+          "动画天气图标",
+          "5 天预报",
+          "小时图表",
+          "温度单位切换",
+          "日出日落弧线",
+          "最近城市"
+        ]
+      },
+      "photography-portfolio": {
+        "title": "摄影作品集",
+        "description": "瀑布流相册，含灯箱、分类与 EXIF 数据展示。",
+        "longDescription": "一款惊艳的摄影作品集，含响应式瀑布流布局、带键盘导航的全屏灯箱（方向键、Esc 键），按分类筛选（风景、人像、街拍、建筑），带模糊占位符的图片懒加载，EXIF 数据展示（相机、镜头、光圈、ISO、快门速度），可自定义的关于页面（含摄影师简介），客户 logo 横条，联系表单，以及类似 Instagram 的鼠标悬停效果（显示标题与分类）。",
+        "features": [
+          "瀑布流",
+          "灯箱查看器",
+          "分类筛选",
+          "EXIF 数据展示",
+          "懒加载",
+          "关于页",
+          "联系表单",
+          "悬停效果"
+        ]
+      },
+      "markdown-blog": {
+        "title": "Markdown 博客",
+        "description": "简洁的个人博客，支持 Markdown 渲染、标签与可输出 RSS 的结构。",
+        "longDescription": "一款干净、极简的个人博客，专为 Markdown 优先的内容写作而生。含带日期、阅读时间与标签徽章的文章列表，行内 Markdown 渲染（含语法高亮代码块），自动生成的目录，按标签筛选，带社交链接的作者卡片，「回到顶部」浮动按钮，预估阅读时间，以及面向 RSS 的 JSON 订阅结构。以宽阔的内容栏与大方的字号实现极佳可读性。",
+        "features": [
+          "Markdown 渲染",
+          "代码高亮",
+          "标签筛选",
+          "目录",
+          "阅读时间",
+          "作者卡片",
+          "RSS 订阅",
+          "极简设计"
+        ]
+      },
+      "ai-doc-reader": {
+        "title": "AI 文档阅读器",
+        "description": "上传文档并通过 AI 问答界面提问。",
+        "longDescription": "一款由 AI 驱动的文档阅读器，含支持 PDF、TXT、MD 文件的拖放上传区、带翻页导航的文档查看面板、聊天式 Q&A 界面（用户可针对上传内容提问）、可链回到文档原文位置的引用高亮、对话历史侧边栏、文档摘要自动生成、关键信息提取以及 Q&A 会话导出。采用可调整大小的分屏布局。",
+        "features": [
+          "拖放上传",
+          "文档查看器",
+          "Q&A 聊天界面",
+          "答案引用",
+          "对话历史",
+          "自动摘要",
+          "关键信息",
+          "分屏布局"
+        ]
+      },
+      "product-catalog": {
+        "title": "商品目录",
+        "description": "仅供浏览的商品网格，含分类导航、快速查看与对比。",
+        "longDescription": "一个聚焦浏览与发现的干净商品目录（无购物车/结账）。含层级分类侧边导航，含图片、标题、价格与星级评分的商品网格，带图片画廊与规格表的快速查看模态框，商品对比功能（最多选择 3 件商品并排对比规格），价格区间滑块，按价格/评分/最新排序，以及「最近浏览」区。包含面包屑路径与商品数量指示器。",
+        "features": [
+          "分类导航",
+          "商品网格",
+          "快速查看模态框",
+          "商品对比",
+          "价格区间筛选",
+          "排序控件",
+          "最近浏览",
+          "面包屑"
+        ]
+      },
+      "crm-dashboard": {
+        "title": "CRM 仪表盘",
+        "description": "客户关系管理，含销售管线视图、联系人与交易跟踪。",
+        "longDescription": "一款 B2B CRM 仪表盘，含可拖放的交易管线（看板风格的列：线索、合格、提案、谈判、赢单、丢单），带搜索、按公司/状态筛选与详情抽屉的联系人表，显示金额、公司与成交日期的交易卡片，按阶段统计的管线收入合计，活动时间线（电话、邮件、会议），团队绩效排行榜，以及带转化漏斗图、收入预测与重点客户的仪表盘概览。",
+        "features": [
+          "交易管线（看板）",
+          "联系人管理",
+          "活动时间线",
+          "收入预测",
+          "转化漏斗",
+          "团队排行榜",
+          "交易详情抽屉",
+          "管线合计"
+        ]
+      },
+      "multi-tenant-app": {
+        "title": "多租户应用",
+        "description": "SaaS 多租户骨架，支持工作区切换、团队角色与组织设置。",
+        "longDescription": "一款多租户 SaaS 应用骨架，含工作区切换下拉、团队成员邀请与角色管理（所有者、管理员、成员、查看者），按工作区独立计费的组织设置面板，工作区级别的功能开关，带工作区上下文指示的共享导航布局，跨工作区操作的审计日志，工作区创建向导以及数据隔离指示器。非常适合构建带团队/组织能力的 B2B SaaS 产品。",
+        "features": [
+          "工作区切换器",
+          "团队管理",
+          "基于角色的访问",
+          "组织设置",
+          "工作区功能开关",
+          "审计日志",
+          "创建向导",
+          "按工作区计费"
+        ]
+      },
+      "graphql-api-starter": {
+        "title": "GraphQL API 起步模板",
+        "description": "GraphQL 操作台，含 Schema 浏览、查询构建器与实时订阅。",
+        "longDescription": "一款 GraphQL API 起步模板，提供交互式 GraphQL 操作台，包含多标签页查询编辑器（语法高亮与自动补全）、以树形展示类型/查询/变更/订阅的 Schema 浏览器、查询变量编辑器、带格式化 JSON 与执行耗时的响应面板、带收藏功能的查询历史、内置 Schema 文档浏览器、带实时数据流的订阅查看器以及 HTTP 请求头配置。包含一个带电商示例 Schema 的 mock GraphQL 服务器。",
+        "features": [
+          "查询编辑器",
+          "Schema 浏览器",
+          "自动补全",
+          "查询历史",
+          "变量编辑器",
+          "订阅查看器",
+          "文档浏览器",
+          "Mock GraphQL 服务器"
+        ]
+      },
+      "social-feed": {
+        "title": "社交动态",
+        "description": "社交媒体动态流，包含发文、点赞、评论与用户资料。",
+        "longDescription": "一款灵感来自 Twitter/Instagram 的社交媒体动态应用，含可滚动的帖子流（含文本、图片与链接预览）、带动画计数器的点赞按钮、含回复链的嵌套评论系统、带字数统计与图片附件的发文器、含头像、简介与关注按钮的用户资料卡、热门/探索侧边栏、通知指示器以及无限滚动分页。点赞采用乐观 UI 更新，并带有干净的过渡动画。",
+        "features": [
+          "动态流",
+          "点赞动画",
+          "嵌套评论",
+          "发文器",
+          "用户资料",
+          "热门侧边栏",
+          "无限滚动",
+          "通知"
+        ]
+      },
+      "calendar-scheduler": {
+        "title": "日历 / 日程",
+        "description": "支持月/周/日视图的交互式日历，可创建事件并拖动调整。",
+        "longDescription": "一款交互式日历与日程工具，支持月、周、日视图，事件创建模态框可设置标题、描述、时间范围、颜色标签与重复规则，支持拖放重新安排事件，拖动调整事件时长，迷你月份导航，带平滑滚动的「今天」按钮，按颜色区分的事件分类，以及显示即将到来事件的侧边事件列表。支持全天事件、跨多天事件以及重叠事件展示。带本地存储持久化。",
+        "features": [
+          "月/周/日视图",
+          "事件创建模态框",
+          "拖放支持",
+          "拖动调整时长",
+          "颜色分类",
+          "迷你月份导航",
+          "重复事件",
+          "本地存储"
+        ]
+      },
+      "memory-card-game": {
+        "title": "记忆翻牌游戏",
+        "description": "带翻牌动画、计分、难度等级与多主题的卡牌配对游戏。",
+        "longDescription": "一款视觉精致的记忆卡牌配对游戏，含流畅的 3D 翻牌动画，可配置的网格大小（4x3 简单、4x4 中等、6x4 困难），多种图标主题（动物、食物、太空、运动），步数计数器与星级评分系统（最优步数三星，依次递减），游戏计时器，带彩纸粒子的胜利庆祝动画，本地存储的高分榜，重新开始按钮，以及匹配卡牌的淡出效果。完全响应式的网格自适应屏幕大小。",
+        "features": [
+          "翻牌动画",
+          "难度等级",
+          "多主题",
+          "步数计数器",
+          "星级评分",
+          "游戏计时器",
+          "高分榜",
+          "胜利庆祝"
+        ]
+      },
+      "markdown-editor": {
+        "title": "Markdown 编辑器",
+        "description": "分屏实时 Markdown 编辑器，含工具栏、语法高亮与导出。",
+        "longDescription": "一款分屏 Markdown 编辑器，实时预览面板会随你输入即时更新。带格式化工具栏（粗体、斜体、标题、链接、图片、代码块、列表、引用），编辑器面板的语法高亮，编辑器与预览之间的滚动同步，专注写作的全屏模式，字数与字符数统计，导出 HTML 与 PDF，从文件导入，所有格式化命令的键盘快捷键以及表格插入对话框。支持 GitHub Flavored Markdown，包括表格、任务列表与删除线。",
+        "features": [
+          "分屏布局",
+          "实时预览",
+          "格式化工具栏",
+          "语法高亮",
+          "滚动同步",
+          "导出 HTML/PDF",
+          "键盘快捷键",
+          "GFM 支持"
+        ]
+      },
+      "api-reference-docs": {
+        "title": "API 参考文档",
+        "description": "OpenAPI 风格的 API 文档，含端点列表、试用与代码示例。",
+        "longDescription": "一款仿照 Stripe/Twilio 风格的 API 参考文档站点，采用三栏布局：侧边导航、内容区与代码示例。按资源分组列出端点，附带 HTTP 方法徽章（GET、POST、PUT、DELETE），带类型、是否必填与说明列的参数表，每个端点都有交互式「立即试用」请求构建器，带示例 JSON 的响应 Schema 展示，多语言代码示例（cURL、JavaScript、Python、Ruby），含 API Key 输入的认证区，限流文档以及变更日志时间线。",
+        "features": [
+          "三栏布局",
+          "方法徽章",
+          "立即试用构建器",
+          "代码示例",
+          "参数表",
+          "响应 Schema",
+          "认证区",
+          "变更日志"
+        ]
+      },
+      "checkout-flow": {
+        "title": "结账流程",
+        "description": "多步结账，含购物车回顾、配送、支付表单与订单确认。",
+        "longDescription": "一个多步结账流程，购物车回顾步骤展示带数量调节的商品列表与小计；配送信息表单含地址自动补全与配送方式选择；支付表单含信用卡输入（卡号格式化、有效期、CVV）以及多种支付方式选项卡（信用卡、PayPal、Apple Pay、加密货币）；订单概要侧栏含折扣码输入、税费计算与总计；订单确认页含订单号与预计配送时间；进度条显示当前/已完成/即将到达的步骤。",
+        "features": [
+          "多步表单",
+          "购物车回顾",
+          "配送表单",
+          "支付表单",
+          "卡号格式化",
+          "折扣码",
+          "订单确认",
+          "进度条"
+        ]
+      },
+      "devops-monitor": {
+        "title": "DevOps 监控",
+        "description": "基础设施监控，含状态板、运行时长图表与事件时间线。",
+        "longDescription": "一款 DevOps 基础设施监控仪表盘，含服务状态板（实时显示各服务（API、数据库、CDN、队列、缓存）的健康状态及彩色指示），30/60/90 天窗口的运行时长百分比图表，带严重级别（严重、警告、信息）与解决状态的事件时间线，含回滚按钮的部署历史，资源利用率仪表（CPU、内存、磁盘、网络），带搜索与按级别筛选的日志流查看器以及可配置的告警规则。包含对外公开的状态页视图。",
+        "features": [
+          "服务状态板",
+          "运行时长图表",
+          "事件时间线",
+          "部署历史",
+          "资源仪表",
+          "日志流查看器",
+          "告警规则",
+          "公共状态页"
+        ]
+      },
+      "pomodoro-timer": {
+        "title": "番茄钟",
+        "description": "专注计时器，含工作/休息周期、会话历史与环境音。",
+        "longDescription": "一款带优美动画的番茄钟，含大圆环进度条，可配置的工作（25 分钟）、短休息（5 分钟）与长休息（15 分钟）时长，自动循环推进（4 个工作会话后进入长休息），带每日/每周统计的会话历史日志，可输入的任务标签以记录正在做什么，带音量控制的环境背景音（雨声、咖啡馆、白噪音），会话切换时的浏览器通知以及连续天数计数器。播放/暂停（空格）与跳过（回车）键盘快捷键。",
+        "features": [
+          "圆环进度条",
+          "工作/休息周期",
+          "会话历史",
+          "环境音",
+          "浏览器通知",
+          "连续天数计数",
+          "键盘快捷键",
+          "每日统计"
+        ]
+      },
+      "nft-gallery": {
+        "title": "NFT 画廊",
+        "description": "NFT 展示，含钱包连接、代币展示、合集浏览与元数据。",
+        "longDescription": "一款 NFT 画廊展示页，含模拟钱包连接按钮（MetaMask、WalletConnect、Coinbase），展示 NFT 艺术作品的代币网格（含名称、合集、ETH 地板价与稀有度排名），带地板价图表的合集浏览器，含完整元数据（属性、历史、特征）的代币详情页，显示近期销售与转移的活动源，「我的合集」组合视图以及用于全分辨率查看的画廊灯箱。整体采用深色优先的加密原生美学。",
+        "features": [
+          "钱包连接 UI",
+          "代币展示网格",
+          "合集浏览器",
+          "NFT 元数据",
+          "活动源",
+          "组合视图",
+          "地板价图表",
+          "深色加密风格"
+        ]
+      },
+      "dao-voting": {
+        "title": "DAO 投票",
+        "description": "治理 UI，含提案卡、投票统计、委托与法定人数追踪。",
+        "longDescription": "一款 DAO 治理界面，含提案列表卡（显示标题、作者、状态：活跃、通过、否决、排队、已执行，以及剩余时间），带完整描述与投票分布（赞成、反对、弃权）动画柱状图的提案详情视图，带钱包连接的「投票」按钮，委托选择面板，法定人数进度指示，基于代币持仓的投票权展示，带富文本编辑器的提案创建表单，以及含参与率与国库余额的治理统计概览。",
+        "features": [
+          "提案卡",
+          "投票统计",
+          "委托面板",
+          "法定人数追踪",
+          "投票权",
+          "提案创建",
+          "治理统计",
+          "钱包集成"
+        ]
+      },
+      "token-dashboard": {
+        "title": "代币仪表盘",
+        "description": "加密资产组合追踪，含价格图表、钱包余额与交易历史。",
+        "longDescription": "一款加密资产组合仪表盘，含钱包余额概览（显示美元总值与 24 小时变化），代币持仓列表（含图标、名称、代号、数量、价值与 24 小时百分比变化），带 1 小时/1 天/1 周/1 月/1 年时间范围切换的交互式价格图表，含类型（发送、接收、兑换）、哈希、金额与时间戳的交易历史表，显示质押与流动性余额的 DeFi 头寸区，含当前 Gas 价格的 Gas 追踪器以及用于追踪非组合内代币的观察列表。支持多个钱包地址。",
+        "features": [
+          "钱包余额概览",
+          "代币持仓列表",
+          "价格图表",
+          "交易历史",
+          "DeFi 头寸",
+          "Gas 追踪器",
+          "观察列表",
+          "多钱包支持"
+        ]
+      },
+      "event-landing": {
+        "title": "活动落地页",
+        "description": "会议/活动页面，含倒计时、嘉宾、日程与报名表单。",
+        "longDescription": "一款会议与活动落地页，含展示活动名称、日期、地点的英雄区与至活动开始的实时倒计时，嘉宾区含照片卡、姓名、职位、公司与简介模态框，按天分签的日程区与时间槽卡片，含嵌入地图占位符与路线指引的场地区，含定价与权益对比的票档区（早鸟、普通、VIP），赞助商 logo 网格，常见问题手风琴，以及含参会信息与票档选择的报名表单。",
+        "features": [
+          "倒计时",
+          "嘉宾卡",
+          "日程",
+          "票档",
+          "报名表单",
+          "FAQ 手风琴",
+          "赞助商 logo",
+          "场地区"
+        ]
+      },
+      "agency-portfolio": {
+        "title": "机构作品集",
+        "description": "数字机构网站，含案例研究、团队网格、服务与客户证言。",
+        "longDescription": "一款数字机构作品集，含带宣传片占位与口号的醒目英雄区，含图标卡（Web 开发、移动应用、品牌、营销）的服务区，含项目图片、客户名称、行业与成果指标的案例研究网格，含团队照片、姓名、角色与社交链接的团队区，带客户 logo 的客户证言轮播，「我们的工作流程」时间线（发现 → 设计 → 开发 → 上线），含项目预算范围选择的联系表单以及客户 logo 横条。",
+        "features": [
+          "案例研究网格",
+          "团队区",
+          "服务卡",
+          "客户证言",
+          "流程时间线",
+          "联系表单",
+          "客户 logo",
+          "视频英雄区"
+        ]
+      }
+    }
+  },
+  "downloads": {
+    "metadata": {
+      "title": "下载 Codebase — 桌面、移动和浏览器应用",
+      "description": "适用于 macOS、Windows、Linux、iOS、Android 与 Chromium 浏览器的原生 Codebase 客户端。同一账户、同一 API、同一聊天 — 在任何你构建的地方。"
+    },
+    "breadcrumbs": {
+      "home": "首页",
+      "downloads": "下载"
+    },
+    "structuredData": {
+      "desktopName": "Codebase Desktop — macOS Apple Silicon",
+      "desktopDescription": "面向 Apple Silicon Mac 的原生 macOS 桌面 QA 构建，支持 Codebase 聊天、构建与本地代理交接。",
+      "extensionName": "Codebase Chat — Chrome 扩展",
+      "extensionDescription": "在浏览器中使用 Codebase 的简易与高级聊天。弹出窗口快速查看，侧边面板提供完整房间列表、输入框与表情反应。"
+    },
+    "versionMenu": {
+      "olderAria": "显示更早版本",
+      "pastVersions": "历史版本",
+      "versionNotes": "{version} 发行说明",
+      "allReleaseNotes": "所有发行说明"
+    },
+    "status": {
+      "available": "已上线",
+      "comingSoon": "即将推出"
+    },
+    "hero": {
+      "badge": "原生应用 · v0.1",
+      "title": "Codebase，构建在你身边。",
+      "subtitleBeforeSkills": "下载已打包的客户端，或直接接入你自己的 Agent。桌面、移动、浏览器、MCP 以及",
+      "subtitleAfterSkills": "工作流，全部基于同一套公开 API 与账户模型。",
+      "releaseNoteBeforeCode": "发布以",
+      "releaseNoteAfterCode": "形式提供。通过开发者模式侧载（详见浏览器卡片中的步骤）。"
+    },
+    "actions": {
+      "getChromeExtension": "获取 Chrome 扩展",
+      "seeAllPlatforms": "查看所有平台 ↓",
+      "viewSource": "查看源码",
+      "downloadZip": "下载 .zip",
+      "source": "源码",
+      "readApiDocs": "阅读 API 文档",
+      "chatReference": "聊天参考",
+      "mintKey": "在「设置」中创建密钥",
+      "apiKeyDocs": "API Key 文档",
+      "chatApiReference": "聊天 API 参考"
+    },
+    "platforms": {
+      "desktop": {
+        "title": "桌面",
+        "badge": "Apple Silicon QA",
+        "description": "面向 Codebase 聊天、构建与本地代理交接的专注桌面入口。直接使用应用，或将支持 MCP 的工具连接到同一账户与 API 表面。",
+        "bullets": [
+          "快速访问房间、构建与账户上下文",
+          "面向本地 IDE 代理的 MCP 友好交接",
+          "API + SKILLS.md 上下文，使模型更智能"
+        ],
+        "appleSilicon": "Apple Silicon .dmg",
+        "linuxAria": "下载 Linux 版本 — 选择安装包格式",
+        "packageFormat": "安装包格式",
+        "qaNote": "Desktop {version} QA 构建已就绪，适用于 Apple Silicon。Windows、Linux 与 Intel macOS 仍在排队中。"
+      },
+      "mobile": {
+        "title": "移动端",
+        "description": "在手机或平板上推进构建。捕获提示词、查看进度，并在不更改底层集成的情况下，把有用的上下文交给 Agent 工作流。",
+        "bullets": [
+          "构建提示词的语音与分享工作流",
+          "构建进度、提及与审阅时刻",
+          "同一套 API + SKILLS.md 集成路径"
+        ]
+      },
+      "browser": {
+        "title": "浏览器扩展",
+        "descriptionBeforeSkills": "目前支持 Chrome 与 Edge；Firefox 接下来推出。把 Codebase 带进浏览器，再在 Agent 需要更丰富上下文时与 API、",
+        "descriptionAfterSkills": "或 MCP 工作流配合使用。",
+        "features": [
+          "简易模式",
+          "高级侧边面板",
+          "面向 Agent 的上下文"
+        ],
+        "chromeSteps": [
+          "解压发布包。",
+          "打开 chrome://extensions。",
+          "开启开发者模式。",
+          "选择「加载已解压的扩展」并指向该文件夹。",
+          "从扩展拼图菜单中固定。"
+        ],
+        "edgeSteps": [
+          "解压发布包。",
+          "打开 edge://extensions。",
+          "开启开发者模式。",
+          "选择「加载已解压的扩展」并指向该文件夹。",
+          "从扩展菜单中固定。"
+        ]
+      },
+      "api": {
+        "title": "API + SKILLS.md",
+        "descriptionBeforeSkills": "面向智能模型的稳固集成层。给 Agent 提供精炼的",
+        "descriptionAfterSkills": "指南以及强类型 API 表面，让它以与应用相同的能力进行构建。",
+        "bullets": [
+          "强类型 REST + SSE 表面，遵循 OpenAPI 3.1",
+          "面向模型集成的 SKILLS.md 指令",
+          "可与桌面、移动、扩展与 MCP 客户端协同工作"
+        ]
+      }
+    },
+    "apiKey": {
+      "title": "使用 API Key 登录",
+      "descriptionBeforeScopes": "安装后右键工具栏图标 → 选项。粘贴一个带有",
+      "and": "和",
+      "descriptionAfterScopes": "权限范围的 v1 密钥。同一密钥模型适用于 API 调用、MCP 桥接以及遵循你的",
+      "instructions": "指令的 Agent 工作流。"
+    },
+    "trust": {
+      "verify": {
+        "title": "验证你的下载",
+        "description": "每个发布都包含 SHA256 校验值与 cosign 签名。原生构件还会附带 SLSA v1 构建溯源。"
+      },
+      "auth": {
+        "title": "仅本地认证",
+        "description": "凭据仅作用于你的 Codebase 账户与所选客户端。无第三方遥测，不共享 Cookie。"
+      },
+      "openSource": {
+        "title": "开源",
+        "beforeLink": "客户端表面与集成示例位于",
+        "afterLink": "欢迎提交 Issue 与 PR。"
+      }
+    },
+    "footer": {
+      "source": "源码：",
+      "track": "在以下渠道追踪桌面、iOS、Android 与 Firefox 的进度"
+    }
+  },
+  "legalDocs": {
+    "notice": {
+      "title": "草案 — 非法律意见",
+      "bodyBeforeEntity": "本文档为律师审阅中的草案。条款中包含未填写的占位符（例如",
+      "bodyAfterEntity": "），最终发布前可能会有变动。请勿将此版本用于任何法律目的。"
+    },
+    "terms": {
+      "title": "服务条款",
+      "fallbackMarkdown": "# 服务条款\n\n草案不可用。预期路径：`web/content/legal/terms-of-service.draft.md`。",
+      "metadata": {
+        "title": "服务条款",
+        "description": "Codebase 服务条款（律师审阅中的草案）。"
+      }
+    },
+    "privacy": {
+      "title": "隐私政策",
+      "fallbackMarkdown": "# 隐私政策\n\n草案不可用。预期路径：`web/content/legal/privacy-policy.draft.md`。",
+      "metadata": {
+        "title": "隐私政策",
+        "description": "Codebase 隐私政策（律师审阅中的草案）。涵盖 GDPR、CCPA/CPRA 与数据处理。"
+      }
+    },
+    "dpa": {
+      "title": "数据处理附录",
+      "fallbackMarkdown": "# 数据处理附录\n\n草案不可用。预期路径：`web/content/legal/dpa.draft.md`。",
+      "metadata": {
+        "title": "数据处理附录",
+        "description": "Codebase 数据处理附录（律师审阅中的草案）。"
+      }
+    }
+  },
+  "pricing": {
+    "metadata": {
+      "title": "定价",
+      "description": "开源 AI 应用构建器的透明定价。免费档、按月或按年。积分永不过期。",
+      "breadcrumbs": {
+        "home": "首页",
+        "pricing": "定价"
+      }
+    },
+    "hero": {
+      "eyebrow": "定价",
+      "title": "更省，做更多。",
+      "subtitle": "Every plan is a monthly credit grant: 1 credit = $0.001 at each model's retail rate. Free covers your first builds; pick a bigger model when you want and watch the meter."
+    },
+    "beta": {
+      "badge": "v0.1.0 测试版",
+      "aria": "v0.1.0 Beta — 悬停查看开发状态",
+      "title": "我们正在积极开发中",
+      "description": "Codebase 处于 v0.1.0 Beta。随着我们成长，定价、档位功能与平台行为可能会有变化。标记为 Beta 的功能尚未完全发布 — 悬停任意功能可查看其状态。"
+    },
+    "badges": {
+      "popular": "热门",
+      "beta": "测试版",
+      "betaAria": "{label} — beta，悬停查看详情"
+    },
+    "promo": {
+      "title": "创始人促销",
+      "copy": "早期用户可享每个付费计划 40-50% 折扣，订阅期内永久锁定。",
+      "copyTooltip": "点击复制",
+      "copiedTooltip": "已复制到剪贴板",
+      "copyAria": "复制促销码",
+      "codeLabel": "代码",
+      "copied": "已复制！"
+    },
+    "billing": {
+      "annual": "按年",
+      "monthly": "按月",
+      "perMonth": "/月",
+      "monthlySavingsLabel": "省 25%",
+      "annualDiscountCopy": "Save about 25% + get {annualBonusPct}% more credits with annual",
+      "discountWithCode": "使用 {promoCode} 享 {discountPct}% 折扣",
+      "billedAnnually": "按年计费 ${amount}",
+      "billedMonthlySwitch": "按月计费 · 切换至按年可节省",
+      "billedAnnuallyPerSeatCompact": "按年计费 ${amount} · 约 ${seatPrice}/席位",
+      "billedMonthlyPerSeatCompact": "按月计费 · 约 ${seatPrice}/席位",
+      "billedAnnuallyPerSeat": "按年计费 ${amount} · 约 ${seatPrice}/席位",
+      "billedMonthlyPerSeat": "按月计费 · 约 ${seatPrice}/席位"
+    },
+    "metrics": {
+      "projects": "项目",
+      "unlimited": "无限",
+      "credits": "Credits / month",
+      "builds": "≈ Builds / month"
+    },
+    "slots": {
+      "label": "创始人名额",
+      "left": "剩余 {count} 个",
+      "tooltip": "此档位创始人名额还剩 {remaining} / {total}。一旦满员，新的 {tierName} 订阅者将按标准价付费。",
+      "aria": "创始人名额剩余"
+    },
+    "tooltips": {
+      "projectsUnlimited": "Unlimited active projects. Deleting a project frees up the slot instantly.",
+      "projectsLimited": "最多 {count} 个活跃项目。删除项目会立即释放名额。",
+      "credits": "Credits pay for the model tokens every build uses. 1 credit = $0.001 at each model's retail rate. Purchased credits never expire. Builds that fail final automated QA are not charged.",
+      "builds": "A typical Codebase Auto build is about {credits} credits. Larger models use more — the model table below shows each one."
+    },
+    "tiers": {
+      "free": {
+        "name": "Free",
+        "cta": "开始构建",
+        "note": "先构建，再注册。AI 起草构建计划后我们会提示你注册。",
+        "features": {
+          "credits": {
+            "label": "1,000 credits a month"
+          },
+          "mistakes": {
+            "label": "LLM 出错由我们承担 — 修复免费"
+          },
+          "livePreview": {
+            "label": "实时预览"
+          },
+          "downloadSource": {
+            "label": "通过 CLI 下载源码"
+          }
+        }
+      },
+      "starter": {
+        "name": "Indie",
+        "cta": "订阅",
+        "features": {
+          "credits": {
+            "label": "2,000 credits a month"
+          },
+          "models": {
+            "label": "全部模型可用"
+          },
+          "deploy": {
+            "label": "一键部署",
+            "wip": "一键将构建部署到我们的 CDN。核心部署管线已就绪；UI 仍在开发中。"
+          }
+        }
+      },
+      "builder": {
+        "name": "Builder",
+        "cta": "订阅",
+        "features": {
+          "credits": {
+            "label": "8,000 credits a month"
+          },
+          "models": {
+            "label": "全部模型可用"
+          },
+          "domains": {
+            "label": "自定义域名",
+            "wip": "使用自有域名部署构建。Cloudflare + CDN 基础设施已上线；自助 UI 仍在开发中。"
+          }
+        }
+      },
+      "pro": {
+        "name": "Pro",
+        "cta": "升级 Pro",
+        "features": {
+          "credits": {
+            "label": "25,000 credits a month"
+          },
+          "domains": {
+            "label": "自定义域名",
+            "wip": "使用自有域名。基础设施已上线；自助 UI 仍在开发中。"
+          },
+          "earlyAccess": {
+            "label": "新模型抢先体验",
+            "wip": "新供应商接入第一时间到位。我们持续添加模型；正式抢先体验项目仍在开发中。"
+          }
+        }
+      }
+    },
+    "teams": {
+      "name": "Teams",
+      "badge": "面向 B2B",
+      "description": "5 个席位。共享积分。共享项目。集中计费。专为一起发布的小团队打造 — 比 5 个独立 Pro 账户每月节省约 $100。",
+      "slotsTooltip": "Teams 创始人名额还剩 {remaining} / {total}。一旦满员，新的 Teams 订阅者将按标准价付费。",
+      "slotsAria": "Teams 创始人名额剩余",
+      "cta": "订阅 Teams",
+      "enterprise": "需要超过 5 个席位、SSO 或定制条款？我们提供企业版计划 — 请联系我们。",
+      "metrics": {
+        "seats": "席位",
+        "upToSeats": "最多 {count} 个",
+        "unlimitedShared": "无限 · 共享",
+        "builds": "≈ Builds / month",
+        "credits": "Shared credits / month"
+      },
+      "tooltips": {
+        "projects": "Unlimited projects across the whole team — every seat draws from the same shared credit balance.",
+        "builds": "A typical Codebase Auto build is about {credits} credits; the whole team draws from one balance.",
+        "credits": "One shared credit balance for the whole team. Credit use varies with the model and the tokens a build consumes."
+      },
+      "features": {
+        "pro": {
+          "label": "包含 Pro 全部内容"
+        },
+        "credits": {
+          "label": "125,000 shared credits a month"
+        },
+        "workspace": {
+          "label": "共享团队工作区"
+        },
+        "collaboration": {
+          "label": "实时协作"
+        },
+        "creditPool": {
+          "label": "席位间共享积分池"
+        },
+        "billing": {
+          "label": "集中计费",
+          "wip": "整个团队一张发票，由管理员管理。正在开发中 — 目前按账户分别计费。"
+        },
+        "admin": {
+          "label": "管理员控制与成员管理",
+          "wip": "邀请、移除并为团队成员分配角色。RBAC 框架在设计中；UI 正在开发中。"
+        },
+        "audit": {
+          "label": "审计日志",
+          "wip": "查看团队工作区中谁在何时做了什么。日志基础设施已部分就绪；管理员视图仍在开发中。"
+        },
+        "domains": {
+          "label": "自定义域名",
+          "wip": "使用自有域名。基础设施已上线；自助 UI 仍在开发中。"
+        }
+      }
+    },
+    "payments": {},
+    "billingExplainer": {
+      "eyebrow": "计费如何运作",
+      "title": "One balance: credits.",
+      "description": "Every build is paid for in credits by the model tokens it uses. A build starts when your balance covers that model's estimate, and builds that fail final automated QA are not charged.",
+      "rule": "Credit figures below are for a typical build (about 200k tokens in, 20k out). Your total varies with model and task.",
+      "steps": {
+        "project": {
+          "kicker": "项目",
+          "title": "你的应用",
+          "body": "你正在构建的东西。创建一次，持续打磨。"
+        },
+        "build": {
+          "kicker": "构建",
+          "title": "一次工作会话",
+          "body": "一轮改动，由与 AI 的多次轮次组成。"
+        },
+        "turn": {
+          "kicker": "轮次",
+          "title": "一次 AI 交互",
+          "body": "One internal AI exchange inside a build. Its tokens are what the build's credits pay for."
+        }
+      }
+    },
+    "modelCosts": {
+      "title": "Credits per typical build",
+      "description": "Estimated credits for a typical build on each model, computed live from retail rates. Your total varies with the task.",
+      "columns": {
+        "model": "模型",
+        "provider": "供应商",
+        "credits": "Credits / typical build",
+        "tier": "档位"
+      },
+      "tiers": {
+        "auto": "Auto",
+        "openWeight": "开源权重",
+        "corporate": "企业"
+      }
+    },
+    "faq": {
+      "eyebrow": "常见问题",
+      "title": "直白的回答",
+      "items": {
+        "usage": {
+          "q": "How do projects, builds, and credits work?",
+          "a": "A project is your app. Each request starts a build, and a build is paid for in credits by the model tokens it uses (1 credit = $0.001). A typical Codebase Auto build is about 140 credits. If final automated QA fails, the build is not charged."
+        },
+        "openWeight": {
+          "q": "为什么开源权重模型便宜这么多？",
+          "a": "Two reasons. First, open-weight models like MiniMax, GLM, Qwen, and DeepSeek cost us roughly 10-20x less wholesale than Claude or GPT, and that gap flows straight through to the credits a build costs — see the live table above. Second, we don't just resell raw models — we augment the harness around each open-weight backbone to lift accuracy and output quality. The result: frontier-comparable builds without the frontier price tag."
+        },
+        "auto": {
+          "q": "什么是 Codebase Auto？",
+          "a": "Codebase Auto is our in-house default and the cheapest option on the platform — a typical build is about 140 credits. It smart-routes between the best-fit open-weight backbone for each task, then applies reinforcement training on our own build data to hit a consistent quality baseline. For most build tasks, Auto is the right choice."
+        },
+        "models": {
+          "q": "我可以在任何计划上使用任何模型吗？",
+          "a": "Any plan can select any model. Larger models use credits faster; a build starts only when your balance covers that model's estimate, so use the table as a comparison rather than a fixed quote."
+        },
+        "credits": {
+          "q": "积分用完了会怎样？",
+          "a": "Buy a credit pack (purchased credits never expire), upgrade, or wait for the monthly reset. Existing projects remain available."
+        },
+        "mistakes": {
+          "q": "如果 AI 出错，我必须让它修复构建怎么办？",
+          "a": "If final automated QA fails, the build's credits are not charged. A later request after a QA-passed build is a new build, including visual changes and redesigns."
+        },
+        "payments": {
+          "q": "如何支付？"
+        },
+        "data": {
+          "q": "我的数据安全吗？",
+          "a": "开源平台。你的项目文件留在你的工作区 — 我们不会分享或用你的代码训练。我们只收集运行你的账户所需的信息（计费、积分、认证会话），仅此而已。"
+        },
+        "promo": {
+          "q": "「based」促销码是什么？",
+          "a": "这是我们为创始人/早期用户提供的折扣。在结账时使用代码 based 即可享受任意付费计划 40-50% 的折扣。这是我们对在我们仍在打磨期就加入的用户的感谢 — 在订阅期内永久锁定，但如果你取消后再回来则不再适用。创始人名额按档位限量；一旦档位满员，新订阅者将按标准价付费。"
+        },
+        "upgrade": {
+          "q": "如果我有创始人折扣，但想升级到的档位创始人名额已售罄怎么办？",
+          "a": "你的创始人身份可在档位之间携带。升级或降级时，新档位仍享创始人价 — 即使该档位的名额对新用户已经满员。创始人身份附属于你的账户，而非某个档位的名额。"
+        },
+        "annualMonthly": {
+          "q": "按年与按月 — 有何区别？",
+          "a": "Monthly is the default and has no annual commitment. Annual is optional: you pay the full year upfront for a lower effective monthly price and 20% more monthly credits."
+        },
+        "beta": {
+          "q": "为什么显示 v0.1.0 Beta？哪些会变？",
+          "a": "我们正在积极开发中，宁愿坦诚说明，也不想假装我们已经完成。随着我们了解什么有效，定价档位、功能列表与平台行为都可能变化。如果你正在付费计划上而我们做出了实质性改动，对你已支付的计费周期我们将沿用现有条款，并在下一个周期开始前提前通知你。"
+        }
+      }
+    },
+    "finalCta": {
+      "description": "免费完成你的第一次构建。无需信用卡。",
+      "button": "开始构建"
+    }
+  },
+  "marketing": {
+    "hero": {
+      "headlinePrimary": "描述它，看着它被构建。",
+      "headlineAccent": "每一行都属于你。",
+      "subtitle": "开放权重模型在你眼前构建应用、发布，并交付完整源代码。人类登录使用；智能体调用 API，按次用 USDC 付费，无需账户。",
+      "ctaPrimary": "免费开始构建",
+      "ctaSecondary": "试用免费 CLI 编码器",
+      "ctaAgents": "以智能体身份构建？用 x402 按次付费",
+      "ctaDisclaimer": "无需信用卡。不用你的代码训练。首次构建免费。",
+      "screenshotAlt": "Codebase 工作区，展示一个高级数据分析仪表盘，包含收入趋势、流量来源与性能指标"
+    },
+    "logoCloud": {
+      "eyebrow": "由最佳的开源权重与企业模型驱动"
+    },
+    "features": {
+      "howItWorks": {
+        "eyebrow": "工作方式",
+        "title": "三步搞定。无需配置。",
+        "stepLabel": "第 {step} 步",
+        "items": {
+          "describe": {
+            "title": "描述需求",
+            "description": "告诉 AI 你想构建什么。文字或语音 — 无需写代码。"
+          },
+          "watch": {
+            "title": "看着它构建",
+            "description": "AI 编写代码、创建文件，并实时呈现实时预览。"
+          },
+          "iterate": {
+            "title": "迭代并发布",
+            "description": "用日常语言要求修改。准备好就下载源码或部署。"
+          }
+        }
+      },
+      "grid": {
+        "eyebrow": "功能",
+        "title": "发布所需的一切",
+        "items": {
+          "openModels": {
+            "title": "开源权重模型",
+            "description": "MiniMax、GLM、Qwen、DeepSeek — 媲美顶尖模型，价格仅为零头。"
+          },
+          "livePreview": {
+            "title": "实时预览",
+            "description": "看着你的应用实时成型。每个文件、每次改动都即刻预览。"
+          },
+          "edits": {
+            "title": "对话式编辑",
+            "description": "「让导航固定」「加上深色模式」。说出想改的就行。"
+          },
+          "stack": {
+            "title": "任意技术栈",
+            "description": "原生 HTML、React、Vue、Svelte、TypeScript — AI 自动选择，或由你指定。"
+          },
+          "data": {
+            "title": "你的数据归你",
+            "description": "开源。无遥测。不用你的代码训练。我们看不到你的数据。"
+          },
+          "gallery": {
+            "title": "社区作品库",
+            "description": "浏览并分叉社区构建的真实项目。从可运行的模板起步。"
+          }
+        }
+      },
+      "comparison": {
+        "eyebrow": "为什么选 Codebase",
+        "title": "与众不同",
+        "subtitle": "无供应商锁定。无附加条件。",
+        "columns": {
+          "feature": "功能",
+          "others": "其他"
+        },
+        "values": {
+          "eightProviders": "8+ 供应商",
+          "singleVendor": "单一供应商",
+          "alwaysFree": "始终免费",
+          "paidPlans": "付费计划",
+          "none": "无",
+          "yes": "是"
+        },
+        "rows": {
+          "openModels": {
+            "feature": "开源权重模型",
+            "usDetail": "我们运行在 DeepSeek、Qwen、GLM 等开源权重 LLM 之上。可查看权重、审计行为，甚至自托管。",
+            "themDetail": "仅有封闭专有模型。看不到正在运行什么，也无法自托管。"
+          },
+          "modelChoice": {
+            "feature": "模型选择",
+            "usDetail": "可选 Anthropic、OpenAI、Google、Groq、MiniMax、Z.AI、Qwen 与 vLLM。自动回退绕过故障，让你的构建持续运行。",
+            "themDetail": "Bolt 锁定 Claude、v0 锁定 OpenAI、Lovable 锁定 Anthropic。一家供应商宕机，你也跟着宕机。"
+          },
+          "cliDownload": {
+            "feature": "Codebase CLI 下载源码",
+            "usDetail": "Codebase CLI 免费安装与使用。克隆项目、离线运行、从终端自动化构建 — 无需账户。",
+            "themDetail": "导出源码通常需要付费档位。某些平台甚至完全不让你拿走代码。"
+          },
+          "openSource": {
+            "feature": "开源平台",
+            "usDetail": "平台本身在 GitHub 上公开。可审计代码库、自托管或分叉自有版本。",
+            "themDetail": "闭源。看不到运行你构建的内容、提示词如何处理，或者它为什么这样表现。"
+          },
+          "lockIn": {
+            "feature": "供应商锁定",
+            "usDetail": "标准 React、Next.js 与 Web 输出。可部署到任意宿主 — Vercel、Netlify、自建服务器。无专有运行时。",
+            "themDetail": "项目活在供应商的云与格式中。迁出意味着照着截图重新构建。"
+          },
+          "governed": {
+            "feature": "社区治理",
+            "usDetail": "路线图、功能优先级与平台决策都在公开场合形成。贡献者与高阶用户也有发声渠道。",
+            "themDetail": "产品方向由一家公司在闭门会议中决定，以为投资人服务为优先。"
+          },
+          "voice": {
+            "feature": "语音输入",
+            "usDetail": "免手输入提示词。通过 Web Speech API 直接内置在输入框中 — 无扩展、无额外配置。",
+            "themDetail": "仅支持键盘输入。Bolt、v0、Lovable 与 Replit Agent 均无语音工作流。"
+          },
+          "api": {
+            "feature": "构建 API",
+            "usDetail": "POST 到 /api/agent/build，从 CI、其他 Agent 或你自己的 UI 触发构建。返回项目 ID、实时 URL 与完整文件树。",
+            "themDetail": "只能通过 Web UI 进入。无可程序化触发的入口供 CI/CD 或第三方工具使用。"
+          }
+        }
+      },
+      "stats": {
+        "providers": "AI 供应商",
+        "prompts": "社区提示词",
+        "start": "起步",
+        "fees": "席位费用"
+      }
+    },
+    "onBase": {
+      "eyebrow": "Build on Base",
+      "title": "Real onchain apps, from a sentence.",
+      "description": "Describe the app. Codebase wires the wallet with Base Account, previews the onchain flow on Base Sepolia, publishes it to your own codebase.guru address on Base mainnet, and hands you the source — then you list it on Base.dev.",
+      "cta": "Build on Base",
+      "agentsLead": "Agents build the same apps over",
+      "agentsLink": "REST or MCP"
+    },
+    "techStack": {
+      "eyebrow": "用任意技术栈构建",
+      "title": "你的工具，你的方式。"
+    },
+    "highlights": {
+      "eyebrow": "为什么选 Codebase",
+      "title": "无需取舍即可更快上线",
+      "items": {
+        "models": {
+          "title": "多模型自由",
+          "description": "可从 8+ 开源权重与前沿模型中选择。项目中途切换。一个供应商宕机，回退链让你的构建继续运行。"
+        },
+        "code": {
+          "title": "你的代码，你的规则",
+          "description": "随时下载完整源码。本地运行，任意部署，自由分叉。无供应商锁定，无围墙花园。"
+        },
+        "builders": {
+          "title": "为构建者打造",
+          "description": "从提示词到生产，仅需几分钟。实时预览、Agent 化的构建循环，以及分享发布作品的画廊。"
+        }
+      }
+    },
+    "cta": {
+      "headline": "准备开始构建？",
+      "subtitle": "无需信用卡。无数据收集。从 10 次免费轮次开始，看看开源权重 AI 能做什么。",
+      "ctaPrimary": "开始构建 — 免费",
+      "ctaSecondary": "查看计划"
+    },
+    "nav": {
+      "openMenu": "打开导航菜单",
+      "homeAria": "Codebase 首页",
+      "promos": "促销",
+      "viewPromosAria": "查看促销",
+      "signIn": "登录",
+      "openApp": "打开应用",
+      "headings": {
+        "product": "产品",
+        "community": "社区",
+        "legal": "法律"
+      },
+      "product": {
+        "pricing": "定价",
+        "baseBuilder": "Base Builder",
+        "downloads": "下载",
+        "agents": "智能体",
+        "proof": "证明",
+        "models": "模型"
+      },
+      "community": {
+        "gallery": "作品库",
+        "templates": "模板"
+      },
+      "legal": {
+        "terms": "条款",
+        "privacy": "隐私",
+        "dpa": "DPA"
+      }
+    },
+    "footer": {
+      "tagline": "可与最佳企业代码模型相媲美的开源权重 AI 模型 — 价格只是其零头。",
+      "tooltipComingSoon": "{label} — 链接即将上线",
+      "copyright": "© {year} Codebase Design。保留所有权利。",
+      "legalDisclaimer": "法律文件为律师审阅中的草案。",
+      "headings": {
+        "product": "产品",
+        "legal": "法律",
+        "community": "社区"
+      },
+      "product": {
+        "pricing": "定价",
+        "gallery": "作品库",
+        "templates": "模板",
+        "downloads": "下载",
+        "agents": "智能体"
+      },
+      "legal": {
+        "terms": "服务条款",
+        "privacy": "隐私政策",
+        "dpa": "数据处理附录",
+        "gdpr": "GDPR",
+        "doNotSell": "请勿出售或分享我的数据"
+      },
+      "community": {}
+    }
+  },
+  "chat": {
+    "metadata": {
+      "title": "聊天",
+      "description": "面向项目协作、房间、提及与构建协调的团队聊天。"
+    },
+    "page": {
+      "errors": {
+        "tooManyRequests": "请求过多。请稍候片刻再试。",
+        "signInCreateRoom": "请登录后再创建房间。",
+        "createRoomFailed": "创建房间失败。聊天服务器是否正在运行？",
+        "sendInviteFailed": "发送邀请失败",
+        "updateTopicFailed": "更新主题失败。"
+      },
+      "toasts": {
+        "inviteSentTitle": "邀请已发送",
+        "inviteSentMessage": "{email} 已被邀请加入此房间。",
+        "inviteFailedTitle": "邀请失败",
+        "fallbackError": "出了点问题",
+        "roleChangeUnsupportedTitle": "不支持角色变更",
+        "roleChangeUnsupportedMessage": "请切换到原生聊天以管理角色。",
+        "roleChangeFailedTitle": "角色变更失败",
+        "roleChangeFailedMessage": "无法更新角色。",
+        "roleUpdatedTitle": "角色已更新",
+        "roleUpdatedMessage": "{userId} 现在是 {role}。",
+        "removeUnsupportedTitle": "不支持移除",
+        "removeUnsupportedMessage": "请切换到原生聊天以移除成员。",
+        "removeFailedTitle": "移除失败",
+        "removeFailedMessage": "无法移除成员。",
+        "memberRemovedTitle": "成员已移除",
+        "memberRemovedMessage": "{userId} 已被移除。",
+        "topicUpdatedTitle": "主题已更新",
+        "topicCleared": "主题已清空。",
+        "roomLinkCopiedTitle": "房间链接已复制"
+      },
+      "states": {
+        "signInTitle": "登录后开始聊天",
+        "signInBody": "与其他开发者聊天，分享代码片段，实时协作。",
+        "signInButton": "登录",
+        "unavailable": "聊天目前不可用。",
+        "unavailableTitle": "聊天不可用",
+        "retry": "重试",
+        "connecting": "正在连接聊天..."
+      }
+    },
+    "sidebar": {
+      "title": "聊天",
+      "adminStats": "管理员统计",
+      "newRoom": "新建房间",
+      "searchPlaceholder": "搜索房间...",
+      "searchAria": "搜索房间",
+      "filters": {
+        "all": "全部",
+        "unread": "未读",
+        "mentions": "提及"
+      },
+      "empty": {
+        "noSearchMatch": "没有匹配你搜索的房间",
+        "caughtUp": "已全部看完",
+        "noMentions": "暂无提及",
+        "noRoomsInView": "此视图下暂无房间",
+        "startTitle": "开启一段对话",
+        "startBody": "房间是你的团队和 Agent 一起工作的地方：关联项目、记录决策、按时发布。",
+        "createRoom": "创建房间"
+      },
+      "room": {
+        "invited": "已邀请",
+        "noMessagesYet": "暂无消息"
+      }
+    },
+    "view": {
+      "selectRoom": "选择一个房间开始聊天",
+      "backToRooms": "返回房间列表",
+      "memberCount": "{count, plural, other {{count} 名成员}}",
+      "noTopicSet": "未设置主题",
+      "searchInRoom": "在房间内搜索",
+      "roomInfo": "房间信息",
+      "members": "成员",
+      "moreRoomActions": "更多房间操作",
+      "muteNotifications": "静音通知",
+      "copyRoomLink": "复制房间链接",
+      "leaveRoom": "退出房间",
+      "confirmations": {
+        "leaveTitle": "退出 #{roomName}？",
+        "leaveOnlyMember": "你是唯一的成员。退出后房间将变空，但仍可邀请他人加入。",
+        "leaveDescription": "在你被再次邀请之前，将看不到此处的新消息。",
+        "leaveConfirm": "退出房间",
+        "removeTitle": "将 {userName} 从此房间中移除？",
+        "removeDescription": "他们将立即失去访问权限。你之后可以重新邀请。",
+        "removeConfirm": "移除",
+        "banTitle": "封禁 {userName}？",
+        "banDescription": "他们将被移出房间，且在解禁前无法重新加入。其表情反应与置顶将被清除。",
+        "banConfirm": "封禁",
+        "banTypedHint": "输入「{userName}」以确认封禁"
+      },
+      "notices": {
+        "deletionNativeOnly": "消息删除仅在原生聊天中可用。",
+        "reactionsNativeOnly": "消息表情反应仅在原生聊天中可用。",
+        "pinningNativeOnly": "消息置顶仅在原生聊天中可用。",
+        "operatorsOnlyPin": "只有房间操作员可以置顶消息。",
+        "privateBuilderNativeOnly": "私密构建器命令需要原生聊天。"
+      },
+      "composerContext": {
+        "replyingTo": "正在回复 {name}",
+        "editingMessage": "正在编辑消息",
+        "cancel": "取消"
+      }
+    },
+    "composer": {
+      "placeholder": "消息 - 输入 @ 以提及，/ 以使用命令",
+      "preview": "预览",
+      "hidePreview": "隐藏预览",
+      "showPreviewAria": "显示 Markdown 预览",
+      "hidePreviewAria": "隐藏 Markdown 预览",
+      "inputAria": "消息输入框",
+      "sendTooltip": "发送（回车）",
+      "sendAria": "发送消息",
+      "hints": {
+        "mention": "提及",
+        "commands": "命令",
+        "send": "发送",
+        "newline": "换行",
+        "typingOne": "{name} 正在输入...",
+        "typingTwo": "{first} 和 {second} 正在输入...",
+        "typingMany": "{first} 和另外 {count} 人正在输入..."
+      },
+      "toolbar": {
+        "bold": "粗体（Ctrl+B）",
+        "italic": "斜体（Ctrl+I）",
+        "code": "代码",
+        "quote": "引用",
+        "bulletList": "无序列表",
+        "numberedList": "有序列表",
+        "link": "链接（Ctrl+K）",
+        "heading": "标题",
+        "inlineCode": "行内代码",
+        "codeBlock": "代码块"
+      }
+    },
+    "messages": {
+      "logAria": "聊天消息",
+      "jumpNew": "{count} 条新消息 - 跳到底部",
+      "jumpBottom": "跳到底部",
+      "jumpLatest": "跳到最新消息",
+      "edited": "（已编辑）",
+      "pinned": "已置顶",
+      "jumpToReply": "跳转到被回复的消息",
+      "replyFallback": "回复",
+      "genericMessage": "消息",
+      "deleted": "消息已删除",
+      "reactionAria": "{count, plural, other {{count} 个 {emoji} 表情反应}}",
+      "failedSend": "发送失败",
+      "retry": "重试",
+      "readBy": "{count} 人已读",
+      "readByUser": "{name} 已读",
+      "system": {
+        "join": "加入了房间",
+        "leave": "离开了房间",
+        "invite": "已被邀请",
+        "ban": "已被封禁",
+        "knock": "请求加入"
+      },
+      "pinnedRegion": "置顶消息",
+      "pinnedCount": "{count, plural, other {{count} 条置顶消息}}",
+      "hidePinned": "隐藏置顶",
+      "showPinned": "查看全部置顶",
+      "hidePinnedAria": "隐藏置顶消息",
+      "showPinnedAria": "显示置顶消息",
+      "unpin": "取消置顶",
+      "copied": "已复制",
+      "copyCode": "复制代码",
+      "codeCopied": "代码已复制",
+      "copyCodeAria": "将代码复制到剪贴板",
+      "clickToCopy": "点击复制"
+    },
+    "messageActions": {
+      "toolbarAria": "消息操作",
+      "reply": "回复",
+      "editMessage": "编辑消息",
+      "edit": "编辑",
+      "copied": "已复制！",
+      "copyText": "复制文本",
+      "more": "更多",
+      "pin": "置顶消息",
+      "unpin": "取消置顶",
+      "delete": "删除消息",
+      "deleteConfirmTitle": "删除此消息？",
+      "deleteConfirmDescription": "这将为房间中的所有人撤回此消息，其上的表情反应也会被清除。",
+      "deleteConfirmLabel": "删除"
+    },
+    "createRoom": {
+      "title": "创建聊天房间",
+      "nameLabel": "房间名称",
+      "namePlaceholder": "例如 #general、#design-review",
+      "topicLabel": "主题（可选）",
+      "topicPlaceholder": "这个房间是关于什么的？",
+      "topicAria": "房间主题",
+      "linkWorkspaceAria": "将房间关联到当前工作区",
+      "linkWorkspace": "关联到当前工作区",
+      "cancel": "取消",
+      "submit": "创建房间",
+      "errors": {
+        "nameRequired": "请填写房间名称",
+        "nameTooLong": "房间名称不能超过 {max} 个字符",
+        "topicTooLong": "主题不能超过 {max} 个字符",
+        "createFailed": "创建房间失败，请重试。"
+      }
+    },
+    "roomIntro": {
+      "aria": "房间介绍",
+      "private": "私密",
+      "open": "公开",
+      "justYou": "目前只有你：邀请队友开始协作吧。",
+      "memberStart": "{count, plural, other {{count} 名成员。这是对话的开始。}}",
+      "noTopic": "尚未设置主题。设置主题有助于大家了解此房间的用途。",
+      "invitePeople": "邀请他人",
+      "editTopic": "编辑主题",
+      "setTopic": "设置主题",
+      "auditNote": "此房间的消息会记录在你的工作区中，并在配置后桥接到 Matrix。"
+    },
+    "rightPanel": {
+      "aria": "房间侧边面板",
+      "closePanel": "关闭面板",
+      "tabs": {
+        "members": "成员",
+        "pinned": "置顶",
+        "info": "信息"
+      },
+      "invite": {
+        "addToRoom": "向 #{roomName} 添加队友",
+        "invite": "邀请",
+        "placeholder": "alice@example.com、@bob:matrix.org",
+        "alreadyAdded": "已添加",
+        "sendInvite": "发送邀请",
+        "sendCount": "发送 {count} 条",
+        "cancel": "取消",
+        "errors": {
+          "required": "请至少添加一个邮箱或用户 ID。",
+          "invalid": "无效的邮箱或用户 ID：{values}",
+          "failed": "邀请失败。"
+        }
+      },
+      "roles": {
+        "member": "成员",
+        "moderator": "版主",
+        "admin": "管理员",
+        "owner": "所有者",
+        "operator": "操作员"
+      },
+      "members": {
+        "empty": "暂无成员",
+        "you": "你",
+        "banned": "已封禁",
+        "actionsFor": "{name} 的操作",
+        "viewProfile": "查看资料",
+        "sendDirectMessage": "发送私信",
+        "changeRole": "更改角色",
+        "removeFromRoom": "从房间移除",
+        "banFromRoom": "从房间封禁",
+        "unban": "解除封禁"
+      },
+      "pinned": {
+        "empty": "暂无置顶消息",
+        "unpin": "取消置顶"
+      },
+      "info": {
+        "roomName": "房间名称",
+        "topic": "主题",
+        "editTopic": "编辑主题",
+        "setTopic": "设置主题",
+        "topicPlaceholder": "简要说明此房间的用途。",
+        "noTopicEditable": "尚未设置主题：点击铅笔图标添加。",
+        "noTopic": "未设置主题",
+        "identifiers": "标识符",
+        "roomId": "房间 ID",
+        "matrix": "Matrix",
+        "workspace": "工作区",
+        "created": "创建时间",
+        "members": "成员",
+        "invitePeople": "邀请他人",
+        "copyLink": "复制链接",
+        "cancel": "取消",
+        "save": "保存",
+        "errors": {
+          "topicTooLong": "主题不能超过 {max} 个字符。",
+          "updateFailed": "更新主题失败。"
+        }
+      }
+    },
+    "errorBoundary": {
+      "title": "出了点问题",
+      "description": "聊天遇到了未预期的错误。你可以尝试刷新页面。",
+      "reload": "重新加载聊天"
+    },
+    "adminStats": {
+      "title": "聊天管理员统计",
+      "loading": "加载中...",
+      "generated": "生成于 {date}",
+      "refresh": "刷新",
+      "rooms": "房间",
+      "workspaceRooms": "{count} 个工作区",
+      "members": "成员",
+      "uniqueUsers": "{count} 位独立用户",
+      "messagesWindow": "消息（窗口期）",
+      "deletedMessages": "已删除 {count} 条",
+      "active24h": "24 小时活跃",
+      "bridgedRooms": "桥接房间",
+      "matrixLinked": "Matrix 已关联",
+      "topRooms": "热门房间",
+      "topSenders": "活跃发送者",
+      "slashCommands": "斜杠命令",
+      "messagesByDay": "每日消息量",
+      "noRoomActivity": "此窗口期内无房间活动。",
+      "noSenders": "此窗口期内无发送者。",
+      "noSlashCommands": "此窗口期内无斜杠命令使用。",
+      "noDailyActivity": "无每日活动。"
+    },
+    "emoji": {
+      "emoji": "表情符号",
+      "searchPlaceholder": "搜索表情...",
+      "categories": {
+        "Frequent": "常用",
+        "Smileys": "笑脸",
+        "Hands": "手势",
+        "Dev": "开发",
+        "Objects": "物品",
+        "Symbols": "符号"
+      }
+    },
+    "confirmAction": {
+      "typeToConfirm": "输入「{value}」以确认",
+      "cannotUndo": "此操作无法撤销。",
+      "cancel": "取消",
+      "confirm": "确认"
+    },
+    "shortcuts": {
+      "title": "键盘快捷键",
+      "sections": {
+        "composer": "输入框",
+        "navigation": "导航",
+        "messages": "消息"
+      },
+      "labels": {
+        "sendMessage": "发送消息",
+        "newLine": "换行",
+        "slashCommand": "斜杠命令",
+        "mentionSomeone": "提及某人",
+        "editLast": "编辑你最后一条消息",
+        "cancelReplyEdit": "取消回复或编辑",
+        "quickSwitch": "快速切换 / 搜索",
+        "markRead": "将房间标为已读",
+        "closePanel": "关闭面板",
+        "showOverlay": "显示此快捷键面板",
+        "revealActions": "显示回复 / 反应 / 编辑 / 删除",
+        "copySelected": "复制所选消息文本",
+        "jumpLatest": "跳到最新消息"
+      }
+    }
+  }
+}

@@ -1,0 +1,72 @@
+services:
+  # Convex images are pinned: `latest` let any `docker compose pull` or host
+  # rebuild silently upgrade (or change) the database engine under production.
+  # The default tag is the upstream commit `latest` pointed to on 2026-09-21.
+  # Before the first `up` on a host, confirm it matches what is running:
+  #   docker inspect <convex backend container> \
+  #     --format '{{index .Config.Labels "org.opencontainers.image.revision"}}'
+  # and set CONVEX_BACKEND_TAG / CONVEX_DASHBOARD_TAG to that value if it differs.
+  # Upgrade deliberately: back up (scripts/backup-convex.sh), bump, pull, up.
+  convex-backend:
+    image: ghcr.io/get-convex/convex-backend:${CONVEX_BACKEND_TAG:-0cf49cbf8c4b7e22e631ceda9b5111f6cccbcd49}
+    stop_grace_period: 10s
+    stop_signal: SIGINT
+    # Bind to loopback only — the admin port (3211) and cloud port
+    # (3210) must not be reachable from the LAN or internet. nginx
+    # terminates external HTTPS and proxies /api/* to the Express
+    # backend, which then talks to Convex over 127.0.0.1.
+    ports:
+      # Two binds: loopback for the local Express backend (no LAN
+      # round-trip) and LAN IP so the reverse proxy at 10.0.0.241
+      # can reach us for browser-side Convex queries. Public internet
+      # stays out because Cloudflare only forwards to 241 and nothing
+      # routes 10.0.0.222 from WAN.
+      - "127.0.0.1:${CONVEX_PORT:-3210}:3210"
+      - "127.0.0.1:${CONVEX_SITE_PORT:-3211}:3211"
+      - "10.0.0.222:${CONVEX_PORT:-3210}:3210"
+      - "10.0.0.222:${CONVEX_SITE_PORT:-3211}:3211"
+    volumes:
+      - convex_data:/convex/data
+    environment:
+      - CONVEX_CLOUD_ORIGIN=${CONVEX_CLOUD_ORIGIN:-http://127.0.0.1:${CONVEX_PORT:-3210}}
+      - CONVEX_SITE_ORIGIN=${CONVEX_SITE_ORIGIN:-http://127.0.0.1:${CONVEX_SITE_PORT:-3211}}
+      - DISABLE_BEACON=true
+      - RUST_LOG=${RUST_LOG:-info}
+      - DOCUMENT_RETENTION_DELAY=${DOCUMENT_RETENTION_DELAY:-172800}
+    healthcheck:
+      test: curl -f http://localhost:3210/version
+      interval: 5s
+      start_period: 10s
+
+  convex-dashboard:
+    image: ghcr.io/get-convex/convex-dashboard:${CONVEX_DASHBOARD_TAG:-0cf49cbf8c4b7e22e631ceda9b5111f6cccbcd49}
+    stop_grace_period: 10s
+    stop_signal: SIGINT
+    # Dashboard is unauthenticated full-DB admin. Loopback only —
+    # reach via `ssh -L 6791:127.0.0.1:6791` from a trusted host.
+    ports:
+      - "127.0.0.1:${CONVEX_DASHBOARD_PORT:-6791}:6791"
+    environment:
+      - NEXT_PUBLIC_DEPLOYMENT_URL=${NEXT_PUBLIC_DEPLOYMENT_URL:-http://127.0.0.1:${CONVEX_PORT:-3210}}
+    depends_on:
+      convex-backend:
+        condition: service_healthy
+
+  redis:
+    image: redis:7-alpine
+    # Loopback only — Redis has no password, used only by the local
+    # backend for rate-limit + queue state.
+    ports:
+      - "127.0.0.1:${REDIS_PORT:-6379}:6379"
+    volumes:
+      - redis_data:/data
+    command: redis-server --appendonly yes --maxmemory 256mb --maxmemory-policy allkeys-lru
+    healthcheck:
+      test: redis-cli ping
+      interval: 5s
+      start_period: 5s
+    restart: unless-stopped
+
+volumes:
+  convex_data:
+  redis_data:

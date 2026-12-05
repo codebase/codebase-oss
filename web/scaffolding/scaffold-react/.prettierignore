@@ -1,0 +1,6 @@
+# Compiled & generated output
+/*/dist/
+
+# TypeScript
+/tsconfig.base.json
+

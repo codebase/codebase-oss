@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 600" fill="none">
+  <defs>
+    <linearGradient id="tp-bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0B1220"/><stop offset="1" stop-color="#06070D"/>
+    </linearGradient>
+    <linearGradient id="tp-card" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0052FF"/><stop offset="1" stop-color="#7C3AED"/>
+    </linearGradient>
+  </defs>
+  <rect x="6" y="6" width="288" height="588" rx="46" fill="#05060A" stroke="#1C2433" stroke-width="2"/>
+  <rect x="16" y="16" width="268" height="568" rx="38" fill="url(#tp-bg)"/>
+  <rect x="116" y="26" width="68" height="14" rx="7" fill="#05060A"/>
+  <text x="34" y="58" font-family="monospace" font-size="11" fill="#7C8BA5">9:41</text>
+  <circle cx="252" cy="54" r="3" fill="#0052FF"/><circle cx="262" cy="54" r="3" fill="#0052FF"/><circle cx="272" cy="54" r="3" fill="#2A3A57"/>
+  <!-- hero card -->
+  <rect x="28" y="78" width="244" height="120" rx="20" fill="url(#tp-card)"/>
+  <circle cx="64" cy="124" r="22" fill="#0A1A3F"/><circle cx="64" cy="124" r="22" fill="none" stroke="#FFFFFF" stroke-opacity="0.5"/>
+  <text x="64" y="130" font-family="sans-serif" font-size="18" font-weight="800" fill="#FFFFFF" text-anchor="middle">◈</text>
+  <text x="98" y="116" font-family="sans-serif" font-size="15" font-weight="800" fill="#FFFFFF">Support My Work</text>
+  <text x="98" y="136" font-family="sans-serif" font-size="11" fill="#D7E3FF">Tip me onchain on Base</text>
+  <rect x="44" y="160" width="74" height="22" rx="11" fill="#FFFFFF" fill-opacity="0.16"/>
+  <circle cx="58" cy="171" r="6" fill="#FFFFFF"/><rect x="56.5" y="167" width="3" height="8" rx="1.5" fill="#0052FF"/>
+  <text x="70" y="175" font-family="sans-serif" font-size="10" font-weight="700" fill="#FFFFFF">on Base</text>
+  <!-- tiers -->
+  <text x="34" y="232" font-family="sans-serif" font-size="11" fill="#7C8BA5">CHOOSE A TIP</text>
+  <rect x="28" y="244" width="74" height="64" rx="14" fill="#0F1830" stroke="#1E3A6E"/>
+  <text x="65" y="278" font-family="monospace" font-size="16" font-weight="700" fill="#F0F4FF" text-anchor="middle">0.01</text>
+  <text x="65" y="296" font-family="sans-serif" font-size="9" fill="#7C8BA5" text-anchor="middle">Supporter</text>
+  <rect x="113" y="244" width="74" height="64" rx="14" fill="#102347" stroke="#0052FF" stroke-width="2"/>
+  <text x="150" y="278" font-family="monospace" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">0.05</text>
+  <text x="150" y="296" font-family="sans-serif" font-size="9" fill="#9DB4E0" text-anchor="middle">Backer</text>
+  <rect x="198" y="244" width="74" height="64" rx="14" fill="#0F1830" stroke="#1E3A6E"/>
+  <text x="235" y="278" font-family="monospace" font-size="16" font-weight="700" fill="#F0F4FF" text-anchor="middle">0.1</text>
+  <text x="235" y="296" font-family="sans-serif" font-size="9" fill="#7C8BA5" text-anchor="middle">Super Fan</text>
+  <!-- recent -->
+  <text x="34" y="346" font-family="sans-serif" font-size="11" fill="#7C8BA5">RECENT SUPPORTERS</text>
+  <g font-family="monospace" font-size="11">
+    <circle cx="44" cy="372" r="9" fill="#0052FF"/><text x="62" y="376" fill="#C7D4EC">0x7a…3f</text><text x="240" y="376" fill="#5BE6B0" text-anchor="end">0.05 Ξ</text>
+    <circle cx="44" cy="402" r="9" fill="#7C3AED"/><text x="62" y="406" fill="#C7D4EC">0x1c…9b</text><text x="240" y="406" fill="#5BE6B0" text-anchor="end">0.10 Ξ</text>
+    <circle cx="44" cy="432" r="9" fill="#3B82F6"/><text x="62" y="436" fill="#C7D4EC">0xde…11</text><text x="240" y="436" fill="#5BE6B0" text-anchor="end">0.01 Ξ</text>
+  </g>
+  <!-- cta -->
+  <rect x="28" y="520" width="244" height="48" rx="24" fill="#0052FF"/>
+  <text x="150" y="550" font-family="sans-serif" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="middle">Send 0.05 Ξ tip</text>
+</svg>

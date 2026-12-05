@@ -1,0 +1,723 @@
+/* Create — the draft-to-build entry point.
+   A focused chat surface: the brief is vertically centred, and everything else
+   is either inside the composer or one quiet row beneath it. Surface tokens
+   mirror components/ui/CatalogCard so the composer, its option menu and the
+   preview panels read as the same family as /skills, /themes and /gallery.
+
+   Scheme-dependent values go through CSS light-dark() — the pattern
+   lib/theme.ts and CatalogCard use — so nothing depends on a JS color-scheme
+   boolean that only resolves after hydration.
+
+   The composer rules are also used by the marketing hero
+   (.marketing-create-composer in components/landing/Hero.tsx), so anything
+   scoped to .create-composer must hold outside .create-page too. */
+
+/* ── Tokens ─────────────────────────────────────────────────────────── */
+
+.create-page,
+.create-composer {
+  --create-surface: light-dark(
+    linear-gradient(160deg, #ffffff 0%, #f6f8fc 100%),
+    linear-gradient(160deg, rgba(30, 34, 48, 0.55) 0%, rgba(13, 15, 23, 0.6) 100%)
+  );
+  --create-solid: light-dark(#ffffff, #101219);
+  --create-raised: light-dark(rgba(15, 23, 42, 0.035), rgba(255, 255, 255, 0.045));
+  --create-border: light-dark(rgba(15, 23, 42, 0.10), rgba(255, 255, 255, 0.08));
+  --create-border-strong: light-dark(rgba(15, 23, 42, 0.18), rgba(255, 255, 255, 0.14));
+  --create-text: light-dark(#111827, #ececf1);
+  --create-text-soft: light-dark(#475467, #b8b9c6);
+  --create-muted: light-dark(#667085, #82849a);
+  --create-accent: light-dark(#2563eb, #3b82f6);
+  --create-accent-bright: light-dark(#2563eb, #60a5fa);
+  --create-accent-ring: light-dark(rgba(37, 99, 235, 0.38), rgba(96, 165, 250, 0.45));
+  --create-violet: light-dark(#7c3aed, #8b5cf6);
+  --create-shadow: light-dark(0 18px 44px rgba(15, 23, 42, 0.13), 0 18px 44px rgba(2, 6, 23, 0.55));
+  --create-green: light-dark(#059669, #34d399);
+}
+
+/* ── Page shell ─────────────────────────────────────────────────────── */
+
+/* No background of its own: AppLayout paints the scheme-correct surface. */
+.create-page {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  /* minmax(0, 1fr), not the implicit `auto` track: an auto track floors at the
+     stage's min-content width, and .create-suggestions is a nowrap flex strip
+     whose max-content is ~600px. On a phone that inflated the track past the
+     viewport and pushed the headline and composer off-screen. */
+  grid-template-columns: minmax(0, 1fr);
+  align-content: center;
+  justify-items: center;
+  min-height: 100%;
+  padding: 48px clamp(18px, 5vw, 56px) 64px;
+  color: var(--create-text);
+}
+
+/* Ambient glow in place of the old 32px grid — soft ellipses centred on the
+   stage rather than the top of the page, so they sit behind the composer. */
+.create-page::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  content: '';
+  pointer-events: none;
+  background:
+    radial-gradient(
+      ellipse 46% 42% at 50% 42%,
+      light-dark(rgba(59, 130, 246, 0.08), rgba(59, 130, 246, 0.13)),
+      transparent 70%
+    ),
+    radial-gradient(
+      ellipse 30% 30% at 68% 34%,
+      light-dark(rgba(139, 92, 246, 0.05), rgba(139, 92, 246, 0.09)),
+      transparent 72%
+    );
+}
+
+.create-stage {
+  width: min(760px, 100%);
+  min-width: 0;
+}
+
+/* ── Greeting ───────────────────────────────────────────────────────── */
+
+.create-intro {
+  margin-bottom: 26px;
+  text-align: center;
+}
+
+/* background-image, not the `background` shorthand: a shorthand carrying an
+   unresolved light-dark() becomes a pending-substitution value in Chrome and
+   takes background-clip down with it, which paints the gradient as a solid
+   block over invisible glyphs. */
+.create-intro h1 {
+  margin: 0;
+  color: var(--create-text);
+  --create-title-base: light-dark(#0f172a, #e6ecff);
+  --create-title-shine: light-dark(#4338ca, #ffffff);
+  background-image: light-dark(
+    linear-gradient(96deg, #0f172a 12%, #1e3a8a 62%, #4338ca 100%),
+    linear-gradient(96deg, #ffffff 12%, #dbe4ff 58%, #b9c4ff 100%)
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-size: clamp(28px, 3.6vw, 40px);
+  line-height: 1.08;
+  font-weight: 750;
+  letter-spacing: -0.022em;
+}
+
+/* The sweep is painted by <ShinyText> on the inner span, so the heading itself
+   must not also clip a gradient to its text. */
+.create-intro h1:has(.shiny-text) {
+  background-image: none;
+  -webkit-text-fill-color: currentColor;
+}
+
+/* ── Composer ───────────────────────────────────────────────────────── */
+
+.create-composer {
+  position: relative;
+  /* Establishes a stacking context above the suggestion chips that follow it,
+     so the options menu overflowing the composer is not printed through by
+     them. */
+  z-index: 5;
+  padding: 8px 8px 10px;
+  border: 1px solid var(--create-border);
+  border-radius: 20px;
+  color: var(--create-text);
+  background: var(--create-surface);
+  box-shadow: var(--create-shadow);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+/* Accent hairline along the top edge — the CatalogCard signature. */
+/* Inset from the corners rather than clipped by overflow:hidden — the menu is
+   a child of the composer and must be allowed to overhang it. */
+.create-composer::before {
+  position: absolute;
+  top: 0;
+  right: 14px;
+  left: 14px;
+  height: 2px;
+  content: '';
+  pointer-events: none;
+  opacity: 0.75;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--create-accent) 35%,
+    var(--create-violet) 65%,
+    transparent
+  );
+}
+
+.create-composer:focus-within {
+  border-color: var(--create-accent-ring);
+  box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.10), var(--create-shadow);
+}
+
+/* The typed hint is an overlay, not a placeholder attribute: a textarea's
+   placeholder is a plain string and cannot host a component. It must sit on
+   the textarea's own text origin and never take the pointer. */
+.create-brief {
+  position: relative;
+}
+
+.create-brief-hint {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  left: 12px;
+  overflow: hidden;
+  color: var(--create-muted);
+  font-size: 16px;
+  line-height: 1.6;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  pointer-events: none;
+  opacity: 0.85;
+}
+
+.create-brief-caret {
+  color: var(--create-accent-bright);
+}
+
+@media (max-width: 620px) {
+  .create-brief-hint {
+    font-size: 15px;
+  }
+}
+
+.create-composer textarea {
+  display: block;
+  width: 100%;
+  min-height: 84px;
+  resize: vertical;
+  padding: 12px 12px 10px;
+  border: 0;
+  outline: 0;
+  color: var(--create-text);
+  background: transparent;
+  font: inherit;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.create-composer textarea::placeholder {
+  color: var(--create-muted);
+  opacity: 0.85;
+}
+
+/* ── Committed options, shown as dismissible chips ──────────────────── */
+
+.create-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 4px 4px 0;
+}
+
+.create-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 27px;
+  padding: 0 4px 0 9px;
+  border: 1px solid var(--create-border);
+  border-radius: 8px;
+  color: var(--create-text-soft);
+  background: var(--create-raised);
+  font-size: 11.5px;
+  font-weight: 600;
+}
+
+.create-chip button {
+  display: inline-grid;
+  place-items: center;
+  width: 19px;
+  height: 19px;
+  border: 0;
+  border-radius: 6px;
+  color: var(--create-muted);
+  background: transparent;
+  cursor: pointer;
+}
+
+.create-chip button:hover {
+  color: var(--create-text);
+  background: var(--create-border);
+}
+
+/* ── Footer controls ────────────────────────────────────────────────── */
+
+.create-composer-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 8px 4px 0;
+}
+
+.create-context-controls {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.create-icon-button {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 9px;
+  color: var(--create-muted);
+  background: transparent;
+  cursor: pointer;
+  transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+.create-icon-button:hover,
+.create-icon-button[data-active] {
+  color: var(--create-text);
+  background: var(--create-raised);
+}
+
+.create-icon-button:focus-visible {
+  outline: 2px solid var(--create-accent-bright);
+  outline-offset: 1px;
+}
+
+/* Model picker — a real <select> stretched invisibly over a styled trigger, so
+   the native grouped dropdown (and its keyboard behaviour) does the work. */
+.create-model-trigger {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 32px;
+  padding: 0 9px;
+  border-radius: 9px;
+  color: var(--create-muted);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+.create-model-trigger:hover {
+  color: var(--create-text);
+  background: var(--create-raised);
+}
+
+.create-model-trigger:focus-within {
+  outline: 2px solid var(--create-accent-bright);
+  outline-offset: 1px;
+}
+
+.create-model-label {
+  max-width: 132px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.create-model-trigger select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.create-model-trigger select:disabled {
+  cursor: default;
+}
+
+/* Starting ideas — exactly one row, always. Wrapping pushed the composer's
+   centre of gravity down and made the page read as two competing bands; below
+   the stage width the row becomes a swipe strip rather than a second line. */
+.create-suggestions {
+  display: flex;
+  flex-wrap: nowrap;
+  justify-content: center;
+  gap: 7px;
+  margin-top: 14px;
+  padding-bottom: 2px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x proximity;
+  /* Fade the edges so a row that continues off-screen looks scrollable rather
+     than clipped. */
+  mask-image: linear-gradient(90deg, transparent, #000 14px, #000 calc(100% - 14px), transparent);
+}
+
+.create-suggestions::-webkit-scrollbar {
+  display: none;
+}
+
+/* justify-content: center strands the leading chips when the row overflows,
+   so hand the centring to auto margins, which collapse correctly on overflow. */
+.create-suggestion:first-child {
+  margin-inline-start: auto;
+}
+
+.create-suggestion:last-child {
+  margin-inline-end: auto;
+}
+
+.create-suggestion {
+  flex: 0 0 auto;
+  max-width: 190px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  scroll-snap-align: center;
+  padding: 6px 12px;
+  border: 1px solid var(--create-border);
+  border-radius: 999px;
+  color: var(--create-text-soft);
+  background: transparent;
+  font-size: 12px;
+  cursor: pointer;
+  transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease,
+    max-width 0.22s ease;
+}
+
+/* Hover expansion: the clipped label opens to its full width in place, so the
+   full idea is reachable without a tooltip and without a taller row. */
+.create-suggestion:hover,
+.create-suggestion:focus-visible {
+  max-width: 420px;
+  color: var(--create-text);
+  border-color: var(--create-border-strong);
+  background: var(--create-raised);
+}
+
+.create-suggestion:focus-visible {
+  outline: 2px solid var(--create-accent-bright);
+  outline-offset: 1px;
+}
+
+/* Coarse pointers get no hover, so the expansion would be unreachable — give
+   them the swipe strip with slightly tighter chips instead. */
+@media (hover: none) {
+  .create-suggestion {
+    max-width: 160px;
+    font-size: 11.5px;
+  }
+}
+
+/* Enhance carries a label and the violet the workspace composer uses for the
+   same action, so the two surfaces read as one feature. */
+.create-enhance {
+  gap: 6px;
+  width: auto;
+  padding: 0 10px;
+  color: light-dark(#7c3aed, #a78bfa);
+  font-size: 12px;
+  font-weight: 600;
+  grid-auto-flow: column;
+}
+
+.create-enhance:hover:not(:disabled) {
+  color: light-dark(#6d28d9, #c4b5fd);
+  background: light-dark(rgba(124, 58, 237, 0.08), rgba(167, 139, 250, 0.14));
+}
+
+.create-enhance:disabled {
+  cursor: progress;
+}
+
+.create-look-swatches {
+  display: inline-flex;
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  overflow: hidden;
+  border: 1px solid var(--create-border-strong);
+  border-radius: 5px;
+}
+
+.create-look-swatches i {
+  flex: 1;
+}
+
+.create-submit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex-shrink: 0;
+  min-width: 148px;
+  height: 36px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 10px;
+  color: #ffffff;
+  background: linear-gradient(135deg, #3b82f6 0%, #6366f1 100%);
+  box-shadow: 0 6px 18px rgba(59, 130, 246, 0.28);
+  font-size: 13px;
+  font-weight: 650;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
+}
+
+.create-submit:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 26px rgba(59, 130, 246, 0.38);
+  filter: brightness(1.06);
+}
+
+.create-submit:focus-visible {
+  outline: 2px solid var(--create-accent-bright);
+  outline-offset: 2px;
+}
+
+.create-submit:disabled {
+  color: var(--create-muted);
+  background: var(--create-raised);
+  box-shadow: inset 0 0 0 1px var(--create-border);
+  cursor: not-allowed;
+}
+
+/* ── Attached references ────────────────────────────────────────────── */
+
+.create-references {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 0 4px 8px;
+}
+
+.create-reference {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 250px;
+  min-height: 28px;
+  padding: 0 5px 0 9px;
+  border: 1px solid var(--create-border);
+  border-radius: 8px;
+  color: var(--create-text-soft);
+  background: var(--create-raised);
+  font-size: 11px;
+}
+
+.create-reference > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.create-reference button {
+  display: inline-grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border: 0;
+  border-radius: 6px;
+  color: var(--create-muted);
+  background: transparent;
+  cursor: pointer;
+}
+
+.create-reference button:hover {
+  color: var(--create-text);
+}
+
+/* ── Resume strip ───────────────────────────────────────────────────── */
+
+.create-resume {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 22px;
+}
+
+.create-resume-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  max-width: 220px;
+  min-height: 29px;
+  padding: 0 11px;
+  border: 1px solid var(--create-border);
+  border-radius: 999px;
+  color: var(--create-text-soft);
+  background: var(--create-raised);
+  font-size: 11.5px;
+  text-decoration: none;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.create-resume-chip > span:last-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.create-resume-chip:hover {
+  border-color: var(--create-border-strong);
+  color: var(--create-text);
+}
+
+.create-resume-all {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 0 6px;
+  color: var(--create-muted);
+  font-size: 11.5px;
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+.create-resume-all:hover {
+  color: var(--create-accent-bright);
+}
+
+.create-project-status {
+  flex-shrink: 0;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #64748b;
+}
+
+.create-project-status[data-status='building'] {
+  background: #f59e0b;
+  box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.16);
+}
+
+.create-project-status[data-status='completed'] {
+  background: var(--create-green);
+  box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.16);
+}
+
+.create-project-status[data-status='failed'] {
+  background: #ef4444;
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.16);
+}
+
+/* ── Marketing hero variant ─────────────────────────────────────────── */
+
+/* Lifts the whole composer block above the hero copy that follows it, so the
+   options menu doesn't get the disclaimer text painted through it. The reveal
+   wrapper is the stacking context the menu overflows into, so it needs the
+   z-index too — a z-index inside it can't escape it. */
+.marketing-create-reveal {
+  position: relative;
+  z-index: 5;
+}
+
+.marketing-create-wrap {
+  position: relative;
+  z-index: 5;
+  width: min(820px, calc(100vw - 40px));
+}
+
+.marketing-create-composer {
+  width: 100%;
+  text-align: left;
+}
+
+.marketing-create-meta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px 20px;
+  margin: 18px 0 36px;
+}
+
+.marketing-cli-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: light-dark(#475467, #aeb9d4);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.marketing-cli-link:hover {
+  color: light-dark(#111827, #ffffff);
+}
+
+/* ── Responsive ─────────────────────────────────────────────────────── */
+
+@media (max-width: 620px) {
+  .create-page {
+    padding: 28px 14px 40px;
+  }
+
+  /* Mobile WebKit intermittently drops background-clipped text; fall back to
+     a solid headline at phone widths (same guard as .hero-gradient-headline). */
+  .create-intro h1 {
+    background-image: none;
+    color: var(--create-text);
+    -webkit-text-fill-color: var(--create-text);
+    font-size: 27px;
+  }
+
+  .create-composer textarea {
+    min-height: 92px;
+    font-size: 15px;
+  }
+
+  /* The context controls floor at their ~217px min-content, so keeping the
+     submit on the same row pushes it off the composer edge. Give it its own
+     full-width row rather than squeezing the model picker to an unreadable
+     stub — and take the CTA to a 44px touch target while it is there. */
+  .create-composer-footer {
+    flex-wrap: wrap;
+    row-gap: 10px;
+  }
+
+  .create-submit {
+    flex: 1 0 100%;
+    min-width: 0;
+    height: 44px;
+    padding: 0 13px;
+  }
+
+  .marketing-create-wrap {
+    width: min(100%, calc(100vw - 28px));
+  }
+
+  .marketing-create-meta {
+    margin-bottom: 28px;
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .create-composer,
+  .create-submit,
+  .create-resume-chip,
+  .create-suggestion {
+    transition: none;
+  }
+
+  .create-submit:hover:not(:disabled) {
+    transform: none;
+  }
+
+  /* The expansion still has to happen — only its animation is suppressed —
+     or the full label becomes unreachable for these users. */
+  .create-suggestions {
+    scroll-behavior: auto;
+  }
+}

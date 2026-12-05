@@ -1,0 +1,63 @@
+.compactCard {
+  position: relative;
+  box-sizing: border-box;
+  height: 72px;
+  padding: 10px 48px;
+}
+
+.compactCommandRow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+}
+
+.compactCommandViewport {
+  overflow: visible;
+  text-align: center;
+}
+
+.compactCode {
+  padding: 0;
+  background: transparent;
+  color: inherit;
+  white-space: nowrap;
+}
+
+.compactCopyControl {
+  position: absolute;
+  top: 50%;
+  right: 12px;
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  transform: translateY(-50%);
+}
+
+.compactCopyButton {
+  width: 28px;
+  height: 28px;
+}
+
+@media (max-width: 36em) {
+  .compactCard {
+    height: 84px;
+    padding: 10px 44px;
+  }
+
+  .compactCommandViewport {
+    overflow: hidden;
+  }
+
+  .compactCommandRow {
+    min-height: 34px;
+  }
+
+  .compactCode {
+    font-size: 11px;
+    line-height: 1.35;
+    text-align: center;
+    white-space: normal;
+  }
+}

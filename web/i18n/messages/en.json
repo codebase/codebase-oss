@@ -1,0 +1,2574 @@
+{
+  "common": {
+    "loading": "Loading…",
+    "save": "Save",
+    "cancel": "Cancel",
+    "close": "Close",
+    "back": "Back",
+    "next": "Next",
+    "continue": "Continue",
+    "confirm": "Confirm",
+    "delete": "Delete",
+    "edit": "Edit",
+    "settings": "Settings"
+  },
+  "appShell": {
+    "sidebar": {
+      "newChat": "New Chat",
+      "collapseSidebar": "Collapse sidebar",
+      "expandSidebar": "Expand sidebar",
+      "searchPlaceholder": "Search...",
+      "searchShortcut": "Search (⌘K)",
+      "searchCommandAria": "Search (Command+K)",
+      "currentProject": "Current Project",
+      "building": "building...",
+      "untitled": "Untitled",
+      "settings": "Settings",
+      "connected": "Connected",
+      "reconnecting": "Reconnecting...",
+      "reconnectingWithCount": "Reconnecting... ({count})",
+      "retryNow": "Reconnecting... click to retry now",
+      "retryNowWithCount": "Reconnecting (attempt {count}) - click to retry now",
+      "reconnect": "Reconnect",
+      "nav": {
+        "build": "Build",
+        "home": "Home",
+        "projects": "My Projects",
+        "frameworks": "Frameworks",
+        "templates": "Templates",
+        "chat": "Chat",
+        "referrals": "Referrals"
+      },
+      "community": {
+        "skills": "Skills",
+        "gallery": "Gallery"
+      },
+      "sections": {
+        "favorites": "Favorites",
+        "recentProjects": "Recent Projects"
+      },
+      "empty": {
+        "gallery": "No gallery items yet",
+        "favorites": "No favorites yet",
+        "recentProjects": "No recent projects"
+      }
+    }
+  },
+  "settings": {
+    "status": {
+      "loadingAccountSettings": "Loading account settings",
+      "authRequiredTitle": "Authentication required",
+      "authRequiredBody": "Account settings are only available for signed-in users."
+    },
+    "language": {
+      "title": "Language",
+      "description": "Choose the language used across the app. Untranslated strings fall back to English.",
+      "label": "Display language",
+      "saved": "Language updated",
+      "saveError": "Could not update language. Please try again."
+    },
+    "tabs": {
+      "profile": {
+        "title": "Profile",
+        "description": "Identity and account basics",
+        "pageDescription": "Your identity and account metadata."
+      },
+      "development": {
+        "title": "Development",
+        "description": "Defaults for your build workflow",
+        "pageDescription": "Defaults for editing, model choice, and interface behavior."
+      },
+      "billing": {
+        "title": "Billing",
+        "description": "Plan, credits, and usage context",
+        "pageDescription": "Current plan and credit state from the live billing system."
+      },
+      "security": {
+        "title": "Security",
+        "description": "Current auth and wallet state",
+        "pageDescription": "Current auth posture and wallet/account status."
+      },
+      "team": {
+        "title": "Team",
+        "description": "Seats, roles, billing owner, and transfers",
+        "pageDescription": "Reserve team seats, roles, billing-owner, shared credential, team API-key, and project-transfer controls."
+      },
+      "usage": {
+        "title": "Usage",
+        "description": "Live build, token, and invoice telemetry",
+        "pageDescription": "Track live token, billing, rate-limit, and build-queue telemetry for this account."
+      },
+      "notifications": {
+        "title": "Notifications",
+        "description": "Deploy, domain, billing, and incident email",
+        "pageDescription": "Choose which deployment, domain, billing, security, and incident emails reach your inbox."
+      },
+      "privacy": {
+        "title": "Privacy",
+        "description": "Data export and account deletion",
+        "pageDescription": "Export your account data or request reviewed account deletion with billing, project, referral, and audit-log warnings."
+      },
+      "domains": {
+        "title": "Domains",
+        "description": "DNS, TLS, and custom hostname status",
+        "pageDescription": "Inspect DNS, verification, and TLS state for Codebase-managed and custom hostnames."
+      },
+      "api-keys": {
+        "title": "API Keys",
+        "description": "Scoped access for CLI and integrations",
+        "pageDescription": "Create, rotate, and revoke scoped credentials for integrations and automation."
+      },
+      "credentials": {
+        "title": "Credentials",
+        "description": "Encrypted deploy and service secrets",
+        "pageDescription": "Store encrypted deploy and service secrets for first-party and third-party integrations."
+      },
+      "webhooks": {
+        "title": "Webhooks",
+        "description": "Build, deploy, and billing event delivery",
+        "pageDescription": "Review the supported event catalog, delivery semantics, retry schedule, and signing requirements."
+      },
+      "referrals": {
+        "title": "Referrals",
+        "description": "Share your code, earn credits",
+        "pageDescription": "Invite friends and earn credits when they build."
+      },
+      "invites": {
+        "title": "Invites",
+        "description": "Your invite codes for friends",
+        "pageDescription": "Share invite codes to let others join Codebase."
+      },
+      "legal": {
+        "title": "Legal",
+        "description": "Terms of Service and Privacy Policy",
+        "pageDescription": "Terms of Service, Privacy Policy, and your data rights."
+      }
+    },
+    "profile": {
+      "accountInformation": {
+        "title": "Account information",
+        "description": "Manage the core identity fields currently stored for your account.",
+        "unnamedAccount": "Unnamed account",
+        "noEmail": "No email on file",
+        "memberSince": "Member since {date}",
+        "developmentPreview": "Development preview"
+      },
+      "fields": {
+        "displayName": "Display name",
+        "email": "Email",
+        "avatarUrl": "Avatar URL",
+        "accountId": "Account ID"
+      },
+      "errors": {
+        "displayNameRequired": "Display name is required.",
+        "avatarProtocol": "Avatar URL must use http or https.",
+        "avatarInvalid": "Avatar URL must be a valid URL."
+      },
+      "actions": {
+        "saveProfile": "Save profile"
+      },
+      "notifications": {
+        "savedTitle": "Profile saved",
+        "savedMessage": "Your account profile was updated.",
+        "saveFailedTitle": "Save failed",
+        "saveFailedMessage": "Unable to save profile."
+      }
+    },
+    "referrals": {
+      "panel": {
+        "authRequired": "Sign in to access your referral dashboard.",
+        "code": {
+          "currentLabel": "Your referral code",
+          "changeTitle": "Change your referral code",
+          "generateTitle": "Generate your referral code",
+          "formatDescription": "Format: name-digits (e.g. josh-42069). Vanity codes without numbers are admin-only.",
+          "claim": "Claim",
+          "autoGenerate": "Auto-generate",
+          "cancel": "Cancel",
+          "generateError": "Failed to generate code ({status})",
+          "networkError": "Network error",
+          "invalidFormat": "Format: letters, digits, and hyphens. 3–24 chars."
+        },
+        "copy": {
+          "copied": "Copied!",
+          "copyLink": "Copy link",
+          "editCode": "Edit code",
+          "copyReferralLink": "Copy referral link"
+        },
+        "share": {
+          "share": "Share",
+          "title": "Share your link",
+          "navigatorTitle": "Join Codebase",
+          "xText": "This changes everything. This tool saved me 9 months and thousands in development in less than an hour — without writing a single line of code.",
+          "onX": "Share on X",
+          "onLinkedIn": "Share on LinkedIn",
+          "onReddit": "Share on Reddit",
+          "redditTitle": "Build apps without writing code",
+          "helper": "Share your link anywhere. Each click moves you closer to the next tier."
+        },
+        "metrics": {
+          "clicks": "Clicks",
+          "signups": "Signups",
+          "conversions": "Conversions",
+          "hosting": "Hosting"
+        },
+        "events": {
+          "title": "Recent activity",
+          "empty": "No events yet. Share your code to get started!",
+          "headers": {
+            "event": "Event",
+            "when": "When"
+          }
+        },
+        "rewards": {
+          "title": "Credits earned",
+          "note": "All rewards vest after 30 days (Net 30). Pending rewards can be reviewed for fraud before payout.",
+          "headers": {
+            "type": "Type",
+            "credits": "Credits",
+            "status": "Status",
+            "when": "When"
+          },
+          "statuses": {
+            "paid": "Paid",
+            "pending": "Pending",
+            "vesting": "Vesting · {days}d"
+          },
+          "vestsOn": "Vests {date}",
+          "types": {
+            "tierBonus": "Tier {tier} bonus"
+          }
+        },
+        "network": {
+          "title": "Referral network",
+          "empty": "Your referral network will grow here as people use your code. Each person progresses through stages: click → signup → conversion → hosting.",
+          "count": "{count, plural, =1 {1 referred user in your network} other {# referred users in your network}}",
+          "more": "+{count} more in your network",
+          "userFallback": "User {id}",
+          "stageDescriptions": {
+            "click": "Visited link",
+            "signup": "Created account",
+            "conversion": "First paid build",
+            "hosting": "Deployed a project"
+          },
+          "headers": {
+            "user": "User",
+            "stage": "Stage",
+            "joined": "Joined"
+          }
+        },
+        "stages": {
+          "click": "Click",
+          "signup": "Signup",
+          "conversion": "Conversion",
+          "hosting": "Hosting"
+        },
+        "tiers": {
+          "title": "Tier progress",
+          "none": "No tier yet",
+          "conversionCount": "{count, plural, =1 {1 conversion} other {# conversions}}",
+          "maxReached": "Max tier reached!",
+          "next": "Next: {label} at {threshold} ({credits} bonus credits)",
+          "start": "Share your code to start climbing tiers",
+          "threshold": "{count} conversions",
+          "bonusCredits": "+{credits} credits",
+          "labels": {
+            "referrer": "Referrer",
+            "connector": "Connector",
+            "superReferrer": "Super Referrer",
+            "communityBuilder": "Community Builder",
+            "foundingPartner": "Founding Partner"
+          }
+        },
+        "chart": {
+          "title": "Referral activity (60 days)",
+          "empty": "No referral events yet. Share your code to see activity here.",
+          "series": {
+            "clicks": "Clicks",
+            "signups": "Signups",
+            "conversions": "Conversions",
+            "hosting": "Hosting"
+          }
+        },
+        "errors": {
+          "genericTitle": "Couldn't load this section",
+          "retry": "Try again"
+        }
+      }
+    },
+    "saveStatus": {
+      "saving": "Saving…",
+      "saved": "Saved",
+      "error": "Save failed"
+    },
+    "billing": {
+      "usageDashboard": {
+        "tabs": {
+          "usage": "Usage",
+          "invoices": "Invoices ({count})"
+        },
+        "summary": {
+          "totalTokens": "Total tokens",
+          "totalCost": "Total cost",
+          "builds30d": "Builds (30d)",
+          "modelsUsed": "Models used"
+        },
+        "charts": {
+          "dailyTokensTitle": "Daily tokens",
+          "dailyCostTitle": "Daily cost",
+          "noUsage": "No usage recorded in the last 30 days.",
+          "noCost": "No cost recorded in the last 30 days.",
+          "tokens": "Tokens",
+          "cost": "Cost",
+          "dateLabel": "{label}"
+        },
+        "models": {
+          "title": "Consumption by model",
+          "empty": "No model usage yet.",
+          "headers": {
+            "model": "Model",
+            "inputTokens": "Input tokens",
+            "outputTokens": "Output tokens",
+            "cost": "Cost",
+            "builds": "Builds"
+          }
+        },
+        "invoiceFilters": {
+          "all": "All ({count})",
+          "current": "Current",
+          "closed": "Closed"
+        },
+        "invoiceStatuses": {
+          "current": "Current",
+          "currentInProgress": "Current (in progress)",
+          "closed": "Closed"
+        },
+        "invoices": {
+          "download": "Download",
+          "successFailure": "{success} succeeded · {failed} failed",
+          "empty": {
+            "noInvoices": "No invoices yet. They appear once your first billing period closes.",
+            "noFilteredInvoices": "No invoices match the {filter} filter."
+          },
+          "headers": {
+            "period": "Period",
+            "status": "Status",
+            "builds": "Builds",
+            "models": "Models",
+            "tokens": "Tokens",
+            "grossCost": "Gross cost",
+            "due": "Amount due"
+          }
+        },
+        "statement": {
+          "title": "CODEBASE USAGE STATEMENT",
+          "period": "Period: {period}",
+          "builds": "Builds: {count}",
+          "successful": "Successful: {count}",
+          "failed": "Failed: {count}",
+          "tokens": "Tokens: {tokens}",
+          "modelsUsed": "Models used: {count}",
+          "costSummary": "COST SUMMARY",
+          "grossCost": "Gross cost: {cost}",
+          "creditsApplied": "Credits applied: -{cost}",
+          "researchDiscount": "Research programme discount: 100%",
+          "amountDue": "Amount due: $0.00",
+          "status": "Status: {status}",
+          "generated": "Generated: {date}",
+          "researchNote": "Usage during the research programme is not charged.",
+          "portalNote": "For tax invoices and payment history, open the Stripe billing portal."
+        }
+      }
+    }
+  },
+  "projects": {
+    "metadata": {
+      "title": "Projects",
+      "description": "Manage your projects. Organize with folders, search, sort, and track build status."
+    },
+    "table": {
+      "name": "Name",
+      "status": "Status",
+      "model": "Model",
+      "created": "Created",
+      "updated": "Updated",
+      "files": "Files",
+      "builds": "Builds"
+    },
+    "status": {
+      "created": "Created",
+      "building": "Building",
+      "completed": "Completed",
+      "failed": "Failed"
+    },
+    "time": {
+      "justNow": "just now",
+      "minutesAgo": "{count}m ago",
+      "hoursAgo": "{count}h ago",
+      "daysAgo": "{count}d ago",
+      "monthsAgo": "{count}mo ago"
+    },
+    "folders": {
+      "title": "Folders",
+      "live": "Live",
+      "allProjects": "All Projects",
+      "newFolder": "New Folder",
+      "folderName": "Folder name",
+      "rename": "Rename",
+      "delete": "Delete",
+      "create": "Create"
+    },
+    "page": {
+      "title": "Projects",
+      "projectCount": "{count, plural, one {# project} other {# projects}}",
+      "inThisFolder": "in this folder",
+      "untitled": "Untitled Project"
+    },
+    "sections": {
+      "favorites": "Favorites",
+      "recent": "Recent",
+      "showLess": "Show less",
+      "more": "more...",
+      "allProjects": "All Projects"
+    },
+    "controls": {
+      "searchPlaceholder": "Search projects...",
+      "visibilityAll": "All",
+      "visibilityPrivate": "Private",
+      "visibilityPublic": "Public",
+      "sortUpdatedAt": "Last Updated",
+      "sortCreatedAt": "Date Created",
+      "sortName": "Name",
+      "sortStatus": "Status",
+      "newProject": "New Project",
+      "openFolders": "Open folders"
+    },
+    "empty": {
+      "noProjectsFound": "No projects found",
+      "connecting": "Connecting...",
+      "tryDifferentSearch": "Try a different search term",
+      "noPrivateProjects": "No private projects",
+      "noPublicProjects": "No public projects",
+      "createFirst": "Create your first project to get started",
+      "waitingForDatabase": "Waiting for database connection",
+      "createProject": "Create a project",
+      "loadFailed": "We couldn't load your projects",
+      "loadFailedHint": "The connection timed out. Check your network, then try again.",
+      "retry": "Retry"
+    },
+    "actions": {
+      "openWorkspace": "Open in Workspace",
+      "downloading": "Downloading...",
+      "download": "Download",
+      "rename": "Rename",
+      "moveToFolder": "Move to Folder",
+      "makePublic": "Make Public",
+      "makePrivate": "Make Private",
+      "removeTemplate": "Remove Template",
+      "setAsTemplate": "Set as Template",
+      "copyLink": "Copy Link",
+      "delete": "Delete",
+      "renameProject": "Rename Project",
+      "projectName": "Project name",
+      "moveTitle": "Move to Folder",
+      "selectFolder": "Select folder",
+      "chooseFolder": "Choose a folder",
+      "rootFolder": "All Projects (root)",
+      "templateTitle": "Set as Template",
+      "templateDescription": "Making this project a template will set it to public and allow others to use it as a starting point for their builds.",
+      "templateDescriptionLabel": "Template description (optional)",
+      "templateDescriptionPlaceholder": "Describe what this template creates...",
+      "deleteTitle": "Delete Project",
+      "deleteDescriptionBefore": "Are you sure you want to delete ",
+      "deleteDescriptionAfter": "? This action cannot be undone."
+    }
+  },
+  "workspace": {
+    "liveBuild": {
+      "fileCount": "{count, plural, one {# file} other {# files}}",
+      "draftingPlan": "Drafting plan...",
+      "waitingToStart": "Waiting to start",
+      "switchingToPlan": "Switching to plan...",
+      "activityWillAppear": "Activity will appear here",
+      "tasksTitle": "Tasks ({completed}/{total})",
+      "tasksEmpty": "Tasks will appear here during the build",
+      "codebase": "Activity",
+      "narrationEmpty": "Build activity will appear here",
+      "activityStream": "Activity stream"
+    },
+    "redirect": {
+      "creating": "Creating workspace..."
+    },
+    "notifications": {
+      "exportStartedTitle": "Export started",
+      "exportStartedMessage": "Your project ZIP is downloading.",
+      "downloadFailedTitle": "Download failed",
+      "downloadFailedMessage": "There was an issue exporting the project.",
+      "downloadSignInRequired": "Sign in to download this project as a ZIP.",
+      "connectionLostTitle": "Connection lost",
+      "connectionLostMessage": "Could not reach the backend. Try again.",
+      "couldNotGoBackTitle": "Couldn’t go back",
+      "couldNotGoBackMessage": "Connection dropped - reconnect and try again."
+    },
+    "advanced": {
+      "progress": {
+        "analyzing": "Analyzing your request...",
+        "revisingPlan": "Revising plan...",
+        "startingBuild": "Starting build...",
+        "startingFromPlan": "Starting build from plan...",
+        "loadingPreviousQuestion": "Loading previous question...",
+        "fixingPreviewErrors": "Fixing preview errors..."
+      },
+      "messages": {
+        "uploadedPlan": "Uploaded plan.md"
+      }
+    },
+    "easy": {
+      "headlines": [
+        "Build anything you can imagine",
+        "Build it live. Own every line.",
+        "From idea to app in minutes",
+        "Describe it. We build it."
+      ],
+      "subtitle": "Start with a simple prompt and watch your app come to life.",
+      "describeNext": "Describe what to build next...",
+      "describeChanges": "Describe changes...",
+      "openMenu": "Open menu",
+      "planName": "{planName} plan",
+      "creditsRemaining": "{count} credits remaining",
+      "buildLog": "Build Log",
+      "closeLog": "Close log panel",
+      "waitingForActivity": "Waiting for build activity...",
+      "stepsCompleted": "{count, plural, one {# step completed} other {# steps completed}}",
+      "tapForDetails": "tap to see what’s happening",
+      "viewDetails": "View details",
+      "yourApp": "Your App",
+      "toolbar": {
+        "mobile": "Mobile",
+        "tablet": "Tablet",
+        "desktop": "Desktop",
+        "openNewTab": "Open in new tab",
+        "downloadZip": "Download ZIP",
+        "download": "Download",
+        "publishGallery": "Publish to Gallery",
+        "unpublish": "Unpublish",
+        "published": "Published",
+        "publish": "Publish",
+        "advanced": "Advanced",
+        "advancedTools": "Files, logs, history and settings",
+        "appPreview": "App Preview"
+      },
+      "connecting": "Connecting to server...",
+      "connectionLost": "We lost connection — reconnecting…",
+      "failure": {
+        "user-cancelled": {
+          "title": "Build stopped",
+          "body": "You stopped this build. Your prompt is back in the box — run it again or change it first."
+        },
+        "idle-timeout": {
+          "title": "Build stopped — no activity",
+          "body": "The build stopped after the agent went quiet for several minutes. Retry the same prompt, or narrow what it asks for."
+        },
+        "build-timeout": {
+          "title": "Build stopped — took too long",
+          "body": "The build ran past its time limit. Retry once; if it stops again, split the prompt into smaller steps."
+        },
+        "build-deadline": {
+          "title": "Build stopped — 20-minute limit",
+          "body": "This build hit the 20-minute limit. We kept what was built."
+        },
+        "budget-exceeded": {
+          "title": "Build stopped — safety budget",
+          "body": "This build used up its safety budget before finishing. Edit the prompt to ask for less at once, or contact support if that looks wrong."
+        },
+        "key-budget-exhausted": {
+          "title": "Build stopped — API key limit",
+          "body": "The API key that started this build reached the credit limit set for it. The files written so far are kept. Raise or remove the limit in Settings → API keys, or retry here to continue with your account credits."
+        },
+        "fallback-budget-exceeded": {
+          "title": "Build stopped — backup model limit",
+          "body": "Our main AI provider was unavailable, and the backup model reached its cost limit for this build. The files written so far are kept; retry to pick up where it stopped."
+        },
+        "question-generation-failed": {
+          "title": "Couldn't start planning",
+          "body": "We couldn't generate the first planning question. Retry, or pick another model in the prompt bar."
+        },
+        "auth-required": {
+          "title": "Sign in to keep building",
+          "body": "This build needs an account. Sign in and your prompt will still be here — this project comes with you."
+        },
+        "credit-limit": {
+          "title": "Out of credits",
+          "body": "There aren't enough credits left to start this build. Add credits or change plans, then run it again."
+        },
+        "billing-unavailable": {
+          "title": "Billing is temporarily unavailable",
+          "body": "We couldn't check your balance just now, so the build didn't start. Try again in a moment."
+        },
+        "build-rejected": {
+          "title": "This build didn't start",
+          "body": "The build was not started, and your prompt is still here. Run it again once the reason below clears."
+        },
+        "qa-failed": {
+          "title": "Build needs attention",
+          "body": "The build finished but didn't pass its checks. Retry, or describe what's wrong so the next build can fix it."
+        },
+        "rolled-back": {
+          "title": "Kept your last working version",
+          "body": "The changes broke the app and couldn't be repaired, so we rolled back. Retry, or describe the change a different way."
+        },
+        "generic": {
+          "title": "Build failed",
+          "body": "Something went wrong before the build finished. Retry, edit the prompt, or download the logs for support."
+        },
+        "actions": {
+          "retry": "Retry",
+          "editPrompt": "Edit prompt",
+          "downloadLogs": "Download logs",
+          "contactSupport": "Contact support",
+          "signIn": "Sign in",
+          "addCredits": "Add credits",
+          "viewRunningBuild": "View running build"
+        }
+      },
+      "attempt": {
+        "title": "Your change didn't pass checks, so we kept the working version",
+        "body": "We saved what this build changed ({count, plural, one {# file} other {# files}}). Look at it, or keep it anyway.",
+        "showDiff": "Show what changed",
+        "keep": "Keep my change anyway"
+      }
+    },
+    "tabBar": {
+      "files": "Files",
+      "settings": "Settings"
+    },
+    "bottomPanel": {
+      "logs": "Logs",
+      "history": "History",
+      "prompts": "Prompts"
+    },
+    "promptsPanel": {
+      "empty": "Prompts you send in this project show up here, with what came back.",
+      "noOutcome": "No reply recorded.",
+      "reuse": "Use again"
+    },
+    "logsPanel": {
+      "building": "Building",
+      "waitingActivity": "Waiting for activity",
+      "eventCount": "{count, plural, one {# event} other {# events}}",
+      "waitingEvents": "Waiting for build events...",
+      "eventsStream": "Events stream in real time",
+      "buildLogsAppear": "Build logs appear here",
+      "copy": "Copy",
+      "copied": "Copied",
+      "sendToChat": "Send to chat"
+    },
+    "editPanel": {
+      "fileUpdated": "File updated.",
+      "applyingEdits": "Applying edits to the file...",
+      "backendFailed": "Could not reach the edit backend. Try again.",
+      "selectFilePrefix": "Select a file and click",
+      "aiSuggestions": "AI Suggestions",
+      "selectFileSuffix": "to start editing.",
+      "editingFile": "Editing {path}",
+      "emptyFile": "Describe the change to make in this file.",
+      "you": "You",
+      "ai": "AI",
+      "thinking": "Thinking...",
+      "placeholder": "Ask for an edit...",
+      "send": "Send"
+    },
+    "promptBar": {
+      "placeholder": "Chat to build an app...",
+      "clearInput": "Clear input",
+      "selectModel": "Select model",
+      "selectAiModel": "Select AI model",
+      "free": "Free",
+      "usePlan": "Use plan.md",
+      "enhancePrompt": "Enhance prompt",
+      "expandEditor": "Expand editor",
+      "expandPromptEditor": "Expand prompt editor",
+      "create": "Create",
+      "editPrompt": "Edit prompt",
+      "enhanceWithAi": "Enhance with AI",
+      "charCount": "{count} characters",
+      "undo": "Undo",
+      "errors": {
+        "rateLimit": "Too many requests. Try again in a moment.",
+        "enhancementUnavailable": "Prompt enhancement is unavailable.",
+        "alreadyGood": "This prompt is already specific enough."
+      }
+    },
+    "planImport": {
+      "title": "Use plan.md",
+      "upload": "Upload",
+      "charCount": "{count} characters",
+      "placeholder": "Paste your plan.md here...",
+      "textareaAria": "Markdown plan content",
+      "cancel": "Cancel",
+      "startBuild": "Start build"
+    },
+    "filesPanel": {
+      "confirmDelete": "Delete {name}?",
+      "filePlaceholder": "file-name.tsx",
+      "folderPlaceholder": "folder-name",
+      "newFile": "New file",
+      "newFolder": "New folder",
+      "rename": "Rename",
+      "delete": "Delete",
+      "projectFiles": "Project Files",
+      "documentation": "Documentation",
+      "emptyTitle": "No files yet",
+      "emptyBody": "Files will appear here after the build."
+    },
+    "completionCard": {
+      "ready": "Ready"
+    }
+  },
+  "gallery": {
+    "metadata": {
+      "title": "Gallery",
+      "description": "Browse apps built by the community. Preview, fork, and use any project as a starting point for your own.",
+      "breadcrumbs": {
+        "home": "Home",
+        "gallery": "Gallery"
+      }
+    },
+    "hero": {
+      "title": "Gallery",
+      "subtitle": "Apps built by the community. Browse, preview, and use any project as a starting point for your own."
+    },
+    "search": {
+      "placeholder": "Search projects...",
+      "aria": "Search gallery projects"
+    },
+    "sort": {
+      "aria": "Sort projects",
+      "recent": "Recent",
+      "views": "Most Viewed",
+      "forks": "Most Forked"
+    },
+    "filters": {
+      "openAria": "Filter projects",
+      "tagPlaceholder": "Filter by tag...",
+      "allProjects": "All projects",
+      "groupAria": "Filter by tag",
+      "showAllAria": "Show all projects",
+      "all": "All",
+      "byTagAria": "Filter by {tag}"
+    },
+    "results": {
+      "project": "{count, plural, one {project} other {projects}}",
+      "count": "{formattedCount} {countLabel}",
+      "tagged": "tagged \"{tag}\"",
+      "matching": "matching \"{search}\""
+    },
+    "empty": {
+      "title": "Community gallery is warming up",
+      "description": "Browse curated templates, or build and publish the first community project.",
+      "filteredTitle": "No matching projects",
+      "filteredDescription": "Try a different search or clear your filters."
+    },
+    "actions": {
+      "clearFilters": "Clear filters",
+      "buildSomething": "Build something",
+      "loadMore": "Load more"
+    },
+    "card": {
+      "useAsTemplate": "Use as Template"
+    },
+    "trustBadges": {
+      "source": "Source included",
+      "sourceTooltip": "Every gallery project ships its full source. Use it as a template or export it from your workspace.",
+      "sast": "SAST clean",
+      "sastTooltip": "Passed our automated security pattern scan before publish",
+      "publisher": "Verified publisher",
+      "publisherTooltip": "Publisher identity verified",
+      "scaffold": "Known scaffold",
+      "scaffoldTooltip": "Built on the {scaffold} scaffold"
+    },
+    "notifications": {
+      "forkFailedTitle": "Fork failed",
+      "unknownError": "Unknown error"
+    },
+    "detail": {
+      "metadata": {
+        "title": "Project {id}",
+        "description": "An app built with Codebase — an open-source AI app builder. Preview, fork, or use it as a starting point."
+      },
+      "breadcrumbs": {
+        "home": "Home",
+        "gallery": "Gallery",
+        "project": "Project"
+      },
+      "structuredData": {
+        "projectName": "Codebase project {id}"
+      },
+      "actions": {
+        "gallery": "Gallery",
+        "backToGallery": "Back to Gallery",
+        "useAsTemplate": "Use as Template"
+      },
+      "notFound": {
+        "title": "Project not found"
+      },
+      "notifications": {
+        "forkFailedTitle": "Fork failed",
+        "unknownError": "Unknown error"
+      }
+    }
+  },
+  "templates": {
+    "metadata": {
+      "title": "Templates",
+      "description": "Production-ready app templates. Pick a starter, customize it, and ship in minutes."
+    },
+    "tabs": {
+      "community": "Community Templates",
+      "yours": "Your Templates"
+    },
+    "hero": {
+      "title": "Start with a Template",
+      "subtitle": "Discover production-ready apps, components, and starters from the community."
+    },
+    "search": {
+      "placeholder": "Search templates..."
+    },
+    "sections": {
+      "categories": "Categories",
+      "featured": "Featured Templates",
+      "allTemplates": "All Templates",
+      "keyFeatures": "Key Features"
+    },
+    "categories": {
+      "all": "All",
+      "landing-page": "Landing Pages",
+      "dashboard": "Dashboards",
+      "e-commerce": "E-Commerce",
+      "saas": "SaaS",
+      "portfolio": "Portfolio",
+      "ai-chat": "AI / Chat",
+      "blog": "Blog",
+      "productivity": "Productivity",
+      "game": "Games",
+      "internal-tool": "Internal Tools",
+      "documentation": "Documentation",
+      "api": "API",
+      "social": "Social",
+      "web3": "Web3"
+    },
+    "complexity": {
+      "beginner": "Beginner",
+      "intermediate": "Intermediate",
+      "advanced": "Advanced"
+    },
+    "sort": {
+      "trending": "Trending",
+      "newest": "Newest"
+    },
+    "actions": {
+      "browseAll": "Browse All",
+      "quickBuild": "Quick Build",
+      "use": "Use",
+      "useTemplate": "Use Template",
+      "viewDetails": "View Details",
+      "getStarted": "Get Started",
+      "createProject": "Create a Project"
+    },
+    "counts": {
+      "templates": "{formattedCount} {count, plural, one {template} other {templates}}",
+      "forks": "{formattedCount} {count, plural, one {fork} other {forks}}",
+      "files": "{formattedCount} {count, plural, one {file} other {files}}",
+      "tools": "{formattedCount} {count, plural, one {tool} other {tools}}"
+    },
+    "price": {
+      "free": "Free"
+    },
+    "badges": {
+      "verified": "Verified"
+    },
+    "empty": {
+      "filtered": "No templates match your filters. Try a different search or category."
+    },
+    "yourTemplates": {
+      "title": "Your Templates",
+      "subtitle": "Projects you've published as reusable templates.",
+      "signInDescription": "Sign in to create and manage your own templates.",
+      "emptyTitle": "You haven't published any templates yet.",
+      "emptyDescription": "Build a project, then mark it as a template in Settings to share it with the community."
+    },
+    "notifications": {
+      "usingTitle": "Using \"{title}\"",
+      "usingMessage": "Opening workspace with template...",
+      "quickBuildingTitle": "Quick Building \"{title}\"",
+      "quickBuildingMessage": "Starting build immediately...",
+      "linkCopiedTitle": "Link copied",
+      "linkCopiedMessage": "Template link copied to clipboard."
+    },
+    "detail": {
+      "metadata": {
+        "notFoundTitle": "Template not found",
+        "notFoundDescription": "The template you were looking for does not exist."
+      },
+      "breadcrumbs": {
+        "home": "Home"
+      },
+      "notFound": {
+        "title": "Template not found",
+        "description": "The template \"{slug}\" doesn't exist."
+      },
+      "actions": {
+        "backToTemplates": "Back to Templates",
+        "report": "Report",
+        "like": "Like",
+        "unlike": "Unlike",
+        "copied": "Copied!",
+        "copyFileContent": "Copy file content",
+        "copyFilePath": "Copy file path",
+        "copyLink": "Copy link",
+        "shareOnX": "Share on X",
+        "shareOnFacebook": "Share on Facebook"
+      },
+      "previewComingSoon": "Preview coming soon",
+      "selectFile": "Select a file to preview",
+      "lastUpdated": "Last Updated: Recently",
+      "stats": {
+        "files": "Files",
+        "stack": "Stack",
+        "complexity": "Complexity",
+        "license": "License",
+        "licenseValue": "MIT · Free"
+      },
+      "sections": {
+        "about": "About",
+        "included": "What's Included",
+        "files": "Files ({formattedCount})",
+        "tags": "Tags",
+        "share": "Share",
+        "related": "Related Templates"
+      }
+    },
+    "untitled": "Untitled",
+    "author": {
+      "codebaseTeam": "Codebase Team"
+    },
+    "preview": {
+      "todo": {
+        "title": "My Tasks",
+        "add": "+ Add",
+        "filters": [
+          "All",
+          "Active",
+          "Done"
+        ],
+        "tasks": [
+          {
+            "title": "Design landing page",
+            "priority": "🔴"
+          },
+          {
+            "title": "Write API docs",
+            "priority": "🟡"
+          },
+          {
+            "title": "Setup CI/CD",
+            "priority": "🟢"
+          },
+          {
+            "title": "User testing",
+            "priority": "🟡"
+          }
+        ]
+      }
+    },
+    "items": {
+      "saas-landing": {
+        "title": "SaaS Landing Page",
+        "description": "Modern landing page with hero, features grid, pricing table, testimonials, and CTA footer.",
+        "longDescription": "A polished, production-ready SaaS product landing page built with semantic HTML, modern CSS (custom properties, grid, flexbox), and vanilla JavaScript. Includes a gradient hero section with animated CTA, a 3-column feature grid with hover-lift icons, a responsive pricing table with 3 tiers (Free, Pro, Enterprise), a testimonials carousel with auto-rotation, newsletter signup in the footer, smooth scroll navigation, mobile-responsive hamburger menu, and a built-in dark/light mode toggle. Ready to ship — just swap the copy and colors.",
+        "features": [
+          "Responsive hero section",
+          "Pricing table (3 tiers)",
+          "Testimonials carousel",
+          "Dark/light mode",
+          "Mobile hamburger menu",
+          "Smooth scroll nav",
+          "Newsletter signup",
+          "Gradient animations"
+        ]
+      },
+      "analytics-dashboard": {
+        "title": "Analytics Dashboard",
+        "description": "Data-driven dashboard with metric cards, charts, filterable data table, and sidebar navigation.",
+        "longDescription": "A comprehensive analytics dashboard featuring a collapsible sidebar with icon navigation, 4 KPI stat cards with embedded sparkline charts, an area chart with gradient fill, a bar chart comparison view, a searchable and filterable data table with sortable columns and pagination, a date range picker for time-based analysis, and a CSV export button. Built with Chart.js for data visualization and responsive CSS grid for the layout. Perfect for SaaS admin panels, analytics tools, or internal reporting dashboards.",
+        "features": [
+          "4 KPI stat cards",
+          "Area & bar charts",
+          "Data table with pagination",
+          "Collapsible sidebar",
+          "Date range picker",
+          "CSV export",
+          "Chart.js integration",
+          "Responsive grid layout"
+        ]
+      },
+      "kanban-board": {
+        "title": "Kanban Board",
+        "description": "Interactive drag-and-drop task board with columns, card creation, and priority labels.",
+        "longDescription": "A fully interactive Kanban board with drag-and-drop task management between columns. Features 3 default columns (To Do, In Progress, Done), the ability to add new tasks via a modal with title, description, priority, and assignee fields, color-coded priority labels (Low, Medium, High, Urgent), task count per column, responsive column layout that stacks on mobile, and local storage persistence so tasks survive browser refreshes.",
+        "features": [
+          "Drag-and-drop",
+          "3 default columns",
+          "Priority color labels",
+          "Add task modal",
+          "Local storage persistence",
+          "Task counter badges",
+          "Responsive layout"
+        ]
+      },
+      "ecommerce-storefront": {
+        "title": "E-Commerce Storefront",
+        "description": "Product catalog with search, filters, shopping cart sidebar, and checkout flow.",
+        "longDescription": "A complete e-commerce storefront with a responsive product grid showing cards (image, title, price, rating), category sidebar filters, price range filter, search with autocomplete, a slide-out shopping cart sidebar with quantity controls and order total, a product detail modal with image gallery, and a multi-step checkout form with billing/shipping sections and order summary. Responsive product grid adjusts from 1-4 columns based on viewport.",
+        "features": [
+          "Product grid",
+          "Category filters",
+          "Cart sidebar",
+          "Checkout form",
+          "Search with autocomplete",
+          "Product detail modal",
+          "Price range filter",
+          "Responsive grid"
+        ]
+      },
+      "developer-portfolio": {
+        "title": "Developer Portfolio",
+        "description": "Personal portfolio with projects grid, about section, skills progress bars, and contact form.",
+        "longDescription": "A polished developer portfolio site with a hero section featuring name, title, and social links, an about section with bio, a skills grid with animated progress bars, a projects showcase in masonry or grid layout with project detail modals showing screenshots, a contact form with client-side validation, animated section transitions on scroll, a built-in dark mode toggle, and smooth scroll navigation to all sections.",
+        "features": [
+          "Hero section",
+          "Skills grid",
+          "Projects showcase",
+          "Contact form",
+          "Smooth scroll",
+          "Dark mode",
+          "Scroll animations",
+          "Social links"
+        ]
+      },
+      "chat-interface": {
+        "title": "Chat Interface",
+        "description": "Real-time chat UI with message history, typing indicators, avatars, and room sidebar.",
+        "longDescription": "A real-time chat application UI with sender/receiver message bubbles, typing indicator animation with bouncing dots, a user avatar system, a message input with emoji support, timestamp grouping (Today, Yesterday), online/offline user status indicators, a chat room sidebar for switching between channels, file attachment placeholder, and auto-scroll to the latest message. Clean WebSocket-ready architecture.",
+        "features": [
+          "Message bubbles",
+          "Typing indicator",
+          "User avatars",
+          "Room sidebar",
+          "Auto-scroll",
+          "Emoji support",
+          "Online status",
+          "File attachments"
+        ]
+      },
+      "admin-panel": {
+        "title": "Admin Panel",
+        "description": "Full-featured admin panel with CRUD table, user management, role controls, and settings.",
+        "longDescription": "A comprehensive admin panel with a dashboard overview showing stats, a user management table with search, filter, and pagination, role-based access control UI with permission toggles, create/edit/delete user modals, a settings page with toggles and form fields, an activity log table, a sidebar with nested navigation, breadcrumb navigation, and a toast notification system. Ideal for building internal tools and admin interfaces.",
+        "features": [
+          "User CRUD table",
+          "Role-based access UI",
+          "Activity log",
+          "Settings page",
+          "Nested sidebar nav",
+          "Breadcrumbs",
+          "Toast notifications",
+          "Search & filter"
+        ]
+      },
+      "blog-cms": {
+        "title": "Blog / CMS",
+        "description": "Content-driven blog with article listings, categories, reading time, and author bios.",
+        "longDescription": "A clean, reading-focused blog with an article listing featuring a hero post, category filter sidebar, article detail view with beautiful typography, auto-generated table of contents from headings, author bio card, related articles section, reading time estimate, social share buttons, and a responsive typography scale. Markdown-rendered content for easy authoring.",
+        "features": [
+          "Article listing",
+          "Category filter",
+          "Table of contents",
+          "Author bio",
+          "Reading time",
+          "Social sharing",
+          "Related posts",
+          "Responsive typography"
+        ]
+      },
+      "quiz-game": {
+        "title": "Quiz / Trivia Game",
+        "description": "Interactive quiz with scoring, timer, multiple choice, and results breakdown.",
+        "longDescription": "An engaging interactive quiz application with a welcome screen featuring category selection, question display with multiple choice answers, animated progress bar and question counter, configurable timer per question, correct/incorrect feedback animation with color highlights, running score tracking, a results summary with performance breakdown showing accuracy by category, replay option, and high score local storage persistence.",
+        "features": [
+          "Question display",
+          "Score tracking",
+          "Timer",
+          "Results summary",
+          "High score storage",
+          "Category selection",
+          "Progress bar",
+          "Feedback animations"
+        ]
+      },
+      "form-builder": {
+        "title": "Form Builder",
+        "description": "Drag-and-drop form builder with field types, validation rules, and live preview.",
+        "longDescription": "A visual form builder with a field palette (text, email, number, date, select, checkbox, radio, textarea), drag-and-drop field arrangement, a field configuration panel for setting label, placeholder, required, and custom validation rules, a split-pane live form preview, form submission preview showing captured data, export form as JSON schema, responsive form layout, and a validation error display system.",
+        "features": [
+          "Drag-and-drop fields",
+          "Field config panel",
+          "Live preview",
+          "JSON export",
+          "Validation",
+          "Multiple field types",
+          "Responsive layout",
+          "Submission preview"
+        ]
+      },
+      "realtime-monitor": {
+        "title": "Real-Time Dashboard",
+        "description": "Live-updating monitoring dashboard with streaming charts, gauges, and alert feed.",
+        "longDescription": "A live-updating monitoring dashboard with WebSocket-simulated data feeds. Features animated live metric counters, a real-time line chart with streaming data, a server status grid with red/green/amber health indicators, an alert/notification feed with severity levels, system resource gauges (CPU, Memory, Disk) with animated progress arcs, uptime percentage display, auto-refresh interval controls (1s, 5s, 30s), and a connection status indicator with reconnection logic.",
+        "features": [
+          "Live counters",
+          "Streaming chart",
+          "Health indicators",
+          "System gauges",
+          "Alert feed",
+          "Auto-refresh controls",
+          "Uptime display",
+          "Reconnection logic"
+        ]
+      },
+      "docs-site": {
+        "title": "Documentation Site",
+        "description": "Clean documentation site with sidebar nav, search, code blocks, and version selector.",
+        "longDescription": "A clean, professional documentation site with a collapsible sidebar navigation with sections and sub-pages, a command-palette search (Cmd+K), Markdown-rendered content area with syntax highlighting, a copy code button on code blocks, a table of contents sidebar generated from page headings, previous/next page navigation, a version selector dropdown, dark/light mode toggle, and responsive layout with a mobile-friendly hamburger navigation.",
+        "features": [
+          "Sidebar navigation",
+          "Search (Cmd+K)",
+          "Code highlighting",
+          "Copy code button",
+          "Dark/light mode",
+          "Version selector",
+          "Page nav (prev/next)",
+          "Mobile nav"
+        ]
+      },
+      "saas-starter": {
+        "title": "SaaS Starter",
+        "description": "Full SaaS application shell with auth, dashboard, settings, and billing UI.",
+        "longDescription": "A complete SaaS application starter with a login/signup authentication flow, a main dashboard with sidebar navigation, a settings page with profile, team, and billing tabs, a billing/subscription UI showing plan tiers and usage meters, a notification center with toast and dropdown, breadcrumb navigation, and a responsive layout. Includes a simulated auth state machine, protected route structure, and team invite flow. The perfect foundation for any SaaS product — just add your business logic.",
+        "features": [
+          "Auth flow (login/signup)",
+          "Dashboard with sidebar",
+          "Settings page",
+          "Billing/subscription UI",
+          "Team management",
+          "Notification center",
+          "Protected routes",
+          "Responsive layout"
+        ]
+      },
+      "todo-app": {
+        "title": "Todo App",
+        "description": "Clean task management app with categories, priorities, due dates, and local persistence.",
+        "longDescription": "A beautifully designed todo application with task creation featuring title, description, priority levels (Low, Medium, High), due dates, and category tags. Includes inline editing, drag-to-reorder, bulk actions (complete all, clear completed), a search/filter bar, category-based grouping, completion statistics with a progress ring, and local storage persistence. Keyboard shortcuts for power users (Ctrl+N for new task, Ctrl+F for search). Dark/light mode support.",
+        "features": [
+          "Task CRUD",
+          "Priority levels",
+          "Due dates",
+          "Category tags",
+          "Drag-to-reorder",
+          "Search & filter",
+          "Progress stats",
+          "Local storage"
+        ]
+      },
+      "rest-api-starter": {
+        "title": "REST API Starter",
+        "description": "Interactive API explorer with endpoint listing, request builder, and response viewer.",
+        "longDescription": "A visual REST API starter and documentation tool with an interactive endpoint explorer. Features grouped endpoint listing by resource (Users, Products, Orders), a request builder with method selector (GET, POST, PUT, DELETE), URL parameters, headers editor, JSON body editor with syntax highlighting, a response viewer showing status code, response time, headers, and formatted JSON body. Includes cURL export, request history, and a mock server that simulates realistic responses with configurable latency.",
+        "features": [
+          "Endpoint explorer",
+          "Request builder",
+          "Response viewer",
+          "Method selector",
+          "JSON body editor",
+          "cURL export",
+          "Request history",
+          "Mock server"
+        ]
+      },
+      "product-launch": {
+        "title": "Product Launch / Waitlist",
+        "description": "Launch countdown page with email capture, progress bar, and social proof.",
+        "longDescription": "A sleek product launch and waitlist landing page with a countdown timer to launch date, an animated email capture form with validation and success state, a waitlist progress bar showing signups toward goal, social proof section with subscriber count and testimonials, feature teaser cards with reveal animations, social sharing buttons, early access tier explanation (Free vs Founding Member), and a fully responsive single-page layout with smooth scroll sections.",
+        "features": [
+          "Countdown timer",
+          "Email capture form",
+          "Waitlist progress bar",
+          "Social proof section",
+          "Feature teasers",
+          "Social sharing",
+          "Early access tiers",
+          "Responsive layout"
+        ]
+      },
+      "weather-dashboard": {
+        "title": "Weather Dashboard",
+        "description": "Weather app with city search, 5-day forecast, and animated weather icons.",
+        "longDescription": "A beautiful weather dashboard with a city search autocomplete, current conditions display featuring animated weather icons (sun, clouds, rain, snow), temperature in °C/°F toggle, humidity, wind speed and direction, UV index, a 5-day forecast strip with daily highs/lows, an hourly temperature chart, sunrise/sunset times with a visual arc, and a recently searched cities list with one-click switching. Uses a simulated weather API that returns realistic data for any city.",
+        "features": [
+          "City search",
+          "Current conditions",
+          "Animated weather icons",
+          "5-day forecast",
+          "Hourly chart",
+          "Temp unit toggle",
+          "Sunrise/sunset arc",
+          "Recent cities"
+        ]
+      },
+      "photography-portfolio": {
+        "title": "Photography Portfolio",
+        "description": "Masonry grid gallery with lightbox, categories, and EXIF data display.",
+        "longDescription": "A stunning photography portfolio with a responsive masonry grid layout, full-screen lightbox with keyboard navigation (arrow keys, Escape), category-based filtering (Landscape, Portrait, Street, Architecture), image lazy loading with blur-up placeholders, EXIF data display (camera, lens, aperture, ISO, shutter speed), a customizable about page with photographer bio, client logo bar, contact form, and Instagram-style image hover effects showing title and category.",
+        "features": [
+          "Masonry grid",
+          "Lightbox viewer",
+          "Category filters",
+          "EXIF data display",
+          "Lazy loading",
+          "About page",
+          "Contact form",
+          "Hover effects"
+        ]
+      },
+      "markdown-blog": {
+        "title": "Markdown Blog",
+        "description": "Simple personal blog with markdown rendering, tags, and RSS-ready structure.",
+        "longDescription": "A clean, minimalist personal blog built for markdown-first content authoring. Features a post listing with date, reading time, and tag badges, inline markdown rendering with syntax-highlighted code blocks, automatic table of contents generation, tag-based filtering, an author card with social links, a \"Back to top\" floating button, estimated reading time calculation, and an RSS-ready JSON feed structure. Optimized for readability with a large content column and generous typography.",
+        "features": [
+          "Markdown rendering",
+          "Code highlighting",
+          "Tag filtering",
+          "Table of contents",
+          "Reading time",
+          "Author card",
+          "RSS-ready feed",
+          "Minimalist design"
+        ]
+      },
+      "ai-doc-reader": {
+        "title": "AI Document Reader",
+        "description": "Upload documents and ask questions with an AI-powered Q&A interface.",
+        "longDescription": "An AI-powered document reader with a drag-and-drop file upload zone supporting PDF, TXT, and MD files, a document viewer panel with page navigation, a chat-style Q&A interface where users can ask questions about uploaded content, highlighted answer references that link back to source locations in the document, a conversation history sidebar, a document summary auto-generator, key findings extraction, and export Q&A sessions. Features a split-pane layout with resizable panels.",
+        "features": [
+          "Drag-and-drop upload",
+          "Document viewer",
+          "Q&A chat interface",
+          "Answer references",
+          "Conversation history",
+          "Auto-summarization",
+          "Key findings",
+          "Split-pane layout"
+        ]
+      },
+      "product-catalog": {
+        "title": "Product Catalog",
+        "description": "Browse-only product grid with category nav, quick view, and comparison.",
+        "longDescription": "A clean product catalog focused on browsing and discovery (no cart/checkout). Features a hierarchical category sidebar navigation, product grid with image, title, price, and rating stars, quick-view modal with image gallery and specifications table, a product comparison feature (select up to 3 products for side-by-side specs), a price range slider, sort by price/rating/newest, and a \"Recently Viewed\" section. Includes a breadcrumb trail and product count indicator.",
+        "features": [
+          "Category navigation",
+          "Product grid",
+          "Quick view modal",
+          "Product comparison",
+          "Price range filter",
+          "Sort controls",
+          "Recently viewed",
+          "Breadcrumbs"
+        ]
+      },
+      "crm-dashboard": {
+        "title": "CRM Dashboard",
+        "description": "Customer relationship management with pipeline view, contacts, and deal tracking.",
+        "longDescription": "A B2B CRM dashboard with a drag-and-drop deal pipeline (Kanban-style columns: Lead, Qualified, Proposal, Negotiation, Closed Won, Closed Lost), a contacts table with search, filter by company/status, and detail drawer, deal cards showing value, company, and close date, pipeline revenue totals per stage, activity timeline feed (calls, emails, meetings), team performance leaderboard, and a dashboard overview with conversion funnel chart, revenue forecast, and top accounts.",
+        "features": [
+          "Deal pipeline (Kanban)",
+          "Contact management",
+          "Activity timeline",
+          "Revenue forecast",
+          "Conversion funnel",
+          "Team leaderboard",
+          "Deal detail drawer",
+          "Pipeline totals"
+        ]
+      },
+      "multi-tenant-app": {
+        "title": "Multi-Tenant App",
+        "description": "SaaS multi-tenant shell with workspace switching, team roles, and org settings.",
+        "longDescription": "A multi-tenant SaaS application shell with workspace switcher dropdown, team member invite and role management (Owner, Admin, Member, Viewer), organization settings panel with billing per-workspace, workspace-level feature flags, a shared navigation layout with workspace context indicator, audit log showing cross-workspace actions, workspace creation wizard, and data isolation indicators. Ideal for building B2B SaaS products with team/org functionality.",
+        "features": [
+          "Workspace switcher",
+          "Team management",
+          "Role-based access",
+          "Org settings",
+          "Workspace feature flags",
+          "Audit log",
+          "Creation wizard",
+          "Billing per workspace"
+        ]
+      },
+      "graphql-api-starter": {
+        "title": "GraphQL API Starter",
+        "description": "GraphQL playground with schema explorer, query builder, and real-time subscriptions.",
+        "longDescription": "A GraphQL API starter with an interactive GraphQL playground featuring a multi-tab query editor with syntax highlighting and autocomplete, a schema explorer showing types, queries, mutations, and subscriptions in a tree view, query variables editor, response panel with formatted JSON and execution timing, query history with favorites, a built-in schema documentation browser, real-time subscription viewer with live data feed, and HTTP headers configuration. Includes a mock GraphQL server with a sample e-commerce schema.",
+        "features": [
+          "Query editor",
+          "Schema explorer",
+          "Autocomplete",
+          "Query history",
+          "Variables editor",
+          "Subscription viewer",
+          "Documentation browser",
+          "Mock GraphQL server"
+        ]
+      },
+      "social-feed": {
+        "title": "Social Feed",
+        "description": "Social media feed with posts, likes, comments, and user profiles.",
+        "longDescription": "A social media feed application inspired by Twitter/Instagram with a scrollable post feed featuring text, images, and link previews, a like/heart button with animated counter, threaded comment system with reply chains, a new post composer with character count and image attachment, user profile cards with avatar, bio, and follow button, a trending/explore sidebar, notification indicators, and infinite scroll pagination. Features optimistic UI updates for likes and clean transition animations.",
+        "features": [
+          "Post feed",
+          "Like/heart animation",
+          "Threaded comments",
+          "Post composer",
+          "User profiles",
+          "Trending sidebar",
+          "Infinite scroll",
+          "Notifications"
+        ]
+      },
+      "calendar-scheduler": {
+        "title": "Calendar / Scheduler",
+        "description": "Interactive calendar with month/week/day views, event creation, and drag-resize.",
+        "longDescription": "An interactive calendar and scheduler with month, week, and day views, event creation modal with title, description, time range, color label, and recurrence options, drag-and-drop event rescheduling, drag-to-resize event duration, a mini month navigator, today button with smooth scroll, event categories with color coding, and a sidebar event list showing upcoming events. Supports all-day events, multi-day spanning, and overlapping event display. Local storage persistence.",
+        "features": [
+          "Month/week/day views",
+          "Event creation modal",
+          "Drag-and-drop",
+          "Drag-to-resize",
+          "Color categories",
+          "Mini month nav",
+          "Recurring events",
+          "Local storage"
+        ]
+      },
+      "memory-card-game": {
+        "title": "Memory Card Game",
+        "description": "Card matching game with flip animations, scoring, difficulty levels, and themes.",
+        "longDescription": "A visually polished memory card matching game with smooth 3D card flip animations, configurable grid sizes (4x3 Easy, 4x4 Medium, 6x4 Hard), multiple icon themes (Animals, Food, Space, Sports), a move counter and star rating system (3 stars for optimal moves, decreasing), a game timer, a win celebration animation with confetti particles, high score leaderboard with local storage, a restart button, and matched-card fade effects. Fully responsive grid that adapts to screen size.",
+        "features": [
+          "Card flip animation",
+          "Difficulty levels",
+          "Multiple themes",
+          "Move counter",
+          "Star rating",
+          "Game timer",
+          "High scores",
+          "Win celebration"
+        ]
+      },
+      "markdown-editor": {
+        "title": "Markdown Editor",
+        "description": "Split-pane live markdown editor with toolbar, syntax highlighting, and export.",
+        "longDescription": "A split-pane markdown editor with a live preview panel that updates in real time as you type. Features a formatting toolbar (bold, italic, heading, link, image, code block, list, quote), syntax highlighting in the editor panel, scroll sync between editor and preview, full-screen mode for distraction-free writing, word and character count, export to HTML and PDF, import from file, keyboard shortcuts for all formatting commands, and a table insertion dialog. Supports GitHub Flavored Markdown including tables, task lists, and strikethrough.",
+        "features": [
+          "Split-pane layout",
+          "Live preview",
+          "Formatting toolbar",
+          "Syntax highlighting",
+          "Scroll sync",
+          "Export HTML/PDF",
+          "Keyboard shortcuts",
+          "GFM support"
+        ]
+      },
+      "api-reference-docs": {
+        "title": "API Reference Docs",
+        "description": "OpenAPI-style API documentation with endpoint listing, try-it-out, and code samples.",
+        "longDescription": "An API reference documentation site styled after Stripe/Twilio docs with a three-column layout: sidebar navigation, content area, and code examples. Features endpoint listing grouped by resource with HTTP method badges (GET, POST, PUT, DELETE), parameter tables with type, required, and description columns, a \"Try it out\" interactive request builder per endpoint, response schema display with example JSON, code samples in multiple languages (cURL, JavaScript, Python, Ruby), authentication section with API key input, rate limit documentation, and a changelog timeline.",
+        "features": [
+          "Three-column layout",
+          "Method badges",
+          "Try-it-out builder",
+          "Code samples",
+          "Parameter tables",
+          "Response schemas",
+          "Auth section",
+          "Changelog"
+        ]
+      },
+      "checkout-flow": {
+        "title": "Checkout Flow",
+        "description": "Multi-step checkout with cart review, shipping, payment form, and order confirmation.",
+        "longDescription": "A multi-step checkout flow with a cart review step showing item list with quantity adjusters and subtotal, a shipping information form with address autocomplete and delivery method selection, a payment form with credit card input (card number formatting, expiry, CVV) and alternative payment method tabs (Credit Card, PayPal, Apple Pay, Crypto), an order summary sidebar with discount code input, tax calculation, and grand total, an order confirmation page with order number and estimated delivery, and a progress stepper showing current/completed/upcoming steps.",
+        "features": [
+          "Multi-step form",
+          "Cart review",
+          "Shipping form",
+          "Payment form",
+          "Card formatting",
+          "Discount codes",
+          "Order confirmation",
+          "Progress stepper"
+        ]
+      },
+      "devops-monitor": {
+        "title": "DevOps Monitor",
+        "description": "Infrastructure monitoring with status boards, uptime charts, and incident timeline.",
+        "longDescription": "A DevOps infrastructure monitoring dashboard with a service status board showing real-time health for each service (API, Database, CDN, Queue, Cache) with colored indicators, uptime percentage charts over 30/60/90 day windows, an incident timeline with severity levels (Critical, Warning, Info) and resolution status, deployment history with rollback buttons, resource utilization gauges (CPU, Memory, Disk, Network), a log stream viewer with search and severity filtering, and configurable alert rules. Status page public view included.",
+        "features": [
+          "Service status board",
+          "Uptime charts",
+          "Incident timeline",
+          "Deployment history",
+          "Resource gauges",
+          "Log stream viewer",
+          "Alert rules",
+          "Public status page"
+        ]
+      },
+      "pomodoro-timer": {
+        "title": "Pomodoro Timer",
+        "description": "Focus timer with work/break cycles, session history, and ambient sounds.",
+        "longDescription": "A beautifully animated Pomodoro timer with a large circular progress ring, configurable work (25 min), short break (5 min), and long break (15 min) durations, automatic cycle progression (4 work sessions then long break), session history log with daily/weekly stats, a task label input to tag what you are working on, ambient background sounds (rain, cafe, white noise) with volume control, browser notifications for session transitions, and a streak counter. Keyboard shortcuts for play/pause (Space) and skip (Enter).",
+        "features": [
+          "Circular progress ring",
+          "Work/break cycles",
+          "Session history",
+          "Ambient sounds",
+          "Browser notifications",
+          "Streak counter",
+          "Keyboard shortcuts",
+          "Daily stats"
+        ]
+      },
+      "nft-gallery": {
+        "title": "NFT Gallery",
+        "description": "NFT showcase with wallet connect, token display, collection browser, and metadata.",
+        "longDescription": "An NFT gallery showcase with a simulated wallet connect button (MetaMask, WalletConnect, Coinbase), a token display grid showing NFT artwork with name, collection, floor price in ETH, and rarity rank, a collection browser with floor price charts, a token detail page with full metadata (properties, history, traits), an activity feed showing recent sales and transfers, a \"My Collection\" portfolio view, and a gallery lightbox for full-resolution viewing. Features a dark-first crypto-native aesthetic.",
+        "features": [
+          "Wallet connect UI",
+          "Token display grid",
+          "Collection browser",
+          "NFT metadata",
+          "Activity feed",
+          "Portfolio view",
+          "Floor price charts",
+          "Dark crypto aesthetic"
+        ]
+      },
+      "dao-voting": {
+        "title": "DAO Voting",
+        "description": "Governance UI with proposal cards, vote tallies, delegation, and quorum tracking.",
+        "longDescription": "A DAO governance interface with proposal listing cards showing title, author, status (Active, Passed, Defeated, Queued, Executed), and time remaining, a detailed proposal view with full description and vote breakdown (For, Against, Abstain) as animated bar charts, a voting interface with wallet-connected \"Cast Vote\" buttons, delegate selection panel, quorum progress indicator, voting power display based on token holdings, proposal creation form with rich text editor, and a governance stats overview with participation rate and treasury balance.",
+        "features": [
+          "Proposal cards",
+          "Vote tallies",
+          "Delegation panel",
+          "Quorum tracking",
+          "Voting power",
+          "Proposal creation",
+          "Governance stats",
+          "Wallet integration"
+        ]
+      },
+      "token-dashboard": {
+        "title": "Token Dashboard",
+        "description": "Crypto portfolio tracker with price charts, wallet balance, and transaction history.",
+        "longDescription": "A crypto portfolio dashboard with a wallet balance overview showing total value in USD and 24h change, a token holdings list with icon, name, ticker, amount, value, and 24h percentage change, interactive price charts with 1H/1D/1W/1M/1Y timeframes, a transaction history table with type (Send, Receive, Swap), hash, amount, and timestamp, a DeFi positions section showing staking and LP balances, a gas tracker with current gas prices, and a watchlist for tracking tokens not in the portfolio. Supports multiple wallet addresses.",
+        "features": [
+          "Wallet balance overview",
+          "Token holdings list",
+          "Price charts",
+          "Transaction history",
+          "DeFi positions",
+          "Gas tracker",
+          "Watchlist",
+          "Multi-wallet support"
+        ]
+      },
+      "event-landing": {
+        "title": "Event Landing Page",
+        "description": "Conference/event page with countdown, speakers, schedule, and registration form.",
+        "longDescription": "A conference and event landing page with a hero section featuring event name, date, location, and a live countdown timer to event start, a speakers section with photo cards, name, title, company, and bio modal, a schedule/agenda section with day tabs and time-slot cards, a venue section with embedded map placeholder and directions, a ticket tier section (Early Bird, General, VIP) with pricing and benefits comparison, a sponsors logo grid, a FAQ accordion, and a registration form with attendee details and ticket selection.",
+        "features": [
+          "Countdown timer",
+          "Speaker cards",
+          "Schedule/agenda",
+          "Ticket tiers",
+          "Registration form",
+          "FAQ accordion",
+          "Sponsor logos",
+          "Venue section"
+        ]
+      },
+      "agency-portfolio": {
+        "title": "Agency Portfolio",
+        "description": "Digital agency site with case studies, team grid, services, and client testimonials.",
+        "longDescription": "A digital agency portfolio with a bold hero section featuring a reel/showreel video placeholder and tagline, a services section with icon cards (Web Development, Mobile Apps, Branding, Marketing), a case studies grid with project images, client name, industry, and results metrics, a team section with photo grid, name, role, and social links, client testimonials carousel with company logos, a \"How We Work\" process timeline (Discovery → Design → Develop → Launch), a contact form with project budget range selector, and a client logo bar.",
+        "features": [
+          "Case studies grid",
+          "Team section",
+          "Services cards",
+          "Client testimonials",
+          "Process timeline",
+          "Contact form",
+          "Client logos",
+          "Video hero"
+        ]
+      }
+    }
+  },
+  "downloads": {
+    "metadata": {
+      "title": "Download Codebase — CLI, Desktop, Mobile, and Browser Apps",
+      "description": "Codebase CLI plus native clients for macOS, Windows, Linux, iOS, Android, and Chromium browsers — terminal, Tauri desktop, Capacitor mobile, and browser workflows on the same account, API, and app.codebase.design sessions."
+    },
+    "breadcrumbs": {
+      "home": "Home",
+      "downloads": "Downloads"
+    },
+    "structuredData": {
+      "desktopName": "Codebase Desktop — macOS Apple Silicon",
+      "desktopDescription": "Native macOS desktop QA build for Apple Silicon Macs with Codebase chat, builds, and local agent handoff.",
+      "extensionName": "Codebase Chat — Chrome Extension",
+      "extensionDescription": "Easy and advanced chat for Codebase, in your browser. Popup for quick check-ins, side panel for the full room list, composer, and reactions."
+    },
+    "versionMenu": {
+      "olderAria": "Show older versions",
+      "pastVersions": "Past versions",
+      "versionNotes": "{version} release notes",
+      "allReleaseNotes": "All release notes"
+    },
+    "status": {
+      "available": "Available",
+      "comingSoon": "Coming soon"
+    },
+    "hero": {
+      "badge": "CLI · Native apps · v0.1",
+      "title": "Codebase, based where you are.",
+      "subtitleBeforeSkills": "Install the open-source CLI, download packaged clients, or wire your own agent directly. Terminal, desktop, mobile, browser, MCP, and",
+      "subtitleAfterSkills": "workflows all ride on the same public API and account model.",
+      "releaseNoteBeforeCode": "Releases ship as",
+      "releaseNoteAfterCode": "Side-load via Developer Mode (steps in the Browser card)."
+    },
+    "actions": {
+      "getChromeExtension": "Get the Chrome extension",
+      "seeAllPlatforms": "See all platforms ↓",
+      "viewSource": "View source",
+      "downloadZip": "Download .zip",
+      "source": "Source",
+      "readApiDocs": "Read the API docs",
+      "chatReference": "Chat reference",
+      "mintKey": "Mint a key in Settings",
+      "apiKeyDocs": "API key docs",
+      "chatApiReference": "Chat API reference"
+    },
+    "platforms": {
+      "desktop": {
+        "title": "Desktop",
+        "badge": "Apple Silicon QA",
+        "description": "A focused Tauri desktop entrypoint for Codebase chat, builds, and local agent handoff. It signs into the same account and sessions as app.codebase.design, so work moves between desktop and web without re-authenticating.",
+        "bullets": [
+          "Fast access to rooms, builds, and account context",
+          "MCP-friendly handoff for local IDE agents",
+          "API + SKILLS.md context for smarter models"
+        ],
+        "appleSilicon": "Apple Silicon .dmg",
+        "linuxAria": "Download for Linux — choose package format",
+        "packageFormat": "Package format",
+        "qaNote": "Desktop {version} QA build is ready for Apple Silicon. Windows, Linux, and Intel macOS remain queued.",
+        "watchReleases": "Watch releases for Windows & Linux"
+      },
+      "mobile": {
+        "title": "Mobile",
+        "description": "Keep builds moving from your phone or tablet. Capture prompts, review progress, and hand useful context to agent workflows without changing the integration underneath.",
+        "bullets": [
+          "Voice and share workflows for build prompts",
+          "Build progress, mentions, and review moments",
+          "Same API + SKILLS.md integration path"
+        ]
+      },
+      "browser": {
+        "title": "Browser extension",
+        "descriptionBeforeSkills": "Chrome and Edge today; Firefox next. Bring Codebase into the browser, then pair it with API,",
+        "descriptionAfterSkills": ", or MCP workflows when an agent needs richer context.",
+        "features": [
+          "Easy mode",
+          "Advanced side panel",
+          "Agent-ready context"
+        ],
+        "chromeSteps": [
+          "Unzip the release.",
+          "Open chrome://extensions.",
+          "Toggle Developer mode.",
+          "Load unpacked, pick the folder.",
+          "Pin from the puzzle menu."
+        ],
+        "edgeSteps": [
+          "Unzip the release.",
+          "Open edge://extensions.",
+          "Toggle Developer mode.",
+          "Load unpacked, pick the folder.",
+          "Pin from the extensions menu."
+        ]
+      },
+      "api": {
+        "title": "API + SKILLS.md",
+        "descriptionBeforeSkills": "The durable integration layer for smarter models. Give an agent a compact",
+        "descriptionAfterSkills": "guide plus the typed API surface, then let it build with the same capabilities as the apps.",
+        "bullets": [
+          "Typed REST + SSE surface with OpenAPI 3.1",
+          "SKILLS.md instructions for model-side integration",
+          "Works alongside desktop, mobile, extension, and MCP clients"
+        ]
+      }
+    },
+    "apiKey": {
+      "title": "Sign in with an API key",
+      "descriptionBeforeScopes": "After install, right-click the toolbar icon → Options. Paste a v1 key with",
+      "and": "and",
+      "descriptionAfterScopes": "scopes. The same key model works for API calls, MCP bridges, and agent workflows that follow your",
+      "instructions": "instructions."
+    },
+    "trust": {
+      "verify": {
+        "title": "Verify your download",
+        "description": "Each release ships with a SHA256 checksum and a cosign signature. Native artifacts will additionally carry SLSA v1 build provenance."
+      },
+      "auth": {
+        "title": "Local-only auth",
+        "description": "Credentials stay scoped to your Codebase account and the client you choose. No third-party telemetry, no cookie sharing."
+      },
+      "openSource": {
+        "title": "Open source",
+        "beforeLink": "Client surfaces and integration examples live under",
+        "afterLink": "Issues and PRs welcome."
+      }
+    },
+    "footer": {
+      "source": "Source:",
+      "track": "Track desktop, iOS, Android, and Firefox progress on"
+    }
+  },
+  "legalDocs": {
+    "notice": {
+      "title": "Draft — not legal advice",
+      "bodyBeforeEntity": "This document is a draft under counsel review. Terms contain unfilled placeholders (e.g.",
+      "bodyAfterEntity": ") and may change before final publication. Do not rely on this version for any legal purpose."
+    },
+    "terms": {
+      "title": "Terms of Service",
+      "fallbackMarkdown": "# Terms of Service\n\nThe Terms of Service are temporarily unavailable. Contact contact@codebase.design.",
+      "metadata": {
+        "title": "Terms of Service",
+        "description": "Terms governing the use of Codebase services operated by QuantumDesk LTD."
+      }
+    },
+    "privacy": {
+      "title": "Privacy Policy",
+      "fallbackMarkdown": "# Privacy Policy\n\nThe Privacy Policy is temporarily unavailable. Contact contact@codebase.design.",
+      "metadata": {
+        "title": "Privacy Policy",
+        "description": "How QuantumDesk LTD collects, uses, discloses, and protects information in Codebase."
+      }
+    },
+    "dpa": {
+      "title": "Data Processing Addendum",
+      "fallbackMarkdown": "# Data Processing Addendum\n\nDPA availability information is temporarily unavailable. Contact contact@codebase.design.",
+      "metadata": {
+        "title": "Data Processing Addendum",
+        "description": "How organizations can request separate data-processing terms for Codebase."
+      }
+    }
+  },
+  "pricing": {
+    "metadata": {
+      "title": "Pricing",
+      "description": "Transparent pricing for the open-source AI app builder. Free tier, monthly, or annual. Credits never expire.",
+      "breadcrumbs": {
+        "home": "Home",
+        "pricing": "Pricing"
+      }
+    },
+    "hero": {
+      "eyebrow": "Pricing",
+      "title": "Pay less. Build more.",
+      "subtitle": "Every plan is a monthly credit grant: 1 credit = $0.001 at each model's retail rate. Free covers your first builds; pick a bigger model when you want and watch the meter."
+    },
+    "beta": {
+      "badge": "v0.1.0 Beta",
+      "aria": "v0.1.0 Beta — hover for development status",
+      "title": "We're in active development",
+      "description": "Codebase is v0.1.0 Beta. Pricing, tier features, and platform behavior may change as we grow. Features labeled Beta aren't fully shipped yet — hover any feature to see its status."
+    },
+    "badges": {
+      "popular": "Popular",
+      "beta": "Beta",
+      "betaAria": "{label} — beta, hover for details"
+    },
+    "promo": {
+      "title": "Beta pricing",
+      "copy": "Introductory pricing is applied automatically at checkout. No promo code or annual commitment required.",
+      "copyTooltip": "Click to copy",
+      "copiedTooltip": "Copied to clipboard",
+      "copyAria": "Copy promo code",
+      "codeLabel": "Code",
+      "copied": "Copied!"
+    },
+    "billing": {
+      "annual": "Annual",
+      "monthly": "Monthly",
+      "perMonth": "/mo",
+      "monthlySavingsLabel": "Save 25%",
+      "annualDiscountCopy": "Save about 25% + get {annualBonusPct}% more credits with annual",
+      "discountWithCode": "{discountPct}% off with code {promoCode}",
+      "billedAnnually": "Billed annually at ${amount}",
+      "billedMonthlySwitch": "Billed monthly · switch to annual to save",
+      "billedAnnuallyPerSeatCompact": "Billed annually at ${amount} · ~${seatPrice}/seat",
+      "billedMonthlyPerSeatCompact": "Billed monthly · ~${seatPrice}/seat",
+      "billedAnnuallyPerSeat": "Billed annually at ${amount} · ~${seatPrice} per seat",
+      "billedMonthlyPerSeat": "Billed monthly · ~${seatPrice} per seat"
+    },
+    "metrics": {
+      "projects": "Projects",
+      "unlimited": "Unlimited",
+      "credits": "Credits / month",
+      "builds": "≈ Builds / month"
+    },
+    "slots": {
+      "label": "Plan availability",
+      "left": "Available",
+      "tooltip": "{tierName} is available at the price shown.",
+      "aria": "Plan availability"
+    },
+    "tooltips": {
+      "projectsUnlimited": "Unlimited active projects. Deleting a project frees up the slot instantly.",
+      "projectsLimited": "Up to {count} active projects. Deleting a project frees up the slot instantly.",
+      "credits": "Credits pay for the model tokens every build uses. 1 credit = $0.001 at each model's retail rate. Purchased credits never expire. Builds that fail final automated QA are not charged.",
+      "builds": "A typical Codebase Auto build is about {credits} credits. Larger models use more — the model table below shows each one."
+    },
+    "tiers": {
+      "free": {
+        "name": "Free",
+        "cta": "Start Building",
+        "note": "Build first, account after. We'll prompt you to sign up once the AI has drafted your build plan.",
+        "features": {
+          "credits": {
+            "label": "1,000 credits a month"
+          },
+          "mistakes": {
+            "label": "LLM mistakes are on us — fixes are free"
+          },
+          "livePreview": {
+            "label": "Live preview"
+          },
+          "downloadSource": {
+            "label": "Download source via the CLI"
+          }
+        }
+      },
+      "starter": {
+        "name": "Indie",
+        "cta": "Subscribe",
+        "features": {
+          "credits": {
+            "label": "2,000 credits a month"
+          },
+          "models": {
+            "label": "All models available"
+          },
+          "deploy": {
+            "label": "One-click deploy",
+            "wip": "Deploy your build to our CDN with a single click. Core deploy pipeline is wired; UI is in active development."
+          }
+        }
+      },
+      "builder": {
+        "name": "Builder",
+        "cta": "Subscribe",
+        "features": {
+          "credits": {
+            "label": "8,000 credits a month"
+          },
+          "models": {
+            "label": "All models available"
+          },
+          "domains": {
+            "label": "Custom domains",
+            "wip": "Bring your own domain and deploy builds to it. Cloudflare + CDN infrastructure is live; self-serve UI is in development."
+          }
+        }
+      },
+      "pro": {
+        "name": "Pro",
+        "cta": "Go Pro",
+        "features": {
+          "credits": {
+            "label": "25,000 credits a month"
+          },
+          "domains": {
+            "label": "Custom domains",
+            "wip": "Bring your own domain. Infrastructure live; self-serve UI in development."
+          },
+          "earlyAccess": {
+            "label": "Early access to new models",
+            "wip": "First in line for new provider integrations. We're continuously adding models; formal early-access program is in development."
+          }
+        }
+      }
+    },
+    "teams": {
+      "name": "Teams",
+      "badge": "For B2B",
+      "description": "Five seats. Shared credits. Shared projects. Centralized billing. Built for small teams shipping together — saves roughly $100/mo versus five individual Pro accounts.",
+      "slotsTooltip": "Teams is available at the price shown.",
+      "slotsAria": "Teams plan availability",
+      "cta": "Subscribe to Teams",
+      "enterprise": "Need more than 5 seats, SSO, or custom terms? Enterprise plans are available — contact us.",
+      "metrics": {
+        "seats": "Seats",
+        "upToSeats": "Up to {count}",
+        "unlimitedShared": "Unlimited · Shared",
+        "builds": "≈ Builds / month",
+        "credits": "Shared credits / month"
+      },
+      "tooltips": {
+        "projects": "Unlimited projects across the whole team — every seat draws from the same shared credit balance.",
+        "builds": "A typical Codebase Auto build is about {credits} credits; the whole team draws from one balance.",
+        "credits": "One shared credit balance for the whole team. Credit use varies with the model and the tokens a build consumes."
+      },
+      "features": {
+        "pro": {
+          "label": "Everything in Pro"
+        },
+        "credits": {
+          "label": "125,000 shared credits a month"
+        },
+        "workspace": {
+          "label": "Shared team workspace"
+        },
+        "collaboration": {
+          "label": "Real-time collaboration"
+        },
+        "creditPool": {
+          "label": "Shared credit pool across seats"
+        },
+        "billing": {
+          "label": "Centralized billing",
+          "wip": "Single invoice for the whole team, managed by the admin. In active development — today, billing works per-account."
+        },
+        "admin": {
+          "label": "Admin controls & member management",
+          "wip": "Invite, remove, and assign roles to team members. RBAC framework is in design; UI is in active development."
+        },
+        "audit": {
+          "label": "Audit logs",
+          "wip": "See who did what and when across the team workspace. Logging infrastructure is partial; admin-facing view is in development."
+        },
+        "domains": {
+          "label": "Custom domains",
+          "wip": "Bring your own domain. Infrastructure live; self-serve UI in development."
+        }
+      }
+    },
+    "payments": {},
+    "billingExplainer": {
+      "eyebrow": "How billing works",
+      "title": "One balance: credits.",
+      "description": "Every build is paid for in credits by the model tokens it uses. A build starts when your balance covers that model's estimate, and builds that fail final automated QA are not charged.",
+      "rule": "Credit figures below are for a typical build (about 200k tokens in, 20k out). Your total varies with model and task.",
+      "steps": {
+        "project": {
+          "kicker": "Project",
+          "title": "Your app",
+          "body": "The thing you're building. Create once, keep working on it."
+        },
+        "build": {
+          "kicker": "Build",
+          "title": "A work session",
+          "body": "One round of changes, made up of turns with the AI."
+        },
+        "turn": {
+          "kicker": "Turn",
+          "title": "One AI exchange",
+          "body": "One internal AI exchange inside a build. Its tokens are what the build's credits pay for."
+        }
+      }
+    },
+    "modelCosts": {
+      "title": "Credits per typical build",
+      "description": "Estimated credits for a typical build on each model, computed live from retail rates. Your total varies with the task.",
+      "columns": {
+        "model": "Model",
+        "provider": "Provider",
+        "credits": "Credits / typical build",
+        "tier": "Tier"
+      },
+      "tiers": {
+        "auto": "Auto",
+        "openWeight": "Open Weight",
+        "corporate": "Corporate"
+      }
+    },
+    "faq": {
+      "eyebrow": "Questions",
+      "title": "Straight answers",
+      "items": {
+        "usage": {
+          "q": "How do projects, builds, and credits work?",
+          "a": "A project is your app. Each request starts a build, and a build is paid for in credits by the model tokens it uses (1 credit = $0.001). A typical Codebase Auto build is about 140 credits. If final automated QA fails, the build is not charged."
+        },
+        "openWeight": {
+          "q": "Why are open-weight models so much cheaper?",
+          "a": "We use in-house and cloud open-weight models, including Qwen, MiniMax, Kimi and MiMo. Credit usage depends on the model and tokens used, including any repairs. See the live table above for the current rates."
+        },
+        "auto": {
+          "q": "What is Codebase Auto?",
+          "a": "Codebase Auto is our in-house default and the cheapest option on the platform — a typical build is about 140 credits. It smart-routes between the best-fit open-weight backbone for each task, then applies reinforcement training on our own build data to hit a consistent quality baseline. For most build tasks, Auto is the right choice."
+        },
+        "models": {
+          "q": "Can I use any model on any plan?",
+          "a": "Any plan can select any model. Larger models use credits faster; a build starts only when your balance covers that model's estimate, so use the table as a comparison rather than a fixed quote."
+        },
+        "credits": {
+          "q": "What happens when I run out of credits?",
+          "a": "Buy a credit pack (purchased credits never expire), upgrade, or wait for the monthly reset. Existing projects remain available."
+        },
+        "mistakes": {
+          "q": "What if the AI makes a mistake and I have to ask it to fix the build?",
+          "a": "If final automated QA fails, the build's credits are not charged. A later request after a QA-passed build is a new build, including visual changes and redesigns."
+        },
+        "payments": {
+          "q": "How do payments work?",
+          "a": "Credit cards via Stripe. Founder pricing is locked in for as long as you stay subscribed."
+        },
+        "data": {
+          "q": "Is my data safe?",
+          "a": "Your project files stay in your workspace. We process prompts and code to run builds, but do not use them to train models. We collect the account, billing, credit, security, and consented analytics data needed to operate the service."
+        },
+        "promo": {
+          "q": "Do I need a promo code for beta pricing?",
+          "a": "No. The introductory beta price shown on this page is applied automatically in Stripe Checkout. There is no promo field or hidden annual requirement."
+        },
+        "upgrade": {
+          "q": "How do I change an existing paid plan?",
+          "a": "Use the billing portal from Settings. Checkout prevents creating a second subscription for an account that already has one."
+        },
+        "annualMonthly": {
+          "q": "Annual vs monthly — what's the difference?",
+          "a": "Monthly is the default and has no annual commitment. Annual is optional: you pay the full year upfront for a lower effective monthly price and 20% more monthly credits."
+        },
+        "beta": {
+          "q": "Why does it say v0.1.0 Beta? What could change?",
+          "a": "We're in active development and we'd rather be upfront about it than pretend we're finished. Pricing tiers, feature lists, and platform behavior can change as we learn what works. If you're on a paid plan and we change something material, we'll honor your current terms for the billing period you've already paid for and give you notice before the next cycle."
+        }
+      }
+    },
+    "finalCta": {
+      "description": "Finish your first build free. No card required.",
+      "button": "Start Building"
+    }
+  },
+  "marketing": {
+    "hero": {
+      "headlinePrimary": "Describe it. Watch it build.",
+      "headlineAccent": "Own every line.",
+      "subtitle": "Open-weight models build your app in front of you, publish it, and hand you the full source. People sign in; agents call the API and pay per build in USDC, no account needed.",
+      "ctaPrimary": "Start building — free",
+      "ctaSecondary": "Try the free CLI coder",
+      "ctaAgents": "Building as an agent? Pay per build with x402",
+      "ctaDisclaimer": "No credit card. No training on your code. Your first build is free.",
+      "screenshotAlt": "Codebase workspace showing an advanced analytics dashboard with revenue trends, traffic sources, and performance metrics"
+    },
+    "logoCloud": {
+      "eyebrow": "Powered by open-weight models"
+    },
+    "features": {
+      "howItWorks": {
+        "eyebrow": "How it works",
+        "title": "Three steps. No setup.",
+        "stepLabel": "STEP {step}",
+        "items": {
+          "describe": {
+            "title": "Describe it",
+            "description": "Tell the AI what you want to build. Text or voice — no code needed."
+          },
+          "watch": {
+            "title": "Watch it build",
+            "description": "The AI writes code, creates files, and shows you a live preview in real time."
+          },
+          "iterate": {
+            "title": "Iterate and ship",
+            "description": "Ask for changes in plain English. Download the source or deploy when ready."
+          }
+        }
+      },
+      "grid": {
+        "eyebrow": "Features",
+        "title": "Everything you need to ship",
+        "items": {
+          "openModels": {
+            "title": "Open-weight models",
+            "description": "Use Codebase Auto or choose MiniMax, Kimi or MiMo. Compare their credit rates and pick what fits your build."
+          },
+          "livePreview": {
+            "title": "Live preview",
+            "description": "Watch your app come together in real-time. Every file, every change, instant preview."
+          },
+          "edits": {
+            "title": "Conversational edits",
+            "description": "\"Make the header sticky.\" \"Add dark mode.\" Just say what you want changed."
+          },
+          "stack": {
+            "title": "Any tech stack",
+            "description": "Vanilla HTML, React, Vue, Svelte, TypeScript — the AI picks what fits or you choose."
+          },
+          "data": {
+            "title": "Your data stays yours",
+            "description": "Your prompts and project files are processed to run builds, but never used to train models. Optional first-party analytics stays off until you consent."
+          },
+          "gallery": {
+            "title": "Community gallery",
+            "description": "Start from curated templates, then publish and remix community projects as the gallery grows."
+          }
+        }
+      },
+      "comparison": {
+        "eyebrow": "Why Codebase",
+        "title": "Built different",
+        "subtitle": "No vendor lock-in. No strings.",
+        "columns": {
+          "feature": "Feature",
+          "others": "Others"
+        },
+        "values": {
+          "openWeightLineup": "Open-weight lineup",
+          "singleVendor": "Single vendor",
+          "alwaysFree": "Always free",
+          "paidPlans": "Paid plans",
+          "none": "None",
+          "yes": "Yes"
+        },
+        "rows": {
+          "openModels": {
+            "feature": "Open-weight models",
+            "usDetail": "Codebase Auto uses in-house Qwen Flash Next. Cloud options include MiniMax, Kimi and MiMo.",
+            "themDetail": "Closed proprietary models only. You can't see what's running or host it yourself."
+          },
+          "modelLineup": {
+            "feature": "Model choice",
+            "usDetail": "Choose Codebase Auto, Kimi, MiniMax or MiMo. Automatic fallback can switch providers during an outage; the build records which model ran.",
+            "themDetail": "Bolt locks to Claude, v0 to OpenAI, Lovable to Anthropic. One provider's outage is your outage."
+          },
+          "cliDownload": {
+            "feature": "Source code export",
+            "usDetail": "Download the full generated project and run or deploy it anywhere. Hosted builds use your Codebase account; exported source has no proprietary runtime.",
+            "themDetail": "Exporting source usually sits behind a paid tier. Some platforms never let you take the code at all."
+          },
+          "openSource": {
+            "feature": "Open-source CLI",
+            "usDetail": "The local coding agent is public on GitHub. Audit it, extend it, or run it with your own provider keys. The hosted web service remains managed.",
+            "themDetail": "Closed source. You can't see what runs your build, how prompts are handled, or why it behaves the way it does."
+          },
+          "lockIn": {
+            "feature": "Vendor lock-in",
+            "usDetail": "Standard React, Next.js, and web output. Deploy to any host — Vercel, Netlify, your own box. No proprietary runtime.",
+            "themDetail": "Projects live inside the vendor's cloud and format. Migrating out means rebuilding from screenshots."
+          },
+          "governed": {
+            "feature": "Shell permission controls",
+            "usDetail": "Preview shell rules, require approval for risky commands, and keep hard blocks for destructive system operations.",
+            "themDetail": "Command controls vary by product and are often hidden until a build tries to execute them."
+          },
+          "voice": {
+            "feature": "Voice input",
+            "usDetail": "Dictate prompts hands-free. Built straight into the composer via the Web Speech API — no extension, no extra setup.",
+            "themDetail": "Type-only. No voice workflow in Bolt, v0, Lovable, or Replit Agent."
+          },
+          "api": {
+            "feature": "Build API",
+            "usDetail": "POST to /api/v1/builds from CI, another agent, or your own UI. OAuth and API-key scopes protect builds, projects, and usage.",
+            "themDetail": "Web UI is the only way in. No programmatic entrypoint for CI/CD or third-party tools."
+          }
+        }
+      },
+      "stats": {
+        "start": "To Start",
+        "fees": "Seat Fees"
+      }
+    },
+    "onBase": {
+      "eyebrow": "Build on Base",
+      "title": "Real onchain apps, from a sentence.",
+      "description": "Describe the app. Codebase wires the wallet with Base Account, previews the onchain flow on Base Sepolia, publishes it to your own codebase.guru address on Base mainnet, and hands you the source — then you list it on Base.dev.",
+      "cta": "Build on Base",
+      "agentsLead": "Agents build the same apps over",
+      "agentsLink": "REST or MCP"
+    },
+    "techStack": {
+      "eyebrow": "Build with any stack",
+      "title": "Your tools. Your way."
+    },
+    "highlights": {
+      "eyebrow": "Why Codebase",
+      "title": "Ship faster without trade-offs",
+      "items": {
+        "models": {
+          "title": "Multi-Model Freedom",
+          "description": "In-house Qwen through Codebase Auto, plus MiniMax, Kimi and MiMo. Switch models when your project needs something different."
+        },
+        "code": {
+          "title": "Your Code, Your Rules",
+          "description": "Download your full source anytime. Run it locally, deploy it anywhere, fork it freely. No vendor lock-in, no walled garden."
+        },
+        "builders": {
+          "title": "Built for Builders",
+          "description": "From prompt to production in minutes. Real-time preview, agentic build loop, and a gallery to share what you ship."
+        }
+      }
+    },
+    "cta": {
+      "headline": "Ready to build?",
+      "subtitle": "No credit card. No training on your code. Your first build is free, and every month starts with 1,000 credits.",
+      "ctaPrimary": "Start Building — Free",
+      "ctaSecondary": "See Plans"
+    },
+    "nav": {
+      "openMenu": "Open navigation menu",
+      "homeAria": "Codebase home",
+      "promos": "Promos",
+      "viewPromosAria": "View promos",
+      "signIn": "Sign in",
+      "openApp": "Open app",
+      "headings": {
+        "product": "Product",
+        "community": "Community",
+        "legal": "Legal"
+      },
+      "product": {
+        "pricing": "Pricing",
+        "baseBuilder": "Base Builder",
+        "downloads": "Downloads",
+        "referrals": "Referrals",
+        "agents": "Agents",
+        "proof": "Proof",
+        "models": "Models"
+      },
+      "community": {
+        "gallery": "Gallery",
+        "templates": "Templates"
+      },
+      "legal": {
+        "terms": "Terms",
+        "privacy": "Privacy",
+        "dpa": "DPA"
+      }
+    },
+    "footer": {
+      "tagline": "Watch an AI build your app — then own the source.",
+      "tooltipComingSoon": "{label} — link coming soon",
+      "copyright": "© {year} Codebase Design. All rights reserved.",
+      "legalDisclaimer": "Legal documents are drafts under counsel review.",
+      "headings": {
+        "product": "Product",
+        "legal": "Legal",
+        "community": "Community"
+      },
+      "product": {
+        "pricing": "Pricing",
+        "gallery": "Gallery",
+        "templates": "Templates",
+        "downloads": "Downloads",
+        "referrals": "Referrals",
+        "agents": "Agents"
+      },
+      "legal": {
+        "terms": "Terms of Service",
+        "privacy": "Privacy Policy",
+        "dpa": "Data Processing Addendum",
+        "security": "Security",
+        "gdpr": "GDPR",
+        "doNotSell": "Do Not Sell or Share My Data"
+      },
+      "community": {}
+    }
+  },
+  "chat": {
+    "metadata": {
+      "title": "Chat",
+      "description": "Team chat for project collaboration, rooms, mentions, and build coordination."
+    },
+    "page": {
+      "errors": {
+        "tooManyRequests": "Too many requests. Please wait a moment and try again.",
+        "signInCreateRoom": "Please sign in to create a room.",
+        "createRoomFailed": "Failed to create room. Is the chat server running?",
+        "sendInviteFailed": "Failed to send invite",
+        "updateTopicFailed": "Failed to update topic."
+      },
+      "toasts": {
+        "inviteSentTitle": "Invite sent",
+        "inviteSentMessage": "{email} has been invited to this room.",
+        "inviteFailedTitle": "Invite failed",
+        "fallbackError": "Something went wrong",
+        "roleChangeUnsupportedTitle": "Role change unsupported",
+        "roleChangeUnsupportedMessage": "Switch to native chat to manage roles.",
+        "roleChangeFailedTitle": "Role change failed",
+        "roleChangeFailedMessage": "Could not update role.",
+        "roleUpdatedTitle": "Role updated",
+        "roleUpdatedMessage": "{userId} is now {role}.",
+        "removeUnsupportedTitle": "Remove unsupported",
+        "removeUnsupportedMessage": "Switch to native chat to remove members.",
+        "removeFailedTitle": "Remove failed",
+        "removeFailedMessage": "Could not remove member.",
+        "memberRemovedTitle": "Member removed",
+        "memberRemovedMessage": "{userId} has been removed.",
+        "topicUpdatedTitle": "Topic updated",
+        "topicCleared": "Topic cleared.",
+        "roomLinkCopiedTitle": "Room link copied"
+      },
+      "states": {
+        "signInTitle": "Sign in to chat",
+        "signInBody": "Chat with other developers, share code snippets, and collaborate in real time.",
+        "signInButton": "Sign In",
+        "unavailable": "Chat is not currently available.",
+        "unavailableTitle": "Chat Unavailable",
+        "retry": "Retry",
+        "connecting": "Connecting to chat..."
+      }
+    },
+    "sidebar": {
+      "title": "Chat",
+      "adminStats": "Admin stats",
+      "newRoom": "New room",
+      "searchPlaceholder": "Search rooms...",
+      "searchAria": "Search rooms",
+      "filters": {
+        "all": "All",
+        "unread": "Unread",
+        "mentions": "Mentions"
+      },
+      "empty": {
+        "noSearchMatch": "No rooms match your search",
+        "caughtUp": "You're all caught up",
+        "noMentions": "No mentions",
+        "noRoomsInView": "No rooms in this view",
+        "startTitle": "Start a conversation",
+        "startBody": "Rooms are where your team and agents work together: link projects, capture decisions, ship.",
+        "createRoom": "Create a room"
+      },
+      "room": {
+        "invited": "Invited",
+        "noMessagesYet": "No messages yet"
+      }
+    },
+    "view": {
+      "selectRoom": "Select a room to start chatting",
+      "backToRooms": "Back to rooms",
+      "memberCount": "{count, plural, one {# member} other {# members}}",
+      "noTopicSet": "No topic set",
+      "searchInRoom": "Search in room",
+      "roomInfo": "Room info",
+      "members": "Members",
+      "moreRoomActions": "More room actions",
+      "muteNotifications": "Mute notifications",
+      "copyRoomLink": "Copy room link",
+      "leaveRoom": "Leave room",
+      "confirmations": {
+        "leaveTitle": "Leave #{roomName}?",
+        "leaveOnlyMember": "You're the only member. Leaving will leave the room empty, but others can still be invited later.",
+        "leaveDescription": "You won't see new messages here until you're invited again.",
+        "leaveConfirm": "Leave room",
+        "removeTitle": "Remove {userName} from this room?",
+        "removeDescription": "They will lose access immediately. You can re-invite them later.",
+        "removeConfirm": "Remove",
+        "banTitle": "Ban {userName}?",
+        "banDescription": "They will be removed from the room and cannot rejoin until unbanned. Their reactions and pins will be cleared.",
+        "banConfirm": "Ban",
+        "banTypedHint": "Type \"{userName}\" to confirm the ban"
+      },
+      "notices": {
+        "deletionNativeOnly": "Message deletion is available in native chat.",
+        "reactionsNativeOnly": "Message reactions are available in native chat.",
+        "pinningNativeOnly": "Message pinning is available in native chat.",
+        "operatorsOnlyPin": "Only room operators can pin messages.",
+        "privateBuilderNativeOnly": "Private builder commands require native chat."
+      },
+      "composerContext": {
+        "replyingTo": "Replying to {name}",
+        "editingMessage": "Editing message",
+        "cancel": "Cancel"
+      }
+    },
+    "composer": {
+      "placeholder": "Message - type @ to mention, / for commands",
+      "preview": "Preview",
+      "hidePreview": "Hide preview",
+      "showPreviewAria": "Show markdown preview",
+      "hidePreviewAria": "Hide markdown preview",
+      "inputAria": "Message input",
+      "sendTooltip": "Send (Enter)",
+      "sendAria": "Send message",
+      "hints": {
+        "mention": "mention",
+        "commands": "commands",
+        "send": "send",
+        "newline": "newline",
+        "typingOne": "{name} is typing...",
+        "typingTwo": "{first} and {second} are typing...",
+        "typingMany": "{first} and {count} others are typing..."
+      },
+      "toolbar": {
+        "bold": "Bold (Ctrl+B)",
+        "italic": "Italic (Ctrl+I)",
+        "code": "Code",
+        "quote": "Quote",
+        "bulletList": "Bullet list",
+        "numberedList": "Numbered list",
+        "link": "Link (Ctrl+K)",
+        "heading": "Heading",
+        "inlineCode": "Inline code",
+        "codeBlock": "Code block"
+      }
+    },
+    "messages": {
+      "logAria": "Chat messages",
+      "jumpNew": "{count} new - jump to bottom",
+      "jumpBottom": "Jump to bottom",
+      "jumpLatest": "Jump to latest message",
+      "edited": "(edited)",
+      "pinned": "Pinned",
+      "jumpToReply": "Jump to replied-to message",
+      "replyFallback": "Reply",
+      "genericMessage": "Message",
+      "deleted": "Message deleted",
+      "reactionAria": "{count, plural, one {# reaction} other {# reactions}} with {emoji}",
+      "failedSend": "Failed to send",
+      "retry": "Retry",
+      "readBy": "Read by {count}",
+      "readByUser": "Read by {name}",
+      "system": {
+        "join": "joined the room",
+        "leave": "left the room",
+        "invite": "was invited",
+        "ban": "was banned",
+        "knock": "requested to join"
+      },
+      "pinnedRegion": "Pinned messages",
+      "pinnedCount": "{count, plural, one {# pinned message} other {# pinned messages}}",
+      "hidePinned": "Hide pinned",
+      "showPinned": "Show all pinned",
+      "hidePinnedAria": "Hide pinned messages",
+      "showPinnedAria": "Show pinned messages",
+      "unpin": "Unpin message",
+      "copied": "Copied",
+      "copyCode": "Copy code",
+      "codeCopied": "Code copied",
+      "copyCodeAria": "Copy code to clipboard",
+      "clickToCopy": "Click to copy"
+    },
+    "messageActions": {
+      "toolbarAria": "Message actions",
+      "reply": "Reply",
+      "editMessage": "Edit message",
+      "edit": "Edit",
+      "copied": "Copied!",
+      "copyText": "Copy text",
+      "more": "More",
+      "pin": "Pin message",
+      "unpin": "Unpin message",
+      "delete": "Delete message",
+      "deleteConfirmTitle": "Delete this message?",
+      "deleteConfirmDescription": "This will redact the message for everyone in the room. Reactions on it will be cleared.",
+      "deleteConfirmLabel": "Delete"
+    },
+    "createRoom": {
+      "title": "Create Chat Room",
+      "nameLabel": "Room name",
+      "namePlaceholder": "e.g. #general, #design-review",
+      "topicLabel": "Topic (optional)",
+      "topicPlaceholder": "What's this room about?",
+      "topicAria": "Room topic",
+      "linkWorkspaceAria": "Link room to current workspace",
+      "linkWorkspace": "Link to current workspace",
+      "cancel": "Cancel",
+      "submit": "Create Room",
+      "errors": {
+        "nameRequired": "Room name is required",
+        "nameTooLong": "Room name must be {max} characters or less",
+        "topicTooLong": "Topic must be {max} characters or less",
+        "createFailed": "Failed to create room. Please try again."
+      }
+    },
+    "roomIntro": {
+      "aria": "Room introduction",
+      "private": "Private",
+      "open": "Open",
+      "justYou": "Just you for now: invite teammates to start collaborating.",
+      "memberStart": "{count, plural, one {# member. This is the start of the conversation.} other {# members. This is the start of the conversation.}}",
+      "noTopic": "No topic set yet. A topic helps everyone understand what this room is for.",
+      "invitePeople": "Invite people",
+      "editTopic": "Edit topic",
+      "setTopic": "Set a topic",
+      "auditNote": "Messages in this room are logged in your workspace and bridged to Matrix when configured."
+    },
+    "rightPanel": {
+      "aria": "Room side panel",
+      "closePanel": "Close panel",
+      "tabs": {
+        "members": "Members",
+        "pinned": "Pinned",
+        "info": "Info"
+      },
+      "invite": {
+        "addToRoom": "Add teammates to #{roomName}",
+        "invite": "Invite",
+        "placeholder": "alice@example.com, @bob:matrix.org",
+        "alreadyAdded": "Already added",
+        "sendInvite": "Send invite",
+        "sendCount": "Send {count}",
+        "cancel": "Cancel",
+        "errors": {
+          "required": "Add at least one email or user id.",
+          "invalid": "Not a valid email or user id: {values}",
+          "failed": "Invite failed."
+        }
+      },
+      "roles": {
+        "member": "Member",
+        "moderator": "Moderator",
+        "admin": "Admin",
+        "owner": "Owner",
+        "operator": "Operator"
+      },
+      "members": {
+        "empty": "No members yet",
+        "you": "you",
+        "banned": "banned",
+        "actionsFor": "Actions for {name}",
+        "viewProfile": "View profile",
+        "sendDirectMessage": "Send direct message",
+        "changeRole": "Change role",
+        "removeFromRoom": "Remove from room",
+        "banFromRoom": "Ban from room",
+        "unban": "Unban"
+      },
+      "pinned": {
+        "empty": "No pinned messages",
+        "unpin": "Unpin"
+      },
+      "info": {
+        "roomName": "Room name",
+        "topic": "Topic",
+        "editTopic": "Edit topic",
+        "setTopic": "Set a topic",
+        "topicPlaceholder": "A short summary of what this room is for.",
+        "noTopicEditable": "No topic set: click the pencil to add one.",
+        "noTopic": "No topic set",
+        "identifiers": "Identifiers",
+        "roomId": "Room ID",
+        "matrix": "Matrix",
+        "workspace": "Workspace",
+        "created": "Created",
+        "members": "Members",
+        "invitePeople": "Invite people",
+        "copyLink": "Copy link",
+        "cancel": "Cancel",
+        "save": "Save",
+        "errors": {
+          "topicTooLong": "Topic must be {max} characters or fewer.",
+          "updateFailed": "Failed to update topic."
+        }
+      }
+    },
+    "errorBoundary": {
+      "title": "Something went wrong",
+      "description": "Chat encountered an unexpected error. You can try refreshing the page.",
+      "reload": "Reload chat"
+    },
+    "adminStats": {
+      "title": "Chat admin stats",
+      "loading": "Loading...",
+      "generated": "Generated {date}",
+      "refresh": "Refresh",
+      "rooms": "Rooms",
+      "workspaceRooms": "{count} workspace",
+      "members": "Members",
+      "uniqueUsers": "{count} unique users",
+      "messagesWindow": "Messages (window)",
+      "deletedMessages": "{count} deleted",
+      "active24h": "Active 24h",
+      "bridgedRooms": "Bridged rooms",
+      "matrixLinked": "Matrix-linked",
+      "topRooms": "Top rooms",
+      "topSenders": "Top senders",
+      "slashCommands": "Slash commands",
+      "messagesByDay": "Messages by day",
+      "noRoomActivity": "No room activity in this window.",
+      "noSenders": "No senders in this window.",
+      "noSlashCommands": "No slash command usage in this window.",
+      "noDailyActivity": "No daily activity."
+    },
+    "emoji": {
+      "emoji": "Emoji",
+      "searchPlaceholder": "Search emoji...",
+      "categories": {
+        "Frequent": "Frequent",
+        "Smileys": "Smileys",
+        "Hands": "Hands",
+        "Dev": "Dev",
+        "Objects": "Objects",
+        "Symbols": "Symbols"
+      }
+    },
+    "confirmAction": {
+      "typeToConfirm": "Type \"{value}\" to confirm",
+      "cannotUndo": "This action cannot be undone.",
+      "cancel": "Cancel",
+      "confirm": "Confirm"
+    },
+    "shortcuts": {
+      "title": "Keyboard shortcuts",
+      "sections": {
+        "composer": "Composer",
+        "navigation": "Navigation",
+        "messages": "Messages"
+      },
+      "labels": {
+        "sendMessage": "Send message",
+        "newLine": "New line",
+        "slashCommand": "Slash command",
+        "mentionSomeone": "Mention someone",
+        "editLast": "Edit your last message",
+        "cancelReplyEdit": "Cancel reply or edit",
+        "quickSwitch": "Quick switch / search",
+        "markRead": "Mark room read",
+        "closePanel": "Close panel",
+        "showOverlay": "Show this overlay",
+        "revealActions": "Reveal reply / react / edit / delete",
+        "copySelected": "Copy selected message text",
+        "jumpLatest": "Jump to latest message"
+      }
+    }
+  }
+}

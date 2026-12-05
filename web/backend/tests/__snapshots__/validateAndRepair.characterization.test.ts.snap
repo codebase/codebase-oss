@@ -1,0 +1,382 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`validateAndRepair characterization > accepts a follow-up whose only failure predates it, without repair or rollback 1`] = `
+[
+  "["validateBuild","static",["index.html","src/app.js"]]",
+  "["serverSideValidate","proj-1","static"]",
+  "["send","progress",{"message":"Updated preview is ready.","data":"static-preview-refresh"}]",
+  "["smoke",{"url":"http://127.0.0.1:3001/preview/proj-1/","timeoutMs":20000,"maxRoutes":4,"auditProfile":"delivery","expectedIntent":"intent","expectedCapabilities":["cap"]},false]",
+  "["log","BuildRepairLoop","warn","Browser preview validation found issues",{"sessionId":"sess-1","reason":"browser-layout-quality-error","evidence":"mobile horizontal overflow at http://127.0.0.1:3001/preview/proj-1/: document scrollWidth is 488px in a 375px viewport; fix content width instead of relying on horizontal scroll.","repairAttempt":0}]",
+  "["send","progress",{"message":"Preview check: Browser preview check failed: browser-layout-quality-error — mobile horizontal overflow at http://127.0.0.1:3001/preview/proj-1/: document scrollWidth is 488px in a 375px viewport; fix content width instead of relying on horizontal scroll.","data":"browser-preview-check"}]",
+  "["log","BuildRepairLoop","info","Follow-up validation found pre-existing findings",{"sessionId":"sess-1","preExisting":1,"introduced":0,"repairAttempt":0}]",
+  "["send","progress",{"message":"Your change passed. Issues from the previous version remain and are listed as notes.","data":"pre-existing-findings"}]",
+  "result: {"valid":true,"files":["index.html","src/app.js"],"warnings":["Browser preview check failed: browser-layout-quality-error — mobile horizontal overflow at http://127.0.0.1:3001/preview/proj-1/: document scrollWidth is 488px in a 375px viewport; fix content width instead of relying on horizontal scroll."],"qualityWarnings":[{"code":"browser-viewport-overflow","evidence":"mobile horizontal overflow at http://127.0.0.1:3001/preview/proj-1/: document scrollWidth is 488px in a 375px viewport; fix content width instead of relying on horizontal scroll."}],"preExistingWarnings":["Browser preview check failed: browser-layout-quality-error — mobile horizontal overflow at http://127.0.0.1:3001/preview/proj-1/: document scrollWidth is 488px in a 375px viewport; fix content width instead of relying on horizontal scroll."],"rolledBack":false,"repairAttempts":0,"qaFailedCandidates":[],"qaDurationMs":"number","repairDurationMs":"number"}",
+  "commits: ["followup","base"]",
+  "session: {"lastBuildError":null,"lastValidationWarnings":["Browser preview check failed: browser-layout-quality-error — mobile horizontal overflow at http://127.0.0.1:3001/preview/proj-1/: document scrollWidth is 488px in a 375px viewport; fix content width instead of relying on horizontal scroll."],"devServerPort":null,"projectType":"static","phase":{},"buildProgress":null,"qaFailedCandidates":null,"recoveryEscalation":null}",
+]
+`;
+
+exports[`validateAndRepair characterization > accepts a static build that passes every gate on the first pass 1`] = `
+[
+  "["validateBuild","static",["index.html","src/app.js"]]",
+  "["serverSideValidate","proj-1","static"]",
+  "["send","progress",{"message":"Updated preview is ready.","data":"static-preview-refresh"}]",
+  "["smoke",{"url":"http://127.0.0.1:3001/preview/proj-1/","timeoutMs":20000,"maxRoutes":4,"auditProfile":"delivery","expectedIntent":"intent","expectedCapabilities":["cap"]},false]",
+  "result: {"valid":true,"files":["index.html","src/app.js"],"warnings":[],"qualityWarnings":[{"code":"soft","evidence":"soft note"}],"rolledBack":false,"repairAttempts":0,"qaFailedCandidates":[],"qaDurationMs":"number","repairDurationMs":"number"}",
+  "commits: ["base"]",
+  "session: {"lastBuildError":null,"lastValidationWarnings":[],"devServerPort":null,"projectType":"static","phase":{},"buildProgress":null,"qaFailedCandidates":null,"recoveryEscalation":null}",
+]
+`;
+
+exports[`validateAndRepair characterization > fails without repair when model repair is disabled and no deterministic fix applies 1`] = `
+[
+  "["validateBuild","static",["index.html"]]",
+  "["log","BuildRepairLoop","warn","Build validation warnings",{"sessionId":"sess-1","warnings":["w1"],"repairAttempt":0}]",
+  "["send","progress",{"message":"Warning: w1","data":"w1"}]",
+  "["send","progress",{"message":"Saved failed QA candidate at .git/codebase-failed-candidates/<ts>-attempt-0-qa-failed","data":"qa-failed-candidate-saved"}]",
+  "["log","BuildRepairLoop","warn","Repair exhausted, rolling back",{"sessionId":"sess-1","attempts":0}]",
+  "result: {"valid":false,"files":["index.html"],"warnings":["w1"],"rolledBack":false,"repairAttempts":0,"qaFailedCandidates":[{"path":"<dir>/.git/codebase-failed-candidates/<ts>-attempt-0-qa-failed","repairAttempt":0,"reason":"qa-failed","createdAt":"<iso>"}],"qaDurationMs":"number","repairDurationMs":"number"}",
+  "commits: ["base"]",
+  "session: {"lastBuildError":null,"lastValidationWarnings":["w1"],"devServerPort":null,"projectType":"static","phase":{},"buildProgress":null,"qaFailedCandidates":[{"path":"<dir>/.git/codebase-failed-candidates/<ts>-attempt-0-qa-failed","repairAttempt":0,"reason":"qa-failed","createdAt":"<iso>"}],"recoveryEscalation":null}",
+]
+`;
+
+exports[`validateAndRepair characterization > feeds pending initial warnings into a repair and clears a stale build error 1`] = `
+[
+  "["validateBuild","static",["index.html"]]",
+  "["log","BuildRepairLoop","info","Clearing unfalsifiable stale build error for project without a build script",{"sessionId":"sess-1","projectType":"static","staleError":"stale failure"}]",
+  "["log","BuildRepairLoop","warn","Build validation warnings",{"sessionId":"sess-1","warnings":["Browser preview check failed: browser-runtime-error — hydration"],"repairAttempt":0}]",
+  "["send","progress",{"message":"Warning: Browser preview check failed: browser-runtime-error — hydration","data":"Browser preview check failed: browser-runtime-error — hydration"}]",
+  "["send","progress",{"message":"Saved failed QA candidate at .git/codebase-failed-candidates/<ts>-attempt-0-browser-runtime-error","data":"qa-failed-candidate-saved"}]",
+  "["log","BuildRepairLoop","info","Starting self-healing repair",{"sessionId":"sess-1","attempt":1,"maxAttempts":3,"modelAttempts":1,"deterministicAttempts":0,"repairKind":"model","repairModel":"gpt-x","warnings":["Browser preview check failed: browser-runtime-error — hydration"]}]",
+  "["send","repair-started",{"attempt":1,"maxAttempts":3,"issues":["Browser preview check failed: browser-runtime-error — hydration"],"repairKind":"model","repairModel":"gpt-x"}]",
+  "["createProvider","openai"]",
+  "["agentLoop",{"provider":"openai","model":"gpt-x","tools":["read_file","write_file","edit_file"],"maxTurns":6,"requiredToolUntilSuccess":null,"noToolCallDeadlineMs":"<undefined>","postEdit":"post-edit","hasSignal":true,"guard":null,"firstMessage":"ORIGINAL REQUEST (preserve this intent while repairing):\\nBui"}]",
+  "["processAgentEvents",1]",
+  "["gitCommit","repair-1: fix validation warnings"]",
+  "["log","BuildHelpers","info","Git commit",{"projectDir":"<base>","message":"repair-1: fix validation warnings"}]",
+  "["log","BuildRepairLoop","debug","Skipping post-repair rebuild for project type",{"sessionId":"sess-1","projectType":"static","scaffoldId":"scaffold-vanilla"}]",
+  "["send","repair-completed",{"attempt":1,"filesFixed":1}]",
+  "["log","BuildRepairLoop","info","Repair attempt completed",{"sessionId":"sess-1","attempt":1,"filesFixed":1}]",
+  "["validateBuild","static",["index.html"]]",
+  "["serverSideValidate","proj-1","static"]",
+  "["send","progress",{"message":"Updated preview is ready.","data":"static-preview-refresh"}]",
+  "["smoke",{"url":"http://127.0.0.1:3001/preview/proj-1/","timeoutMs":20000,"maxRoutes":4,"auditProfile":"delivery","expectedIntent":"intent","expectedCapabilities":["cap"]},false]",
+  "result: {"valid":true,"files":["index.html"],"warnings":[],"qualityWarnings":[],"rolledBack":false,"repairAttempts":1,"qaFailedCandidates":[{"path":"<dir>/.git/codebase-failed-candidates/<ts>-attempt-0-browser-runtime-error","repairAttempt":0,"reason":"browser-runtime-error","createdAt":"<iso>"}],"qaDurationMs":"number","repairDurationMs":"number"}",
+  "commits: ["repair-1: fix validation warnings","base"]",
+  "session: {"lastBuildError":null,"lastValidationWarnings":[],"devServerPort":null,"projectType":"static","phase":{},"buildProgress":null,"qaFailedCandidates":[{"path":"<dir>/.git/codebase-failed-candidates/<ts>-attempt-0-browser-runtime-error","repairAttempt":0,"reason":"browser-runtime-error","createdAt":"<iso>"}],"recoveryEscalation":null}",
+]
+`;
+
+exports[`validateAndRepair characterization > gates on a pending build error and rebuilds a live Next repair when tsc is missing 1`] = `
+[
+  "["validateBuild","nextjs",["app/page.tsx","package.json","tsconfig.json"]]",
+  "["log","BuildRepairLoop","warn","Build validation warnings",{"sessionId":"sess-1","warnings":["npm run build failed: Type error: x"],"repairAttempt":0}]",
+  "["send","progress",{"message":"Warning: npm run build failed: Type error: x","data":"npm run build failed: Type error: x"}]",
+  "["send","progress",{"message":"Saved failed QA candidate at .git/codebase-failed-candidates/<ts>-attempt-0-qa-failed","data":"qa-failed-candidate-saved"}]",
+  "["log","BuildRepairLoop","info","Starting self-healing repair",{"sessionId":"sess-1","attempt":1,"maxAttempts":3,"modelAttempts":1,"deterministicAttempts":0,"repairKind":"model","repairModel":"gpt-x","warnings":["npm run build failed: Type error: x"]}]",
+  "["send","repair-started",{"attempt":1,"maxAttempts":3,"issues":["npm run build failed: Type error: x"],"repairKind":"model","repairModel":"gpt-x"}]",
+  "["createProvider","openai"]",
+  "["agentLoop",{"provider":"openai","model":"gpt-x","tools":["read_file","write_file","edit_file"],"maxTurns":6,"requiredToolUntilSuccess":null,"noToolCallDeadlineMs":"<undefined>","postEdit":"post-edit","hasSignal":true,"guard":null,"firstMessage":"ORIGINAL REQUEST (preserve this intent while repairing):\\nBui"}]",
+  "["processAgentEvents",1]",
+  "["send","progress",{"message":"Refreshing Next.js generated route types after repair...","data":"next-route-types-refresh"}]",
+  "["gitCommit","repair-1: fix validation warnings"]",
+  "["log","BuildHelpers","info","Git commit",{"projectDir":"<base>","message":"repair-1: fix validation warnings"}]",
+  "["send","progress",{"message":"Type-checking the live preview after repair...","data":"tsc --noEmit"}]",
+  "["stopServer","proj-1"]",
+  "["startServer","proj-1",4400,{"manifest":{"id":"scaffold-next","previewCwd":"."}}]",
+  "["log","BuildRepairLoop","warn","Live Next typecheck could not start; falling back to the controlled rebuild",{"sessionId":"sess-1","attempt":1,"error":"spawn <dir>/node_modules/.bin/tsc ENOENT"}]",
+  "["send","progress",{"message":"Rebuilding after repair...","data":"npm run build"}]",
+  "["stopServer","proj-1"]",
+  "["startServer","proj-1",4400,{"manifest":{"id":"scaffold-next","previewCwd":"."}}]",
+  "["gitCommit","repair-1: npm run build"]",
+  "["log","BuildHelpers","info","Git commit",{"projectDir":"<base>","message":"repair-1: npm run build"}]",
+  "["send","repair-completed",{"attempt":1,"filesFixed":1}]",
+  "["log","BuildRepairLoop","info","Repair attempt completed",{"sessionId":"sess-1","attempt":1,"filesFixed":1}]",
+  "["validateBuild","nextjs",["app/about/page.tsx","app/page.tsx","package.json","tsconfig.json"]]",
+  "result: {"valid":true,"files":["app/about/page.tsx","app/page.tsx","package.json","tsconfig.json"],"warnings":[],"rolledBack":false,"repairAttempts":1,"qaFailedCandidates":[{"path":"<dir>/.git/codebase-failed-candidates/<ts>-attempt-0-qa-failed","repairAttempt":0,"reason":"qa-failed","createdAt":"<iso>"}],"qaDurationMs":"number","repairDurationMs":"number"}",
+  "commits: ["repair-1: npm run build","repair-1: fix validation warnings","base"]",
+  "session: {"lastBuildError":null,"lastValidationWarnings":[],"devServerPort":4400,"projectType":"nextjs","phase":{},"buildProgress":null,"qaFailedCandidates":[{"path":"<dir>/.git/codebase-failed-candidates/<ts>-attempt-0-qa-failed","repairAttempt":0,"reason":"qa-failed","createdAt":"<iso>"}],"recoveryEscalation":null}",
+]
+`;
+
+exports[`validateAndRepair characterization > relies on browser smoke when server-side validation keeps throwing 1`] = `
+[
+  "["validateBuild","static",["index.html"]]",
+  "["serverSideValidate","proj-1","static"]",
+  "["serverSideValidate","proj-1","static"]",
+  "["log","BuildRepairLoop","warn","Server-side validation unavailable; relying on browser smoke",{"sessionId":"sess-1","error":"router down again"}]",
+  "["send","progress",{"message":"Preview pre-check was unavailable; verifying in the browser instead.","data":"ssv-unavailable"}]",
+  "["send","progress",{"message":"Updated preview is ready.","data":"static-preview-refresh"}]",
+  "["smoke",{"url":"http://127.0.0.1:3001/preview/proj-1/","timeoutMs":20000,"maxRoutes":4,"auditProfile":"delivery","expectedIntent":"intent","expectedCapabilities":["cap"]},false]",
+  "result: {"valid":true,"files":["index.html"],"warnings":[],"qualityWarnings":[],"rolledBack":false,"repairAttempts":0,"qaFailedCandidates":[],"qaDurationMs":"number","repairDurationMs":"number"}",
+  "commits: ["base"]",
+  "session: {"lastBuildError":null,"lastValidationWarnings":[],"devServerPort":null,"projectType":"static","phase":{},"buildProgress":null,"qaFailedCandidates":null,"recoveryEscalation":null}",
+]
+`;
+
+exports[`validateAndRepair characterization > repairs only the findings a follow-up introduced 1`] = `
+[
+  "["validateBuild","static",["index.html","src/app.js"]]",
+  "["log","BuildRepairLoop","warn","Build validation warnings",{"sessionId":"sess-1","warnings":["missing-entry: index.html has no script","Browser preview check failed: browser-layout-quality-error — mobile horizontal overflow at http://127.0.0.1:3001/preview/proj-1/: document scrollWidth is 482px in a 375px viewport; fix content width instead of relying on horizontal scroll."],"repairAttempt":0}]",
+  "["send","progress",{"message":"Warning: missing-entry: index.html has no script","data":"missing-entry: index.html has no script"}]",
+  "["send","progress",{"message":"Warning: Browser preview check failed: browser-layout-quality-error — mobile horizontal overflow at http://127.0.0.1:3001/preview/proj-1/: document scrollWidth is 482px in a 375px viewport; fix content width instead of relying on horizontal scroll.","data":"Browser preview check failed: browser-layout-quality-error — mobile horizontal overflow at http://127.0.0.1:3001/preview/proj-1/: document scrollWidth is 482px in a 375px viewport; fix content width instead of relying on horizontal scroll."}]",
+  "["log","BuildRepairLoop","info","Follow-up validation found pre-existing findings",{"sessionId":"sess-1","preExisting":1,"introduced":1,"repairAttempt":0}]",
+  "["send","progress",{"message":"Saved failed QA candidate at .git/codebase-failed-candidates/<ts>-attempt-0-missing-entry","data":"qa-failed-candidate-saved"}]",
+  "["log","BuildRepairLoop","info","Starting self-healing repair",{"sessionId":"sess-1","attempt":1,"maxAttempts":3,"modelAttempts":1,"deterministicAttempts":0,"repairKind":"model","repairModel":"gpt-x","warnings":["missing-entry: index.html has no script"]}]",
+  "["send","repair-started",{"attempt":1,"maxAttempts":3,"issues":["missing-entry: index.html has no script"],"repairKind":"model","repairModel":"gpt-x"}]",
+  "["createProvider","openai"]",
+  "["agentLoop",{"provider":"openai","model":"gpt-x","tools":["read_file","write_file","edit_file"],"maxTurns":6,"requiredToolUntilSuccess":null,"noToolCallDeadlineMs":"<undefined>","postEdit":"post-edit","hasSignal":true,"guard":null,"firstMessage":"ORIGINAL REQUEST (preserve this intent while repairing):\\nBui"}]",
+  "["processAgentEvents",1]",
+  "["gitCommit","repair-1: fix validation warnings"]",
+  "["log","BuildHelpers","info","Git commit",{"projectDir":"<base>","message":"repair-1: fix validation warnings"}]",
+  "["log","BuildRepairLoop","debug","Skipping post-repair rebuild for project type",{"sessionId":"sess-1","projectType":"static","scaffoldId":"scaffold-vanilla"}]",
+  "["send","repair-completed",{"attempt":1,"filesFixed":1}]",
+  "["log","BuildRepairLoop","info","Repair attempt completed",{"sessionId":"sess-1","attempt":1,"filesFixed":1}]",
+  "["validateBuild","static",["index.html","src/app.js"]]",
+  "["serverSideValidate","proj-1","static"]",
+  "["send","progress",{"message":"Updated preview is ready.","data":"static-preview-refresh"}]",
+  "["smoke",{"url":"http://127.0.0.1:3001/preview/proj-1/","timeoutMs":20000,"maxRoutes":4,"auditProfile":"delivery","expectedIntent":"intent","expectedCapabilities":["cap"]},false]",
+  "["log","BuildRepairLoop","warn","Browser preview validation found issues",{"sessionId":"sess-1","reason":"browser-layout-quality-error","evidence":"mobile horizontal overflow at http://127.0.0.1:3001/preview/proj-1/: document scrollWidth is 490px in a 375px viewport; fix content width instead of relying on horizontal scroll.","repairAttempt":1}]",
+  "["send","progress",{"message":"Preview check: Browser preview check failed: browser-layout-quality-error — mobile horizontal overflow at http://127.0.0.1:3001/preview/proj-1/: document scrollWidth is 490px in a 375px viewport; fix content width instead of relying on horizontal scroll.","data":"browser-preview-check"}]",
+  "["log","BuildRepairLoop","info","Follow-up validation found pre-existing findings",{"sessionId":"sess-1","preExisting":1,"introduced":0,"repairAttempt":1}]",
+  "["send","progress",{"message":"Your change passed. Issues from the previous version remain and are listed as notes.","data":"pre-existing-findings"}]",
+  "result: {"valid":true,"files":["index.html","src/app.js"],"warnings":["Browser preview check failed: browser-layout-quality-error — mobile horizontal overflow at http://127.0.0.1:3001/preview/proj-1/: document scrollWidth is 490px in a 375px viewport; fix content width instead of relying on horizontal scroll."],"qualityWarnings":[{"code":"browser-viewport-overflow","evidence":"mobile horizontal overflow at http://127.0.0.1:3001/preview/proj-1/: document scrollWidth is 490px in a 375px viewport; fix content width instead of relying on horizontal scroll."}],"preExistingWarnings":["Browser preview check failed: browser-layout-quality-error — mobile horizontal overflow at http://127.0.0.1:3001/preview/proj-1/: document scrollWidth is 490px in a 375px viewport; fix content width instead of relying on horizontal scroll."],"rolledBack":false,"repairAttempts":1,"qaFailedCandidates":[{"path":"<dir>/.git/codebase-failed-candidates/<ts>-attempt-0-missing-entry","repairAttempt":0,"reason":"missing-entry","createdAt":"<iso>"}],"qaDurationMs":"number","repairDurationMs":"number"}",
+  "commits: ["repair-1: fix validation warnings","followup","base"]",
+  "session: {"lastBuildError":null,"lastValidationWarnings":["Browser preview check failed: browser-layout-quality-error — mobile horizontal overflow at http://127.0.0.1:3001/preview/proj-1/: document scrollWidth is 490px in a 375px viewport; fix content width instead of relying on horizontal scroll."],"devServerPort":null,"projectType":"static","phase":{},"buildProgress":null,"qaFailedCandidates":[{"path":"<dir>/.git/codebase-failed-candidates/<ts>-attempt-0-missing-entry","repairAttempt":0,"reason":"missing-entry","createdAt":"<iso>"}],"recoveryEscalation":null}",
+]
+`;
+
+exports[`validateAndRepair characterization > reports a failed controlled restart as the smoke verdict 1`] = `
+[
+  "["validateBuild","nextjs",["app/page.tsx"]]",
+  "["send","progress",{"message":"Refreshing the Next.js preview for final checks...","data":"next-preview-restarting"}]",
+  "["stopServer","proj-1"]",
+  "["send","progress",{"message":"Updated preview is ready.","data":"next-preview-refresh"}]",
+  "["serverSideValidate","proj-1","nextjs"]",
+  "["smoke",{"url":"http://127.0.0.1:3001/preview/proj-1/","timeoutMs":20000,"maxRoutes":4,"auditProfile":"delivery","expectedIntent":"intent","expectedCapabilities":["cap"]},false]",
+  "["log","BuildRepairLoop","warn","Framework preview returned a stale or unavailable response; restarting before model repair",{"sessionId":"sess-1","port":4301,"evidence":"page.goto: net::ERR_ABORTED at http://127.0.0.1:3001/preview/proj-1/"}]",
+  "["stopServer","proj-1"]",
+  "["log","BuildRepairLoop","warn","Framework preview restart failed; feeding error into repair loop",{"sessionId":"sess-1","error":"port busy"}]",
+  "["log","BuildRepairLoop","warn","Browser preview validation found issues",{"sessionId":"sess-1","reason":"preview-server-restart-failed","evidence":"port busy","repairAttempt":0}]",
+  "["send","progress",{"message":"Preview check: Browser preview check failed: preview-server-restart-failed — port busy","data":"browser-preview-check"}]",
+  "["send","progress",{"message":"Saved failed QA candidate at .git/codebase-failed-candidates/<ts>-attempt-0-qa-failed","data":"qa-failed-candidate-saved"}]",
+  "["log","BuildRepairLoop","warn","Repair exhausted, rolling back",{"sessionId":"sess-1","attempts":0}]",
+  "result: {"valid":false,"files":["app/page.tsx"],"warnings":["Browser preview check failed: preview-server-restart-failed — port busy"],"rolledBack":false,"repairAttempts":0,"qaFailedCandidates":[{"path":"<dir>/.git/codebase-failed-candidates/<ts>-attempt-0-qa-failed","repairAttempt":0,"reason":"qa-failed","createdAt":"<iso>"}],"qaDurationMs":"number","repairDurationMs":"number"}",
+  "commits: ["base"]",
+  "session: {"lastBuildError":"port busy","lastValidationWarnings":["Browser preview check failed: preview-server-restart-failed — port busy"],"devServerPort":4301,"projectType":"nextjs","phase":{},"buildProgress":null,"qaFailedCandidates":[{"path":"<dir>/.git/codebase-failed-candidates/<ts>-attempt-0-qa-failed","repairAttempt":0,"reason":"qa-failed","createdAt":"<iso>"}],"recoveryEscalation":null}",
+]
+`;
+
+exports[`validateAndRepair characterization > restarts a live Next preview before QA and after a navigation abort 1`] = `
+[
+  "["validateBuild","nextjs",["app/page.tsx"]]",
+  "["send","progress",{"message":"Refreshing the Next.js preview for final checks...","data":"next-preview-restarting"}]",
+  "["stopServer","proj-1"]",
+  "["startServer","proj-1",4300,{"manifest":{"id":"scaffold-next","previewCwd":"."}}]",
+  "["send","progress",{"message":"Updated preview is ready.","data":"next-preview-refresh"}]",
+  "["serverSideValidate","proj-1","nextjs"]",
+  "["smoke",{"url":"http://127.0.0.1:3001/preview/proj-1/","timeoutMs":20000,"maxRoutes":4,"auditProfile":"delivery","expectedIntent":"intent","expectedCapabilities":["cap"]},false]",
+  "["log","BuildRepairLoop","warn","Framework preview returned a stale or unavailable response; restarting before model repair",{"sessionId":"sess-1","port":4300,"evidence":"page.goto: net::ERR_ABORTED at http://127.0.0.1:3001/preview/proj-1/"}]",
+  "["stopServer","proj-1"]",
+  "["startServer","proj-1",4300,{"manifest":{"id":"scaffold-next","previewCwd":"."}}]",
+  "["smoke",{"url":"http://127.0.0.1:3001/preview/proj-1/","timeoutMs":20000,"maxRoutes":4,"auditProfile":"delivery","expectedIntent":"intent","expectedCapabilities":["cap"]},false]",
+  "["send","progress",{"message":"Final preview verified.","data":"next-preview-refresh"}]",
+  "result: {"valid":true,"files":["app/page.tsx"],"warnings":[],"qualityWarnings":[],"rolledBack":false,"repairAttempts":0,"qaFailedCandidates":[],"qaDurationMs":"number","repairDurationMs":"number"}",
+  "commits: ["base"]",
+  "session: {"lastBuildError":null,"lastValidationWarnings":[],"devServerPort":4300,"projectType":"nextjs","phase":{},"buildProgress":null,"qaFailedCandidates":null,"recoveryEscalation":null}",
+]
+`;
+
+exports[`validateAndRepair characterization > restores the best initial candidate after repairs make things worse 1`] = `
+[
+  "["validateBuild","static",["index.html","src/app.js"]]",
+  "["log","BuildRepairLoop","warn","Build validation warnings",{"sessionId":"sess-1","warnings":["w1"],"repairAttempt":0}]",
+  "["send","progress",{"message":"Warning: w1","data":"w1"}]",
+  "["send","progress",{"message":"Saved failed QA candidate at .git/codebase-failed-candidates/<ts>-attempt-0-qa-failed","data":"qa-failed-candidate-saved"}]",
+  "["log","BuildRepairLoop","info","Starting self-healing repair",{"sessionId":"sess-1","attempt":1,"maxAttempts":3,"modelAttempts":1,"deterministicAttempts":0,"repairKind":"model","repairModel":"gpt-x","warnings":["w1"]}]",
+  "["send","repair-started",{"attempt":1,"maxAttempts":3,"issues":["w1"],"repairKind":"model","repairModel":"gpt-x"}]",
+  "["createProvider","openai"]",
+  "["agentLoop",{"provider":"openai","model":"gpt-x","tools":["read_file","write_file","edit_file"],"maxTurns":6,"requiredToolUntilSuccess":null,"noToolCallDeadlineMs":"<undefined>","postEdit":"post-edit","hasSignal":true,"guard":null,"firstMessage":"ORIGINAL REQUEST (preserve this intent while repairing):\\nBui"}]",
+  "["processAgentEvents",1]",
+  "["gitCommit","repair-1: fix validation warnings"]",
+  "["log","BuildHelpers","info","Git commit",{"projectDir":"<base>","message":"repair-1: fix validation warnings"}]",
+  "["log","BuildRepairLoop","debug","Skipping post-repair rebuild for project type",{"sessionId":"sess-1","projectType":"static","scaffoldId":"scaffold-vanilla"}]",
+  "["send","repair-completed",{"attempt":1,"filesFixed":1}]",
+  "["log","BuildRepairLoop","info","Repair attempt completed",{"sessionId":"sess-1","attempt":1,"filesFixed":1}]",
+  "["validateBuild","static",["index.html","src/app.js"]]",
+  "["log","BuildRepairLoop","warn","Build validation warnings",{"sessionId":"sess-1","warnings":["w1","w2"],"repairAttempt":1}]",
+  "["send","progress",{"message":"Warning: w1","data":"w1"}]",
+  "["send","progress",{"message":"Warning: w2","data":"w2"}]",
+  "["send","progress",{"message":"Saved failed QA candidate at .git/codebase-failed-candidates/<ts>-attempt-1-qa-failed","data":"qa-failed-candidate-saved"}]",
+  "["log","BuildRepairLoop","info","Starting self-healing repair",{"sessionId":"sess-1","attempt":2,"maxAttempts":3,"modelAttempts":2,"deterministicAttempts":0,"repairKind":"model","repairModel":"gpt-x","warnings":["w1","w2"]}]",
+  "["send","repair-started",{"attempt":2,"maxAttempts":3,"issues":["w1","w2"],"repairKind":"model","repairModel":"gpt-x"}]",
+  "["createProvider","openai"]",
+  "["agentLoop",{"provider":"openai","model":"gpt-x","tools":["read_file","write_file","edit_file"],"maxTurns":6,"requiredToolUntilSuccess":null,"noToolCallDeadlineMs":"<undefined>","postEdit":"post-edit","hasSignal":true,"guard":null,"firstMessage":"ORIGINAL REQUEST (preserve this intent while repairing):\\nBui"}]",
+  "["processAgentEvents",1]",
+  "["gitCommit","repair-2: fix validation warnings"]",
+  "["log","BuildHelpers","info","Git commit",{"projectDir":"<base>","message":"repair-2: fix validation warnings"}]",
+  "["log","BuildRepairLoop","debug","Skipping post-repair rebuild for project type",{"sessionId":"sess-1","projectType":"static","scaffoldId":"scaffold-vanilla"}]",
+  "["send","repair-completed",{"attempt":2,"filesFixed":1}]",
+  "["log","BuildRepairLoop","info","Repair attempt completed",{"sessionId":"sess-1","attempt":2,"filesFixed":1}]",
+  "["validateBuild","static",["index.html","src/app.js"]]",
+  "["log","BuildRepairLoop","warn","Build validation warnings",{"sessionId":"sess-1","warnings":["w1","w2","w3"],"repairAttempt":2}]",
+  "["send","progress",{"message":"Warning: w1","data":"w1"}]",
+  "["send","progress",{"message":"Warning: w2","data":"w2"}]",
+  "["send","progress",{"message":"Warning: w3","data":"w3"}]",
+  "["send","progress",{"message":"Saved failed QA candidate at .git/codebase-failed-candidates/<ts>-attempt-2-qa-failed","data":"qa-failed-candidate-saved"}]",
+  "["log","BuildRepairLoop","warn","Repair exhausted, rolling back",{"sessionId":"sess-1","attempts":2}]",
+  "["log","BuildRepairLoop","info","Restored best initial candidate after exhausted repair",{"sessionId":"sess-1","candidate":"<base-sha>","warningCount":1}]",
+  "result: {"valid":false,"files":["index.html","src/app.js"],"warnings":["w1"],"rolledBack":false,"restoredBestCandidate":true,"rollbackPreview":null,"repairAttempts":2,"qaFailedCandidates":[{"path":"<dir>/.git/codebase-failed-candidates/<ts>-attempt-0-qa-failed","repairAttempt":0,"reason":"qa-failed","createdAt":"<iso>"},{"path":"<dir>/.git/codebase-failed-candidates/<ts>-attempt-1-qa-failed","repairAttempt":1,"reason":"qa-failed","createdAt":"<iso>"},{"path":"<dir>/.git/codebase-failed-candidates/<ts>-attempt-2-qa-failed","repairAttempt":2,"reason":"qa-failed","createdAt":"<iso>"}],"qaDurationMs":"number","repairDurationMs":"number"}",
+  "commits: ["base"]",
+  "session: {"lastBuildError":null,"lastValidationWarnings":["w1","w2","w3"],"devServerPort":null,"projectType":"static","phase":{},"buildProgress":null,"qaFailedCandidates":[{"path":"<dir>/.git/codebase-failed-candidates/<ts>-attempt-0-qa-failed","repairAttempt":0,"reason":"qa-failed","createdAt":"<iso>"},{"path":"<dir>/.git/codebase-failed-candidates/<ts>-attempt-1-qa-failed","repairAttempt":1,"reason":"qa-failed","createdAt":"<iso>"},{"path":"<dir>/.git/codebase-failed-candidates/<ts>-attempt-2-qa-failed","repairAttempt":2,"reason":"qa-failed","createdAt":"<iso>"}],"recoveryEscalation":null}",
+]
+`;
+
+exports[`validateAndRepair characterization > retries a missing-route no-op repair once before rolling back 1`] = `
+[
+  "["validateBuild","static",["index.html"]]",
+  "["serverSideValidate","proj-1","static"]",
+  "["send","progress",{"message":"Updated preview is ready.","data":"static-preview-refresh"}]",
+  "["smoke",{"url":"http://127.0.0.1:3001/preview/proj-1/","timeoutMs":20000,"maxRoutes":4,"auditProfile":"delivery","expectedIntent":"intent","expectedCapabilities":["cap"]},false]",
+  "["log","BuildRepairLoop","warn","Browser preview validation found issues",{"sessionId":"sess-1","reason":"browser-route-error","evidence":"404 document http://127.0.0.1:3001/preview/proj-1/about","repairAttempt":0}]",
+  "["send","progress",{"message":"Preview check: Browser preview check failed: browser-route-error — 404 document http://127.0.0.1:3001/preview/proj-1/about","data":"browser-preview-check"}]",
+  "["send","progress",{"message":"Saved failed QA candidate at .git/codebase-failed-candidates/<ts>-attempt-0-browser-route-error","data":"qa-failed-candidate-saved"}]",
+  "["log","BuildRepairLoop","info","Starting self-healing repair",{"sessionId":"sess-1","attempt":1,"maxAttempts":3,"modelAttempts":1,"deterministicAttempts":0,"repairKind":"model","repairModel":"gpt-x","warnings":["Browser preview check failed: browser-route-error — 404 document http://127.0.0.1:3001/preview/proj-1/about"]}]",
+  "["send","repair-started",{"attempt":1,"maxAttempts":3,"issues":["Browser preview check failed: browser-route-error — 404 document http://127.0.0.1:3001/preview/proj-1/about"],"repairKind":"model","repairModel":"gpt-x"}]",
+  "["createProvider","openai"]",
+  "["agentLoop",{"provider":"openai","model":"gpt-x","tools":["read_file","write_file","edit_file"],"maxTurns":6,"requiredToolUntilSuccess":null,"noToolCallDeadlineMs":"<undefined>","postEdit":"post-edit","hasSignal":true,"guard":null,"firstMessage":"ORIGINAL REQUEST (preserve this intent while repairing):\\nBui"}]",
+  "["processAgentEvents",0]",
+  "["log","BuildRepairLoop","warn","Missing-route repair made no source changes; using the remaining bounded repair slot",{"sessionId":"sess-1","attempt":1,"modelRepairAttempts":1,"maxRepairAttempts":2,"reportedFilesFixed":0}]",
+  "["send","progress",{"message":"The missing routes were not written - retrying the listed routes once...","data":"missing-route-no-op-retry"}]",
+  "["validateBuild","static",["index.html"]]",
+  "["serverSideValidate","proj-1","static"]",
+  "["send","progress",{"message":"Updated preview is ready.","data":"static-preview-refresh"}]",
+  "["smoke",{"url":"http://127.0.0.1:3001/preview/proj-1/","timeoutMs":20000,"maxRoutes":4,"auditProfile":"delivery","expectedIntent":"intent","expectedCapabilities":["cap"]},false]",
+  "["log","BuildRepairLoop","warn","Browser preview validation found issues",{"sessionId":"sess-1","reason":"browser-route-error","evidence":"404 document http://127.0.0.1:3001/preview/proj-1/about","repairAttempt":1}]",
+  "["send","progress",{"message":"Preview check: Browser preview check failed: browser-route-error — 404 document http://127.0.0.1:3001/preview/proj-1/about","data":"browser-preview-check"}]",
+  "["send","progress",{"message":"Saved failed QA candidate at .git/codebase-failed-candidates/<ts>-attempt-1-browser-route-error","data":"qa-failed-candidate-saved"}]",
+  "["log","BuildRepairLoop","info","Starting self-healing repair",{"sessionId":"sess-1","attempt":2,"maxAttempts":3,"modelAttempts":2,"deterministicAttempts":0,"repairKind":"model","repairModel":"gpt-x","warnings":["Browser preview check failed: browser-route-error — 404 document http://127.0.0.1:3001/preview/proj-1/about"]}]",
+  "["send","repair-started",{"attempt":2,"maxAttempts":3,"issues":["Browser preview check failed: browser-route-error — 404 document http://127.0.0.1:3001/preview/proj-1/about"],"repairKind":"model","repairModel":"gpt-x"}]",
+  "["createProvider","openai"]",
+  "["agentLoop",{"provider":"openai","model":"gpt-x","tools":["read_file","write_file","edit_file"],"maxTurns":6,"requiredToolUntilSuccess":null,"noToolCallDeadlineMs":"<undefined>","postEdit":"post-edit","hasSignal":true,"guard":null,"firstMessage":"ORIGINAL REQUEST (preserve this intent while repairing):\\nBui"}]",
+  "["processAgentEvents",0]",
+  "["log","BuildRepairLoop","warn","Repair turn made no user source/config changes — skipping futile revalidation",{"sessionId":"sess-1","attempt":2,"reportedFilesFixed":0}]",
+  "["log","BuildRepairLoop","warn","Repair exhausted, rolling back",{"sessionId":"sess-1","attempts":2}]",
+  "result: {"valid":false,"files":["index.html"],"warnings":["Browser preview check failed: browser-route-error — 404 document http://127.0.0.1:3001/preview/proj-1/about"],"rolledBack":false,"repairAttempts":2,"qaFailedCandidates":[{"path":"<dir>/.git/codebase-failed-candidates/<ts>-attempt-0-browser-route-error","repairAttempt":0,"reason":"browser-route-error","createdAt":"<iso>"},{"path":"<dir>/.git/codebase-failed-candidates/<ts>-attempt-1-browser-route-error","repairAttempt":1,"reason":"browser-route-error","createdAt":"<iso>"}],"qaDurationMs":"number","repairDurationMs":"number"}",
+  "commits: ["base"]",
+  "session: {"lastBuildError":null,"lastValidationWarnings":["Browser preview check failed: browser-route-error — 404 document http://127.0.0.1:3001/preview/proj-1/about"],"devServerPort":null,"projectType":"static","phase":{},"buildProgress":null,"qaFailedCandidates":[{"path":"<dir>/.git/codebase-failed-candidates/<ts>-attempt-0-browser-route-error","repairAttempt":0,"reason":"browser-route-error","createdAt":"<iso>"},{"path":"<dir>/.git/codebase-failed-candidates/<ts>-attempt-1-browser-route-error","repairAttempt":1,"reason":"browser-route-error","createdAt":"<iso>"}],"recoveryEscalation":null}",
+]
+`;
+
+exports[`validateAndRepair characterization > retries an untouched-root no-op repair once with the root-only tool policy 1`] = `
+[
+  "["validateBuild","built-frontend",["index.html","src/App.tsx"]]",
+  "["log","BuildRepairLoop","warn","Build validation warnings",{"sessionId":"sess-1","warnings":["The default React starter is still the root app; replace src/App.tsx with the requested UI"],"repairAttempt":0}]",
+  "["send","progress",{"message":"Warning: The default React starter is still the root app; replace src/App.tsx with the requested UI","data":"The default React starter is still the root app; replace src/App.tsx with the requested UI"}]",
+  "["send","progress",{"message":"Saved failed QA candidate at .git/codebase-failed-candidates/<ts>-attempt-0-qa-failed","data":"qa-failed-candidate-saved"}]",
+  "["log","BuildRepairLoop","info","Starting self-healing repair",{"sessionId":"sess-1","attempt":1,"maxAttempts":3,"modelAttempts":1,"deterministicAttempts":0,"repairKind":"model","repairModel":"deepseek-v4-pro","warnings":["The default React starter is still the root app; replace src/App.tsx with the requested UI"]}]",
+  "["send","repair-started",{"attempt":1,"maxAttempts":3,"issues":["The default React starter is still the root app; replace src/App.tsx with the requested UI"],"repairKind":"model","repairModel":"deepseek-v4-pro"}]",
+  "["createProvider","deepseek"]",
+  "["log","BuildRepairLoop","warn","Escalating QA repair",{"sessionId":"sess-1","fromModel":"q27fp8","toModel":"deepseek-v4-pro"}]",
+  "["agentLoop",{"provider":"deepseek","model":"deepseek-v4-pro","tools":["write_file"],"maxTurns":6,"requiredToolUntilSuccess":"write_file","noToolCallDeadlineMs":25000,"postEdit":"post-edit","hasSignal":true,"guard":{"allow":false,"reason":"post-timeout-root-first","message":"Error: REFUSED: replace src/App.tsx now. The platform already identified the untouched scaffold root; reads, searches, commands, and non-root edits are disabled for this bounded wiring repair. Call write_file for the named root with a complete self-contained requested implementation."},"firstMessage":"ORIGINAL REQUEST (preserve this intent while repairing):\\nBui"}]",
+  "["processAgentEvents",0]",
+  "["log","BuildRepairLoop","warn","Untouched-root repair made no source changes; using the remaining bounded repair slot",{"sessionId":"sess-1","attempt":1,"modelRepairAttempts":1,"maxRepairAttempts":2,"reportedFilesFixed":0}]",
+  "["send","progress",{"message":"The root replacement did not apply - retrying the named root once...","data":"untouched-root-no-op-retry"}]",
+  "["validateBuild","built-frontend",["index.html","src/App.tsx"]]",
+  "["log","BuildRepairLoop","warn","Build validation warnings",{"sessionId":"sess-1","warnings":["The default React starter is still the root app; replace src/App.tsx with the requested UI"],"repairAttempt":1}]",
+  "["send","progress",{"message":"Warning: The default React starter is still the root app; replace src/App.tsx with the requested UI","data":"The default React starter is still the root app; replace src/App.tsx with the requested UI"}]",
+  "["send","progress",{"message":"Saved failed QA candidate at .git/codebase-failed-candidates/<ts>-attempt-1-qa-failed","data":"qa-failed-candidate-saved"}]",
+  "["log","BuildRepairLoop","info","Starting self-healing repair",{"sessionId":"sess-1","attempt":2,"maxAttempts":3,"modelAttempts":2,"deterministicAttempts":0,"repairKind":"model","repairModel":"deepseek-v4-pro","warnings":["The default React starter is still the root app; replace src/App.tsx with the requested UI"]}]",
+  "["send","repair-started",{"attempt":2,"maxAttempts":3,"issues":["The default React starter is still the root app; replace src/App.tsx with the requested UI"],"repairKind":"model","repairModel":"deepseek-v4-pro"}]",
+  "["createProvider","deepseek"]",
+  "["log","BuildRepairLoop","warn","Escalating QA repair",{"sessionId":"sess-1","fromModel":"q27fp8","toModel":"deepseek-v4-pro"}]",
+  "["agentLoop",{"provider":"deepseek","model":"deepseek-v4-pro","tools":["write_file"],"maxTurns":6,"requiredToolUntilSuccess":"write_file","noToolCallDeadlineMs":25000,"postEdit":"post-edit","hasSignal":true,"guard":{"allow":false,"reason":"post-timeout-root-first","message":"Error: REFUSED: replace src/App.tsx now. The platform already identified the untouched scaffold root; reads, searches, commands, and non-root edits are disabled for this bounded wiring repair. Call write_file for the named root with a complete self-contained requested implementation."},"firstMessage":"ORIGINAL REQUEST (preserve this intent while repairing):\\nBui"}]",
+  "["processAgentEvents",1]",
+  "["gitCommit","repair-2: fix validation warnings"]",
+  "["log","BuildHelpers","info","Git commit",{"projectDir":"<base>","message":"repair-2: fix validation warnings"}]",
+  "["send","repair-completed",{"attempt":2,"filesFixed":1}]",
+  "["log","BuildRepairLoop","info","Repair attempt completed",{"sessionId":"sess-1","attempt":2,"filesFixed":1}]",
+  "["validateBuild","built-frontend",["index.html","src/App.tsx"]]",
+  "["serverSideValidate","proj-1","built-frontend"]",
+  "["smoke",{"url":"http://127.0.0.1:3001/preview/proj-1/","timeoutMs":20000,"maxRoutes":4,"auditProfile":"delivery","expectedIntent":"intent","expectedCapabilities":["cap"]},false]",
+  "result: {"valid":true,"files":["index.html","src/App.tsx"],"warnings":[],"qualityWarnings":[],"rolledBack":false,"repairAttempts":2,"qaFailedCandidates":[{"path":"<dir>/.git/codebase-failed-candidates/<ts>-attempt-0-qa-failed","repairAttempt":0,"reason":"qa-failed","createdAt":"<iso>"},{"path":"<dir>/.git/codebase-failed-candidates/<ts>-attempt-1-qa-failed","repairAttempt":1,"reason":"qa-failed","createdAt":"<iso>"}],"qaDurationMs":"number","repairDurationMs":"number"}",
+  "commits: ["repair-2: fix validation warnings","base"]",
+  "session: {"lastBuildError":null,"lastValidationWarnings":[],"devServerPort":null,"projectType":"built-frontend","phase":{},"buildProgress":null,"qaFailedCandidates":[{"path":"<dir>/.git/codebase-failed-candidates/<ts>-attempt-0-qa-failed","repairAttempt":0,"reason":"qa-failed","createdAt":"<iso>"},{"path":"<dir>/.git/codebase-failed-candidates/<ts>-attempt-1-qa-failed","repairAttempt":1,"reason":"qa-failed","createdAt":"<iso>"}],"recoveryEscalation":{"reason":"in-house-qa-repair","fromModel":"q27fp8","toModel":"deepseek-v4-pro","at":"<n>"}}",
+]
+`;
+
+exports[`validateAndRepair characterization > returns early in harness mode once static checks pass 1`] = `
+[
+  "["validateBuild","static",["index.html"]]",
+  "result: {"valid":true,"files":["index.html"],"warnings":[],"rolledBack":false,"repairAttempts":0,"qaFailedCandidates":[],"qaDurationMs":"number","repairDurationMs":"number"}",
+  "commits: ["base"]",
+  "session: {"lastBuildError":null,"lastValidationWarnings":[],"devServerPort":null,"projectType":"static","phase":{},"buildProgress":null,"qaFailedCandidates":null,"recoveryEscalation":null}",
+]
+`;
+
+exports[`validateAndRepair characterization > rolls a follow-up back when the repair turn changes no source 1`] = `
+[
+  "["validateBuild","static",["index.html","src/app.js"]]",
+  "["log","BuildRepairLoop","warn","Build validation warnings",{"sessionId":"sess-1","warnings":["missing-entry: index.html has no script"],"repairAttempt":0}]",
+  "["send","progress",{"message":"Warning: missing-entry: index.html has no script","data":"missing-entry: index.html has no script"}]",
+  "["send","progress",{"message":"Saved failed QA candidate at .git/codebase-failed-candidates/<ts>-attempt-0-missing-entry","data":"qa-failed-candidate-saved"}]",
+  "["log","BuildRepairLoop","info","Starting self-healing repair",{"sessionId":"sess-1","attempt":1,"maxAttempts":3,"modelAttempts":1,"deterministicAttempts":0,"repairKind":"model","repairModel":"gpt-x","warnings":["missing-entry: index.html has no script"]}]",
+  "["send","repair-started",{"attempt":1,"maxAttempts":3,"issues":["missing-entry: index.html has no script"],"repairKind":"model","repairModel":"gpt-x"}]",
+  "["createProvider","openai"]",
+  "["agentLoop",{"provider":"openai","model":"gpt-x","tools":["read_file","write_file","edit_file"],"maxTurns":6,"requiredToolUntilSuccess":null,"noToolCallDeadlineMs":"<undefined>","postEdit":"post-edit","hasSignal":true,"guard":null,"firstMessage":"ORIGINAL REQUEST (preserve this intent while repairing):\\nBui"}]",
+  "["processAgentEvents",0]",
+  "["log","BuildRepairLoop","warn","Repair turn made no user source/config changes — skipping futile revalidation",{"sessionId":"sess-1","attempt":1,"reportedFilesFixed":0}]",
+  "["log","BuildRepairLoop","warn","Repair exhausted, rolling back",{"sessionId":"sess-1","attempts":1}]",
+  "["preserveFailedAttempt",["missing-entry: index.html has no script"]]",
+  "["send","attempt-preserved",{"projectId":"proj-1","ref":"refs/codebase/attempts/x","fileCount":1}]",
+  "["log","BuildRepairLoop","info","Preserved failed follow-up attempt",{"sessionId":"sess-1","ref":"refs/codebase/attempts/x","fileCount":1}]",
+  "result: {"valid":false,"files":["index.html","src/app.js"],"warnings":["missing-entry: index.html has no script"],"rolledBack":true,"rollbackPreview":null,"preservedAttempt":{"ref":"refs/codebase/attempts/x","fileCount":1},"repairAttempts":1,"qaFailedCandidates":[{"path":"<dir>/.git/codebase-failed-candidates/<ts>-attempt-0-missing-entry","repairAttempt":0,"reason":"missing-entry","createdAt":"<iso>"}],"qaDurationMs":"number","repairDurationMs":"number"}",
+  "commits: ["base"]",
+  "session: {"lastBuildError":null,"lastValidationWarnings":["missing-entry: index.html has no script"],"devServerPort":null,"projectType":"static","phase":{},"buildProgress":null,"qaFailedCandidates":[{"path":"<dir>/.git/codebase-failed-candidates/<ts>-attempt-0-missing-entry","repairAttempt":0,"reason":"missing-entry","createdAt":"<iso>"}],"recoveryEscalation":null}",
+]
+`;
+
+exports[`validateAndRepair characterization > runs two model repairs across server-side and browser failures before passing 1`] = `
+[
+  "["validateBuild","static",["index.html","src/app.js"]]",
+  "["serverSideValidate","proj-1","static"]",
+  "["log","BuildRepairLoop","warn","Server-side validation found issues",{"sessionId":"sess-1","errors":[{"message":"preview returned 500"}],"repairAttempt":0}]",
+  "["send","progress",{"message":"Preview check: preview returned 500","data":"preview returned 500"}]",
+  "["send","progress",{"message":"Saved failed QA candidate at .git/codebase-failed-candidates/<ts>-attempt-0-qa-failed","data":"qa-failed-candidate-saved"}]",
+  "["log","BuildRepairLoop","info","Starting self-healing repair",{"sessionId":"sess-1","attempt":1,"maxAttempts":3,"modelAttempts":1,"deterministicAttempts":0,"repairKind":"model","repairModel":"gpt-x","warnings":["preview returned 500"]}]",
+  "["send","repair-started",{"attempt":1,"maxAttempts":3,"issues":["preview returned 500"],"repairKind":"model","repairModel":"gpt-x"}]",
+  "["createProvider","openai"]",
+  "["agentLoop",{"provider":"openai","model":"gpt-x","tools":["read_file","write_file","edit_file"],"maxTurns":6,"requiredToolUntilSuccess":null,"noToolCallDeadlineMs":"<undefined>","postEdit":"post-edit","hasSignal":true,"guard":null,"firstMessage":"ORIGINAL REQUEST (preserve this intent while repairing):\\nBui"}]",
+  "["processAgentEvents",1]",
+  "["gitCommit","repair-1: fix validation warnings"]",
+  "["log","BuildHelpers","info","Git commit",{"projectDir":"<base>","message":"repair-1: fix validation warnings"}]",
+  "["log","BuildRepairLoop","debug","Skipping post-repair rebuild for project type",{"sessionId":"sess-1","projectType":"static","scaffoldId":"scaffold-vanilla"}]",
+  "["send","repair-completed",{"attempt":1,"filesFixed":1}]",
+  "["log","BuildRepairLoop","info","Repair attempt completed",{"sessionId":"sess-1","attempt":1,"filesFixed":1}]",
+  "["validateBuild","static",["index.html","src/app.js"]]",
+  "["serverSideValidate","proj-1","static"]",
+  "["send","progress",{"message":"Updated preview is ready.","data":"static-preview-refresh"}]",
+  "["smoke",{"url":"http://127.0.0.1:3001/preview/proj-1/","timeoutMs":20000,"maxRoutes":4,"auditProfile":"delivery","expectedIntent":"intent","expectedCapabilities":["cap"]},false]",
+  "["log","BuildRepairLoop","warn","Browser preview validation found issues",{"sessionId":"sess-1","reason":"browser-runtime-error","evidence":"TypeError: x is undefined","repairAttempt":1}]",
+  "["send","progress",{"message":"Preview check: Browser preview check failed: browser-runtime-error — TypeError: x is undefined","data":"browser-preview-check"}]",
+  "["send","progress",{"message":"Saved failed QA candidate at .git/codebase-failed-candidates/<ts>-attempt-1-browser-runtime-error","data":"qa-failed-candidate-saved"}]",
+  "["log","BuildRepairLoop","info","Starting self-healing repair",{"sessionId":"sess-1","attempt":2,"maxAttempts":3,"modelAttempts":2,"deterministicAttempts":0,"repairKind":"model","repairModel":"gpt-x","warnings":["Browser preview check failed: browser-runtime-error — TypeError: x is undefined"]}]",
+  "["send","repair-started",{"attempt":2,"maxAttempts":3,"issues":["Browser preview check failed: browser-runtime-error — TypeError: x is undefined"],"repairKind":"model","repairModel":"gpt-x"}]",
+  "["createProvider","openai"]",
+  "["agentLoop",{"provider":"openai","model":"gpt-x","tools":["read_file","write_file","edit_file"],"maxTurns":6,"requiredToolUntilSuccess":null,"noToolCallDeadlineMs":"<undefined>","postEdit":"post-edit","hasSignal":true,"guard":null,"firstMessage":"ORIGINAL REQUEST (preserve this intent while repairing):\\nBui"}]",
+  "["processAgentEvents",1]",
+  "["gitCommit","repair-2: fix validation warnings"]",
+  "["log","BuildHelpers","info","Git commit",{"projectDir":"<base>","message":"repair-2: fix validation warnings"}]",
+  "["log","BuildRepairLoop","debug","Skipping post-repair rebuild for project type",{"sessionId":"sess-1","projectType":"static","scaffoldId":"scaffold-vanilla"}]",
+  "["send","repair-completed",{"attempt":2,"filesFixed":1}]",
+  "["log","BuildRepairLoop","info","Repair attempt completed",{"sessionId":"sess-1","attempt":2,"filesFixed":1}]",
+  "["validateBuild","static",["index.html","src/app.js"]]",
+  "["serverSideValidate","proj-1","static"]",
+  "["send","progress",{"message":"Updated preview is ready.","data":"static-preview-refresh"}]",
+  "["smoke",{"url":"http://127.0.0.1:3001/preview/proj-1/","timeoutMs":20000,"maxRoutes":4,"auditProfile":"delivery","expectedIntent":"intent","expectedCapabilities":["cap"]},false]",
+  "result: {"valid":true,"files":["index.html","src/app.js"],"warnings":[],"qualityWarnings":[],"rolledBack":false,"repairAttempts":2,"qaFailedCandidates":[{"path":"<dir>/.git/codebase-failed-candidates/<ts>-attempt-0-qa-failed","repairAttempt":0,"reason":"qa-failed","createdAt":"<iso>"},{"path":"<dir>/.git/codebase-failed-candidates/<ts>-attempt-1-browser-runtime-error","repairAttempt":1,"reason":"browser-runtime-error","createdAt":"<iso>"}],"qaDurationMs":"number","repairDurationMs":"number"}",
+  "commits: ["repair-2: fix validation warnings","repair-1: fix validation warnings","base"]",
+  "session: {"lastBuildError":null,"lastValidationWarnings":[],"devServerPort":null,"projectType":"static","phase":{},"buildProgress":{"lastStep":"The repair model is repairing 1 issue..."},"qaFailedCandidates":[{"path":"<dir>/.git/codebase-failed-candidates/<ts>-attempt-0-qa-failed","repairAttempt":0,"reason":"qa-failed","createdAt":"<iso>"},{"path":"<dir>/.git/codebase-failed-candidates/<ts>-attempt-1-browser-runtime-error","repairAttempt":1,"reason":"browser-runtime-error","createdAt":"<iso>"}],"recoveryEscalation":null}",
+]
+`;

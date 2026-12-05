@@ -1,0 +1,1664 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CODE REVIEW</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#000;overflow:hidden;display:flex;align-items:center;justify-content:center;height:100vh;font-family:'Fira Code','Cascadia Code','JetBrains Mono','SFMono-Regular','Consolas',monospace}
+#w{position:relative;border-radius:6px;overflow:hidden;box-shadow:0 0 60px rgba(0,0,0,0.8),0 0 120px rgba(0,0,0,0.4)}
+canvas{display:block;touch-action:none}
+#scan{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:10;background:repeating-linear-gradient(0deg,transparent,transparent 1px,rgba(0,0,0,0.06) 1px,rgba(0,0,0,0.06) 2px)}
+#vig{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:11;background:radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,0.65) 100%)}
+#mute-btns{position:absolute;top:6px;right:8px;z-index:20;display:flex;gap:4px;user-select:none}
+#mute-btns button{background:rgba(33,37,43,0.75);border:1px solid rgba(73,81,98,0.4);color:#abb2bf;font-family:'Fira Code','SFMono-Regular',monospace;font-size:12px;padding:2px 7px;cursor:pointer;border-radius:3px;transition:all 0.2s;line-height:1.4}
+#mute-btns button:hover{background:rgba(33,37,43,0.95);border-color:#528bff;color:#fff}
+#mute-btns button.muted{opacity:0.4}
+#back{position:absolute;top:6px;left:8px;z-index:20;background:rgba(33,37,43,0.75);border:1px solid rgba(73,81,98,0.4);color:#abb2bf;font-size:12px;padding:2px 8px;border-radius:3px;text-decoration:none;line-height:1.5}
+#back:hover{border-color:#528bff;color:#fff}
+</style>
+</head>
+<body>
+<div id="w">
+  <canvas id="g"></canvas>
+  <div id="scan"></div>
+  <div id="vig"></div>
+  <a id="back" href="../index.html" title="Back to arcade">&larr;</a>
+  <div id="mute-btns">
+    <button id="btn-music" title="Toggle Music">&#9835;</button>
+    <button id="btn-sfx" title="Toggle Sound" style="font-family:sans-serif">&#x1f50a;</button>
+  </div>
+</div>
+<script>
+(function(){
+'use strict';
+
+// ═══════════════════════════════════════════════════════
+//  CONFIG & LAYOUT
+// ═══════════════════════════════════════════════════════
+const QS=new URLSearchParams(window.location.search);
+const IS_MOBILE=QS.has('desktop')?false:(QS.has('mobile')||window.matchMedia('(pointer: coarse)').matches);
+const PORTRAIT=IS_MOBILE&&window.innerHeight>window.innerWidth;
+const W=PORTRAIT?480:800,H=PORTRAIT?800:600;
+const STAT_H=IS_MOBILE?34:28,PH=H-STAT_H;
+const RES=IS_MOBILE?Math.min(window.devicePixelRatio||1,2):1;
+const GAME_ID='code-review';
+const MIN_SCORE=1000; // leaderboard submission floor
+const API_BASE=(function(){
+  const p=window.location.port;
+  if(!p||p==='80'||p==='443')return'/api';
+  if(p==='3001')return'';
+  return window.location.protocol+'//'+window.location.hostname+':3001';
+})();
+
+const C={
+  bg:'#0d1117',panel:'#161b22',line:'#30363d',
+  statusBg:'#161b22',statusAcc:'#528bff',
+  blue:'#61afef',red:'#e06c75',green:'#98c379',yellow:'#e5c07b',
+  purple:'#c678dd',cyan:'#56b6c2',orange:'#d19a66',
+  text:'#abb2bf',dim:'#5c6370',white:'#ffffff',
+  addBg:'rgba(152,195,121,0.10)',delBg:'rgba(224,108,117,0.10)'
+};
+
+const AUTHORS=['new-intern','dependabot[bot]','10x-rockstar','ex-employee','copilot-yolo',
+  'that-contractor','friday-deployer','vim-purist','tabs-vs-spaces','prod-cowboy'];
+
+// ═══════════════════════════════════════════════════════
+//  THE SNIPPET BANK
+//  Hand-curated. House rule: a planted bug must be OBJECTIVELY wrong
+//  (crash, wrong output, vuln, hang) — never a style opinion. Cleans
+//  include deliberate "looks wrong, is right" traps.
+//  L rows: [0,ctx] [1,added] [2,removed]. b = index of the guilty row.
+// ═══════════════════════════════════════════════════════
+const SNIPPETS=[
+// ── BUGS ──────────────────────────────────────────────
+{f:'api/auth.js',m:'fix: admin gate',d:1,v:1,b:1,cls:'assignment-in-condition',
+ why:'= assigns; === compares. Everyone is admin now.',
+ h:"How many equals signs are in that if?",
+ L:[[0,'function canDelete(user) {'],[1,'  if (user.role = "admin") {'],[1,'    return true;'],[1,'  }'],[0,'  return false;'],[0,'}']]},
+{f:'lib/cart.js',m:'sum the cart',d:1,v:1,b:1,cls:'off-by-one',
+ why:'i <= length reads one past the end — items[length] is undefined.',
+ h:"When i equals items.length, what is items[i]?",
+ L:[[0,'let total = 0;'],[1,'for (let i = 0; i <= items.length; i++) {'],[1,'  total += items[i].price;'],[1,'}']]},
+{f:'api/payments.js',m:'handle charge errors',d:1,v:1,b:3,cls:'swallowed-error',
+ why:'Failed charges vanish silently — and the receipt still sends.',
+ h:"What happens to a failed charge in that catch block?",
+ L:[[1,'try {'],[1,'  await charge(card, amount);'],[1,'} catch (err) {'],[1,'}'],[0,'sendReceipt(user);']]},
+{f:'db/users.js',m:'search by name',d:1,v:1,b:1,cls:'sql-injection',
+ why:"Robert'); DROP TABLE users;-- sends his regards. Parameterize.",
+ h:"What if someone's name contains a quote character?",
+ L:[[1,'const q = "SELECT * FROM users"'],[1,'  + " WHERE name = \'" + name + "\'";'],[1,'return db.query(q);']]},
+{f:'utils/math.py',m:'add helper for totals',d:1,v:1,b:1,cls:'copy-paste',
+ why:'The commit says add. The code says subtract.',
+ h:"Read the function name, then read the operator.",
+ L:[[1,'def add(a, b):'],[1,'    return a - b']]},
+{f:'api/profile.js',m:'load user name',d:2,v:1,b:1,cls:'missing-await',
+ why:'getUser returns a Promise — user.name is undefined.',
+ h:"What does getUser return before it resolves?",
+ L:[[0,'// getUser() is async'],[1,'const user = getUser(id);'],[1,'return user.name;']]},
+{f:'lib/scores.js',m:'sort scores high to low',d:2,v:1,b:0,cls:'lexicographic-sort',
+ why:'Default sort compares strings: "9" > "100". Pass (a,b)=>b-a.',
+ h:"What does sort() compare when given numbers?",
+ L:[[1,'const top = scores.sort();'],[1,'return top.reverse();']]},
+{f:'workers/cleanup.py',m:'purge banned users',d:2,v:1,b:2,cls:'mutate-while-iterating',
+ why:'remove() shifts the list mid-loop — consecutive banned users escape.',
+ h:"What happens to the list while the loop walks it?",
+ L:[[1,'for u in users:'],[1,'    if u.banned:'],[1,'        users.remove(u)']]},
+{f:'ui/date.js',m:'format as M/D',d:2,v:1,b:1,cls:'zero-indexed-month',
+ why:'getMonth() is 0–11. Happy 0/15, everyone.',
+ h:"What does getMonth() return in January?",
+ L:[[1,'const d = new Date(ts);'],[1,'return d.getMonth() + "/" + d.getDate();']]},
+{f:'lib/money.js',m:'flag exact totals',d:3,v:1,b:1,cls:'float-equality',
+ why:'19.99 + 1.4 is 21.389999999999997. Floats never promised exact.',
+ h:"Can floats represent 21.39 exactly?",
+ L:[[0,'const subtotal = 19.99, tax = 1.4;'],[1,'if (subtotal + tax === 21.39) {'],[1,'  markExact();'],[1,'}']]},
+{f:'ui/amount.js',m:'strip commas from amount',d:2,v:1,b:0,cls:'replace-first-only',
+ why:'String replace hits the first comma only — 1,234,567 keeps one.',
+ h:"How many commas does replace() replace?",
+ L:[[1,'const clean = amount.replace(",", "");'],[0,'return parseFloat(clean);']]},
+{f:'cart/pricing.js',m:'default price when missing',d:2,v:1,b:0,cls:'falsy-default',
+ why:'Free items (price 0) now cost 9.99. ?? only defaults null/undefined.',
+ h:"What price does a free item get?",
+ L:[[1,'const price = item.price || 9.99;']]},
+{f:'ui/comments.js',m:'render comment body',d:1,v:1,b:0,cls:'xss',
+ why:'<script> in a comment now runs in every reader’s browser.',
+ h:"What if the comment contains a script tag?",
+ L:[[1,'el.innerHTML = comment.body;']]},
+{f:'reports/totals.js',m:'sum invoice totals',d:3,v:1,b:3,cls:'promise-arithmetic',
+ why:'map(async) returns Promises — the reduce adds "[object Promise]".',
+ h:"What does map(async) actually return?",
+ L:[[1,'const sums = invoices.map(async (i) => {'],[1,'  return await fetchTotal(i.id);'],[1,'});'],[1,'return sums.reduce((a, b) => a + b, 0);']]},
+{f:'scripts/clean.sh',m:'clear temp dir',d:3,v:1,b:0,cls:'unquoted-var',
+ why:'If TMP_DIR is unset this becomes rm -rf /* . Use "${TMP_DIR:?}"/*',
+ h:"What does this expand to if TMP_DIR is unset?",
+ L:[[1,'rm -rf $TMP_DIR/*']]},
+{f:'api/orders.py',m:'add order item',d:2,v:1,b:0,cls:'mutable-default',
+ why:'The default [] is shared across every call — orders bleed together.',
+ h:"When is that default list created, and how often?",
+ L:[[1,'def add_item(item, items=[]):'],[1,'    items.append(item)'],[1,'    return items']]},
+{f:'db/sessions.sql',m:'clear expired sessions',d:1,v:1,b:1,cls:'missing-where',
+ why:'Everyone everywhere is logged out. The WHERE was the whole point.',
+ h:"Which rows does that DELETE touch?",
+ L:[[2,'DELETE FROM sessions WHERE expires_at < NOW();'],[1,'DELETE FROM sessions;']]},
+{f:'state/profile.js',m:'clone before mutate',d:2,v:1,b:0,cls:'reference-not-copy',
+ why:'That’s a reference, not a clone — the original mutates too.',
+ h:"Does = copy an object, or point at it?",
+ L:[[1,'const copy = profile;'],[1,'copy.name = newName;'],[0,'return copy;']]},
+{f:'ui/list.js',m:'get last item',d:1,v:1,b:0,cls:'off-by-one',
+ why:'Arrays are 0-indexed — the last item is length - 1. This is undefined.',
+ h:"Is items[items.length] a real element?",
+ L:[[1,'const last = items[items.length];']]},
+{f:'checkout/total.js',m:'format then sum',d:3,v:1,b:2,cls:'string-concat',
+ why:'toFixed returns a string — 0 + "12.50" is "012.50".',
+ h:"What type does toFixed return?",
+ L:[[0,'let total = 0;'],[1,'const price = amount.toFixed(2);'],[1,'total = total + price;']]},
+{f:'api/auth.js',m:'validate session token',d:2,v:1,b:1,cls:'no-signature-check',
+ why:'decode() skips signature verification — any forged token passes.',
+ h:"Does decode() check the signature?",
+ L:[[2,'const payload = jwt.verify(token, SECRET);'],[1,'const payload = jwt.decode(token);']]},
+{f:'auth/reset.js',m:'generate reset token',d:2,v:1,b:0,cls:'weak-random',
+ why:'Math.random is predictable — security tokens need crypto randomness.',
+ h:"Is Math.random safe for security tokens?",
+ L:[[1,'const token = Math.random()'],[1,'  .toString(36).slice(2);']]},
+{f:'auth/login.js',m:'check password',d:1,v:1,b:0,cls:'plaintext-vs-hash',
+ why:'Comparing plaintext to a bcrypt hash — nobody can ever log in.',
+ h:"Can plaintext ever equal a bcrypt hash?",
+ L:[[1,'if (password === user.password_hash) {'],[1,'  return issueSession(user);'],[1,'}']]},
+{f:'api/profile.js',m:'cache profile lookups',d:3,v:1,b:0,cls:'shared-cache-key',
+ why:'One cache key for every user — you get whoever loaded first.',
+ h:"Whose profile is under that cache key?",
+ L:[[1,'const hit = cache.get("profile");'],[1,'if (hit) return hit;'],[1,'const data = await load(userId);'],[1,'cache.set("profile", data);']]},
+{f:'utils/csv.js',m:'first CSV field',d:3,v:1,b:0,cls:'unhandled-not-found',
+ why:'No comma → indexOf is -1 → substring(0, -1) returns "".',
+ h:"What does indexOf return when nothing is found?",
+ L:[[1,'return line.substring(0, line.indexOf(","));']]},
+{f:'components/Search.jsx',m:'fetch results',d:2,v:1,b:2,cls:'missing-deps-array',
+ why:'No dependency array — setResults re-renders, the effect re-runs, forever.',
+ h:"How often does an effect with no deps array run?",
+ L:[[1,'useEffect(() => {'],[1,'  api.search(q).then(setResults);'],[1,'});']]},
+{f:'components/Counter.jsx',m:'increment by two',d:2,v:1,b:2,cls:'stale-state',
+ why:'Both calls read the same stale count — it increments by one.',
+ h:"Do both setCount calls see the same count?",
+ L:[[1,'const bump = () => {'],[1,'  setCount(count + 1);'],[1,'  setCount(count + 1);'],[1,'};']]},
+{f:'reports/avg.py',m:'average rating (1 decimal)',d:2,v:1,b:0,cls:'integer-division',
+ why:'// floors before the round — 4.9 becomes 4.0.',
+ h:"What does // do to 4.9 before the round?",
+ L:[[1,'avg = total // count'],[1,'return round(avg, 1)']]},
+{f:'ui/prefs.js',m:'persist user prefs',d:1,v:1,b:0,cls:'missing-stringify',
+ why:'Objects store as "[object Object]". JSON.stringify first.',
+ h:"What does an object look like inside localStorage?",
+ L:[[1,'localStorage.setItem("prefs", prefs);']]},
+{f:'jobs/logger.js',m:'log ids 0,1,2 after delay',d:2,v:1,b:0,cls:'var-capture',
+ why:'var hoists one shared i — this logs 3, 3, 3. Use let.',
+ h:"What is i by the time those timeouts fire?",
+ L:[[1,'for (var i = 0; i < 3; i++) {'],[1,'  setTimeout(() => log(i), 100);'],[1,'}']]},
+{f:'api/validate.js',m:'require an array',d:2,v:1,b:0,cls:'typeof-array',
+ why:'typeof an array is "object" — this always throws. Array.isArray().',
+ h:"What does typeof [] actually return?",
+ L:[[1,'if (typeof input === "array") {'],[1,'  return input;'],[1,'}'],[1,'throw new TypeError("need array");']]},
+{f:'auth/age.js',m:'allow 18 and older',d:1,v:1,b:0,cls:'boundary',
+ why:'> 18 excludes exactly the 18-year-olds the commit promises.',
+ h:"Does > 18 include the 18-year-olds?",
+ L:[[1,'if (age > 18) {'],[1,'  grantAccess();'],[1,'}']]},
+{f:'utils/parity.js',m:'run on even ticks',d:2,v:1,b:0,cls:'inverted-condition',
+ why:'tick % 2 is truthy for odd numbers — this runs on odd ticks.',
+ h:"Is tick % 2 truthy for even or odd?",
+ L:[[1,'if (tick % 2) {'],[1,'  runJob();'],[1,'}']]},
+{f:'server/log.js',m:'request logging middleware',d:2,v:1,b:2,cls:'missing-next',
+ why:'Middleware never calls next() — every request hangs here forever.',
+ h:"Who calls next()?",
+ L:[[1,'app.use((req, res) => {'],[1,'  console.log(req.method, req.url);'],[1,'});']]},
+{f:'reports/uptime.js',m:'days since deploy',d:3,v:1,b:1,cls:'unit-mismatch',
+ why:'That divisor is hours. Days needs * 24.',
+ h:"Multiply out that divisor. What unit is it?",
+ L:[[1,'const ms = Date.now() - deployedAt;'],[1,'const days = ms / (1000 * 60 * 60);']]},
+{f:'api/balance.js',m:'simplify input handling',d:2,v:1,b:0,cls:'removed-validation',
+ why:'Client-side checks guard nothing — NaN now poisons the balance.',
+ h:"Where does amount get validated now?",
+ L:[[2,'if (isNaN(amount)) return bad(res);'],[1,'// validation moved to client'],[0,'balance += amount;']]},
+{f:'search/url.js',m:'build search link',d:3,v:1,b:0,cls:'missing-encode',
+ why:'A & or # in the query silently truncates it. encodeURIComponent.',
+ h:"What does a & in the query do to the URL?",
+ L:[[1,'const url = "/search?q=" + query;']]},
+{f:'api/handler.js',m:'tidy user fetch',d:2,v:1,b:1,cls:'removed-await',
+ why:'The "tidy" deleted the await — user is now a Promise.',
+ h:"Compare the deleted line to the added one. Closely.",
+ L:[[2,'const user = await getUser(id);'],[1,'const user = getUser(id);'],[0,'res.json(user.profile);']]},
+{f:'api/docs.js',m:'return 404 for missing docs',d:1,v:1,b:0,cls:'wrong-status',
+ why:'The commit says 404; the code ships 200. CDNs will cache the lie.',
+ h:"Read the status code, then read the commit message.",
+ L:[[1,'res.status(200)'],[1,'  .json({ error: "not found" });']]},
+{f:'stats/active.js',m:'count active users',d:2,v:1,b:0,cls:'find-vs-filter',
+ why:'find returns one object — .length on it is undefined. filter counts.',
+ h:"What does find() return, a list or one thing?",
+ L:[[1,'const n = users'],[1,'  .find(u => u.active).length;']]},
+{f:'notify/greet.py',m:'greet user by name',d:1,v:1,b:0,cls:'missing-fstring',
+ why:'No f prefix — every user is greeted as literal {name}.',
+ h:"Does that string interpolate without a prefix?",
+ L:[[1,'msg = "Hello, {name}!"'],[0,'send(user, msg)']]},
+{f:'api/headers.js',m:'attach bearer token',d:2,v:1,b:0,cls:'missing-space',
+ why:'"Bearer" + token has no space — every request 401s.',
+ h:"Is there a space between Bearer and the token?",
+ L:[[1,'headers.Authorization ='],[1,'  "Bearer" + token;']]},
+{f:'money/cents.js',m:'dollars to cents',d:3,v:1,b:0,cls:'float-truncation',
+ why:'19.99 * 100 is 1998.9999…; parseInt truncates to 1998. Math.round.',
+ h:"What is 19.99 * 100 in floating point?",
+ L:[[1,'const cents = parseInt(price * 100);']]},
+{f:'db/connect.js',m:'retry flaky connection',d:3,v:1,b:2,cls:'unbounded-recursion',
+ why:'tries is never checked — a dead DB recurses until the stack overflows.',
+ h:"What stops this from recursing forever?",
+ L:[[1,'async function connect(tries) {'],[1,'  try { return await open(); }'],[1,'  catch (e) { return connect(tries - 1); }'],[1,'}']]},
+{f:'ui/modal.js',m:'close on escape',d:2,v:1,b:1,cls:'listener-leak',
+ why:'Added on every open, removed never — Escape soon fires N times.',
+ h:"How many listeners after opening five modals?",
+ L:[[0,'function openModal() {'],[1,'  document.addEventListener("keydown", onEsc);'],[0,'  show();'],[0,'}']]},
+// ── CLEANS (including deliberate traps) ───────────────
+{f:'ui/rows.js',m:'remove selected rows',d:2,v:0,cls:'trap',
+ why:'Iterating backwards makes splice safe — indices ahead never shift.',
+ h:"Splice in a loop... does the direction save it?",
+ L:[[1,'for (let i = rows.length - 1; i >= 0; i--) {'],[1,'  if (rows[i].selected) rows.splice(i, 1);'],[1,'}']]},
+{f:'perm/flags.js',m:'check write bit',d:2,v:0,cls:'trap',
+ why:'Single & is bitwise on purpose — that’s how a flag mask works.',
+ h:"Single & — typo or bitmask?",
+ L:[[1,'if ((flags & WRITE) !== 0) {'],[1,'  allowEdit();'],[1,'}']]},
+{f:'utils/sort.js',m:'sort prices ascending',d:1,v:0,cls:'clean',
+ why:'Numeric comparator — textbook correct.',
+ h:"Is that comparator numeric or lexicographic?",
+ L:[[1,'prices.sort((a, b) => a - b);']]},
+{f:'db/users.js',m:'find user safely',d:1,v:0,cls:'clean',
+ why:'Parameterized query — injection-proof.',
+ h:"Any way for id to escape that placeholder?",
+ L:[[1,'db.query('],[1,'  "SELECT * FROM users WHERE id = $1",'],[1,'  [id]'],[1,');']]},
+{f:'workers/purge.py',m:'remove banned users',d:2,v:0,cls:'trap',
+ why:'users[:] iterates a copy — mutating the original is safe here.',
+ h:"What does the [:] change about the loop?",
+ L:[[1,'for u in users[:]:'],[1,'    if u.banned:'],[1,'        users.remove(u)']]},
+{f:'ui/defer.js',m:'run after current stack',d:2,v:0,cls:'trap',
+ why:'Zero-delay timeout is the standard "after the stack clears" idiom.',
+ h:"Is a zero-delay timeout ever legitimate?",
+ L:[[1,'setTimeout(flushQueue, 0);']]},
+{f:'utils/ring.js',m:'advance ring buffer',d:2,v:0,cls:'clean',
+ why:'Modulo wrap — exactly how a ring buffer should advance.',
+ h:"Does the modulo wrap cleanly at the end?",
+ L:[[1,'head = (head + 1) % buffer.length;']]},
+{f:'utils/null.js',m:'treat null and undefined alike',d:2,v:0,cls:'trap',
+ why:'Loose == null is the one blessed ==: it matches undefined too.',
+ h:"Loose equality... is this the one blessed case?",
+ L:[[0,'// == null matches undefined, on purpose'],[1,'if (value == null) return fallback;']]},
+{f:'utils/dedupe.js',m:'remove duplicates',d:1,v:0,cls:'clean',
+ why:'Set round-trip — the canonical dedupe.',
+ h:"Does a Set preserve what matters here?",
+ L:[[1,'return [...new Set(items)];']]},
+{f:'ui/history.js',m:'newest first, original intact',d:2,v:0,cls:'clean',
+ why:'slice() copies before reverse — the source array survives.',
+ h:"Does reverse() mutate the original here?",
+ L:[[1,'const newest = events.slice().reverse();']]},
+{f:'utils/hex.js',m:'parse hex color channel',d:1,v:0,cls:'clean',
+ why:'Radix 16 is exactly right for hex.',
+ h:"Is that radix right for this input?",
+ L:[[1,'const r = parseInt(hex.slice(1, 3), 16);']]},
+{f:'auth/token.js',m:'secure session token',d:1,v:0,cls:'clean',
+ why:'crypto.randomUUID is cryptographically strong.',
+ h:"Strong enough randomness for a session?",
+ L:[[1,'const token = crypto.randomUUID();']]},
+{f:'auth/login.js',m:'verify password',d:1,v:0,cls:'clean',
+ why:'bcrypt.compare against the stored hash — the right way around.',
+ h:"Right arguments, right order?",
+ L:[[1,'const ok = await bcrypt.compare('],[1,'  password, user.password_hash);'],[1,'if (!ok) return res.status(401).end();']]},
+{f:'cart/total.js',m:'sum cart',d:1,v:0,cls:'clean',
+ why:'reduce with an initial 0 — handles the empty cart too.',
+ h:"What happens on an empty cart?",
+ L:[[1,'const total = items'],[1,'  .reduce((s, i) => s + i.price, 0);']]},
+{f:'db/cleanup.sql',m:'clear expired sessions',d:1,v:0,cls:'clean',
+ why:'Scoped DELETE with the WHERE present and correct.',
+ h:"Is the WHERE doing its job?",
+ L:[[1,'DELETE FROM sessions'],[1,'WHERE expires_at < NOW();']]},
+{f:'components/Search.jsx',m:'refetch when query changes',d:2,v:0,cls:'clean',
+ why:'Dependency array present — refetches only when q changes.',
+ h:"Will this refetch exactly when it should?",
+ L:[[1,'useEffect(() => {'],[1,'  api.search(q).then(setResults);'],[1,'}, [q]);']]},
+{f:'components/Counter.jsx',m:'increment by two',d:2,v:0,cls:'trap',
+ why:'Functional updates queue correctly — this really does add two.',
+ h:"Stale closure, or does the updater save it?",
+ L:[[1,'setCount(c => c + 1);'],[1,'setCount(c => c + 1);']]},
+{f:'ui/cal.js',m:'build date from form parts',d:3,v:0,cls:'trap',
+ why:'Date months are 0-indexed — the - 1 is required, not a bug.',
+ h:"Is that - 1 a bug or a calendar fact?",
+ L:[[0,'// month field is 1-12'],[1,'const due = new Date(year, month - 1, day);']]},
+{f:'utils/find.js',m:'remove if present',d:1,v:0,cls:'clean',
+ why:'indexOf checked against -1 before splice — correct.',
+ h:"Is the not-found case handled?",
+ L:[[1,'const idx = names.indexOf(target);'],[1,'if (idx !== -1) names.splice(idx, 1);']]},
+{f:'money/cents.js',m:'dollars to cents safely',d:2,v:0,cls:'clean',
+ why:'Math.round absorbs the float error that parseInt would truncate.',
+ h:"Does rounding beat truncation here?",
+ L:[[1,'const cents = Math.round(price * 100);']]},
+{f:'scripts/clean.sh',m:'clear temp dir safely',d:3,v:0,cls:'trap',
+ why:':? aborts if TMP_DIR is unset — quoted, guarded, correct.',
+ h:"What does the :? do if the var is unset?",
+ L:[[1,'rm -rf "${TMP_DIR:?}/"*']]},
+{f:'api/orders.py',m:'append without shared state',d:2,v:0,cls:'clean',
+ why:'None-default with a fresh list per call — the correct idiom.',
+ h:"Why None instead of a [] default?",
+ L:[[1,'def add_item(item, items=None):'],[1,'    if items is None:'],[1,'        items = []'],[1,'    items.append(item)']]},
+{f:'server/log.js',m:'request logging middleware',d:1,v:0,cls:'clean',
+ why:'Logs, then next() — requests flow on through.',
+ h:"Does the request make it past this middleware?",
+ L:[[1,'app.use((req, res, next) => {'],[1,'  console.log(req.method, req.url);'],[1,'  next();'],[1,'});']]},
+{f:'utils/last.js',m:'get last item',d:1,v:0,cls:'clean',
+ why:'at(-1) is the modern, correct last-element access.',
+ h:"Negative index — supported or superstition?",
+ L:[[1,'const last = items.at(-1);']]},
+{f:'jobs/logger.js',m:'log ids 0,1,2 after delay',d:2,v:0,cls:'trap',
+ why:'let scopes a fresh i per iteration — logs 0, 1, 2 as promised.',
+ h:"var would break this... does let?",
+ L:[[1,'for (let i = 0; i < 3; i++) {'],[1,'  setTimeout(() => log(i), 100);'],[1,'}']]},
+{f:'utils/blank.js',m:'reject whitespace-only input',d:1,v:0,cls:'clean',
+ why:'trim() then compare — catches spaces, tabs, the lot.',
+ h:"Tabs and double spaces — caught or missed?",
+ L:[[1,'if (input.trim() === "") {'],[1,'  throw new Error("empty input");'],[1,'}']]},
+{f:'api/dashboard.js',m:'load panels in parallel',d:2,v:0,cls:'clean',
+ why:'Promise.all with await — parallel and correctly awaited.',
+ h:"Parallel and awaited — any gap?",
+ L:[[1,'const [u, s] = await Promise.all(['],[1,'  getUser(id), getStats(id)'],[1,']);']]},
+{f:'utils/safeParse.js',m:'parse stored cart',d:2,v:0,cls:'clean',
+ why:'?? "[]" guards the missing-key case before parse.',
+ h:"What reaches JSON.parse when the key is missing?",
+ L:[[1,'const cart = JSON.parse(raw ?? "[]");']]},
+{f:'utils/walk.js',m:'find list tail',d:2,v:0,cls:'clean',
+ why:'Guards node before node.next — no null deref, no infinite loop.',
+ h:"Can node.next deref null here?",
+ L:[[1,'while (node && node.next) {'],[1,'  node = node.next;'],[1,'}']]},
+{f:'config/init.js',m:'lock config at boot',d:1,v:0,cls:'clean',
+ why:'freeze keeps runtime hands off the config.',
+ h:"Does freeze do anything bad at boot?",
+ L:[[1,'Object.freeze(config);']]},
+{f:'utils/names.js',m:'locale-aware name sort',d:2,v:0,cls:'clean',
+ why:'localeCompare handles accents and case the way humans expect.',
+ h:"Will accents sort sensibly?",
+ L:[[1,'names.sort((a, b) => a.localeCompare(b));']]},
+{f:'csv/fields.js',m:'split and trim fields',d:1,v:0,cls:'clean',
+ why:'Split, then trim each field — does what it says.',
+ h:"Whitespace around fields — handled?",
+ L:[[1,'line.split(",").map(s => s.trim());']]},
+{f:'utils/range.py',m:'iterate indices in reverse',d:2,v:0,cls:'trap',
+ why:'range(n-1, -1, -1) is the correct reverse index walk.',
+ h:"Check those three range arguments carefully.",
+ L:[[1,'for i in range(len(xs) - 1, -1, -1):'],[1,'    process(xs[i])']]},
+{f:'ui/profile.js',m:'safe nested access',d:1,v:0,cls:'clean',
+ why:'Optional chaining with a fallback — null-safe by construction.',
+ h:"Any path to a null deref left?",
+ L:[[1,'const email = user?.profile?.email ?? "";']]},
+{f:'api/retry.js',m:'bounded retry',d:3,v:0,cls:'trap',
+ why:'Base case first, bounded recursion — this one is actually fine.',
+ h:"Find the base case. Is it sufficient?",
+ L:[[1,'async function connect(tries) {'],[1,'  if (tries <= 0) throw new Error("db down");'],[1,'  try { return await open(); }'],[1,'  catch { return connect(tries - 1); }'],[1,'}']]},
+// ── EXPANSION PACK — many of these are bug/clean PAIRS: same file,
+//    same commit message, opposite implementation. Reading required.
+{f:'utils/clamp.js',m:'clamp value to range',d:2,v:1,b:0,cls:'swapped-args',
+ why:"min(lo, v) caps at the LOWER bound — the result is always hi.",
+ h:"Trace a value of 999 through min and max.",
+ L:[[1,'const c = Math.max(hi, Math.min(lo, v));'],[0,'return c;']]},
+{f:'utils/clamp.js',m:'clamp value to range',d:2,v:0,cls:'trap',
+ why:"min caps the top, max lifts the bottom — the canonical clamp.",
+ h:"Trace 999 and -999 through it.",
+ L:[[1,'const c = Math.max(lo, Math.min(hi, v));'],[0,'return c;']]},
+{f:'api/signup.js',m:'reject taken emails',d:3,v:1,b:1,cls:'undefined-vs-null',
+ why:"The driver returns undefined for absent — !== null is always true, every signup rejected.",
+ h:"undefined !== null. Does that matter here?",
+ L:[[0,'// findUser returns undefined when absent'],[1,'const hit = await db.findUser(email);'],[1,'if (hit !== null) throw new Error("taken");']]},
+{f:'metrics/check.py',m:'alert at error threshold',d:3,v:1,b:0,cls:'identity-vs-equality',
+ why:"is compares identity, not value — large ints can be equal and still fail this.",
+ h:"is or == — what does is actually compare?",
+ L:[[1,'if errors is 1000:'],[1,'    alert()']]},
+{f:'metrics/check.py',m:'alert at error threshold',d:2,v:0,cls:'clean',
+ why:">= catches the threshold even if the counter jumps past it.",
+ h:"What if the count skips from 999 to 1001?",
+ L:[[1,'if errors >= 1000:'],[1,'    alert()']]},
+{f:'ui/theme.js',m:'apply theme when mode is set',d:2,v:1,b:0,cls:'always-truthy',
+ why:'|| "light" is a truthy string — this branch runs for every mode.',
+ h:'Evaluate "light" on its own as a boolean.',
+ L:[[1,'if (mode === "dark" || "light") {'],[1,'  applyTheme(mode);'],[1,'}']]},
+{f:'api/rate.js',m:'limit to 100 req/min',d:3,v:1,b:2,cls:'counter-never-resets',
+ why:"count never resets — after the first hundred requests the API is down forever.",
+ h:"When does count ever go back to zero?",
+ L:[[0,'let count = 0; // module scope'],[1,'if (count > 100) return tooMany(res);'],[1,'count++;']]},
+{f:'auth/logout.js',m:'expire session cookie on logout',d:2,v:1,b:1,cls:'wrong-direction',
+ why:"A positive maxAge keeps the cookie alive another hour. Expiry is maxAge: 0.",
+ h:"Does that maxAge expire the cookie or extend it?",
+ L:[[1,'res.cookie("session", "", {'],[1,'  maxAge: 1000 * 60 * 60'],[1,'});']]},
+{f:'search/filter.js',m:'case-insensitive search',d:2,v:1,b:1,cls:'one-sided-lowercase',
+ why:'Only the name is lowercased — a query typed as "Apple" matches nothing.',
+ h:"Both sides lowercase, or just one?",
+ L:[[1,'return items.filter(i =>'],[1,'  i.name.toLowerCase().includes(query));']]},
+{f:'search/filter.js',m:'case-insensitive search',d:2,v:0,cls:'clean',
+ why:"Both sides lowered — symmetric, correct.",
+ h:"Both sides lowered?",
+ L:[[1,'const q = query.toLowerCase();'],[1,'return items.filter(i =>'],[1,'  i.name.toLowerCase().includes(q));']]},
+{f:'bank/transfer.js',m:'transfer funds atomically',d:3,v:1,b:0,cls:'no-transaction',
+ why:"Two separate writes — a crash between them loses the money. The commit said atomically.",
+ h:"What happens if the process dies between those lines?",
+ L:[[1,'await debit(from, amt);'],[1,'await credit(to, amt);']]},
+{f:'bank/transfer.js',m:'transfer funds atomically',d:3,v:0,cls:'clean',
+ why:"Both writes inside one transaction — atomic, as advertised.",
+ h:"What happens on a crash midway?",
+ L:[[1,'await db.transaction(async (tx) => {'],[1,'  await tx.debit(from, amt);'],[1,'  await tx.credit(to, amt);'],[1,'});']]},
+{f:'ui/label.js',m:'pluralize item count',d:3,v:1,b:1,cls:'operator-precedence',
+ why:'+ binds before ?: — the comparison sees "1 item1", and the label is always empty.',
+ h:"What gets compared to 1 — count, or the whole string?",
+ L:[[1,'const label ='],[1,'  count + " item" + count > 1 ? "s" : "";']]},
+{f:'api/list.js',m:'paginate 1-based pages',d:2,v:1,b:1,cls:'off-by-one',
+ why:"page * size starts page 1 at row `size` — the first page of results is never shown.",
+ h:"Where does page 1 start slicing?",
+ L:[[0,'// pages are 1-based in the UI'],[1,'const start = page * size;'],[1,'return rows.slice(start, start + size);']]},
+{f:'api/list.js',m:'paginate 1-based pages',d:2,v:0,cls:'clean',
+ why:"(page - 1) * size starts page 1 at row 0. Correct.",
+ h:"Where does page 1 start?",
+ L:[[1,'const start = (page - 1) * size;'],[1,'return rows.slice(start, start + size);']]},
+{f:'config/env.js',m:'feature flag from env var',d:2,v:1,b:1,cls:'string-boolean',
+ why:'Boolean("false") is true — every non-empty string is. Compare against "true".',
+ h:'What is Boolean("false")?',
+ L:[[0,'// BETA is the string "true" or "false"'],[1,'const enabled = Boolean(process.env.BETA);']]},
+{f:'config/env.js',m:'feature flag from env var',d:2,v:0,cls:'clean',
+ why:'String comparison handles "false" correctly.',
+ h:'What about the string "false"?',
+ L:[[1,'const enabled = process.env.BETA === "true";']]},
+{f:'jobs/queue.js',m:'pause between jobs',d:2,v:1,b:2,cls:'unawaited-promise',
+ why:"Nothing awaits the sleep — every job fires in the same instant.",
+ h:"Who waits for that Promise?",
+ L:[[1,'for (const job of jobs) {'],[1,'  await run(job);'],[1,'  sleep(1000);'],[1,'}']]},
+{f:'jobs/queue.js',m:'pause between jobs',d:2,v:0,cls:'clean',
+ why:"Both promises awaited — the jobs really do space out.",
+ h:"Is anything left un-awaited?",
+ L:[[1,'for (const job of jobs) {'],[1,'  await run(job);'],[1,'  await sleep(1000);'],[1,'}']]},
+{f:'ui/progress.js',m:'show percent complete',d:2,v:1,b:0,cls:'paren-placement',
+ why:"Round happens before the ×100 — the bar only ever shows 0 or 100.",
+ h:"What does Math.round(0.42) give you?",
+ L:[[1,'const pct = Math.round(done / total) * 100;']]},
+{f:'ui/progress.js',m:'show percent complete',d:1,v:0,cls:'clean',
+ why:"Multiply first, round after — a smooth 0 to 100.",
+ h:"Where are the parens?",
+ L:[[1,'const pct = Math.round((done / total) * 100);']]},
+{f:'db/promo.sql',m:'discount users who never logged in',d:2,v:1,b:1,cls:'null-comparison',
+ why:"Nothing equals NULL in SQL — this updates zero rows. Use IS NULL.",
+ h:"Does anything ever equal NULL in SQL?",
+ L:[[1,'UPDATE users SET discount = 20'],[1,'WHERE last_login = NULL;']]},
+{f:'db/promo.sql',m:'discount users who never logged in',d:2,v:0,cls:'clean',
+ why:"IS NULL is the correct NULL test.",
+ h:"IS NULL or = NULL?",
+ L:[[1,'UPDATE users SET discount = 20'],[1,'WHERE last_login IS NULL;']]},
+{f:'utils/prefs.js',m:'user prefs override defaults',d:3,v:1,b:0,cls:'spread-order',
+ why:"The later spread wins — defaults clobber every user preference. Swap them.",
+ h:"Which spread wins when keys collide?",
+ L:[[1,'return { ...prefs, ...defaults };']]},
+{f:'utils/prefs.js',m:'user prefs override defaults',d:3,v:0,cls:'trap',
+ why:"Prefs spread last, so they win — exactly as promised.",
+ h:"Which spread wins here?",
+ L:[[1,'return { ...defaults, ...prefs };']]},
+{f:'api/upload.js',m:'limit file size to 5MB',d:2,v:1,b:0,cls:'unit-mismatch',
+ why:"5 * 1024 is 5KB, not 5MB — every real file gets rejected.",
+ h:"How many bytes are in a megabyte?",
+ L:[[1,'if (file.size > 5 * 1024) {'],[1,'  return reject("too large");'],[1,'}']]},
+{f:'api/upload.js',m:'limit file size to 5MB',d:2,v:0,cls:'clean',
+ why:"Bytes × 1024 × 1024 — an actual megabyte.",
+ h:"Count the 1024s.",
+ L:[[1,'if (file.size > 5 * 1024 * 1024) {'],[1,'  return reject("too large");'],[1,'}']]},
+{f:'cron/backup',m:'nightly backup at 2am',d:3,v:1,b:0,cls:'cron-field-order',
+ why:"Cron fields are minute then hour — this runs at 00:02, not 02:00.",
+ h:"Which cron field comes first, minute or hour?",
+ L:[[1,'2 0 * * * /usr/bin/backup.sh']]},
+{f:'cron/backup',m:'nightly backup at 2am',d:3,v:0,cls:'trap',
+ why:"Minute 0, hour 2 — genuinely 02:00.",
+ h:"Minute field first. Check it.",
+ L:[[1,'0 2 * * * /usr/bin/backup.sh']]},
+{f:'lib/uniq.py',m:'dedupe preserving order',d:3,v:1,b:1,cls:'set-loses-order',
+ why:"set() forgets arrival order — the commit promised to preserve it.",
+ h:"Does a set remember the order things arrived?",
+ L:[[1,'def uniq(xs):'],[1,'    return list(set(xs))']]},
+{f:'lib/uniq.py',m:'dedupe preserving order',d:3,v:0,cls:'trap',
+ why:"dict keys preserve insertion order — the classic order-keeping dedupe.",
+ h:"Do dicts remember order?",
+ L:[[1,'def uniq(xs):'],[1,'    return list(dict.fromkeys(xs))']]},
+{f:'game/dice.js',m:'roll a fair 1-6',d:2,v:1,b:0,cls:'range-math',
+ why:"round of 0–6 can roll a zero, and the ends come up half as often as the middle.",
+ h:"Can this ever roll a zero?",
+ L:[[1,'const roll = Math.round(Math.random() * 6);']]},
+{f:'game/dice.js',m:'roll a fair 1-6',d:2,v:0,cls:'clean',
+ why:"floor of 0–5.99 plus one — uniform 1 to 6.",
+ h:"Check both ends of the range.",
+ L:[[1,'const roll = Math.floor(Math.random() * 6) + 1;']]},
+{f:'api/login.js',m:'log login attempts',d:2,v:1,b:1,cls:'secret-in-logs',
+ why:"Plaintext passwords in the log file — a breach of logs is a breach of every account.",
+ h:"What exactly lands in the log file here?",
+ L:[[1,'logger.info("login attempt", {'],[1,'  email, password'],[1,'});']]},
+{f:'ui/scroll.js',m:'load more at page bottom',d:3,v:1,b:0,cls:'inverted-condition',
+ why:"True the whole time you are NOT at the bottom — it loads everything immediately.",
+ h:"When is that true — at the bottom, or before it?",
+ L:[[1,'if (scrollY + innerHeight < docHeight) {'],[1,'  loadMore();'],[1,'}']]},
+{f:'ui/scroll.js',m:'load more at page bottom',d:2,v:0,cls:'clean',
+ why:"Fires within 50px of the bottom — the standard infinite-scroll guard.",
+ h:"When exactly does this fire?",
+ L:[[1,'if (scrollY + innerHeight >= docHeight - 50) {'],[1,'  loadMore();'],[1,'}']]},
+{f:'net/retry.js',m:'exponential backoff between retries',d:2,v:1,b:2,cls:'constant-backoff',
+ why:"That wait never grows — the commit says exponential, the code says hammer.",
+ h:"Does the wait actually grow per attempt?",
+ L:[[1,'for (let i = 0; i < 5; i++) {'],[1,'  try { return await call(); }'],[1,'  catch { await sleep(1000); }'],[1,'}']]},
+{f:'data/median.js',m:'median of sorted array',d:3,v:1,b:1,cls:'even-length-median',
+ why:"Even-length arrays need the mean of the two middle values — this just picks one.",
+ h:"What is the median of [1, 2, 3, 4] supposed to be?",
+ L:[[1,'const mid = Math.floor(xs.length / 2);'],[1,'return xs[mid];']]},
+{f:'auth/tokens.js',m:'constant-time token check',d:3,v:1,b:0,cls:'timing-leak',
+ why:"=== bails on the first wrong byte — the commit promised constant-time. timingSafeEqual.",
+ h:"Does === take the same time for every wrong guess?",
+ L:[[1,'return token === stored;']]},
+{f:'auth/tokens.js',m:'constant-time token check',d:3,v:0,cls:'trap',
+ why:"timingSafeEqual is the constant-time comparison the commit promised.",
+ h:"Does compare time depend on the guess?",
+ L:[[0,'// tokens are fixed 32 bytes'],[1,'return crypto.timingSafeEqual('],[1,'  Buffer.from(token), Buffer.from(stored));']]},
+{f:'ui/clock.js',m:'pad minutes to 2 digits',d:2,v:1,b:0,cls:'pad-direction',
+ why:'padEnd turns 5 into "50" — eight past nine renders as 9:50. padStart.',
+ h:"Which side does padEnd add the zero to?",
+ L:[[1,'const mm = String(m).padEnd(2, "0");']]},
+{f:'ui/clock.js',m:'pad minutes to 2 digits',d:1,v:0,cls:'clean',
+ why:"padStart puts the zero in front: 9:05, like a clock should.",
+ h:"Which side gets the zero?",
+ L:[[1,'const mm = String(m).padStart(2, "0");']]},
+{f:'store/cart.py',m:'apply percent discount',d:2,v:1,b:0,cls:'percent-math',
+ why:"Missing parens and the ×total — this subtracts a fraction of a dollar, not a percent.",
+ h:"Subtract 20 percent, or subtract 0.2?",
+ L:[[1,'total = total - discount / 100']]},
+{f:'store/cart.py',m:'apply percent discount',d:2,v:0,cls:'clean',
+ why:"Multiplies by the remaining fraction — an actual percentage.",
+ h:"20 percent or 0.2 units?",
+ L:[[1,'total = total * (1 - discount / 100)']]},
+{f:'api/health.js',m:'fail when db is down',d:2,v:1,b:1,cls:'fire-and-forget',
+ why:'ping() is fired and forgotten — /health says "ok" while the db is on fire.',
+ h:"What does /health return when ping rejects?",
+ L:[[1,'app.get("/health", (req, res) => {'],[1,'  db.ping();'],[1,'  res.send("ok");'],[1,'});']]},
+{f:'api/health.js',m:'fail when db is down',d:2,v:0,cls:'clean',
+ why:"Awaited — a dead db becomes a failing health check, as it should.",
+ h:"Is the ping actually awaited?",
+ L:[[0,'// framework auto-500s rejected handlers'],[1,'app.get("/health", async (req, res) => {'],[1,'  await db.ping();'],[1,'  res.send("ok");'],[1,'});']]},
+{f:'ui/money.py',m:'two-decimal money string',d:2,v:1,b:0,cls:'round-not-format',
+ why:'str(round(2.10, 2)) prints "2.1" — money needs f"{price:.2f}".',
+ h:"How does 2.10 come out of str(round(...))?",
+ L:[[1,'return str(round(price, 2))']]},
+{f:'srv/files.js',m:'serve a user-requested file',d:2,v:1,b:0,cls:'path-traversal',
+ why:"name=../../etc/passwd walks right out of /files. Resolve and verify.",
+ h:"What if name contains ../ ?",
+ L:[[1,'const p = "/files/" + req.query.name;'],[1,'res.sendFile(p);']]},
+{f:'srv/files.js',m:'serve a user-requested file',d:3,v:0,cls:'trap',
+ why:"Resolve, then verify containment — traversal-proof.",
+ h:"Can ../ escape after the resolve?",
+ L:[[1,'const p = path.resolve(ROOT, name);'],[1,'if (!p.startsWith(ROOT)) return deny(res);'],[1,'res.sendFile(p);']]},
+{f:'app/guard.js',m:'allow admins and owners only',d:2,v:1,b:0,cls:'demorgan',
+ why:"With ||, every role fails one of the two checks — even admins are locked out. Use &&.",
+ h:'Pick role "admin" — evaluate both sides of the ||.',
+ L:[[1,'if (role !== "admin" || role !== "owner") {'],[1,'  return deny(req);'],[1,'}']]},
+{f:'app/guard.js',m:'allow admins and owners only',d:2,v:0,cls:'clean',
+ why:"&& means: not admin AND not owner — exactly the people to deny.",
+ h:"Evaluate it for an admin, then for a guest.",
+ L:[[1,'if (role !== "admin" && role !== "owner") {'],[1,'  return deny(req);'],[1,'}']]},
+];
+
+const BOOT=[
+  {t:'> code_review v1.0.0 — init',d:80},
+  {t:'> connecting to review queue.... OK',d:140},
+  {t:'> \x1b[33m13,372 PRs awaiting review\x1b[0m',d:220},
+  {t:'> reviewer SLA: seconds, not days',d:180},
+  {t:'> remember: prod is watching',d:200},
+  {t:'',d:60},
+  {t:'> PRESS ANY KEY TO START REVIEWING',d:0},
+];
+
+// ═══════════════════════════════════════════════════════
+//  STATE
+// ═══════════════════════════════════════════════════════
+let state='boot',score=0,lastTime=0,dt=0,frameCount=0;
+let highScore=parseInt(localStorage.getItem('cr-hi')||'0');
+let card=null;          // current PR {sn,x,vx,rot,drag,dragId,startX,t,tMax,enter}
+let feedback=null;      // {correct,action,sn,timer,max}
+let strikes=0,reviewed=0,correct=0,streak=0,bestStreak=0;
+let misses=[];          // wrong calls for the postmortem
+let deck={1:[],2:[],3:[]};
+let floaters=[];
+let screenShake=0;
+let bootIdx=0,bootTimer=0,bootDone=false,bootCur=true,bootCurT=0;
+let titleTime=0;
+let initials='',leaderboard=[],lbRank=null;
+let paused=false,pauseReason='';
+let menuTick=false;
+let runId=0;
+let build={active:false,step:'',done:false,ok:true};
+let pingT=8,pingMsg='';  // PM "any update?" pressure pings
+let hintsLeft=3;         // coffees you can spend on the senior dev per run
+
+// Lifetime miss-class stats — fuels the "recurring nemesis" coaching line
+function classStats(){try{return JSON.parse(localStorage.getItem('cr-classes')||'{}')}catch(e){return{}}}
+function bumpClass(cls){
+  const s=classStats();s[cls]=(s[cls]||0)+1;
+  try{localStorage.setItem('cr-classes',JSON.stringify(s))}catch(e){}
+}
+let musicMuted=localStorage.getItem('cr-music-mute')==='1';
+let sfxMuted=localStorage.getItem('cr-sfx-mute')==='1';
+let currentTrack=null;
+
+const MUSIC=['../debug-protocol/music/chiptune.mp3','../debug-protocol/music/level5.mp3',
+  '../debug-protocol/music/8bit-1.mp3','../debug-protocol/music/cyber.mp3'];
+const MUSIC_VOL=0.16;
+const PINGS=['any update on this? 🙏','bump','still blocked on this one','customer is asking…',
+  'can we merge today?','friendly reminder!','this is blocking the release'];
+
+// ═══════════════════════════════════════════════════════
+//  UTILITIES
+// ═══════════════════════════════════════════════════════
+const rnd=(a,b)=>b===undefined?Math.random()*a:Math.random()*(b-a)+a;
+const rndI=(a,b)=>Math.floor(rnd(a,b+1));
+const clamp=(v,lo,hi)=>Math.max(lo,Math.min(hi,v));
+function hexA(hex,a){
+  const r=parseInt(hex.slice(1,3),16),g=parseInt(hex.slice(3,5),16),b=parseInt(hex.slice(5,7),16);
+  return'rgba('+r+','+g+','+b+','+a+')';
+}
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=rndI(0,i);[a[i],a[j]]=[a[j],a[i]]}return a}
+function accuracy(){return reviewed?Math.round(correct/reviewed*100):0}
+function wrapText(ctx,text,maxW){
+  const words=text.split(' '),lines=[];let cur='';
+  for(const w of words){
+    const t=cur?cur+' '+w:w;
+    if(ctx.measureText(t).width>maxW&&cur){lines.push(cur);cur=w}
+    else cur=t;
+  }
+  if(cur)lines.push(cur);
+  return lines;
+}
+
+// ═══════════════════════════════════════════════════════
+//  AUDIO
+// ═══════════════════════════════════════════════════════
+const ACtx=window.AudioContext||window.webkitAudioContext;
+let actx=null;
+function initAudio(){if(!actx)try{actx=new ACtx()}catch(e){}}
+function snd(type){
+  if(!actx||sfxMuted)return;const n=actx.currentTime;
+  function osc(tp,f0,f1,t0,t1,vol,start){
+    const o=actx.createOscillator(),g=actx.createGain();
+    o.connect(g);g.connect(actx.destination);o.type=tp;
+    const s=n+(start||0);
+    o.frequency.setValueAtTime(f0,s);
+    if(f1)o.frequency.exponentialRampToValueAtTime(f1,s+t1);
+    g.gain.setValueAtTime(vol,s);g.gain.exponentialRampToValueAtTime(.001,s+t0);
+    o.start(s);o.stop(s+t0);
+  }
+  const PENTA=[392,440,523,587,659,784,880,1046];
+  switch(type){
+    case'good':{
+      const base=Math.min(streak-1,PENTA.length-2);
+      osc('sine',PENTA[Math.max(0,base)],null,.1,0,.07);
+      osc('sine',PENTA[Math.max(0,base)+1],null,.14,0,.06,.06);
+      break;
+    }
+    case'stamp':osc('square',180,70,.08,.08,.09);break;
+    case'wrong':osc('sawtooth',300,60,.45,.45,.11);osc('square',150,50,.3,.3,.07,.05);break;
+    case'tick':osc('square',1100,null,.03,0,.04);break;
+    case'ui':osc('square',880,520,.05,.05,.05);break;
+    case'over':osc('sawtooth',440,28,.9,.9,.13);osc('square',220,30,.7,.7,.08,.1);break;
+    case'ping':osc('sine',1320,null,.07,0,.05);osc('sine',990,null,.09,0,.05,.08);break;
+  }
+}
+function playMusic(){
+  if(currentTrack){currentTrack.pause();currentTrack=null}
+  const src=MUSIC[Math.floor(Math.random()*MUSIC.length)];
+  const audio=new Audio(src);
+  audio.volume=musicMuted?0:MUSIC_VOL;
+  audio.play().catch(()=>{});
+  audio.onended=()=>playMusic();
+  currentTrack=audio;
+}
+function toggleMusic(){
+  musicMuted=!musicMuted;
+  localStorage.setItem('cr-music-mute',musicMuted?'1':'0');
+  if(currentTrack)currentTrack.volume=musicMuted?0:MUSIC_VOL;
+  document.getElementById('btn-music').classList.toggle('muted',musicMuted);
+}
+function toggleAll(){
+  const muting=!sfxMuted;
+  sfxMuted=muting;musicMuted=muting;
+  localStorage.setItem('cr-sfx-mute',sfxMuted?'1':'0');
+  localStorage.setItem('cr-music-mute',musicMuted?'1':'0');
+  if(currentTrack)currentTrack.volume=musicMuted?0:MUSIC_VOL;
+  const btnAll=document.getElementById('btn-sfx');
+  btnAll.classList.toggle('muted',sfxMuted);
+  btnAll.textContent=sfxMuted?'\u{1F507}':'\u{1F50A}';
+  document.getElementById('btn-music').classList.toggle('muted',musicMuted);
+}
+document.addEventListener('visibilitychange',()=>{
+  if(document.hidden){
+    if(currentTrack)currentTrack.pause();
+    if(state==='playing'&&!paused){paused=true;pauseReason='hidden'}
+  }else if(currentTrack&&!paused){
+    currentTrack.play().catch(()=>{});
+  }
+});
+function resumeFromPause(){
+  paused=false;pauseReason='';
+  if(currentTrack)currentTrack.play().catch(()=>{});
+}
+
+// ═══════════════════════════════════════════════════════
+//  LEADERBOARD API (wave field = review accuracy %)
+// ═══════════════════════════════════════════════════════
+async function fetchLeaderboard(){
+  try{
+    const input=encodeURIComponent(JSON.stringify({gameId:GAME_ID}));
+    const r=await fetch(API_BASE+'/trpc/arcade.leaderboard?input='+input);
+    const d=await r.json();
+    return d?.result?.data?.entries||[];
+  }catch{return[]}
+}
+async function submitScore(ini,sc,acc){
+  try{
+    const r=await fetch(API_BASE+'/trpc/arcade.submitScore',{
+      method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({gameId:GAME_ID,initials:ini,score:sc,wave:acc})
+    });
+    const d=await r.json();
+    const data=d?.result?.data;
+    if(!data)return{rank:null,entries:[]};
+    return{rank:data.rank,entries:data.entries||[]};
+  }catch{return{rank:null,entries:[]}}
+}
+
+// ═══════════════════════════════════════════════════════
+//  GAME CORE
+// ═══════════════════════════════════════════════════════
+function buildDeck(){
+  deck={1:[],2:[],3:[]};
+  SNIPPETS.forEach((s,i)=>deck[s.d].push(i));
+  shuffle(deck[1]);shuffle(deck[2]);shuffle(deck[3]);
+}
+const drawn={1:0,2:0,3:0};
+function drawSnippet(){
+  // Early cards stay easy; the queue gets nastier as your rep grows
+  let tier;
+  if(reviewed<6)tier=1;
+  else if(reviewed<16)tier=Math.random()<.55?2:1;
+  else tier=Math.random()<.5?3:(Math.random()<.5?2:1);
+  if(drawn[tier]>=deck[tier].length){shuffle(deck[tier]);drawn[tier]=0}
+  return SNIPPETS[deck[tier][drawn[tier]++]];
+}
+
+function cardGeom(sn){
+  const cw=Math.min(W-32,470);
+  const lh=17,hdr=46,msgH=20,pad=12;
+  const ch=hdr+msgH+sn.L.length*lh+pad*2;
+  const cx=W/2-cw/2;
+  const cy=Math.max(64,Math.min((PH-ch)/2,PH-ch-110));
+  return{cw,ch,cx,cy,lh,hdr,msgH,pad};
+}
+
+function newCard(){
+  const sn=drawSnippet();
+  const tMax=clamp(9-reviewed*.09,4.2,9)+(sn.d===3?1.5:0);
+  card={sn,x:0,vx:0,rot:0,drag:false,dragId:null,startX:0,t:tMax,tMax,hintUsed:false,
+    enter:.25,author:AUTHORS[rndI(0,AUTHORS.length-1)],num:1337+reviewed*7+rndI(0,6)};
+}
+
+function startGame(){
+  runId++;
+  state='playing';score=0;strikes=0;reviewed=0;correct=0;streak=0;bestStreak=0;
+  misses=[];floaters=[];feedback=null;screenShake=0;
+  hintsLeft=3;
+  drawn[1]=0;drawn[2]=0;drawn[3]=0;
+  pingT=rnd(9,15);pingMsg='';
+  initials='';lbRank=null;
+  paused=false;pauseReason='';
+  buildDeck();
+  newCard();
+  playMusic();
+}
+
+function useHint(){
+  if(!card||feedback||card.hintUsed||hintsLeft<=0)return;
+  card.hintUsed=true;hintsLeft--;
+  card.t=Math.min(card.tMax,card.t+3); // the senior buys you thinking time
+  snd('ping');
+}
+
+function resolve(action){
+  if(!card||feedback)return;
+  const sn=card.sn;
+  const right=sn.v?'reject':'approve';
+  const ok=action===right;
+  reviewed++;
+  if(ok){
+    correct++;streak++;bestStreak=Math.max(bestStreak,streak);
+    let pts=100+Math.round(card.t*15)+Math.min(streak,10)*10;
+    if(card.hintUsed)pts=Math.ceil(pts/2); // the senior takes half the credit
+    score+=pts;
+    if(score>highScore){highScore=score;localStorage.setItem('cr-hi',String(Math.floor(highScore)))}
+    floaters.push({x:W/2,y:120,text:(action==='approve'?'LGTM ✓':'GOOD CATCH ✗')+'  +'+pts+(streak>2?'  x'+streak:''),
+      col:C.green,life:.9,maxLife:.9,sz:streak>5?16:13});
+    snd(action==='approve'?'good':'stamp');
+    feedback={correct:true,action,sn,timer:1.7,max:1.7,needsTap:false};
+  }else{
+    streak=0;strikes++;
+    misses.push({sn,action});
+    bumpClass(sn.v?sn.cls:'overcautious');
+    snd('wrong');
+    screenShake=10;
+    // Wrong calls are tap-gated: read the lesson at your own pace
+    feedback={correct:false,action,sn,timer:9,max:9,needsTap:true};
+  }
+  // Correct: fly the card off. Wrong: keep it on screen so the guilty
+  // line (outlined in red) can actually be studied.
+  if(ok&&action==='approve')card.vx=900;
+  else if(ok&&action==='reject')card.vx=-900;
+  else card.vx=0;
+}
+
+function dismissFeedback(){
+  if(!feedback)return;
+  if(feedback.max-feedback.timer<.35)return; // debounce accidental double-input
+  feedback.timer=0;
+}
+
+function gameOver(){
+  snd('over');
+  if(currentTrack)currentTrack.pause();
+  state='over';
+}
+
+// ═══════════════════════════════════════════════════════
+//  UPDATE
+// ═══════════════════════════════════════════════════════
+function updateBoot(d){
+  bootCurT+=d;if(bootCurT>.5){bootCurT=0;bootCur=!bootCur}
+  if(bootIdx<BOOT.length){
+    bootTimer+=d*1000;
+    if(bootTimer>=BOOT[bootIdx].d){bootTimer=0;bootIdx++;
+      if(bootIdx>=BOOT.length)bootDone=true}
+  }
+}
+
+function updatePlay(d){
+  frameCount++;
+  if(card){
+    if(card.enter>0)card.enter=Math.max(0,card.enter-d);
+    if(feedback){
+      if(feedback.correct){
+        // fly-off physics during the verdict beat
+        card.x+=card.vx*d;
+      }else{
+        // wrong: spring the card back to center for studying
+        card.x*=Math.max(0,1-d*10);
+      }
+      card.rot=card.x*.0012;
+      feedback.timer-=d;
+      if(feedback.timer<=0){
+        feedback=null;
+        if(strikes>=3){gameOver();return}
+        newCard();
+      }
+    }else if(!card.drag){
+      // spring back if released short of the threshold
+      card.x*=Math.max(0,1-d*12);
+      card.rot=card.x*.0012;
+      // review timer
+      card.t-=d;
+      if(card.t<=2.05&&card.t+d>2.05)snd('tick');
+      if(card.t<=1.02&&card.t+d>1.02)snd('tick');
+      if(card.t<=0)resolve(null); // SLA blown
+    }else{
+      card.rot=card.x*.0012;
+    }
+  }
+
+  // PM pressure pings — pure flavor
+  pingT-=d;
+  if(pingT<=0){
+    pingT=rnd(10,18);
+    pingMsg=PINGS[rndI(0,PINGS.length-1)];
+    snd('ping');
+    floaters.push({x:W-20,y:54,text:'PM: '+pingMsg,col:C.dim,life:2.4,maxLife:2.4,sz:10,right:true});
+  }
+
+  for(let i=floaters.length-1;i>=0;i--){
+    const f=floaters[i];f.y-=(f.right?0:26)*d;f.life-=d;
+    if(f.life<=0)floaters.splice(i,1);
+  }
+  if(screenShake>0){screenShake*=.86;if(screenShake<.1)screenShake=0}
+}
+
+// ═══════════════════════════════════════════════════════
+//  RENDER
+// ═══════════════════════════════════════════════════════
+const BTN_R=IS_MOBILE?34:28;
+function actionBtns(){
+  const g=card?cardGeom(card.sn):{cy:100,ch:300};
+  const by=Math.min(PH-60,g.cy+g.ch+58);
+  return{
+    rej:{x:W/2-(IS_MOBILE?100:90),y:by,r:BTN_R},
+    app:{x:W/2+(IS_MOBILE?100:90),y:by,r:BTN_R},
+  };
+}
+
+function renderCard(ctx){
+  const sn=card.sn,g=cardGeom(sn);
+  const enterY=card.enter>0?card.enter*120:0;
+  const enterA=1-card.enter/.25*.9;
+
+  ctx.save();
+  ctx.translate(W/2+card.x,g.cy+g.ch/2+enterY);
+  ctx.rotate(card.rot);
+  ctx.translate(-(g.cw/2),-(g.ch/2));
+  ctx.globalAlpha=Math.max(0,Math.min(1,enterA));
+
+  // Card body
+  ctx.fillStyle=C.panel;
+  ctx.strokeStyle=feedback?(feedback.correct?C.green:C.red):C.line;
+  ctx.lineWidth=feedback?2:1;
+  ctx.fillRect(0,0,g.cw,g.ch);
+  ctx.strokeRect(.5,.5,g.cw-1,g.ch-1);
+
+  // Header: PR number, file, author
+  ctx.fillStyle='rgba(13,17,23,0.6)';
+  ctx.fillRect(1,1,g.cw-2,g.hdr-8);
+  ctx.font='bold 11px "Fira Code",monospace';
+  ctx.fillStyle=C.blue;
+  ctx.fillText('#'+card.num+'  '+sn.f,12,17);
+  ctx.font='10px "Fira Code",monospace';
+  ctx.fillStyle=C.dim;
+  ctx.fillText(card.author+' wants to merge',12,32);
+
+  // Commit message
+  ctx.font='italic 11px "Fira Code",monospace';
+  ctx.fillStyle=C.text;
+  ctx.fillText('"'+sn.m+'"',12,g.hdr+8);
+
+  // Diff lines
+  ctx.font='11px "Fira Code",monospace';
+  const y0=g.hdr+g.msgH;
+  for(let i=0;i<sn.L.length;i++){
+    const[t,s]=sn.L[i];
+    const ly=y0+i*g.lh;
+    if(t===1){ctx.fillStyle=C.addBg;ctx.fillRect(1,ly,g.cw-2,g.lh)}
+    if(t===2){ctx.fillStyle=C.delBg;ctx.fillRect(1,ly,g.cw-2,g.lh)}
+    // bug-line reveal on a wrong call
+    if(feedback&&!feedback.correct&&sn.v&&i===sn.b){
+      ctx.strokeStyle=C.red;ctx.lineWidth=1.5;
+      ctx.strokeRect(2,ly+.5,g.cw-4,g.lh-1);
+    }
+    ctx.fillStyle=t===1?C.green:t===2?C.red:C.dim;
+    ctx.fillText(t===1?'+':t===2?'-':' ',8,ly+12);
+    ctx.fillStyle=t===1?'#b5e0a0':t===2?'#e8a0a6':C.dim;
+    ctx.fillText(s,22,ly+12);
+  }
+
+  // Swipe stamps
+  const sa=Math.min(1,Math.abs(card.x)/110);
+  if(sa>0.05&&!feedback){
+    ctx.save();
+    ctx.globalAlpha=sa*.95;
+    ctx.translate(g.cw/2,g.ch/2);
+    ctx.rotate(-.18);
+    ctx.font='bold 34px "Fira Code",monospace';
+    ctx.textAlign='center';
+    if(card.x>0){
+      ctx.strokeStyle=C.green;ctx.lineWidth=3;
+      ctx.strokeRect(-110,-32,220,52);
+      ctx.fillStyle=C.green;ctx.fillText('LGTM ✓',0,6);
+    }else{
+      ctx.strokeStyle=C.red;ctx.lineWidth=3;
+      ctx.strokeRect(-150,-32,300,52);
+      ctx.fillStyle=C.red;ctx.fillText('CHANGES ✗',0,6);
+    }
+    ctx.textAlign='left';
+    ctx.restore();
+  }
+
+  ctx.globalAlpha=1;
+  ctx.restore();
+
+  // Timer bar above the card
+  if(!feedback){
+    const pct=card.t/card.tMax;
+    const tw=g.cw*pct;
+    ctx.fillStyle='rgba(33,37,43,0.8)';
+    ctx.fillRect(g.cx,g.cy-12,g.cw,5);
+    ctx.fillStyle=pct>.5?C.green:pct>.25?C.yellow:C.red;
+    ctx.fillRect(g.cx,g.cy-12,tw,5);
+  }
+
+  // Senior-dev hint bubble (shown until the card is resolved)
+  if(card.hintUsed&&!feedback){
+    const fy=g.cy+g.ch+10;
+    ctx.textAlign='center';
+    ctx.font='italic 11px "Fira Code",monospace';
+    ctx.fillStyle=C.cyan;
+    const hl=wrapText(ctx,'senior-dev: “'+sn.h+'”',Math.min(W-60,440));
+    hl.forEach((ln,i)=>ctx.fillText(ln,W/2,fy+14+i*14));
+    ctx.textAlign='left';
+  }
+
+  // Verdict feedback panel — every card teaches, right or wrong
+  if(feedback){
+    const fy=g.cy+g.ch+10;
+    const sn2=feedback.sn;
+    ctx.textAlign='center';
+    ctx.font='bold 14px "Fira Code",monospace';
+    if(feedback.correct){
+      ctx.fillStyle=C.green;
+      ctx.fillText(feedback.action==='approve'
+        ?'✓ clean code — merged'
+        :'✓ bug caught — '+sn2.cls.replace(/-/g,' '),W/2,fy+14);
+    }else{
+      ctx.fillStyle=C.red;
+      let head;
+      if(feedback.action===null)head='>> SLA BLOWN — the PR auto-merged <<';
+      else if(sn2.v)head='✗ YOU APPROVED A '+sn2.cls.toUpperCase().replace(/-/g,' ');
+      else head='✗ THAT CODE WAS FINE — dev morale -10';
+      ctx.fillText(head,W/2,fy+14);
+    }
+    ctx.font='11px "Fira Code",monospace';
+    ctx.fillStyle=feedback.correct?C.dim:C.text;
+    const lines=wrapText(ctx,sn2.why,Math.min(W-60,440));
+    lines.forEach((ln,i)=>ctx.fillText(ln,W/2,fy+32+i*14));
+    if(feedback.needsTap&&Math.floor(Date.now()/450)%2){
+      ctx.fillStyle=C.green;ctx.font='10px "Fira Code",monospace';
+      ctx.fillText(IS_MOBILE?'— tap to continue —':'— any key to continue —',W/2,fy+38+lines.length*14);
+    }
+    ctx.textAlign='left';
+  }
+}
+
+function renderHUD(ctx){
+  // Prod uptime — three servers; strikes set them on fire
+  ctx.font='bold 11px "Fira Code",monospace';
+  ctx.fillStyle=C.dim;
+  ctx.fillText('PROD:',14,40);
+  for(let i=0;i<3;i++){
+    const dead=i<strikes;
+    const x=58+i*22;
+    if(dead){
+      ctx.fillStyle=Math.floor(Date.now()/180)%2?C.red:C.orange;
+      ctx.fillText('✗',x,40);
+    }else{
+      ctx.fillStyle=C.green;
+      ctx.fillText('▮',x,40);
+    }
+  }
+  const upPct=strikes===0?'99.98':strikes===1?'99.1':'94.6';
+  ctx.fillStyle=strikes===0?C.green:strikes===1?C.yellow:C.red;
+  ctx.fillText(upPct+'%',126,40);
+
+  if(streak>2){
+    ctx.textAlign='center';
+    ctx.fillStyle=C.cyan;
+    ctx.fillText('REVIEWER REP x'+streak,W/2,40);
+    ctx.textAlign='left';
+  }
+
+  // Action buttons
+  if(card&&!feedback){
+    const b=actionBtns();
+    for(const[key,btn]of Object.entries(b)){
+      const isApp=key==='app';
+      ctx.fillStyle='rgba(33,37,43,.8)';
+      ctx.beginPath();ctx.arc(btn.x,btn.y,btn.r,0,Math.PI*2);ctx.fill();
+      ctx.strokeStyle=isApp?C.green:C.red;ctx.lineWidth=2;
+      ctx.beginPath();ctx.arc(btn.x,btn.y,btn.r,0,Math.PI*2);ctx.stroke();
+      ctx.fillStyle=isApp?C.green:C.red;
+      ctx.font='bold '+(BTN_R*.6)+'px "Fira Code",monospace';
+      ctx.textAlign='center';ctx.textBaseline='middle';
+      ctx.fillText(isApp?'✓':'✗',btn.x,btn.y+1);
+      ctx.textAlign='left';ctx.textBaseline='alphabetic';
+    }
+    // Hint button — ask the senior dev (costs half the card's points)
+    const hb={x:W/2,y:b.rej.y,r:IS_MOBILE?26:22};
+    const avail=hintsLeft>0&&!card.hintUsed;
+    ctx.fillStyle='rgba(33,37,43,.8)';
+    ctx.beginPath();ctx.arc(hb.x,hb.y,hb.r,0,Math.PI*2);ctx.fill();
+    ctx.strokeStyle=avail?C.cyan:'rgba(92,99,112,.5)';ctx.lineWidth=2;
+    ctx.beginPath();ctx.arc(hb.x,hb.y,hb.r,0,Math.PI*2);ctx.stroke();
+    ctx.fillStyle=avail?C.cyan:C.dim;
+    ctx.font='bold 13px "Fira Code",monospace';
+    ctx.textAlign='center';ctx.textBaseline='middle';
+    ctx.fillText('?'+hintsLeft,hb.x,hb.y+1);
+    ctx.textBaseline='alphabetic';
+
+    ctx.font='9px "Fira Code",monospace';ctx.fillStyle=C.dim;
+    const b2=actionBtns();
+    ctx.fillText('request changes',b2.rej.x,b2.rej.y+BTN_R+14);
+    ctx.fillText('approve & merge',b2.app.x,b2.app.y+BTN_R+14);
+    ctx.fillText('hint −50%',W/2,b2.rej.y+BTN_R+14);
+    ctx.textAlign='left';
+  }
+
+  // Build status from the parent app
+  if(build.active){
+    ctx.font='10px "Fira Code",monospace';
+    ctx.fillStyle='rgba(229,192,123,'+(Math.sin(frameCount*.08)*.25+.6)+')';
+    ctx.fillText('▸ build: '+(build.step||'running').slice(0,28),14,PH-10);
+  }
+
+  // Floaters
+  for(const f of floaters){
+    ctx.font=(f.sz>=13?'bold ':'')+f.sz+'px "Fira Code",monospace';
+    ctx.fillStyle=f.col;ctx.globalAlpha=Math.min(1,f.life/(f.maxLife*.5));
+    ctx.textAlign=f.right?'right':'center';
+    ctx.fillText(f.text,f.x,f.y);
+  }
+  ctx.globalAlpha=1;ctx.textAlign='left';
+
+  renderStatus(ctx);
+}
+
+function renderStatus(ctx){
+  const y=PH;
+  ctx.fillStyle=C.statusBg;ctx.fillRect(0,y,W,STAT_H);
+  ctx.strokeStyle=C.line;ctx.lineWidth=1;
+  ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke();
+  const fs=IS_MOBILE?12:10;
+  ctx.font=fs+'px "Fira Code",monospace';ctx.textBaseline='middle';
+  const ty=y+STAT_H/2;
+
+  const chipW=IS_MOBILE?72:84;
+  ctx.fillStyle=C.statusAcc;
+  ctx.fillRect(0,y+1,chipW,STAT_H-1);
+  ctx.fillStyle='#fff';ctx.fillText('PR #'+reviewed,6,ty);
+
+  let x=chipW+10;
+  ctx.fillStyle=C.green;ctx.fillText(String(Math.floor(score)),x,ty);x+=fs*9;
+  ctx.fillStyle=C.yellow;ctx.fillText('HI:'+Math.floor(highScore),x,ty);x+=fs*10;
+  if(W>560){ctx.fillStyle=C.cyan;ctx.fillText('ACC:'+accuracy()+'%',x,ty)}
+
+  ctx.fillStyle=C.dim;ctx.textAlign='right';
+  ctx.fillText(IS_MOBILE?'SWIPE · ? = HINT':'←/→ · H = HINT',W-6,ty);
+  ctx.textAlign='left';
+}
+
+function renderGame(ctx){
+  if(card)renderCard(ctx);
+  renderHUD(ctx);
+}
+
+// ── Boot / title ──────────────────────────────────────
+let titleRain=[];
+(function(){
+  for(let i=0;i<14;i++){
+    const chars=Array.from({length:rndI(8,24)},()=>String.fromCharCode(rndI(33,126)));
+    titleRain.push({x:rnd(0,W),y:rnd(-400,0),chars,spd:rnd(40,110),op:rnd(.03,.07),sz:rnd(9,12),lineH:rnd(10,13)});
+  }
+})();
+
+function renderBoot(ctx){
+  titleTime+=dt;
+  ctx.fillStyle=C.bg;ctx.fillRect(0,0,W,H);
+  for(const r of titleRain){
+    r.y+=r.spd*dt;
+    if(r.y>H+100){r.y=-300;r.x=rnd(0,W)}
+    ctx.font=r.sz+'px "Fira Code",monospace';
+    for(let j=0;j<r.chars.length;j++){
+      const fade=j===0?.1:r.op*(1-j/r.chars.length);
+      ctx.fillStyle=j===0?'rgba(152,195,121,'+fade+')':'rgba(97,175,239,'+fade+')';
+      ctx.fillText(r.chars[j],r.x,r.y+j*r.lineH);
+    }
+  }
+  ctx.font='13px "Fira Code",monospace';
+  const lh=20,sx=40,syy=36;
+  for(let i=0;i<bootIdx&&i<BOOT.length;i++){
+    let t=BOOT[i].t.replace(/\x1b\[\d+m/g,'');
+    if(BOOT[i].t.includes('33m'))ctx.fillStyle=C.yellow;
+    else if(t.includes('PRESS'))ctx.fillStyle=C.green;
+    else ctx.fillStyle='rgba(171,178,191,0.8)';
+    ctx.fillText(t,sx,syy+i*lh);
+  }
+  if(bootCur){
+    const cy=syy+Math.min(bootIdx,BOOT.length-1)*lh;
+    ctx.fillStyle=C.green;ctx.fillRect(sx,cy-10,8,14);
+  }
+
+  if(bootDone){
+    ctx.textAlign='center';
+    const t=titleTime;
+    const TY=Math.floor(H*.42);
+    const gl=Math.sin(t*7)>.92;
+
+    ctx.font='bold 64px "Fira Code",monospace';
+    if(gl){
+      ctx.fillStyle='rgba(224,108,117,0.6)';ctx.fillText('CODE',W/2+4,TY);
+      ctx.fillStyle='rgba(86,182,194,0.6)';ctx.fillText('CODE',W/2-4,TY);
+    }
+    ctx.shadowColor=C.green;ctx.shadowBlur=22;
+    ctx.fillStyle=C.green;
+    ctx.fillText('CODE',W/2+(gl?rnd(-1,1):0),TY);
+    ctx.shadowBlur=0;
+
+    ctx.font='bold 52px "Fira Code",monospace';
+    ctx.shadowColor=C.purple;ctx.shadowBlur=18;
+    ctx.fillStyle=C.purple;
+    ctx.fillText('REVIEW',W/2,TY+56);
+    ctx.shadowBlur=0;
+
+    ctx.font='12px "Fira Code",monospace';ctx.fillStyle=C.dim;
+    const verText='v1.0 // swipe right to LGTM';
+    const verLen=Math.min(verText.length,Math.floor((t-1)*30));
+    if(verLen>0)ctx.fillText(verText.substring(0,verLen),W/2,TY+82);
+
+    // demo stamps
+    const wob=Math.sin(t*2)*4;
+    // textAlign is 'center' for this whole block — draw stamp text at x=0
+    ctx.save();ctx.translate(W/2-100,TY+125);ctx.rotate(-.12+wob*.005);
+    ctx.strokeStyle=hexA(C.red,.55);ctx.lineWidth=2;ctx.strokeRect(-58,-15,116,30);
+    ctx.fillStyle=hexA(C.red,.55);ctx.font='bold 14px "Fira Code",monospace';
+    ctx.fillText('CHANGES ✗',0,5);ctx.restore();
+    ctx.save();ctx.translate(W/2+100,TY+125);ctx.rotate(.1-wob*.005);
+    ctx.strokeStyle=hexA(C.green,.6);ctx.lineWidth=2;ctx.strokeRect(-46,-15,92,30);
+    ctx.fillStyle=hexA(C.green,.6);ctx.font='bold 14px "Fira Code",monospace';
+    ctx.fillText('LGTM ✓',0,5);ctx.restore();
+
+    ctx.font='11px "Fira Code",monospace';ctx.fillStyle=C.dim;
+    ctx.fillText(IS_MOBILE
+      ?'SWIPE RIGHT approve · SWIPE LEFT reject · 3 incidents = fired'
+      :'→ approve · ← reject (or drag the card) · 3 incidents = fired',W/2,TY+170);
+    ctx.fillStyle='rgba(86,182,194,0.7)';
+    ctx.fillText('3 hints from a senior dev per run · every verdict explained',W/2,TY+186);
+
+    if(leaderboard.length>0){
+      ctx.fillStyle='rgba(92,99,112,0.7)';ctx.font='10px "Fira Code",monospace';
+      ctx.fillText('— TOP REVIEWERS —',W/2,TY+212);
+      for(let i=0;i<Math.min(3,leaderboard.length);i++){
+        const e=leaderboard[i];
+        ctx.fillStyle=i===0?C.yellow:C.dim;
+        ctx.fillText((i+1)+'. '+(e.initials||'???')+'  '+e.score+'  ('+e.wave+'% acc)',W/2,TY+228+i*14);
+      }
+    }
+
+    if(Math.floor(Date.now()/500)%2){
+      ctx.fillStyle=C.green;ctx.font='bold 13px "Fira Code",monospace';
+      ctx.fillText(IS_MOBILE?'>> TAP TO REVIEW <<':'>> PRESS ANY KEY TO REVIEW <<',W/2,H-44);
+    }
+    ctx.textAlign='left';
+  }
+}
+
+// ── Postmortem / initials / leaderboard ───────────────
+function renderOver(ctx){
+  ctx.fillStyle=C.bg;ctx.fillRect(0,0,W,H);
+  ctx.textAlign='center';
+
+  const oy=56;
+  ctx.font='bold '+(W<600?26:34)+'px "Fira Code",monospace';
+  const gl=Math.random()>.85;
+  if(gl){ctx.fillStyle=C.cyan;ctx.fillText('INCIDENT REPORT',W/2+rnd(-3,3),oy)}
+  ctx.fillStyle=C.red;ctx.fillText('INCIDENT REPORT',W/2,oy);
+  ctx.font='11px "Fira Code",monospace';ctx.fillStyle=C.dim;
+  ctx.fillText('severity: SEV-1 · root cause: reviewer (you)',W/2,oy+22);
+
+  // The three calls that took prod down
+  ctx.textAlign='left';
+  const bx=Math.max(20,W/2-225),bw=Math.min(W-40,450);
+  let yy=oy+48;
+  ctx.font='10px "Fira Code",monospace';
+  for(const miss of misses.slice(0,3)){
+    const sn=miss.sn;
+    ctx.fillStyle='rgba(33,37,43,0.6)';
+    ctx.fillRect(bx,yy,bw,58);
+    ctx.strokeStyle=C.line;ctx.lineWidth=1;ctx.strokeRect(bx,yy,bw,58);
+    ctx.fillStyle=C.red;
+    const verb=miss.action===null?'LET AUTO-MERGE':miss.action==='approve'?'APPROVED':'REJECTED';
+    ctx.fillText(verb+': '+sn.f+'  ('+(sn.v?sn.cls:'it was fine')+')',bx+10,yy+16);
+    ctx.fillStyle=C.text;
+    const lines=wrapText(ctx,sn.why,bw-20);
+    lines.slice(0,2).forEach((ln,i)=>ctx.fillText(ln,bx+10,yy+32+i*13));
+    yy+=66;
+  }
+
+  ctx.textAlign='center';
+  yy+=12;
+  ctx.font='14px "Fira Code",monospace';ctx.fillStyle=C.text;
+  ctx.fillText('final_score = '+Math.floor(score)+';  // '+reviewed+' PRs reviewed',W/2,yy);
+  ctx.font='12px "Fira Code",monospace';ctx.fillStyle=C.dim;
+  ctx.fillText('accuracy '+accuracy()+'% · best rep streak x'+bestStreak,W/2,yy+20);
+  // Coaching: which bug class keeps getting past you, across all runs
+  const cs=classStats();
+  let nem=null,nn=0;
+  for(const[k,v]of Object.entries(cs))if(k!=='overcautious'&&v>nn){nem=k;nn=v}
+  if(nem&&nn>=2){
+    ctx.fillStyle=C.orange;
+    ctx.fillText('recurring nemesis: '+nem.replace(/-/g,' ')+' — has bitten you '+nn+' times',W/2,yy+38);
+  }
+  if(score>=highScore&&score>0){
+    ctx.fillStyle=C.yellow;ctx.fillText('// NEW HIGH SCORE!',W/2,yy+58);
+  }
+
+  if(Math.floor(Date.now()/500)%2){
+    ctx.fillStyle=C.green;ctx.font='bold 12px "Fira Code",monospace';
+    ctx.fillText(IS_MOBILE?'>> tap to continue <<':'>> press any key to continue <<',W/2,PH-24);
+  }
+  ctx.textAlign='left';
+}
+
+const KB_ROWS=['ABCDEFG','HIJKLMN','OPQRSTU','VWXYZ⌫'];
+function kbMetrics(){
+  const cw=Math.min(56,Math.floor((W-30)/7)),ch=IS_MOBILE?54:42;
+  return{cw,ch,x0:W/2-cw*3.5,y0:Math.min(IS_MOBILE?410:372,PH-ch*4-8)};
+}
+
+function renderInitials(ctx){
+  ctx.fillStyle='rgba(0,0,0,0.95)';ctx.fillRect(0,0,W,PH);
+  ctx.textAlign='center';
+  ctx.font='bold 28px "Fira Code",monospace';
+  ctx.fillStyle=C.red;ctx.fillText('REVIEW ACCESS REVOKED',W/2,96);
+  ctx.font='14px "Fira Code",monospace';ctx.fillStyle=C.text;
+  ctx.fillText('final_score = '+Math.floor(score)+';  // '+accuracy()+'% accuracy',W/2,130);
+  if(score>=highScore&&score>0){
+    ctx.fillStyle=C.yellow;ctx.fillText('// NEW HIGH SCORE!',W/2,156);
+  }
+  ctx.font='16px "Fira Code",monospace';ctx.fillStyle=C.cyan;
+  ctx.fillText('ENTER INITIALS:',W/2,215);
+
+  ctx.font='bold 48px "Fira Code",monospace';
+  const slotW=60,sx=W/2-(slotW*3+20)/2;
+  const slotY=240,slotH=60,slotCY=slotY+slotH/2;
+  for(let i=0;i<3;i++){
+    const cx=sx+i*(slotW+10)+slotW/2;
+    const ch=initials[i]||'';
+    const active=i===initials.length;
+    ctx.fillStyle=active?'rgba(82,139,255,0.15)':'rgba(33,37,43,0.6)';
+    ctx.fillRect(cx-28,slotY,56,slotH);
+    ctx.strokeStyle=active?C.statusAcc:C.line;ctx.lineWidth=active?2:1;
+    ctx.strokeRect(cx-28,slotY,56,slotH);
+    if(ch){
+      ctx.textBaseline='middle';
+      ctx.fillStyle=C.blue;ctx.fillText(ch,cx,slotCY);
+      ctx.textBaseline='alphabetic';
+    }else if(active&&Math.floor(Date.now()/400)%2){
+      ctx.fillStyle=C.blue;ctx.fillRect(cx-2,slotCY-17,4,34);
+    }
+  }
+
+  ctx.font='11px "Fira Code",monospace';ctx.fillStyle=C.dim;
+  ctx.fillText(IS_MOBILE?'TAP LETTERS BELOW':'TYPE A-Z  |  BACKSPACE TO UNDO  |  OR CLICK BELOW',W/2,330);
+
+  const kb=kbMetrics();
+  ctx.font='bold '+(IS_MOBILE?20:16)+'px "Fira Code",monospace';
+  ctx.textBaseline='middle';
+  for(let r=0;r<KB_ROWS.length;r++){
+    const row=KB_ROWS[r];
+    for(let c=0;c<row.length;c++){
+      const ch=row[c];
+      const x=kb.x0+c*kb.cw,y=kb.y0+r*kb.ch;
+      ctx.fillStyle='rgba(33,37,43,0.55)';
+      ctx.fillRect(x+3,y+3,kb.cw-6,kb.ch-6);
+      ctx.strokeStyle='rgba(73,81,98,0.5)';ctx.lineWidth=1;
+      ctx.strokeRect(x+3,y+3,kb.cw-6,kb.ch-6);
+      ctx.fillStyle=ch==='⌫'?C.red:C.text;
+      ctx.fillText(ch,x+kb.cw/2,y+kb.ch/2);
+    }
+  }
+  ctx.textBaseline='alphabetic';
+  ctx.textAlign='left';
+}
+
+function renderLeaderboard(ctx){
+  ctx.fillStyle='rgba(0,0,0,0.97)';ctx.fillRect(0,0,W,PH);
+  ctx.textAlign='center';
+  ctx.font='bold 24px "Fira Code",monospace';
+  ctx.fillStyle=C.cyan;ctx.fillText('TOP REVIEWERS',W/2,50);
+  if(lbRank){
+    ctx.font='14px "Fira Code",monospace';ctx.fillStyle=C.yellow;
+    ctx.fillText('>> '+initials+' ranked #'+lbRank+' with '+Math.floor(score)+' pts <<',W/2,78);
+  }
+  const ty=105;
+  ctx.font='11px "Fira Code",monospace';ctx.fillStyle=C.dim;
+  ctx.fillText('RANK   INITIALS     SCORE      ACC     DATE',W/2,ty);
+  ctx.strokeStyle=C.line;ctx.lineWidth=1;
+  ctx.beginPath();ctx.moveTo(W/2-220,ty+6);ctx.lineTo(W/2+220,ty+6);ctx.stroke();
+  const entries=leaderboard.slice(0,15);
+  for(let i=0;i<entries.length;i++){
+    const e=entries[i];
+    const y=ty+24+i*22;
+    const isMe=lbRank&&i===lbRank-1;
+    if(isMe){
+      ctx.fillStyle='rgba(82,139,255,0.08)';
+      ctx.fillRect(W/2-220,y-12,440,20);
+    }
+    ctx.font='12px "Fira Code",monospace';
+    ctx.fillStyle=isMe?C.yellow:i<3?C.green:C.text;
+    const line=' '+String(i+1).padStart(2,' ')+'      '+(e.initials||'???')+'     '+String(e.score).padStart(8,' ')+'     '+String(e.wave).padStart(3,' ')+'%     '+(e.date?e.date.slice(0,10):'');
+    ctx.fillText(line,W/2,y);
+  }
+  if(entries.length===0){
+    ctx.font='14px "Fira Code",monospace';ctx.fillStyle=C.dim;
+    ctx.fillText('No reviews yet — the queue is all yours.',W/2,ty+60);
+  }
+  ctx.font='12px "Fira Code",monospace';ctx.fillStyle=C.green;
+  const promptY=Math.max(ty+24+entries.length*22+30,PH-40);
+  if(Math.floor(Date.now()/550)%2)ctx.fillText(IS_MOBILE?'>> tap for the next queue <<':'>> press any key for the next queue <<',W/2,promptY);
+  ctx.textAlign='left';
+}
+
+// ── Pause / build interstitial ─────────────────────────
+const BTN_RETURN={x:W/2-140,y:PH/2-4,w:280,h:44};
+const BTN_RESUME={x:W/2-140,y:PH/2+52,w:280,h:36};
+function inRect(pt,r){return pt.x>=r.x&&pt.x<=r.x+r.w&&pt.y>=r.y&&pt.y<=r.y+r.h}
+function drawBtn(ctx,r,label,col,bold){
+  ctx.fillStyle='rgba(33,37,43,0.9)';ctx.fillRect(r.x,r.y,r.w,r.h);
+  ctx.strokeStyle=col;ctx.lineWidth=bold?2:1;ctx.strokeRect(r.x,r.y,r.w,r.h);
+  ctx.fillStyle=col;ctx.font=(bold?'bold ':'')+'13px "Fira Code",monospace';
+  ctx.textAlign='center';ctx.textBaseline='middle';
+  ctx.fillText(label,r.x+r.w/2,r.y+r.h/2);
+  ctx.textBaseline='alphabetic';ctx.textAlign='left';
+}
+function renderPause(ctx){
+  ctx.fillStyle='rgba(0,0,0,0.8)';ctx.fillRect(0,0,W,H);
+  ctx.textAlign='center';
+  if(pauseReason==='build'){
+    ctx.font='bold 30px "Fira Code",monospace';
+    ctx.fillStyle=build.ok?C.green:C.red;
+    ctx.fillText(build.ok?'BUILD PASSED ✓':'BUILD FAILED ✗',W/2,PH/2-78);
+    ctx.font='13px "Fira Code",monospace';ctx.fillStyle=C.dim;
+    ctx.fillText(build.ok?'// exit 0 — your app is ready':'// non-zero exit — the logs await',W/2,PH/2-48);
+    drawBtn(ctx,BTN_RETURN,build.ok?'< RETURN TO PROJECT />':'< VIEW THE DAMAGE />',C.blue,true);
+    drawBtn(ctx,BTN_RESUME,'keep reviewing',C.dim,false);
+  }else{
+    ctx.font='bold 26px "Fira Code",monospace';ctx.fillStyle=C.yellow;
+    ctx.fillText('// PAUSED',W/2,PH/2-20);
+    ctx.font='12px "Fira Code",monospace';ctx.fillStyle=C.dim;
+    ctx.fillText(IS_MOBILE?'tap to resume':'click or press any key to resume',W/2,PH/2+14);
+  }
+  ctx.textAlign='left';
+}
+
+// ── Master render ──────────────────────────────────────
+function render(ctx){
+  ctx.save();
+  if(screenShake>0)ctx.translate(rnd(-screenShake,screenShake),rnd(-screenShake,screenShake));
+  ctx.fillStyle=C.bg;ctx.fillRect(0,0,W,H);
+  switch(state){
+    case'boot':renderBoot(ctx);break;
+    case'playing':renderGame(ctx);break;
+    case'over':renderOver(ctx);break;
+    case'initials':renderInitials(ctx);break;
+    case'leaderboard':renderLeaderboard(ctx);break;
+  }
+  ctx.restore();
+  if(paused)renderPause(ctx);
+}
+
+// ═══════════════════════════════════════════════════════
+//  MAIN LOOP
+// ═══════════════════════════════════════════════════════
+function loop(ts){
+  if((state!=='playing'||paused)&&(menuTick=!menuTick)){requestAnimationFrame(loop);return}
+  if(!lastTime)lastTime=ts;
+  dt=Math.min((ts-lastTime)/1000,.05);lastTime=ts;
+  if(paused){render(ctx);requestAnimationFrame(loop);return}
+  switch(state){
+    case'boot':updateBoot(dt);break;
+    case'playing':updatePlay(dt);break;
+  }
+  render(ctx);
+  requestAnimationFrame(loop);
+}
+
+// ═══════════════════════════════════════════════════════
+//  INPUT & FLOW
+// ═══════════════════════════════════════════════════════
+const cvs=document.getElementById('g'),ctx=cvs.getContext('2d');
+cvs.width=W*RES;cvs.height=H*RES;
+ctx.setTransform(RES,0,0,RES,0,0);
+
+function advance(){
+  initAudio();
+  if(state==='boot'&&bootDone)startGame();
+  else if(state==='over')state='initials';
+  else if(state==='leaderboard')startGame();
+}
+
+function backspaceInitial(){if(initials.length>0)initials=initials.slice(0,-1)}
+function enterInitialChar(ch){
+  if(initials.length>=3)return;
+  initials+=ch.toUpperCase();
+  snd('ui');
+  if(initials.length===3){
+    const finalScore=Math.floor(score);
+    if(finalScore>=MIN_SCORE){
+      submitScore(initials,finalScore,accuracy()).then(res=>{
+        leaderboard=res.entries;lbRank=res.rank;
+        state='leaderboard';
+      }).catch(()=>{
+        fetchLeaderboard().then(entries=>{leaderboard=entries});
+        state='leaderboard';
+      });
+    }else{
+      fetchLeaderboard().then(entries=>{leaderboard=entries});
+      lbRank=null;
+      state='leaderboard';
+    }
+  }
+}
+function onInitialKey(e){
+  const key=e.key;
+  if(key==='Backspace'){backspaceInitial();return}
+  if(/^[a-zA-Z]$/.test(key))enterInitialChar(key);
+}
+function initialsTap(pt){
+  const kb=kbMetrics();
+  const c=Math.floor((pt.x-kb.x0)/kb.cw),r=Math.floor((pt.y-kb.y0)/kb.ch);
+  if(r<0||r>=KB_ROWS.length)return;
+  const row=KB_ROWS[r];
+  if(c<0||c>=row.length)return;
+  if(row[c]==='⌫')backspaceInitial();
+  else enterInitialChar(row[c]);
+}
+function pauseTap(pt){
+  if(pauseReason==='build'){
+    if(inRect(pt,BTN_RETURN)){postExit();return}
+    if(inRect(pt,BTN_RESUME))resumeFromPause();
+  }else resumeFromPause();
+}
+function postExit(){try{window.parent.postMessage({type:'arcade:exit'},'*')}catch(err){}}
+
+document.addEventListener('keydown',e=>{
+  if(e.repeat)return;
+  if(paused){if(pauseReason!=='build')resumeFromPause();return}
+  if(state==='initials'){onInitialKey(e);return}
+  if(state==='playing'){
+    initAudio();
+    if(feedback){dismissFeedback();return}
+    if(e.key==='ArrowRight'||e.key==='d')resolve('approve');
+    else if(e.key==='ArrowLeft'||e.key==='a')resolve('reject');
+    else if(e.key==='h'||e.key==='ArrowUp')useHint();
+    return;
+  }
+  advance();
+});
+
+function toLogical(e){
+  const r=cvs.getBoundingClientRect();
+  return{x:(e.clientX-r.left)*(W/r.width),y:(e.clientY-r.top)*(H/r.height)};
+}
+cvs.addEventListener('pointerdown',e=>{
+  e.preventDefault();initAudio();
+  const pt=toLogical(e);
+  if(paused){pauseTap(pt);return}
+  if(state==='initials'){initialsTap(pt);return}
+  if(state!=='playing'){advance();return}
+  if(!card)return;
+  if(feedback){dismissFeedback();return}
+  // Action buttons
+  const b=actionBtns();
+  if(Math.hypot(pt.x-b.app.x,pt.y-b.app.y)<b.app.r+10){resolve('approve');return}
+  if(Math.hypot(pt.x-b.rej.x,pt.y-b.rej.y)<b.rej.r+10){resolve('reject');return}
+  if(Math.hypot(pt.x-W/2,pt.y-b.rej.y)<(IS_MOBILE?32:28)){useHint();return}
+  // Start a drag anywhere else — the whole screen is the card's hitbox
+  card.drag=true;card.dragId=e.pointerId;card.startX=pt.x-card.x;
+  try{cvs.setPointerCapture(e.pointerId)}catch(err){}
+});
+cvs.addEventListener('pointermove',e=>{
+  if(state!=='playing'||!card||!card.drag||e.pointerId!==card.dragId)return;
+  const pt=toLogical(e);
+  card.x=pt.x-card.startX;
+});
+function endPointer(e){
+  if(state!=='playing'||!card||!card.drag||e.pointerId!==card.dragId)return;
+  card.drag=false;card.dragId=null;
+  if(card.x>110)resolve('approve');
+  else if(card.x<-110)resolve('reject');
+}
+cvs.addEventListener('pointerup',endPointer);
+cvs.addEventListener('pointercancel',endPointer);
+cvs.addEventListener('contextmenu',e=>e.preventDefault());
+
+document.getElementById('btn-music').addEventListener('click',e=>{e.stopPropagation();toggleMusic()});
+document.getElementById('btn-sfx').addEventListener('click',e=>{e.stopPropagation();toggleAll()});
+if(musicMuted)document.getElementById('btn-music').classList.add('muted');
+if(sfxMuted){document.getElementById('btn-sfx').classList.add('muted');document.getElementById('btn-sfx').textContent='\u{1F507}';}
+
+// ── Parent app bridge ──────────────────────────────────
+window.addEventListener('message',ev=>{
+  const m=ev.data;
+  if(!m||typeof m!=='object')return;
+  if(m.type==='arcade:build-progress'){
+    build.active=true;build.done=false;build.step=String(m.step||'');
+  }else if(m.type==='arcade:build-complete'){
+    build.active=false;build.done=true;build.ok=m.ok!==false;
+    if(state==='playing'&&!paused){
+      paused=true;pauseReason='build';
+      if(currentTrack)currentTrack.pause();
+      snd('good');
+    }
+  }
+});
+try{window.parent.postMessage({type:'arcade:ready'},'*')}catch(err){}
+
+function resize(){
+  const wr=document.getElementById('w');
+  const s=Math.min(window.innerWidth/W,window.innerHeight/H);
+  wr.style.width=(W*s)+'px';wr.style.height=(H*s)+'px';
+  cvs.style.width=(W*s)+'px';cvs.style.height=(H*s)+'px';
+}
+window.addEventListener('resize',resize);resize();
+
+// Headless-QA hook, only with ?test=1
+if(QS.has('test')){
+  window.__cr={
+    get s(){return{state,reviewed,score,strikes,streak,paused,hintsLeft,
+      verdict:card?(card.sn.v?'bug':'clean'):null,
+      hint:card?card.sn.h:null,hintUsed:card?card.hintUsed:false,
+      inFeedback:!!feedback,needsTap:feedback?!!feedback.needsTap:false}},
+    act:resolve,
+    useHint,
+    next(){if(feedback)feedback.timer=0},
+  };
+}
+
+fetchLeaderboard().then(entries=>{leaderboard=entries}).catch(()=>{});
+requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>

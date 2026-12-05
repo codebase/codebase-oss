@@ -1,0 +1,17 @@
+{
+  "bundle": {
+    "android": {
+      "minSdkVersion": 24
+    }
+  },
+  "plugins": {
+    "deep-link": {
+      "mobile": [
+        {
+          "host": "auth",
+          "pathPrefix": ["/callback"]
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>Pixel Runner - Platformer Game</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="game-container">
+    <canvas id="gameCanvas"></canvas>
+
+    <!-- UI Overlay -->
+    <div class="ui-overlay">
+      <div class="score-panel">
+        <div class="score-label">SCORE</div>
+        <div class="score-value" id="scoreValue">0</div>
+      </div>
+
+      <div class="powerup-panel">
+        <div class="score-label">POWER-UPS</div>
+        <div id="powerupList">
+          <span style="color: #7f8c8d; font-size: 10px;">No active power-ups</span>
+        </div>
+        <div class="powerup-timer" id="powerupTimer" style="display: none;"></div>
+      </div>
+    </div>
+
+    <!-- Controls Hint -->
+    <div class="controls-hint">
+      ← → MOVE &nbsp;&nbsp; ↑ / SPACE JUMP &nbsp;&nbsp; DOUBLE TAP FOR DOUBLE JUMP
+    </div>
+
+    <!-- Touch Controls -->
+    <div class="touch-controls">
+      <button class="touch-btn left" id="touchLeft">◀</button>
+      <button class="touch-btn right" id="touchRight">▶</button>
+      <button class="touch-btn jump" id="touchJump">▲</button>
+    </div>
+
+    <!-- Game Over Screen -->
+    <div class="game-over-screen" id="gameOverScreen">
+      <div class="game-over-title">GAME OVER</div>
+      <div class="final-score" id="finalScore">Score: 0</div>
+      <button class="restart-btn" id="restartBtn">PLAY AGAIN</button>
+    </div>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

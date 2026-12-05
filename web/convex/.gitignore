@@ -1,0 +1,13 @@
+# Compiled TypeScript output — Convex bundles from .ts source directly
+*.js
+*.js.map
+*.d.ts
+*.d.ts.map
+
+# Keep _generated (Convex CLI output) — recursive re-include is required
+# because the broader *.js / *.d.ts rules above match files inside subdirs.
+!_generated/
+!_generated/**
+
+# Docker bind-mount artifacts (entrypoint creates symlinks inside /convex/)
+node_modules

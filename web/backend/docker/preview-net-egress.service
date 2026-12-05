@@ -1,0 +1,13 @@
+[Unit]
+Description=Apply F16 egress isolation for the preview-net Docker bridge
+After=docker.service
+Wants=docker.service
+PartOf=docker.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/local/sbin/preview-net-egress.sh
+
+[Install]
+WantedBy=multi-user.target

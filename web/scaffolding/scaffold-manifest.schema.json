@@ -1,0 +1,505 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Scaffold Manifest",
+  "description": "Canonical metadata for a scaffold under web/scaffolding/<id>/. The manifest is the single source of scaffold knowledge: the engine (web/backend/services/scaffoldRegistry.js) loads every manifest once and never names a scaffold id itself. It drives the validator, the protected-path guard, the system prompt (orientation + digest), the router catalog, project typing, model-tier policy, the build workflow and the smoke-test job. Loader: web/backend/agent/scaffoldManifest.js.",
+  "type": "object",
+  "required": [
+    "scaffoldId",
+    "version",
+    "framework",
+    "previewMode",
+    "previewCommand",
+    "previewCwd",
+    "previewReadyPath",
+    "previewPortEnv",
+    "checkCommand",
+    "entryFiles",
+    "editableFiles",
+    "guardedFiles",
+    "smokeTest",
+    "projectType",
+    "routing",
+    "prompt",
+    "workflow"
+  ],
+  "properties": {
+    "scaffoldId": {
+      "type": "string",
+      "pattern": "^scaffold-[a-z0-9-]+$",
+      "description": "Stable identifier matching the directory name. For a scaffold created from a preset it is the preset's routing id (e.g. scaffold-3d-arena) while the directory is the shared base (scaffold-3d)."
+    },
+    "presets": {
+      "type": "object",
+      "propertyNames": {
+        "pattern": "^[a-z0-9-]+$"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "description": "Fields this preset overrides on the base manifest. The object sections routing/prompt/model/workflow/check merge one level deep; anything else replaces the base value."
+      },
+      "description": "Only on a shared base directory: its presets/<name>/ overlays keyed by name. Each preset ships the genre-specific files (index.html, src/main.js, DESIGN.md, .codebase/ORIENTATION.md) that are copied over the base when a project is created, and its routing id is <base scaffoldId>-<name>. The base itself is not buildable."
+    },
+    "preset": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+$",
+      "description": "Only in a generated project's manifest: which preset of the base directory was overlaid onto it."
+    },
+    "version": {
+      "type": "string",
+      "description": "Semver of the scaffold itself, bumped when invariants change."
+    },
+    "framework": {
+      "type": "string",
+      "enum": [
+        "vanilla-html-js",
+        "threejs-vanilla",
+        "phaser-vite",
+        "threejs-vite",
+        "react-vite",
+        "nextjs-app-router",
+        "nextjs-app-router-turborepo"
+      ]
+    },
+    "projectType": {
+      "type": "string",
+      "enum": [
+        "static",
+        "built-frontend",
+        "nextjs"
+      ],
+      "description": "How the platform builds, validates and serves a project cloned from this scaffold: static = files served as-is, built-frontend = bundler output in buildOutput, nextjs = Next.js dev server / build. Written to the Convex project row at creation."
+    },
+    "routing": {
+      "type": "object",
+      "required": [
+        "family",
+        "kind",
+        "tier"
+      ],
+      "properties": {
+        "family": {
+          "type": "string",
+          "enum": [
+            "app",
+            "game",
+            "base"
+          ],
+          "description": "Which engine policies apply: app, game (bounded first build, play budget, no first-build scope section) or base (the pin-only Base App, Next.js + wagmi, recipe section appended to the orientation)."
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "app",
+            "game"
+          ],
+          "description": "Shown to the routing model next to the label."
+        },
+        "tier": {
+          "type": "string",
+          "enum": [
+            "instant",
+            "bundled"
+          ],
+          "description": "instant = vendored engine, no install; bundled = npm install + bundler build. Must agree with needsInstall."
+        },
+        "label": {
+          "type": "string",
+          "description": "Human name used by the router catalog, the question generator and the frontend catalog."
+        },
+        "use": {
+          "type": "string",
+          "description": "What this skeleton is the right answer for — the router reads this verbatim."
+        },
+        "avoid": {
+          "type": "string",
+          "description": "What it is the WRONG answer for; this is what separates look-alike scaffolds."
+        },
+        "order": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Position in the router's option list (apps first, instant before bundled). Required for every routable scaffold."
+        },
+        "pinOnly": {
+          "type": "boolean",
+          "description": "Never offered to the router; reachable only by an explicit pin (the Base builder)."
+        },
+        "default": {
+          "type": "string",
+          "enum": [
+            "app",
+            "game",
+            "3d-game"
+          ],
+          "description": "The emergency fallback when the routing model is unreachable: the default app, the default 2D game or the default 3D game. At most one scaffold per value."
+        }
+      },
+      "description": "How the scaffold is offered to the routing model and which engine family it belongs to. label/use/avoid/order are required unless pinOnly."
+    },
+    "prompt": {
+      "type": "object",
+      "required": [
+        "orientation",
+        "digest"
+      ],
+      "properties": {
+        "orientation": {
+          "type": "string",
+          "description": "Path (relative to the scaffold root, or to the preset overlay) of the Markdown orientation block the system prompt opens with. Supports the {{IMAGES_LINE}} and {{THREE_INSTANCED_COLOR_RULE}} tokens, which the engine fills with its shared rules."
+        },
+        "conventions": {
+          "type": "string",
+          "description": "Path (relative to the scaffold root) of the Markdown conventions file — how code is written in this scaffold (layout, patterns, verification habits, polish checklists). Injected after RULES.md only when the session's model is served by an in-house provider; every model gets RULES.md, which holds the invariants that break the preview, the build or the platform."
+        },
+        "digest": {
+          "type": "object",
+          "required": [
+            "files"
+          ],
+          "properties": {
+            "files": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "Files the digest covers, in output order (configs, then entries, then components/styles)."
+            },
+            "required": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "Files that are never dropped for budget (the few-shot reference the scaffold exists to deliver). Defaults to every file."
+            },
+            "inline": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "Files inlined whole; everything else is summarised. Defaults to the required list."
+            },
+            "treeDirs": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "Directories listed as a file tree so the model knows what exists without inlining it."
+            },
+            "byteCap": {
+              "type": "integer",
+              "minimum": 1,
+              "description": "Hard ceiling on inlined bytes for this scaffold. Defaults to the engine's 12 KB."
+            }
+          }
+        }
+      },
+      "description": "What the system prompt says about this scaffold: the orientation block and the source digest configuration."
+    },
+    "model": {
+      "type": "object",
+      "properties": {
+        "firstBuild": {
+          "type": "string",
+          "enum": [
+            "fast",
+            "mid",
+            "best"
+          ],
+          "description": "Force this auto-router tier for the first build."
+        },
+        "repair": {
+          "type": "string",
+          "enum": [
+            "fast",
+            "mid",
+            "best"
+          ],
+          "description": "Tier for a repair follow-up (default mid)."
+        },
+        "followUp": {
+          "type": "string",
+          "enum": [
+            "fast",
+            "mid",
+            "best"
+          ],
+          "description": "Tier for a routine follow-up (default fast)."
+        }
+      },
+      "additionalProperties": false,
+      "description": "Auto model-router tier overrides. Absent means the prompt-signal classifier decides."
+    },
+    "workflow": {
+      "type": "object",
+      "required": [
+        "mode",
+        "prebuildPlan"
+      ],
+      "properties": {
+        "mode": {
+          "type": "string",
+          "enum": [
+            "direct",
+            "planned"
+          ],
+          "description": "direct = the model edits immediately with planning/task tools withheld and a green codebase:check ends the first build; planned = the full plan/task workflow."
+        },
+        "prebuildPlan": {
+          "type": "boolean",
+          "description": "Whether the Q&A phase writes a pre-build plan for the first build."
+        },
+        "boundedFirstBuild": {
+          "type": "object",
+          "required": [
+            "entry"
+          ],
+          "properties": {
+            "entry": {
+              "type": "string",
+              "description": "The one file the bounded first build rewrites; named in the zero-tool recovery nudge."
+            }
+          },
+          "description": "The first build runs on the bounded tool surface (no task bookkeeping) and is treated as taskless."
+        }
+      },
+      "description": "Which build workflow the engine runs for projects on this scaffold."
+    },
+    "check": {
+      "type": "object",
+      "properties": {
+        "browserSmoke": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Capabilities the post-build browser smoke must verify (e.g. game). A non-empty list forces the smoke to run even for a static preview."
+        },
+        "rules": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-z0-9-]+$",
+                "description": "Rule module web/scaffolding/_kit/check/rules/<id>.mjs."
+              },
+              "options": {
+                "type": "object",
+                "description": "Passed to the rule as its second argument; each rule documents its own."
+              }
+            },
+            "additionalProperties": false
+          },
+          "description": "The codebase:check rules the shared runner (web/scaffolding/_kit/check/runner.mjs) executes for this scaffold, in order. manifest-integrity always runs first and is not listed."
+        }
+      },
+      "description": "Verification policy beyond checkCommand."
+    },
+    "kit": {
+      "type": "object",
+      "required": [
+        "files"
+      ],
+      "properties": {
+        "files": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "from",
+              "to"
+            ],
+            "properties": {
+              "from": {
+                "type": "string",
+                "pattern": "^[a-z0-9-]+(?:/[a-z0-9.-]+)+$",
+                "description": "Path under web/scaffolding/_kit/."
+              },
+              "to": {
+                "type": "string",
+                "pattern": "^(?!\\.\\./)(?!/).+",
+                "description": "Project-relative destination; the scaffold's own sources import it at this path."
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "additionalProperties": false,
+      "description": "Shared helper files (engine kernels, synth SFX) that live once in web/scaffolding/_kit/ and are copied to `to` when a project is created. The scaffold directory does not carry them; its sources import the destination path."
+    },
+    "node": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Required Node major.minor (or null for no-build scaffolds)."
+    },
+    "packageManager": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "e.g. npm@10, pnpm@9. Null when package management is not part of the runtime/build contract."
+    },
+    "buildCommand": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "lintCommand": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Static-check command (eslint, next lint, tsc --noEmit, etc.). Null when the scaffold doesn't have one. Smoke-tested on every CI run — a scaffold whose own linter fails out of the box poisons every project cloned from it."
+    },
+    "buildOutput": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Relative path to the build artifact directory (e.g. dist, .next)."
+    },
+    "previewMode": {
+      "type": "string",
+      "enum": [
+        "static",
+        "proxy"
+      ],
+      "description": "static = serve files from buildOutput; proxy = boot a dev server and proxy."
+    },
+    "previewCommand": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Optional live-preview command for baseline/HMR preview. Runs from previewCwd. May reference $PORT."
+    },
+    "previewCwd": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Relative working directory for previewCommand. Use '.' for scaffold root."
+    },
+    "previewReadyPath": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "HTTP path probed after previewCommand starts. Defaults to '/'."
+    },
+    "previewPortEnv": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Environment variable populated with the runtime port before previewCommand starts. Usually PORT."
+    },
+    "checkCommand": {
+      "type": "string",
+      "description": "Advisory scaffold-local command that emits model-readable guardrail findings. Defaults to npm run codebase:check."
+    },
+    "expectedEntry": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Single entry file the validator checks (only for static-mode scaffolds)."
+    },
+    "entryFiles": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Files whose existence the validator and protected-path guard enforce."
+    },
+    "editableFiles": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Preferred files/globs for model edits. This is the narrow safe surface surfaced in prompts for lower-capability models."
+    },
+    "guardedFiles": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Structural files/globs that should be changed only for explicit framework/config work or repair."
+    },
+    "starterFiles": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Demo files the model is expected to replace (the starter page first, then example features). Project creation fingerprints them into .codebase/starter-files.json; the starter-file-still-present rule and the engine's untouched-starter gate read that fingerprint instead of matching heading text."
+    },
+    "preinstalledModules": {
+      "type": "boolean",
+      "description": "Whether node_modules ships with the scaffold."
+    },
+    "needsInstall": {
+      "type": "boolean",
+      "description": "Whether the smoke-test runs install before build."
+    },
+    "smokeTest": {
+      "type": "object",
+      "required": [
+        "command",
+        "expectedExitCode"
+      ],
+      "properties": {
+        "command": {
+          "type": "string"
+        },
+        "expectedExitCode": {
+          "type": "integer"
+        },
+        "expectedDistCount": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Optional sanity check on dist size, e.g. '>=3'."
+        },
+        "envRequired": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "lastTestedAt": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "lastTestedSha": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "knownFlaky": {
+      "type": "boolean"
+    },
+    "knownFlakyReason": {
+      "type": "string"
+    },
+    "lastTestedStages": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Health-suite stages that passed at lastTestedSha (install, check, typecheck, build, play). A stage that was skipped is not listed."
+    }
+  }
+}

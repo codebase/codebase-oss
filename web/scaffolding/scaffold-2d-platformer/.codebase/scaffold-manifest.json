@@ -1,0 +1,140 @@
+{
+  "$schema": "../../scaffold-manifest.schema.json",
+  "scaffoldId": "scaffold-2d-platformer",
+  "version": "1.0.0",
+  "framework": "phaser-vite",
+  "projectType": "built-frontend",
+  "routing": {
+    "family": "game",
+    "kind": "game",
+    "tier": "bundled",
+    "label": "2D platformer (Phaser 3)",
+    "use": "Side-scrolling platformers where jumping is the core mechanic: run-and-jump, metroidvania-lite, precision platformers, Mario-likes. Ships coyote time, jump buffering, variable jump height and generated levels.",
+    "avoid": "Single-screen arcade games with no scrolling (scaffold-game).",
+    "order": 11
+  },
+  "prompt": {
+    "orientation": ".codebase/ORIENTATION.md",
+    "conventions": ".codebase/CONVENTIONS.md",
+    "digest": {
+      "files": [
+        "package.json",
+        "index.html",
+        "src/main.js",
+        "src/textures.js"
+      ],
+      "byteCap": 20000
+    }
+  },
+  "workflow": {
+    "mode": "planned",
+    "prebuildPlan": true
+  },
+  "check": {
+    "rules": [
+      {
+        "id": "vite-build",
+        "options": {
+          "dependencies": [
+            "phaser"
+          ]
+        }
+      },
+      {
+        "id": "binary-assets",
+        "options": {
+          "medium": "generated geometry/textures + synth SFX",
+          "hint": "See ART.md: CanvasTexture and composed geometry replace image and model files."
+        }
+      },
+      {
+        "id": "typed-js"
+      },
+      {
+        "id": "bare-imports",
+        "options": {
+          "mode": "package"
+        }
+      },
+      {
+        "id": "frame-loop",
+        "options": {
+          "mode": "three",
+          "extraRaf": "Phaser already owns the loop. Put per-frame work in a scene update(time, delta)."
+        }
+      },
+      {
+        "id": "phaser"
+      },
+      {
+        "id": "svg-path-syntax"
+      },
+      {
+        "id": "missing-named-export"
+      }
+    ]
+  },
+  "kit": {
+    "files": [
+      {
+        "from": "game/sfx.js",
+        "to": "src/sfx.js"
+      },
+      {
+        "from": "game/hiscore-3d.js",
+        "to": "src/hiscore.js"
+      }
+    ]
+  },
+  "node": "22.x",
+  "packageManager": "npm@10",
+  "buildCommand": "npm run build",
+  "lintCommand": "npx tsc --noEmit",
+  "buildOutput": "dist",
+  "previewMode": "static",
+  "previewCommand": "npm run dev -- --host 0.0.0.0 --port $PORT --strictPort",
+  "previewCwd": ".",
+  "previewReadyPath": "/",
+  "previewPortEnv": "PORT",
+  "checkCommand": "npm run codebase:check",
+  "expectedEntry": "dist/index.html",
+  "entryFiles": [
+    "index.html",
+    "src/main.js",
+    "src/textures.js",
+    "vite.config.js",
+    "package.json",
+    ".codebase/codebase-check.mjs"
+  ],
+  "editableFiles": [
+    "src/**/*.js",
+    "styles/**/*.css",
+    "index.html"
+  ],
+  "guardedFiles": [
+    "vite.config.js",
+    "tsconfig.json",
+    "package.json",
+    ".codebase/scaffold-manifest.json",
+    ".codebase/codebase-check.mjs",
+    "dist/**/*",
+    "RULES.md",
+    "CONTEXT.md"
+  ],
+  "preinstalledModules": false,
+  "needsInstall": true,
+  "smokeTest": {
+    "command": "npm run build",
+    "expectedExitCode": 0,
+    "expectedDistCount": ">=3"
+  },
+  "lastTestedAt": "2026-10-03T07:21:40.555Z",
+  "lastTestedSha": "39735fa3",
+  "lastTestedStages": [
+    "build",
+    "check",
+    "install",
+    "play",
+    "typecheck"
+  ]
+}

@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Codebase Chat — Settings</title>
+    <link rel="stylesheet" href="../styles/theme.css" />
+    <link rel="stylesheet" href="./options.css" />
+  </head>
+  <body>
+    <main class="page">
+      <header class="hero">
+        <span class="wordmark" aria-label="Codebase">
+          <svg class="brand-mark" width="22" height="22" viewBox="7 6 6 7" shape-rendering="crispEdges" aria-hidden="true">
+            <g class="fg">
+              <rect width="1" height="1" x="9" y="7" />
+              <rect width="1" height="1" x="10" y="7" />
+              <rect width="1" height="1" x="11" y="7" />
+              <rect width="1" height="1" x="8" y="8" />
+              <rect width="1" height="1" x="8" y="9" />
+              <rect width="1" height="1" x="8" y="10" />
+              <rect width="1" height="1" x="9" y="11" />
+              <rect width="1" height="1" x="10" y="11" />
+              <rect width="1" height="1" x="11" y="11" />
+            </g>
+          </svg>
+          <span class="word">odebase</span>
+        </span>
+        <h1>Sign in once, chat from anywhere.</h1>
+        <p class="lede">
+          A v1 API key with the <code>chat:read</code> and <code>chat:write</code> scopes is all this extension needs.
+          The key lives in your browser profile only — never synced, never sent anywhere except your Codebase API base.
+        </p>
+        <span class="future">Native desktop and mobile clients ship with one-click device-code login. The extension migrates when that lands.</span>
+      </header>
+
+      <section class="grid">
+        <article class="card" id="auth-card" aria-labelledby="auth-title">
+          <header class="card-head">
+            <h2 id="auth-title">1. Connect your account</h2>
+            <span id="connection-pill" class="chip"><span class="dot"></span> <span class="conn-label">checking…</span></span>
+          </header>
+
+          <fieldset class="field">
+            <legend>API base</legend>
+            <div class="segmented" role="radiogroup" aria-label="API base">
+              <label><input type="radio" name="apiBasePreset" value="production" /><span>Production</span></label>
+              <label><input type="radio" name="apiBasePreset" value="localhost" /><span>Localhost</span></label>
+              <label><input type="radio" name="apiBasePreset" value="custom" /><span>Custom</span></label>
+            </div>
+            <input id="apiBase" type="url" autocomplete="off" spellcheck="false" placeholder="https://api.codebase.design" />
+            <small class="muted small">Production hits <code>api.codebase.design</code>. Localhost is for backend devs running <code>web/dev.sh</code>.</small>
+          </fieldset>
+
+          <div id="signed-out" class="signin">
+            <label class="field">
+              <span>API key</span>
+              <input id="apiKey" type="password" autocomplete="off" spellcheck="false" placeholder="cbd_live_…" />
+              <small class="muted small">Need one? <a id="mintKey" href="#" target="_blank" rel="noopener noreferrer">Mint a key in Settings → API keys</a>.</small>
+            </label>
+            <div class="actions">
+              <button id="save" class="primary" type="button">Save & test</button>
+              <button id="test" class="ghost" type="button">Test only</button>
+              <span id="status" class="status" role="status" aria-live="polite"></span>
+            </div>
+          </div>
+
+          <div id="signed-in" class="signed-in" hidden>
+            <div class="key-display">
+              <div class="key-meta">
+                <span class="muted small">Signed in with key</span>
+                <code id="keyFingerprint" class="key-fp">—</code>
+              </div>
+              <button id="signOut" type="button" class="danger">Sign out</button>
+            </div>
+            <div class="actions">
+              <button id="testConnected" class="ghost" type="button">Test connection</button>
+              <span id="status2" class="status" role="status" aria-live="polite"></span>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" aria-labelledby="prefs-title">
+          <header class="card-head">
+            <h2 id="prefs-title">2. Preferences</h2>
+          </header>
+          <div class="prefs">
+            <label class="toggle"><input id="pref-notifications" type="checkbox" /><span class="track"></span><span class="row"><strong>Desktop notifications</strong><em class="muted small">A native banner when a new message arrives in any room you've muted-by-closing.</em></span></label>
+            <label class="toggle"><input id="pref-sound" type="checkbox" /><span class="track"></span><span class="row"><strong>Subtle ding</strong><em class="muted small">A short tone, generated in-browser. No audio file ships with the extension.</em></span></label>
+            <label class="toggle"><input id="pref-timestamps" type="checkbox" /><span class="track"></span><span class="row"><strong>Show timestamps</strong><em class="muted small">Hide for a cleaner thread; hover any message to see the exact time.</em></span></label>
+            <label class="toggle"><input id="pref-enter" type="checkbox" /><span class="track"></span><span class="row"><strong>Enter sends</strong><em class="muted small">Off → Shift+Enter to send, Enter inserts a newline.</em></span></label>
+            <label class="field">
+              <span>Theme</span>
+              <select id="pref-theme">
+                <option value="system">Follow system</option>
+                <option value="light">Light</option>
+                <option value="dark">Dark</option>
+              </select>
+            </label>
+          </div>
+        </article>
+
+        <article class="card" aria-labelledby="docs-title">
+          <header class="card-head">
+            <h2 id="docs-title">3. Reference</h2>
+          </header>
+          <ul id="docs" class="docs-grid"></ul>
+          <p class="muted small foot-note">
+            Slash commands inside the popup or side panel: <code>/docs chat</code>, <code>/docs api-keys</code>, <code>/help</code>, <code>/settings</code>, <code>/clear</code>.
+          </p>
+        </article>
+
+        <article class="card" aria-labelledby="privacy-title">
+          <header class="card-head">
+            <h2 id="privacy-title">Privacy</h2>
+            <span class="chip">Local-only</span>
+          </header>
+          <ul class="bullets">
+            <li>Your API key is stored in <code>chrome.storage.local</code>. It is per-profile and never synced.</li>
+            <li>The extension only talks to the <strong>API base</strong> you configure — production by default.</li>
+            <li>No third-party telemetry. No analytics. No content scripts on arbitrary pages.</li>
+            <li>Source: <a id="sourceLink" href="#" target="_blank" rel="noopener noreferrer">extensions/chrome</a>. MV3 manifest auditable.</li>
+          </ul>
+        </article>
+      </section>
+
+      <footer class="foot muted small">
+        v<span id="version"></span> · MIT · Built for Codebase Design · <a href="#" id="reportBug" target="_blank" rel="noopener noreferrer">Report an issue</a>
+      </footer>
+    </main>
+
+    <script type="module" src="./options.ts"></script>
+  </body>
+</html>

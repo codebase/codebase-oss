@@ -1,0 +1,60 @@
+#!/usr/bin/env sh
+
+# ─────────────────────────────────────────────────────────
+# Pre-commit hook — Codebase Design
+# Enforces quality gates before code reaches the repository.
+# ─────────────────────────────────────────────────────────
+
+# ── 1. Run lint-staged (ESLint on staged files) ──────────
+# lint-staged exits non-zero when no staged files match its globs.
+# Under sh -e (set by husky), that aborts the entire hook.
+# Only fail if lint-staged found actual lint errors (exit code 1), not "no matches."
+# Covers TS/TSX across the monorepo plus JS in web/backend/ — see package.json
+# lint-staged config for the authoritative glob list.
+STAGED_LINTABLE=$(git diff --cached --name-only --diff-filter=ACM | grep -E '\.(ts|tsx|js)$' || true)
+if [ -n "$STAGED_LINTABLE" ]; then
+  npx lint-staged
+fi
+
+# ── 2. Debug artifact scan ───────────────────────────────
+# Get staged files (Added, Copied, Modified only)
+STAGED=$(git diff --cached --name-only --diff-filter=ACM | grep -E '\.(ts|tsx|js|jsx)$' | grep -v 'node_modules' | grep -v '\.next' | grep -v 'generated-projects' || true)
+
+if [ -n "$STAGED" ]; then
+  # 2a. Check for .skip() and .only() in test files
+  TEST_FILES=$(echo "$STAGED" | grep -E '\.(test|spec)\.(ts|tsx|js|jsx)$' || true)
+  if [ -n "$TEST_FILES" ]; then
+    SKIP_HITS=$(echo "$TEST_FILES" | xargs grep -n '\.skip(' 2>/dev/null || true)
+    ONLY_HITS=$(echo "$TEST_FILES" | xargs grep -n '\.only(' 2>/dev/null || true)
+    if [ -n "$SKIP_HITS" ] || [ -n "$ONLY_HITS" ]; then
+      echo ""
+      echo "❌ Found .skip() or .only() in test files:"
+      [ -n "$SKIP_HITS" ] && echo "$SKIP_HITS"
+      [ -n "$ONLY_HITS" ] && echo "$ONLY_HITS"
+      echo ""
+      echo "Remove focused/skipped tests before committing."
+      exit 1
+    fi
+  fi
+
+  # 2b. Check for debugger statements (all files)
+  DEBUGGER_HITS=$(echo "$STAGED" | xargs grep -n '^\s*debugger\s*;*\s*$' 2>/dev/null || true)
+  if [ -n "$DEBUGGER_HITS" ]; then
+    echo ""
+    echo "❌ Found debugger statement(s):"
+    echo "$DEBUGGER_HITS"
+    echo ""
+    echo "Remove debugger statements before committing."
+    exit 1
+  fi
+fi
+
+# ── 3. Fallow changed-code audit (ADVISORY — never blocks) ─
+# Surfaces complexity/dead-code/duplication introduced by this change so the
+# 909-large-function count ratchets down instead of up. Deliberately
+# non-blocking: pre-existing debt in a touched file shouldn't stop a commit.
+if [ -n "$STAGED" ] && command -v npx >/dev/null 2>&1; then
+  (cd web && timeout 30 npx -y fallow audit 2>/dev/null | grep -E "^(x|!)" | head -10) || true
+fi
+
+echo "✅ Pre-commit checks passed"

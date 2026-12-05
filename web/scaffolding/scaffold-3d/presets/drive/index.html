@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <title>3D Driving</title>
+  <link rel="stylesheet" href="styles/game.css" />
+  <!--
+    Three.js is an ES module and ships no global. It is resolved via this
+    import map, NOT a bundler and NOT a CDN (CDN URLs 404 in the preview).
+    vendor/three.module.js internally imports ./three.core.js — both are
+    vendored together. To use an addon (e.g. OrbitControls), vendor it under
+    vendor/addons/ and add a "three/addons/" entry here first.
+  -->
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "./vendor/three.module.js"
+    }
+  }
+  </script>
+</head>
+<body>
+  <div id="app"></div>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,2469 @@
+{
+  "common": {
+    "loading": "로딩 중…",
+    "save": "저장",
+    "cancel": "취소",
+    "close": "닫기",
+    "back": "뒤로",
+    "next": "다음",
+    "continue": "계속",
+    "confirm": "확인",
+    "delete": "삭제",
+    "edit": "편집",
+    "settings": "설정"
+  },
+  "appShell": {
+    "sidebar": {
+      "newChat": "새 채팅",
+      "collapseSidebar": "사이드바 접기",
+      "expandSidebar": "사이드바 펼치기",
+      "searchPlaceholder": "검색...",
+      "searchShortcut": "검색 (⌘K)",
+      "searchCommandAria": "검색 (Command+K)",
+      "currentProject": "현재 프로젝트",
+      "building": "빌드 중...",
+      "untitled": "제목 없음",
+      "settings": "설정",
+      "connected": "연결됨",
+      "reconnecting": "다시 연결 중...",
+      "reconnectingWithCount": "다시 연결 중... ({count})",
+      "retryNow": "다시 연결 중... 클릭하여 즉시 재시도",
+      "retryNowWithCount": "다시 연결 중 ({count}회 시도) - 클릭하여 즉시 재시도",
+      "reconnect": "다시 연결",
+      "nav": {
+        "build": "빌드",
+        "home": "홈",
+        "projects": "프로젝트",
+        "templates": "템플릿",
+        "chat": "채팅",
+        "referrals": "추천"
+      },
+      "community": {
+        "gallery": "갤러리"
+      },
+      "sections": {
+        "favorites": "즐겨찾기",
+        "recentProjects": "최근 프로젝트"
+      },
+      "empty": {
+        "gallery": "갤러리에 항목이 없습니다",
+        "favorites": "즐겨찾기가 없습니다",
+        "recentProjects": "최근 프로젝트가 없습니다"
+      }
+    }
+  },
+  "settings": {
+    "status": {
+      "loadingAccountSettings": "계정 설정을 불러오는 중",
+      "authRequiredTitle": "로그인이 필요합니다",
+      "authRequiredBody": "계정 설정은 로그인한 사용자만 이용할 수 있습니다."
+    },
+    "language": {
+      "title": "언어",
+      "description": "앱 전체에서 사용할 언어를 선택합니다. 번역되지 않은 문구는 영어로 표시됩니다.",
+      "label": "표시 언어",
+      "saved": "언어가 업데이트되었습니다",
+      "saveError": "언어를 업데이트하지 못했습니다. 다시 시도해주세요."
+    },
+    "tabs": {
+      "profile": {
+        "title": "프로필",
+        "description": "신원 및 계정 기본 정보",
+        "pageDescription": "본인의 신원 정보와 계정 메타데이터입니다."
+      },
+      "development": {
+        "title": "개발",
+        "description": "빌드 워크플로의 기본 설정",
+        "pageDescription": "편집, 모델 선택, 인터페이스 동작의 기본값입니다."
+      },
+      "billing": {
+        "title": "결제",
+        "description": "요금제, 크레딧, 사용량 정보",
+        "pageDescription": "실시간 결제 시스템의 현재 요금제 및 크레딧 상태입니다."
+      },
+      "security": {
+        "title": "보안",
+        "description": "현재 인증 및 지갑 상태",
+        "pageDescription": "현재 인증 상태와 지갑/계정 상태입니다."
+      },
+      "team": {
+        "title": "팀",
+        "description": "시트, 역할, 결제 소유자 및 이전",
+        "pageDescription": "Reserve team seats, roles, billing-owner, shared credential, team API-key, and project-transfer controls."
+      },
+      "usage": {
+        "title": "Usage",
+        "description": "Live build, token, and invoice telemetry",
+        "pageDescription": "Track live token, billing, rate-limit, and build-queue telemetry for this account."
+      },
+      "notifications": {
+        "title": "Notifications",
+        "description": "Deploy, domain, billing, and incident email",
+        "pageDescription": "Choose which deployment, domain, billing, security, and incident emails reach your inbox."
+      },
+      "privacy": {
+        "title": "Privacy",
+        "description": "Data export and account deletion",
+        "pageDescription": "Export your account data or request reviewed account deletion with billing, project, referral, and audit-log warnings."
+      },
+      "domains": {
+        "title": "Domains",
+        "description": "DNS, TLS, and custom hostname status",
+        "pageDescription": "Inspect DNS, verification, and TLS state for Codebase-managed and custom hostnames."
+      },
+      "api-keys": {
+        "title": "API Keys",
+        "description": "Scoped access for CLI and integrations",
+        "pageDescription": "Create, rotate, and revoke scoped credentials for integrations and automation."
+      },
+      "credentials": {
+        "title": "Credentials",
+        "description": "Encrypted deploy and service secrets",
+        "pageDescription": "Store encrypted deploy and service secrets for first-party and third-party integrations."
+      },
+      "webhooks": {
+        "title": "Webhooks",
+        "description": "Build, deploy, and billing event delivery",
+        "pageDescription": "Review the supported event catalog, delivery semantics, retry schedule, and signing requirements."
+      },
+      "referrals": {
+        "title": "추천",
+        "description": "추천 코드를 공유하고 크레딧을 받으세요",
+        "pageDescription": "친구를 초대하고 친구가 빌드할 때 크레딧을 받으세요."
+      },
+      "legal": {
+        "title": "법적 고지",
+        "description": "서비스 약관 및 개인정보 보호정책",
+        "pageDescription": "서비스 약관, 개인정보 보호정책 및 사용자 데이터 권리입니다."
+      },
+      "invites": {
+        "title": "초대",
+        "description": "친구를 위한 초대 코드",
+        "pageDescription": "초대 코드를 공유해 다른 사람이 Codebase에 참여하도록 하세요."
+      }
+    },
+    "profile": {
+      "accountInformation": {
+        "title": "계정 정보",
+        "description": "현재 계정에 저장된 기본 신원 항목을 관리합니다.",
+        "unnamedAccount": "이름 없는 계정",
+        "noEmail": "등록된 이메일 없음",
+        "memberSince": "{date}부터 회원",
+        "developmentPreview": "개발 미리보기"
+      },
+      "fields": {
+        "displayName": "표시 이름",
+        "email": "이메일",
+        "avatarUrl": "아바타 URL",
+        "accountId": "계정 ID"
+      },
+      "errors": {
+        "displayNameRequired": "표시 이름은 필수입니다.",
+        "avatarProtocol": "아바타 URL은 http 또는 https를 사용해야 합니다.",
+        "avatarInvalid": "아바타 URL은 올바른 URL이어야 합니다."
+      },
+      "actions": {
+        "saveProfile": "프로필 저장"
+      },
+      "notifications": {
+        "savedTitle": "프로필이 저장되었습니다",
+        "savedMessage": "계정 프로필이 업데이트되었습니다.",
+        "saveFailedTitle": "저장 실패",
+        "saveFailedMessage": "프로필을 저장할 수 없습니다."
+      }
+    },
+    "referrals": {
+      "panel": {
+        "authRequired": "리퍼럴 대시보드에 액세스하려면 로그인하세요.",
+        "code": {
+          "currentLabel": "내 리퍼럴 코드",
+          "changeTitle": "리퍼럴 코드 변경",
+          "generateTitle": "리퍼럴 코드 생성",
+          "formatDescription": "형식: 이름-숫자 (예: josh-42069). 숫자가 없는 베니티 코드는 관리자 전용입니다.",
+          "claim": "등록",
+          "autoGenerate": "자동 생성",
+          "cancel": "취소",
+          "generateError": "코드 생성 실패 ({status})",
+          "networkError": "네트워크 오류",
+          "invalidFormat": "Format: letters, digits, and hyphens. 3–24 chars."
+        },
+        "copy": {
+          "copied": "복사됨!",
+          "copyLink": "링크 복사",
+          "editCode": "코드 편집",
+          "copyReferralLink": "리퍼럴 링크 복사"
+        },
+        "share": {
+          "share": "공유",
+          "title": "링크 공유",
+          "navigatorTitle": "Codebase 참여",
+          "xText": "이것이 모든 것을 바꿉니다. 이 도구로 한 줄의 코드도 작성하지 않고 한 시간 만에 9개월의 시간과 수천 달러의 개발 비용을 절약했습니다.",
+          "onX": "X에서 공유",
+          "onLinkedIn": "LinkedIn에서 공유",
+          "onReddit": "Reddit에서 공유",
+          "redditTitle": "코드 없이 앱 만들기",
+          "helper": "어디서든 링크를 공유하세요. 클릭할 때마다 다음 등급에 가까워집니다."
+        },
+        "metrics": {
+          "clicks": "클릭",
+          "signups": "가입",
+          "conversions": "전환",
+          "hosting": "호스팅"
+        },
+        "events": {
+          "title": "최근 활동",
+          "empty": "아직 이벤트가 없습니다. 코드를 공유하여 시작하세요!",
+          "headers": {
+            "event": "이벤트",
+            "when": "시간"
+          }
+        },
+        "rewards": {
+          "title": "획득한 크레딧",
+          "note": "모든 보상은 30일(Net 30) 후 확정됩니다. 보류 중인 보상은 지급 전 사기 검사를 거칠 수 있습니다.",
+          "headers": {
+            "type": "유형",
+            "credits": "크레딧",
+            "status": "상태",
+            "when": "시간"
+          },
+          "statuses": {
+            "paid": "지급됨",
+            "pending": "대기 중",
+            "vesting": "베스팅 · {days}일"
+          },
+          "vestsOn": "{date}에 확정",
+          "types": {
+            "tierBonus": "{tier}등급 보너스"
+          }
+        },
+        "network": {
+          "title": "리퍼럴 네트워크",
+          "empty": "사람들이 코드를 사용하면 여기에서 리퍼럴 네트워크가 성장합니다. 각 사람은 단계를 거칩니다: 클릭 → 가입 → 전환 → 호스팅.",
+          "count": "{count, plural, other {네트워크에 추천된 사용자 #명}}",
+          "more": "네트워크에 +{count}명 더",
+          "userFallback": "사용자 {id}",
+          "stageDescriptions": {
+            "click": "링크 방문",
+            "signup": "계정 생성",
+            "conversion": "첫 유료 빌드",
+            "hosting": "프로젝트 배포"
+          },
+          "headers": {
+            "user": "사용자",
+            "stage": "단계",
+            "joined": "참여일"
+          }
+        },
+        "stages": {
+          "click": "클릭",
+          "signup": "가입",
+          "conversion": "전환",
+          "hosting": "호스팅"
+        },
+        "tiers": {
+          "title": "등급 진행",
+          "none": "아직 등급 없음",
+          "conversionCount": "{count, plural, other {전환 #건}}",
+          "maxReached": "최고 등급 달성!",
+          "next": "다음: {threshold}에서 {label} (보너스 {credits} 크레딧)",
+          "start": "코드를 공유하여 등급을 올리기 시작하세요",
+          "threshold": "전환 {count}건",
+          "bonusCredits": "+{credits} 크레딧",
+          "labels": {
+            "referrer": "추천인",
+            "connector": "커넥터",
+            "superReferrer": "슈퍼 추천인",
+            "communityBuilder": "커뮤니티 빌더",
+            "foundingPartner": "창립 파트너"
+          }
+        },
+        "chart": {
+          "title": "리퍼럴 활동 (60일)",
+          "empty": "아직 리퍼럴 이벤트가 없습니다. 코드를 공유하여 활동을 확인하세요.",
+          "series": {
+            "clicks": "클릭",
+            "signups": "가입",
+            "conversions": "전환",
+            "hosting": "호스팅"
+          }
+        },
+        "errors": {
+          "genericTitle": "Couldn't load this section",
+          "retry": "Try again"
+        }
+      }
+    },
+    "saveStatus": {
+      "saving": "저장 중…",
+      "saved": "저장됨",
+      "error": "저장 실패"
+    },
+    "billing": {
+      "usageDashboard": {
+        "tabs": {
+          "usage": "사용량",
+          "invoices": "청구서 ({count})"
+        },
+        "summary": {
+          "totalTokens": "총 토큰",
+          "totalCost": "총 비용",
+          "builds30d": "빌드 (30일)",
+          "modelsUsed": "사용 모델 수"
+        },
+        "charts": {
+          "dailyTokensTitle": "일별 토큰",
+          "dailyCostTitle": "일별 비용",
+          "noUsage": "지난 30일간 기록된 사용량이 없습니다.",
+          "noCost": "지난 30일간 기록된 비용이 없습니다.",
+          "tokens": "토큰",
+          "cost": "비용",
+          "dateLabel": "{label}"
+        },
+        "models": {
+          "title": "모델별 소비량",
+          "empty": "아직 모델 사용 내역이 없습니다.",
+          "headers": {
+            "model": "모델",
+            "inputTokens": "입력 토큰",
+            "outputTokens": "출력 토큰",
+            "cost": "비용",
+            "builds": "빌드"
+          }
+        },
+        "invoiceFilters": {
+          "all": "전체 ({count})",
+          "current": "진행 중",
+          "closed": "마감"
+        },
+        "invoiceStatuses": {
+          "current": "진행 중",
+          "currentInProgress": "진행 중 (처리 중)",
+          "closed": "마감"
+        },
+        "invoices": {
+          "download": "다운로드",
+          "successFailure": "성공 {success} · 실패 {failed}",
+          "empty": {
+            "noInvoices": "아직 청구서가 없습니다. 첫 청구 기간이 마감되면 표시됩니다.",
+            "noFilteredInvoices": "{filter} 필터와 일치하는 청구서가 없습니다."
+          },
+          "headers": {
+            "period": "기간",
+            "status": "상태",
+            "builds": "빌드",
+            "models": "모델",
+            "tokens": "토큰",
+            "grossCost": "총 비용",
+            "due": "청구 금액"
+          }
+        },
+        "statement": {
+          "title": "CODEBASE 사용 명세서",
+          "period": "기간: {period}",
+          "builds": "빌드: {count}",
+          "successful": "성공: {count}",
+          "failed": "실패: {count}",
+          "tokens": "토큰: {tokens}",
+          "modelsUsed": "사용 모델 수: {count}",
+          "costSummary": "비용 요약",
+          "grossCost": "총 비용: {cost}",
+          "creditsApplied": "적용 크레딧: -{cost}",
+          "researchDiscount": "연구 프로그램 할인: 100%",
+          "amountDue": "청구 금액: $0.00",
+          "status": "상태: {status}",
+          "generated": "생성 시각: {date}",
+          "researchNote": "연구 프로그램 기간 중 사용량은 청구되지 않습니다.",
+          "portalNote": "세금 계산서와 결제 내역은 Stripe 청구 포털에서 확인하세요."
+        }
+      }
+    }
+  },
+  "projects": {
+    "metadata": {
+      "title": "프로젝트",
+      "description": "프로젝트를 관리합니다. 폴더로 정리하고, 검색, 정렬하며 빌드 상태를 추적하세요."
+    },
+    "table": {
+      "name": "이름",
+      "status": "상태",
+      "model": "모델",
+      "created": "생성일",
+      "updated": "업데이트",
+      "files": "파일",
+      "builds": "빌드"
+    },
+    "status": {
+      "created": "생성됨",
+      "building": "빌드 중",
+      "completed": "완료됨",
+      "failed": "실패"
+    },
+    "time": {
+      "justNow": "방금 전",
+      "minutesAgo": "{count}분 전",
+      "hoursAgo": "{count}시간 전",
+      "daysAgo": "{count}일 전",
+      "monthsAgo": "{count}개월 전"
+    },
+    "folders": {
+      "title": "폴더",
+      "live": "라이브",
+      "allProjects": "모든 프로젝트",
+      "newFolder": "새 폴더",
+      "folderName": "폴더 이름",
+      "rename": "이름 변경",
+      "delete": "삭제",
+      "create": "생성"
+    },
+    "page": {
+      "title": "프로젝트",
+      "projectCount": "{count, plural, other {프로젝트 {count}개}}",
+      "inThisFolder": "이 폴더 내",
+      "untitled": "이름 없는 프로젝트"
+    },
+    "sections": {
+      "favorites": "즐겨찾기",
+      "recent": "최근",
+      "showLess": "간략히 보기",
+      "more": "더 보기...",
+      "allProjects": "모든 프로젝트"
+    },
+    "controls": {
+      "searchPlaceholder": "프로젝트 검색...",
+      "visibilityAll": "전체",
+      "visibilityPrivate": "비공개",
+      "visibilityPublic": "공개",
+      "sortUpdatedAt": "최근 업데이트",
+      "sortCreatedAt": "생성일",
+      "sortName": "이름",
+      "sortStatus": "상태",
+      "newProject": "새 프로젝트",
+      "openFolders": "폴더 열기"
+    },
+    "empty": {
+      "noProjectsFound": "프로젝트를 찾을 수 없습니다",
+      "connecting": "연결 중...",
+      "tryDifferentSearch": "다른 검색어를 시도해보세요",
+      "noPrivateProjects": "비공개 프로젝트가 없습니다",
+      "noPublicProjects": "공개 프로젝트가 없습니다",
+      "createFirst": "첫 프로젝트를 만들어 시작하세요",
+      "waitingForDatabase": "데이터베이스 연결을 기다리는 중",
+      "createProject": "프로젝트 생성"
+    },
+    "actions": {
+      "openWorkspace": "워크스페이스에서 열기",
+      "downloading": "다운로드 중...",
+      "download": "다운로드",
+      "rename": "이름 변경",
+      "moveToFolder": "폴더로 이동",
+      "makePublic": "공개로 전환",
+      "makePrivate": "비공개로 전환",
+      "removeTemplate": "템플릿 해제",
+      "setAsTemplate": "템플릿으로 설정",
+      "copyLink": "링크 복사",
+      "delete": "삭제",
+      "renameProject": "프로젝트 이름 변경",
+      "projectName": "프로젝트 이름",
+      "moveTitle": "폴더로 이동",
+      "selectFolder": "폴더 선택",
+      "chooseFolder": "폴더를 선택하세요",
+      "rootFolder": "모든 프로젝트 (루트)",
+      "templateTitle": "템플릿으로 설정",
+      "templateDescription": "이 프로젝트를 템플릿으로 설정하면 공개되며, 다른 사용자가 빌드의 시작점으로 사용할 수 있습니다.",
+      "templateDescriptionLabel": "템플릿 설명 (선택사항)",
+      "templateDescriptionPlaceholder": "이 템플릿이 만드는 결과물을 설명하세요...",
+      "deleteTitle": "프로젝트 삭제",
+      "deleteDescriptionBefore": "정말로 다음을 삭제하시겠습니까: ",
+      "deleteDescriptionAfter": "? 이 작업은 되돌릴 수 없습니다."
+    }
+  },
+  "workspace": {
+    "redirect": {
+      "creating": "워크스페이스 생성 중..."
+    },
+    "notifications": {
+      "exportStartedTitle": "내보내기 시작됨",
+      "exportStartedMessage": "프로젝트 ZIP 파일을 다운로드 중입니다.",
+      "downloadFailedTitle": "다운로드 실패",
+      "downloadFailedMessage": "프로젝트를 내보내는 중 문제가 발생했습니다.",
+      "downloadSignInRequired": "이 프로젝트를 ZIP으로 다운로드하려면 로그인하세요.",
+      "connectionLostTitle": "연결이 끊어졌습니다",
+      "connectionLostMessage": "백엔드에 연결할 수 없습니다. 다시 시도해주세요.",
+      "couldNotGoBackTitle": "이전으로 돌아갈 수 없습니다",
+      "couldNotGoBackMessage": "연결이 끊어졌습니다 - 다시 연결한 후 시도해주세요."
+    },
+    "advanced": {
+      "progress": {
+        "analyzing": "요청 분석 중...",
+        "revisingPlan": "계획 수정 중...",
+        "startingBuild": "빌드 시작 중...",
+        "startingFromPlan": "계획에서 빌드 시작 중...",
+        "loadingPreviousQuestion": "이전 질문 불러오는 중...",
+        "fixingPreviewErrors": "미리보기 오류 수정 중..."
+      },
+      "messages": {
+        "uploadedPlan": "plan.md를 업로드했습니다"
+      }
+    },
+    "easy": {
+      "headlines": [
+        "상상하는 모든 것을 빌드하세요",
+        "실시간으로 빌드. 모든 줄이 당신 것.",
+        "아이디어에서 앱까지 단 몇 분",
+        "설명하면, 우리가 빌드합니다."
+      ],
+      "subtitle": "간단한 프롬프트로 시작하여 앱이 만들어지는 모습을 지켜보세요.",
+      "describeNext": "다음에 무엇을 빌드할지 설명하세요...",
+      "describeChanges": "변경 사항을 설명하세요...",
+      "openMenu": "메뉴 열기",
+      "planName": "{planName} 요금제",
+      "creditsRemaining": "남은 크레딧 {count}",
+      "buildLog": "빌드 로그",
+      "closeLog": "로그 패널 닫기",
+      "waitingForActivity": "빌드 활동을 기다리는 중...",
+      "stepsCompleted": "{count, plural, other {{count}단계 완료}}",
+      "tapForDetails": "탭하여 진행 상황 보기",
+      "viewDetails": "세부 정보 보기",
+      "yourApp": "내 앱",
+      "toolbar": {
+        "mobile": "모바일",
+        "tablet": "태블릿",
+        "desktop": "데스크톱",
+        "openNewTab": "새 탭에서 열기",
+        "downloadZip": "ZIP 다운로드",
+        "download": "다운로드",
+        "publishGallery": "갤러리에 게시",
+        "unpublish": "게시 취소",
+        "published": "게시됨",
+        "publish": "게시",
+        "advanced": "고급",
+        "appPreview": "앱 미리보기"
+      },
+      "connecting": "서버에 연결 중..."
+    },
+    "tabBar": {
+      "files": "파일",
+      "settings": "설정"
+    },
+    "bottomPanel": {
+      "logs": "로그",
+      "history": "기록"
+    },
+    "logsPanel": {
+      "building": "빌드 중",
+      "waitingActivity": "활동 대기 중",
+      "eventCount": "{count, plural, other {이벤트 {count}개}}",
+      "waitingEvents": "빌드 이벤트를 기다리는 중...",
+      "eventsStream": "이벤트가 실시간으로 스트리밍됩니다",
+      "buildLogsAppear": "빌드 로그가 여기에 표시됩니다",
+      "copy": "복사",
+      "copied": "복사됨",
+      "sendToChat": "채팅으로 보내기"
+    },
+    "editPanel": {
+      "fileUpdated": "파일이 업데이트되었습니다.",
+      "applyingEdits": "파일에 편집을 적용 중...",
+      "backendFailed": "편집 백엔드에 연결할 수 없습니다. 다시 시도해주세요.",
+      "selectFilePrefix": "파일을 선택하고 클릭하여",
+      "aiSuggestions": "AI 제안",
+      "selectFileSuffix": " 편집을 시작하세요.",
+      "editingFile": "{path} 편집 중",
+      "emptyFile": "이 파일에서 변경할 내용을 설명하세요.",
+      "you": "사용자",
+      "ai": "AI",
+      "thinking": "생각 중...",
+      "placeholder": "편집을 요청하세요...",
+      "send": "전송"
+    },
+    "promptBar": {
+      "placeholder": "앱을 빌드하기 위해 채팅하세요...",
+      "clearInput": "입력 지우기",
+      "selectModel": "모델 선택",
+      "selectAiModel": "AI 모델 선택",
+      "free": "무료",
+      "usePlan": "plan.md 사용",
+      "enhancePrompt": "프롬프트 향상",
+      "expandEditor": "편집기 확장",
+      "expandPromptEditor": "프롬프트 편집기 확장",
+      "create": "생성",
+      "editPrompt": "프롬프트 편집",
+      "enhanceWithAi": "AI로 향상",
+      "charCount": "{count}자",
+      "undo": "실행 취소",
+      "errors": {
+        "rateLimit": "요청이 너무 많습니다. 잠시 후 다시 시도해주세요.",
+        "enhancementUnavailable": "프롬프트 향상을 사용할 수 없습니다.",
+        "alreadyGood": "이 프롬프트는 이미 충분히 구체적입니다."
+      }
+    },
+    "planImport": {
+      "title": "plan.md 사용",
+      "upload": "업로드",
+      "charCount": "{count}자",
+      "placeholder": "여기에 plan.md를 붙여넣으세요...",
+      "textareaAria": "마크다운 계획 콘텐츠",
+      "cancel": "취소",
+      "startBuild": "빌드 시작"
+    },
+    "filesPanel": {
+      "confirmDelete": "{name}을(를) 삭제하시겠습니까?",
+      "filePlaceholder": "file-name.tsx",
+      "folderPlaceholder": "folder-name",
+      "newFile": "새 파일",
+      "newFolder": "새 폴더",
+      "rename": "이름 변경",
+      "delete": "삭제",
+      "projectFiles": "프로젝트 파일",
+      "documentation": "문서",
+      "emptyTitle": "아직 파일이 없습니다",
+      "emptyBody": "빌드가 끝나면 파일이 여기에 표시됩니다."
+    },
+    "completionCard": {
+      "ready": "준비됨"
+    }
+  },
+  "gallery": {
+    "metadata": {
+      "title": "갤러리",
+      "description": "커뮤니티가 빌드한 앱을 둘러보세요. 미리보고, 포크하여, 어떤 프로젝트든 자신의 시작점으로 사용하세요.",
+      "breadcrumbs": {
+        "home": "홈",
+        "gallery": "갤러리"
+      }
+    },
+    "hero": {
+      "title": "갤러리",
+      "subtitle": "커뮤니티가 빌드한 앱들. 둘러보고, 미리보고, 어떤 프로젝트든 자신의 시작점으로 사용하세요."
+    },
+    "search": {
+      "placeholder": "프로젝트 검색...",
+      "aria": "갤러리 프로젝트 검색"
+    },
+    "sort": {
+      "aria": "프로젝트 정렬",
+      "recent": "최근",
+      "views": "조회수 많은 순",
+      "forks": "포크 많은 순"
+    },
+    "filters": {
+      "openAria": "프로젝트 필터",
+      "tagPlaceholder": "태그로 필터링...",
+      "allProjects": "모든 프로젝트",
+      "groupAria": "태그로 필터링",
+      "showAllAria": "모든 프로젝트 표시",
+      "all": "전체",
+      "byTagAria": "{tag}로 필터링"
+    },
+    "results": {
+      "project": "{count, plural, other {프로젝트}}",
+      "count": "{formattedCount}{countLabel}",
+      "tagged": "\"{tag}\" 태그",
+      "matching": "\"{search}\" 일치"
+    },
+    "empty": {
+      "title": "아직 프로젝트가 없습니다",
+      "description": "워크스페이스에서 무언가를 빌드하고 게시하여 커뮤니티와 공유하세요.",
+      "filteredTitle": "일치하는 프로젝트가 없습니다",
+      "filteredDescription": "다른 검색어를 시도하거나 필터를 지워보세요."
+    },
+    "actions": {
+      "clearFilters": "필터 지우기",
+      "buildSomething": "무언가 빌드하기",
+      "loadMore": "더 보기"
+    },
+    "card": {
+      "useAsTemplate": "템플릿으로 사용"
+    },
+    "trustBadges": {
+      "source": "소스 코드 포함",
+      "sourceTooltip": "갤러리의 모든 프로젝트에는 전체 소스 코드가 포함됩니다. 템플릿으로 사용하거나 워크스페이스에서 내보낼 수 있습니다.",
+      "sast": "SAST 통과",
+      "sastTooltip": "게시 전 자동 보안 패턴 검사를 통과했습니다",
+      "publisher": "검증된 게시자",
+      "publisherTooltip": "게시자 신원이 검증되었습니다",
+      "scaffold": "알려진 스캐폴드",
+      "scaffoldTooltip": "{scaffold} 스캐폴드 위에 빌드됨"
+    },
+    "notifications": {
+      "forkFailedTitle": "포크 실패",
+      "unknownError": "알 수 없는 오류"
+    },
+    "detail": {
+      "metadata": {
+        "title": "프로젝트 {id}",
+        "description": "오픈소스 AI 앱 빌더 Codebase로 빌드된 앱입니다. 미리보고, 포크하거나, 시작점으로 사용하세요."
+      },
+      "breadcrumbs": {
+        "home": "홈",
+        "gallery": "갤러리",
+        "project": "프로젝트"
+      },
+      "structuredData": {
+        "projectName": "Codebase 프로젝트 {id}"
+      },
+      "actions": {
+        "gallery": "갤러리",
+        "backToGallery": "갤러리로 돌아가기",
+        "useAsTemplate": "템플릿으로 사용"
+      },
+      "notFound": {
+        "title": "프로젝트를 찾을 수 없습니다"
+      },
+      "notifications": {
+        "forkFailedTitle": "포크 실패",
+        "unknownError": "알 수 없는 오류"
+      }
+    }
+  },
+  "templates": {
+    "metadata": {
+      "title": "템플릿",
+      "description": "프로덕션 수준의 앱 템플릿입니다. 스타터를 선택하고 커스터마이징하여 몇 분 만에 출시하세요."
+    },
+    "tabs": {
+      "community": "커뮤니티 템플릿",
+      "yours": "내 템플릿"
+    },
+    "hero": {
+      "title": "템플릿으로 시작하기",
+      "subtitle": "커뮤니티가 만든 프로덕션 수준의 앱, 컴포넌트, 스타터를 발견하세요."
+    },
+    "search": {
+      "placeholder": "템플릿 검색..."
+    },
+    "sections": {
+      "categories": "카테고리",
+      "featured": "추천 템플릿",
+      "allTemplates": "모든 템플릿",
+      "keyFeatures": "주요 기능"
+    },
+    "categories": {
+      "all": "전체",
+      "landing-page": "랜딩 페이지",
+      "dashboard": "대시보드",
+      "e-commerce": "이커머스",
+      "saas": "SaaS",
+      "portfolio": "포트폴리오",
+      "ai-chat": "AI / 채팅",
+      "blog": "블로그",
+      "productivity": "생산성",
+      "game": "게임",
+      "internal-tool": "내부 도구",
+      "documentation": "문서",
+      "api": "API",
+      "social": "소셜",
+      "web3": "Web3"
+    },
+    "complexity": {
+      "beginner": "초급",
+      "intermediate": "중급",
+      "advanced": "고급"
+    },
+    "sort": {
+      "trending": "인기 급상승",
+      "newest": "최신순"
+    },
+    "actions": {
+      "browseAll": "전체 둘러보기",
+      "quickBuild": "빠른 빌드",
+      "use": "사용",
+      "useTemplate": "템플릿 사용",
+      "viewDetails": "상세 보기",
+      "getStarted": "시작하기",
+      "createProject": "프로젝트 생성"
+    },
+    "counts": {
+      "templates": "{count, plural, other {템플릿 {formattedCount}개}}",
+      "forks": "{count, plural, other {포크 {formattedCount}개}}",
+      "files": "{count, plural, other {파일 {formattedCount}개}}",
+      "tools": "{count, plural, other {도구 {formattedCount}개}}"
+    },
+    "price": {
+      "free": "무료"
+    },
+    "badges": {
+      "verified": "검증됨"
+    },
+    "empty": {
+      "filtered": "필터와 일치하는 템플릿이 없습니다. 다른 검색어나 카테고리를 시도해보세요."
+    },
+    "yourTemplates": {
+      "title": "내 템플릿",
+      "subtitle": "재사용 가능한 템플릿으로 게시한 프로젝트입니다.",
+      "signInDescription": "직접 만든 템플릿을 만들고 관리하려면 로그인하세요.",
+      "emptyTitle": "아직 게시한 템플릿이 없습니다.",
+      "emptyDescription": "프로젝트를 빌드한 다음, 설정에서 템플릿으로 표시하여 커뮤니티와 공유하세요."
+    },
+    "notifications": {
+      "usingTitle": "\"{title}\" 사용 중",
+      "usingMessage": "템플릿으로 워크스페이스를 여는 중...",
+      "quickBuildingTitle": "\"{title}\" 빠른 빌드 중",
+      "quickBuildingMessage": "즉시 빌드를 시작합니다...",
+      "linkCopiedTitle": "링크 복사됨",
+      "linkCopiedMessage": "템플릿 링크가 클립보드에 복사되었습니다."
+    },
+    "detail": {
+      "metadata": {
+        "notFoundTitle": "템플릿을 찾을 수 없습니다",
+        "notFoundDescription": "찾으시는 템플릿이 존재하지 않습니다."
+      },
+      "breadcrumbs": {
+        "home": "홈"
+      },
+      "notFound": {
+        "title": "템플릿을 찾을 수 없습니다",
+        "description": "\"{slug}\" 템플릿이 존재하지 않습니다."
+      },
+      "actions": {
+        "backToTemplates": "템플릿으로 돌아가기",
+        "report": "신고",
+        "like": "좋아요",
+        "unlike": "좋아요 취소",
+        "copied": "복사됨!",
+        "copyFileContent": "파일 내용 복사",
+        "copyFilePath": "파일 경로 복사",
+        "copyLink": "링크 복사",
+        "shareOnX": "X에 공유",
+        "shareOnFacebook": "Facebook에 공유"
+      },
+      "previewComingSoon": "미리보기 곧 제공",
+      "selectFile": "미리볼 파일을 선택하세요",
+      "lastUpdated": "최근 업데이트: 최근",
+      "stats": {
+        "files": "파일",
+        "stack": "스택",
+        "complexity": "난이도",
+        "license": "라이선스",
+        "licenseValue": "MIT · 무료"
+      },
+      "sections": {
+        "about": "소개",
+        "included": "포함된 항목",
+        "files": "파일 ({formattedCount})",
+        "tags": "태그",
+        "share": "공유",
+        "related": "관련 템플릿"
+      }
+    },
+    "untitled": "제목 없음",
+    "author": {
+      "codebaseTeam": "Codebase 팀"
+    },
+    "preview": {
+      "todo": {
+        "title": "내 작업",
+        "add": "+ 추가",
+        "filters": [
+          "전체",
+          "활성",
+          "완료"
+        ],
+        "tasks": [
+          {
+            "title": "랜딩 페이지 디자인",
+            "priority": "🔴"
+          },
+          {
+            "title": "API 문서 작성",
+            "priority": "🟡"
+          },
+          {
+            "title": "CI/CD 설정",
+            "priority": "🟢"
+          },
+          {
+            "title": "사용자 테스트",
+            "priority": "🟡"
+          }
+        ]
+      }
+    },
+    "items": {
+      "saas-landing": {
+        "title": "SaaS 랜딩 페이지",
+        "description": "히어로, 기능 그리드, 가격표, 후기, CTA 푸터가 있는 모던한 랜딩 페이지.",
+        "longDescription": "시맨틱 HTML, 모던 CSS(커스텀 속성, 그리드, flexbox), 바닐라 JavaScript로 빌드된 세련된 프로덕션 수준의 SaaS 제품 랜딩 페이지입니다. 애니메이션 CTA가 있는 그라데이션 히어로 섹션, 호버 시 떠오르는 아이콘이 있는 3열 기능 그리드, 3개 등급(Free, Pro, Enterprise)의 반응형 가격표, 자동 회전 후기 카루셀, 푸터의 뉴스레터 가입, 부드러운 스크롤 내비게이션, 모바일 반응형 햄버거 메뉴, 내장 다크/라이트 모드 토글이 포함됩니다. 즉시 출시 가능 — 카피와 색상만 바꾸면 됩니다.",
+        "features": [
+          "반응형 히어로 섹션",
+          "가격표 (3개 등급)",
+          "후기 카루셀",
+          "다크/라이트 모드",
+          "모바일 햄버거 메뉴",
+          "부드러운 스크롤 내비",
+          "뉴스레터 가입",
+          "그라데이션 애니메이션"
+        ]
+      },
+      "analytics-dashboard": {
+        "title": "애널리틱스 대시보드",
+        "description": "지표 카드, 차트, 필터링 가능한 데이터 테이블, 사이드바 내비게이션이 있는 데이터 중심 대시보드.",
+        "longDescription": "아이콘 내비게이션이 있는 접이식 사이드바, 스파크라인 차트가 내장된 4개의 KPI 통계 카드, 그라데이션 채우기가 있는 영역 차트, 막대 차트 비교 뷰, 정렬 가능한 컬럼과 페이지네이션이 있는 검색 가능하고 필터링 가능한 데이터 테이블, 시간 기반 분석을 위한 날짜 범위 선택기, CSV 내보내기 버튼을 갖춘 종합적인 애널리틱스 대시보드입니다. 데이터 시각화를 위한 Chart.js와 레이아웃을 위한 반응형 CSS 그리드로 빌드되었습니다. SaaS 관리자 패널, 분석 도구, 내부 보고 대시보드에 적합합니다.",
+        "features": [
+          "4개 KPI 통계 카드",
+          "영역 및 막대 차트",
+          "페이지네이션 데이터 테이블",
+          "접이식 사이드바",
+          "날짜 범위 선택기",
+          "CSV 내보내기",
+          "Chart.js 통합",
+          "반응형 그리드 레이아웃"
+        ]
+      },
+      "kanban-board": {
+        "title": "칸반 보드",
+        "description": "컬럼, 카드 생성, 우선순위 라벨이 있는 인터랙티브 드래그 앤 드롭 작업 보드.",
+        "longDescription": "컬럼 간 드래그 앤 드롭 작업 관리가 가능한 완전한 인터랙티브 칸반 보드입니다. 3개의 기본 컬럼(할 일, 진행 중, 완료), 제목, 설명, 우선순위, 담당자 필드가 있는 모달을 통한 새 작업 추가 기능, 색상 코드 우선순위 라벨(낮음, 중간, 높음, 긴급), 컬럼당 작업 수, 모바일에서 쌓이는 반응형 컬럼 레이아웃, 브라우저 새로고침에도 작업이 유지되는 로컬 스토리지 영속화가 포함됩니다.",
+        "features": [
+          "드래그 앤 드롭",
+          "3개의 기본 컬럼",
+          "우선순위 색상 라벨",
+          "작업 추가 모달",
+          "로컬 스토리지 영속화",
+          "작업 카운터 배지",
+          "반응형 레이아웃"
+        ]
+      },
+      "ecommerce-storefront": {
+        "title": "이커머스 스토어프론트",
+        "description": "검색, 필터, 장바구니 사이드바, 결제 흐름이 있는 제품 카탈로그.",
+        "longDescription": "카드(이미지, 제목, 가격, 평점)를 표시하는 반응형 제품 그리드, 카테고리 사이드바 필터, 가격 범위 필터, 자동 완성이 있는 검색, 수량 컨트롤과 주문 합계가 있는 슬라이드 아웃 장바구니 사이드바, 이미지 갤러리가 있는 제품 상세 모달, 결제/배송 섹션과 주문 요약이 있는 다단계 결제 양식을 갖춘 완전한 이커머스 스토어프론트입니다. 반응형 제품 그리드는 뷰포트에 따라 1-4열로 조정됩니다.",
+        "features": [
+          "제품 그리드",
+          "카테고리 필터",
+          "장바구니 사이드바",
+          "결제 양식",
+          "자동 완성 검색",
+          "제품 상세 모달",
+          "가격 범위 필터",
+          "반응형 그리드"
+        ]
+      },
+      "developer-portfolio": {
+        "title": "개발자 포트폴리오",
+        "description": "프로젝트 그리드, 소개 섹션, 스킬 진행률 막대, 연락처 양식이 있는 개인 포트폴리오.",
+        "longDescription": "이름, 직함, 소셜 링크가 있는 히어로 섹션, 약력이 있는 소개 섹션, 애니메이션 진행률 막대가 있는 스킬 그리드, 스크린샷을 보여주는 프로젝트 상세 모달이 있는 메이슨리 또는 그리드 레이아웃의 프로젝트 쇼케이스, 클라이언트 측 검증이 있는 연락처 양식, 스크롤 시 애니메이션 섹션 전환, 내장 다크 모드 토글, 모든 섹션으로의 부드러운 스크롤 내비게이션을 갖춘 세련된 개발자 포트폴리오 사이트입니다.",
+        "features": [
+          "히어로 섹션",
+          "스킬 그리드",
+          "프로젝트 쇼케이스",
+          "연락처 양식",
+          "부드러운 스크롤",
+          "다크 모드",
+          "스크롤 애니메이션",
+          "소셜 링크"
+        ]
+      },
+      "chat-interface": {
+        "title": "채팅 인터페이스",
+        "description": "메시지 기록, 입력 표시기, 아바타, 룸 사이드바가 있는 실시간 채팅 UI.",
+        "longDescription": "발신자/수신자 메시지 버블, 튀어 오르는 점이 있는 입력 표시 애니메이션, 사용자 아바타 시스템, 이모지를 지원하는 메시지 입력, 타임스탬프 그룹화(오늘, 어제), 온라인/오프라인 사용자 상태 표시기, 채널 간 전환을 위한 채팅 룸 사이드바, 파일 첨부 자리표시자, 최신 메시지로 자동 스크롤이 있는 실시간 채팅 애플리케이션 UI입니다. 깔끔한 WebSocket 지원 아키텍처입니다.",
+        "features": [
+          "메시지 버블",
+          "입력 표시기",
+          "사용자 아바타",
+          "룸 사이드바",
+          "자동 스크롤",
+          "이모지 지원",
+          "온라인 상태",
+          "파일 첨부"
+        ]
+      },
+      "admin-panel": {
+        "title": "관리자 패널",
+        "description": "CRUD 테이블, 사용자 관리, 역할 컨트롤, 설정이 있는 완전한 관리자 패널.",
+        "longDescription": "통계를 보여주는 대시보드 개요, 검색, 필터, 페이지네이션이 있는 사용자 관리 테이블, 권한 토글이 있는 역할 기반 액세스 제어 UI, 사용자 생성/편집/삭제 모달, 토글과 양식 필드가 있는 설정 페이지, 활동 로그 테이블, 중첩 내비게이션이 있는 사이드바, 브레드크럼 내비게이션, 토스트 알림 시스템을 갖춘 종합적인 관리자 패널입니다. 내부 도구와 관리자 인터페이스 빌드에 이상적입니다.",
+        "features": [
+          "사용자 CRUD 테이블",
+          "역할 기반 액세스 UI",
+          "활동 로그",
+          "설정 페이지",
+          "중첩 사이드바 내비",
+          "브레드크럼",
+          "토스트 알림",
+          "검색 및 필터"
+        ]
+      },
+      "blog-cms": {
+        "title": "블로그 / CMS",
+        "description": "글 목록, 카테고리, 읽기 시간, 작성자 약력이 있는 콘텐츠 중심 블로그.",
+        "longDescription": "히어로 게시물이 있는 글 목록, 카테고리 필터 사이드바, 아름다운 타이포그래피의 글 상세 보기, 헤딩에서 자동 생성되는 목차, 작성자 약력 카드, 관련 글 섹션, 읽기 시간 추정, 소셜 공유 버튼, 반응형 타이포그래피 스케일을 갖춘 깔끔하고 읽기 중심의 블로그입니다. 쉬운 작성을 위해 마크다운으로 렌더링된 콘텐츠입니다.",
+        "features": [
+          "글 목록",
+          "카테고리 필터",
+          "목차",
+          "작성자 약력",
+          "읽기 시간",
+          "소셜 공유",
+          "관련 게시물",
+          "반응형 타이포그래피"
+        ]
+      },
+      "quiz-game": {
+        "title": "퀴즈 / 트리비아 게임",
+        "description": "점수, 타이머, 객관식, 결과 분석이 있는 인터랙티브 퀴즈.",
+        "longDescription": "카테고리 선택이 있는 환영 화면, 객관식 답이 있는 질문 표시, 애니메이션 진행률 막대와 질문 카운터, 질문당 구성 가능한 타이머, 색상 강조가 있는 정답/오답 피드백 애니메이션, 진행 중인 점수 추적, 카테고리별 정확도를 보여주는 성능 분석 결과 요약, 다시 하기 옵션, 로컬 스토리지 영속화 최고 점수를 갖춘 매력적인 인터랙티브 퀴즈 애플리케이션입니다.",
+        "features": [
+          "질문 표시",
+          "점수 추적",
+          "타이머",
+          "결과 요약",
+          "최고 점수 저장",
+          "카테고리 선택",
+          "진행률 막대",
+          "피드백 애니메이션"
+        ]
+      },
+      "form-builder": {
+        "title": "폼 빌더",
+        "description": "필드 유형, 검증 규칙, 실시간 미리보기가 있는 드래그 앤 드롭 폼 빌더.",
+        "longDescription": "필드 팔레트(텍스트, 이메일, 숫자, 날짜, 선택, 체크박스, 라디오, 텍스트 영역), 드래그 앤 드롭 필드 배치, 라벨, 자리표시자, 필수, 커스텀 검증 규칙을 설정하는 필드 구성 패널, 분할 패널 실시간 폼 미리보기, 캡처된 데이터를 보여주는 폼 제출 미리보기, JSON 스키마로 폼 내보내기, 반응형 폼 레이아웃, 검증 오류 표시 시스템을 갖춘 비주얼 폼 빌더입니다.",
+        "features": [
+          "드래그 앤 드롭 필드",
+          "필드 구성 패널",
+          "실시간 미리보기",
+          "JSON 내보내기",
+          "검증",
+          "다양한 필드 유형",
+          "반응형 레이아웃",
+          "제출 미리보기"
+        ]
+      },
+      "realtime-monitor": {
+        "title": "실시간 대시보드",
+        "description": "스트리밍 차트, 게이지, 알림 피드가 있는 실시간 업데이트 모니터링 대시보드.",
+        "longDescription": "WebSocket 시뮬레이션 데이터 피드를 갖춘 실시간 업데이트 모니터링 대시보드입니다. 애니메이션 라이브 지표 카운터, 스트리밍 데이터가 있는 실시간 라인 차트, 빨강/초록/주황 상태 표시기가 있는 서버 상태 그리드, 심각도 수준이 있는 알림/통지 피드, 애니메이션 진행률 호가 있는 시스템 리소스 게이지(CPU, 메모리, 디스크), 가동 시간 백분율 표시, 자동 새로고침 간격 컨트롤(1초, 5초, 30초), 재연결 로직이 있는 연결 상태 표시기를 갖추었습니다.",
+        "features": [
+          "라이브 카운터",
+          "스트리밍 차트",
+          "상태 표시기",
+          "시스템 게이지",
+          "알림 피드",
+          "자동 새로고침 컨트롤",
+          "가동 시간 표시",
+          "재연결 로직"
+        ]
+      },
+      "docs-site": {
+        "title": "문서 사이트",
+        "description": "사이드바 내비, 검색, 코드 블록, 버전 선택기가 있는 깔끔한 문서 사이트.",
+        "longDescription": "섹션과 하위 페이지가 있는 접이식 사이드바 내비게이션, 명령 팔레트 검색(Cmd+K), 문법 강조가 있는 마크다운 렌더링 콘텐츠 영역, 코드 블록의 코드 복사 버튼, 페이지 헤딩에서 생성된 목차 사이드바, 이전/다음 페이지 내비게이션, 버전 선택기 드롭다운, 다크/라이트 모드 토글, 모바일 친화적인 햄버거 내비게이션이 있는 반응형 레이아웃을 갖춘 깔끔하고 전문적인 문서 사이트입니다.",
+        "features": [
+          "사이드바 내비게이션",
+          "검색 (Cmd+K)",
+          "코드 강조",
+          "코드 복사 버튼",
+          "다크/라이트 모드",
+          "버전 선택기",
+          "페이지 내비 (이전/다음)",
+          "모바일 내비"
+        ]
+      },
+      "saas-starter": {
+        "title": "SaaS 스타터",
+        "description": "인증, 대시보드, 설정, 결제 UI가 있는 완전한 SaaS 애플리케이션 셸.",
+        "longDescription": "로그인/가입 인증 흐름, 사이드바 내비게이션이 있는 메인 대시보드, 프로필, 팀, 결제 탭이 있는 설정 페이지, 요금제 등급과 사용량 미터를 보여주는 결제/구독 UI, 토스트와 드롭다운이 있는 알림 센터, 브레드크럼 내비게이션, 반응형 레이아웃을 갖춘 완전한 SaaS 애플리케이션 스타터입니다. 시뮬레이션 인증 상태 머신, 보호된 라우트 구조, 팀 초대 흐름이 포함됩니다. 모든 SaaS 제품을 위한 완벽한 기반입니다 — 비즈니스 로직만 추가하세요.",
+        "features": [
+          "인증 흐름 (로그인/가입)",
+          "사이드바 대시보드",
+          "설정 페이지",
+          "결제/구독 UI",
+          "팀 관리",
+          "알림 센터",
+          "보호된 라우트",
+          "반응형 레이아웃"
+        ]
+      },
+      "todo-app": {
+        "title": "할 일 앱",
+        "description": "카테고리, 우선순위, 마감일, 로컬 영속화가 있는 깔끔한 작업 관리 앱.",
+        "longDescription": "제목, 설명, 우선순위 수준(낮음, 중간, 높음), 마감일, 카테고리 태그가 있는 작업 생성 기능을 갖춘 아름답게 디자인된 할 일 애플리케이션입니다. 인라인 편집, 드래그로 재정렬, 일괄 작업(모두 완료, 완료 항목 지우기), 검색/필터 바, 카테고리 기반 그룹화, 진행 링이 있는 완료 통계, 로컬 스토리지 영속화가 포함됩니다. 파워 유저를 위한 키보드 단축키(Ctrl+N으로 새 작업, Ctrl+F로 검색). 다크/라이트 모드 지원.",
+        "features": [
+          "작업 CRUD",
+          "우선순위 수준",
+          "마감일",
+          "카테고리 태그",
+          "드래그로 재정렬",
+          "검색 및 필터",
+          "진행 통계",
+          "로컬 스토리지"
+        ]
+      },
+      "rest-api-starter": {
+        "title": "REST API 스타터",
+        "description": "엔드포인트 목록, 요청 빌더, 응답 뷰어가 있는 인터랙티브 API 익스플로러.",
+        "longDescription": "인터랙티브 엔드포인트 익스플로러를 갖춘 비주얼 REST API 스타터 및 문서 도구입니다. 리소스별로 그룹화된 엔드포인트 목록(사용자, 제품, 주문), 메서드 선택기(GET, POST, PUT, DELETE)가 있는 요청 빌더, URL 파라미터, 헤더 편집기, 문법 강조가 있는 JSON 본문 편집기, 상태 코드, 응답 시간, 헤더, 포맷된 JSON 본문을 보여주는 응답 뷰어가 포함됩니다. cURL 내보내기, 요청 기록, 구성 가능한 지연 시간으로 현실적인 응답을 시뮬레이션하는 모의 서버가 포함됩니다.",
+        "features": [
+          "엔드포인트 익스플로러",
+          "요청 빌더",
+          "응답 뷰어",
+          "메서드 선택기",
+          "JSON 본문 편집기",
+          "cURL 내보내기",
+          "요청 기록",
+          "모의 서버"
+        ]
+      },
+      "product-launch": {
+        "title": "제품 출시 / 대기 명단",
+        "description": "이메일 캡처, 진행률 막대, 사회적 증거가 있는 출시 카운트다운 페이지.",
+        "longDescription": "출시 날짜까지의 카운트다운 타이머, 검증과 성공 상태가 있는 애니메이션 이메일 캡처 양식, 목표를 향한 가입 진행 상황을 보여주는 대기 명단 진행률 막대, 구독자 수와 후기가 있는 사회적 증거 섹션, 공개 애니메이션이 있는 기능 티저 카드, 소셜 공유 버튼, 얼리 액세스 등급 설명(무료 vs 창립 멤버), 부드러운 스크롤 섹션이 있는 완전한 반응형 단일 페이지 레이아웃을 갖춘 세련된 제품 출시 및 대기 명단 랜딩 페이지입니다.",
+        "features": [
+          "카운트다운 타이머",
+          "이메일 캡처 양식",
+          "대기 명단 진행률 막대",
+          "사회적 증거 섹션",
+          "기능 티저",
+          "소셜 공유",
+          "얼리 액세스 등급",
+          "반응형 레이아웃"
+        ]
+      },
+      "weather-dashboard": {
+        "title": "날씨 대시보드",
+        "description": "도시 검색, 5일 예보, 애니메이션 날씨 아이콘이 있는 날씨 앱.",
+        "longDescription": "도시 검색 자동 완성, 애니메이션 날씨 아이콘(태양, 구름, 비, 눈)이 있는 현재 날씨 표시, 섭씨/화씨 토글, 습도, 풍속과 풍향, UV 지수, 일일 최고/최저가 있는 5일 예보 스트립, 시간별 온도 차트, 시각적 호가 있는 일출/일몰 시간, 원클릭 전환이 가능한 최근 검색 도시 목록을 갖춘 아름다운 날씨 대시보드입니다. 모든 도시에 대해 현실적인 데이터를 반환하는 시뮬레이션 날씨 API를 사용합니다.",
+        "features": [
+          "도시 검색",
+          "현재 날씨",
+          "애니메이션 날씨 아이콘",
+          "5일 예보",
+          "시간별 차트",
+          "온도 단위 토글",
+          "일출/일몰 호",
+          "최근 도시"
+        ]
+      },
+      "photography-portfolio": {
+        "title": "사진 포트폴리오",
+        "description": "라이트박스, 카테고리, EXIF 데이터 표시가 있는 메이슨리 그리드 갤러리.",
+        "longDescription": "반응형 메이슨리 그리드 레이아웃, 키보드 내비게이션(화살표 키, Escape)이 있는 전체 화면 라이트박스, 카테고리 기반 필터링(풍경, 인물, 거리, 건축), 블러 업 자리표시자가 있는 이미지 지연 로딩, EXIF 데이터 표시(카메라, 렌즈, 조리개, ISO, 셔터 속도), 사진작가 약력이 있는 커스터마이징 가능한 소개 페이지, 클라이언트 로고 바, 연락처 양식, 제목과 카테고리를 보여주는 Instagram 스타일 이미지 호버 효과를 갖춘 멋진 사진 포트폴리오입니다.",
+        "features": [
+          "메이슨리 그리드",
+          "라이트박스 뷰어",
+          "카테고리 필터",
+          "EXIF 데이터 표시",
+          "지연 로딩",
+          "소개 페이지",
+          "연락처 양식",
+          "호버 효과"
+        ]
+      },
+      "markdown-blog": {
+        "title": "마크다운 블로그",
+        "description": "마크다운 렌더링, 태그, RSS 지원 구조를 갖춘 간단한 개인 블로그.",
+        "longDescription": "마크다운 우선 콘텐츠 작성을 위해 빌드된 깔끔하고 미니멀한 개인 블로그입니다. 날짜, 읽기 시간, 태그 배지가 있는 게시물 목록, 문법 강조 코드 블록이 있는 인라인 마크다운 렌더링, 자동 목차 생성, 태그 기반 필터링, 소셜 링크가 있는 작성자 카드, \"맨 위로\" 떠 있는 버튼, 예상 읽기 시간 계산, RSS 지원 JSON 피드 구조가 포함됩니다. 큰 콘텐츠 컬럼과 풍부한 타이포그래피로 가독성에 최적화되었습니다.",
+        "features": [
+          "마크다운 렌더링",
+          "코드 강조",
+          "태그 필터링",
+          "목차",
+          "읽기 시간",
+          "작성자 카드",
+          "RSS 지원 피드",
+          "미니멀 디자인"
+        ]
+      },
+      "ai-doc-reader": {
+        "title": "AI 문서 리더",
+        "description": "문서를 업로드하고 AI 기반 Q&A 인터페이스로 질문하세요.",
+        "longDescription": "PDF, TXT, MD 파일을 지원하는 드래그 앤 드롭 파일 업로드 영역, 페이지 내비게이션이 있는 문서 뷰어 패널, 사용자가 업로드한 콘텐츠에 대해 질문할 수 있는 채팅 스타일 Q&A 인터페이스, 문서의 출처 위치로 다시 연결되는 강조된 답변 참조, 대화 기록 사이드바, 자동 문서 요약 생성, 핵심 결과 추출, Q&A 세션 내보내기를 갖춘 AI 기반 문서 리더입니다. 크기 조정 가능한 패널이 있는 분할 창 레이아웃이 특징입니다.",
+        "features": [
+          "드래그 앤 드롭 업로드",
+          "문서 뷰어",
+          "Q&A 채팅 인터페이스",
+          "답변 참조",
+          "대화 기록",
+          "자동 요약",
+          "핵심 결과",
+          "분할 창 레이아웃"
+        ]
+      },
+      "product-catalog": {
+        "title": "제품 카탈로그",
+        "description": "카테고리 내비, 빠른 보기, 비교가 있는 둘러보기 전용 제품 그리드.",
+        "longDescription": "탐색과 발견에 중점을 둔 깔끔한 제품 카탈로그입니다(장바구니/결제 없음). 계층적 카테고리 사이드바 내비게이션, 이미지, 제목, 가격, 평점 별이 있는 제품 그리드, 이미지 갤러리와 사양 테이블이 있는 빠른 보기 모달, 제품 비교 기능(나란히 사양 비교를 위해 최대 3개 제품 선택), 가격 범위 슬라이더, 가격/평점/최신순 정렬, \"최근 본 항목\" 섹션이 포함됩니다. 브레드크럼 추적과 제품 수 표시기가 포함됩니다.",
+        "features": [
+          "카테고리 내비게이션",
+          "제품 그리드",
+          "빠른 보기 모달",
+          "제품 비교",
+          "가격 범위 필터",
+          "정렬 컨트롤",
+          "최근 본 항목",
+          "브레드크럼"
+        ]
+      },
+      "crm-dashboard": {
+        "title": "CRM 대시보드",
+        "description": "파이프라인 뷰, 연락처, 거래 추적이 있는 고객 관계 관리.",
+        "longDescription": "드래그 앤 드롭 거래 파이프라인(칸반 스타일 컬럼: 리드, 검증됨, 제안, 협상, 성사, 실패), 검색, 회사/상태별 필터, 상세 서랍이 있는 연락처 테이블, 가치, 회사, 마감 날짜를 보여주는 거래 카드, 단계별 파이프라인 매출 합계, 활동 타임라인 피드(전화, 이메일, 회의), 팀 성과 리더보드, 전환 깔때기 차트, 매출 예측, 상위 계정이 있는 대시보드 개요를 갖춘 B2B CRM 대시보드입니다.",
+        "features": [
+          "거래 파이프라인 (칸반)",
+          "연락처 관리",
+          "활동 타임라인",
+          "매출 예측",
+          "전환 깔때기",
+          "팀 리더보드",
+          "거래 상세 서랍",
+          "파이프라인 합계"
+        ]
+      },
+      "multi-tenant-app": {
+        "title": "멀티 테넌트 앱",
+        "description": "워크스페이스 전환, 팀 역할, 조직 설정이 있는 SaaS 멀티 테넌트 셸.",
+        "longDescription": "워크스페이스 전환 드롭다운, 팀원 초대 및 역할 관리(소유자, 관리자, 멤버, 뷰어), 워크스페이스별 결제가 있는 조직 설정 패널, 워크스페이스 수준 기능 플래그, 워크스페이스 컨텍스트 표시기가 있는 공유 내비게이션 레이아웃, 워크스페이스 간 작업을 보여주는 감사 로그, 워크스페이스 생성 마법사, 데이터 격리 표시기를 갖춘 멀티 테넌트 SaaS 애플리케이션 셸입니다. 팀/조직 기능을 갖춘 B2B SaaS 제품 빌드에 이상적입니다.",
+        "features": [
+          "워크스페이스 전환기",
+          "팀 관리",
+          "역할 기반 액세스",
+          "조직 설정",
+          "워크스페이스 기능 플래그",
+          "감사 로그",
+          "생성 마법사",
+          "워크스페이스별 결제"
+        ]
+      },
+      "graphql-api-starter": {
+        "title": "GraphQL API 스타터",
+        "description": "스키마 익스플로러, 쿼리 빌더, 실시간 구독이 있는 GraphQL 플레이그라운드.",
+        "longDescription": "문법 강조와 자동 완성이 있는 다중 탭 쿼리 편집기, 트리 뷰에서 타입, 쿼리, 뮤테이션, 구독을 보여주는 스키마 익스플로러, 쿼리 변수 편집기, 포맷된 JSON과 실행 시간이 있는 응답 패널, 즐겨찾기가 있는 쿼리 기록, 내장 스키마 문서 브라우저, 라이브 데이터 피드가 있는 실시간 구독 뷰어, HTTP 헤더 구성을 갖춘 인터랙티브 GraphQL 플레이그라운드를 갖춘 GraphQL API 스타터입니다. 샘플 이커머스 스키마가 있는 모의 GraphQL 서버가 포함됩니다.",
+        "features": [
+          "쿼리 편집기",
+          "스키마 익스플로러",
+          "자동 완성",
+          "쿼리 기록",
+          "변수 편집기",
+          "구독 뷰어",
+          "문서 브라우저",
+          "모의 GraphQL 서버"
+        ]
+      },
+      "social-feed": {
+        "title": "소셜 피드",
+        "description": "게시물, 좋아요, 댓글, 사용자 프로필이 있는 소셜 미디어 피드.",
+        "longDescription": "텍스트, 이미지, 링크 미리보기가 있는 스크롤 가능한 게시물 피드, 애니메이션 카운터가 있는 좋아요/하트 버튼, 답글 체인이 있는 스레드 댓글 시스템, 글자 수 카운트와 이미지 첨부가 있는 새 게시물 작성기, 아바타, 약력, 팔로우 버튼이 있는 사용자 프로필 카드, 트렌딩/탐색 사이드바, 알림 표시기, 무한 스크롤 페이지네이션을 갖춘 Twitter/Instagram에서 영감을 받은 소셜 미디어 피드 애플리케이션입니다. 좋아요에 대한 낙관적 UI 업데이트와 깔끔한 전환 애니메이션이 특징입니다.",
+        "features": [
+          "게시물 피드",
+          "좋아요/하트 애니메이션",
+          "스레드 댓글",
+          "게시물 작성기",
+          "사용자 프로필",
+          "트렌딩 사이드바",
+          "무한 스크롤",
+          "알림"
+        ]
+      },
+      "calendar-scheduler": {
+        "title": "캘린더 / 스케줄러",
+        "description": "월/주/일 보기, 이벤트 생성, 드래그 크기 조정이 있는 인터랙티브 캘린더.",
+        "longDescription": "월, 주, 일 보기, 제목, 설명, 시간 범위, 색상 라벨, 반복 옵션이 있는 이벤트 생성 모달, 드래그 앤 드롭 이벤트 일정 변경, 드래그하여 이벤트 기간 크기 조정, 미니 월 내비게이터, 부드러운 스크롤이 있는 오늘 버튼, 색상 코드가 있는 이벤트 카테고리, 다가오는 이벤트를 보여주는 사이드바 이벤트 목록을 갖춘 인터랙티브 캘린더 및 스케줄러입니다. 종일 이벤트, 다일 확장, 겹치는 이벤트 표시를 지원합니다. 로컬 스토리지 영속화.",
+        "features": [
+          "월/주/일 보기",
+          "이벤트 생성 모달",
+          "드래그 앤 드롭",
+          "드래그로 크기 조정",
+          "색상 카테고리",
+          "미니 월 내비",
+          "반복 이벤트",
+          "로컬 스토리지"
+        ]
+      },
+      "memory-card-game": {
+        "title": "메모리 카드 게임",
+        "description": "플립 애니메이션, 점수, 난이도 수준, 테마가 있는 카드 매칭 게임.",
+        "longDescription": "부드러운 3D 카드 플립 애니메이션, 구성 가능한 그리드 크기(4x3 쉬움, 4x4 보통, 6x4 어려움), 다양한 아이콘 테마(동물, 음식, 우주, 스포츠), 이동 카운터와 별 평점 시스템(최적 이동 시 별 3개, 점차 감소), 게임 타이머, 색종이 입자가 있는 승리 축하 애니메이션, 로컬 스토리지가 있는 최고 점수 리더보드, 다시 시작 버튼, 매칭된 카드 페이드 효과를 갖춘 시각적으로 세련된 메모리 카드 매칭 게임입니다. 화면 크기에 적응하는 완전한 반응형 그리드입니다.",
+        "features": [
+          "카드 플립 애니메이션",
+          "난이도 수준",
+          "다양한 테마",
+          "이동 카운터",
+          "별 평점",
+          "게임 타이머",
+          "최고 점수",
+          "승리 축하"
+        ]
+      },
+      "markdown-editor": {
+        "title": "마크다운 편집기",
+        "description": "도구 모음, 문법 강조, 내보내기가 있는 분할 창 실시간 마크다운 편집기.",
+        "longDescription": "입력하는 즉시 실시간으로 업데이트되는 라이브 미리보기 패널이 있는 분할 창 마크다운 편집기입니다. 포맷팅 도구 모음(굵게, 기울임, 헤딩, 링크, 이미지, 코드 블록, 목록, 인용), 편집기 패널의 문법 강조, 편집기와 미리보기 간 스크롤 동기화, 방해 요소 없는 작성을 위한 전체 화면 모드, 단어 및 문자 수, HTML 및 PDF 내보내기, 파일에서 가져오기, 모든 포맷팅 명령에 대한 키보드 단축키, 테이블 삽입 대화상자가 포함됩니다. 테이블, 작업 목록, 취소선을 포함한 GitHub Flavored Markdown을 지원합니다.",
+        "features": [
+          "분할 창 레이아웃",
+          "실시간 미리보기",
+          "포맷팅 도구 모음",
+          "문법 강조",
+          "스크롤 동기화",
+          "HTML/PDF 내보내기",
+          "키보드 단축키",
+          "GFM 지원"
+        ]
+      },
+      "api-reference-docs": {
+        "title": "API 레퍼런스 문서",
+        "description": "엔드포인트 목록, 시도 기능, 코드 샘플이 있는 OpenAPI 스타일 API 문서.",
+        "longDescription": "Stripe/Twilio 문서를 본떠 만든 3컬럼 레이아웃의 API 레퍼런스 문서 사이트입니다: 사이드바 내비게이션, 콘텐츠 영역, 코드 예제. HTTP 메서드 배지(GET, POST, PUT, DELETE)가 있는 리소스별 그룹화된 엔드포인트 목록, 타입, 필수 여부, 설명 컬럼이 있는 파라미터 테이블, 엔드포인트별 \"시도해보기\" 인터랙티브 요청 빌더, 예제 JSON이 있는 응답 스키마 표시, 다양한 언어의 코드 샘플(cURL, JavaScript, Python, Ruby), API 키 입력이 있는 인증 섹션, 속도 제한 문서, 변경 로그 타임라인이 특징입니다.",
+        "features": [
+          "3컬럼 레이아웃",
+          "메서드 배지",
+          "시도해보기 빌더",
+          "코드 샘플",
+          "파라미터 테이블",
+          "응답 스키마",
+          "인증 섹션",
+          "변경 로그"
+        ]
+      },
+      "checkout-flow": {
+        "title": "결제 흐름",
+        "description": "장바구니 검토, 배송, 결제 양식, 주문 확인이 있는 다단계 결제.",
+        "longDescription": "수량 조정기와 소계가 있는 항목 목록을 보여주는 장바구니 검토 단계, 주소 자동 완성과 배송 방법 선택이 있는 배송 정보 양식, 신용카드 입력(카드 번호 포맷, 만료일, CVV)과 대체 결제 방법 탭(신용카드, PayPal, Apple Pay, 암호화폐)이 있는 결제 양식, 할인 코드 입력, 세금 계산, 총합이 있는 주문 요약 사이드바, 주문 번호와 예상 배송이 있는 주문 확인 페이지, 현재/완료/예정 단계를 보여주는 진행 단계 표시기를 갖춘 다단계 결제 흐름입니다.",
+        "features": [
+          "다단계 양식",
+          "장바구니 검토",
+          "배송 양식",
+          "결제 양식",
+          "카드 포맷팅",
+          "할인 코드",
+          "주문 확인",
+          "진행 단계 표시기"
+        ]
+      },
+      "devops-monitor": {
+        "title": "DevOps 모니터",
+        "description": "상태 보드, 가동 시간 차트, 사고 타임라인이 있는 인프라 모니터링.",
+        "longDescription": "각 서비스(API, 데이터베이스, CDN, 큐, 캐시)의 실시간 상태를 색상 표시기로 보여주는 서비스 상태 보드, 30/60/90일 윈도우의 가동 시간 백분율 차트, 심각도 수준(중요, 경고, 정보)과 해결 상태가 있는 사고 타임라인, 롤백 버튼이 있는 배포 기록, 리소스 활용 게이지(CPU, 메모리, 디스크, 네트워크), 검색과 심각도 필터링이 있는 로그 스트림 뷰어, 구성 가능한 알림 규칙을 갖춘 DevOps 인프라 모니터링 대시보드입니다. 공개 상태 페이지 뷰가 포함됩니다.",
+        "features": [
+          "서비스 상태 보드",
+          "가동 시간 차트",
+          "사고 타임라인",
+          "배포 기록",
+          "리소스 게이지",
+          "로그 스트림 뷰어",
+          "알림 규칙",
+          "공개 상태 페이지"
+        ]
+      },
+      "pomodoro-timer": {
+        "title": "뽀모도로 타이머",
+        "description": "작업/휴식 사이클, 세션 기록, 환경 사운드가 있는 집중 타이머.",
+        "longDescription": "큰 원형 진행 링, 구성 가능한 작업(25분), 짧은 휴식(5분), 긴 휴식(15분) 시간, 자동 사이클 진행(작업 4세션 후 긴 휴식), 일일/주간 통계가 있는 세션 기록 로그, 작업 중인 내용에 태그를 다는 작업 라벨 입력, 볼륨 컨트롤이 있는 환경 배경 사운드(비, 카페, 백색 소음), 세션 전환에 대한 브라우저 알림, 연속 사용 카운터를 갖춘 아름답게 애니메이션된 뽀모도로 타이머입니다. 재생/일시 정지(스페이스)와 건너뛰기(엔터)에 대한 키보드 단축키.",
+        "features": [
+          "원형 진행 링",
+          "작업/휴식 사이클",
+          "세션 기록",
+          "환경 사운드",
+          "브라우저 알림",
+          "연속 사용 카운터",
+          "키보드 단축키",
+          "일일 통계"
+        ]
+      },
+      "nft-gallery": {
+        "title": "NFT 갤러리",
+        "description": "지갑 연결, 토큰 표시, 컬렉션 브라우저, 메타데이터가 있는 NFT 쇼케이스.",
+        "longDescription": "시뮬레이션 지갑 연결 버튼(MetaMask, WalletConnect, Coinbase), 이름, 컬렉션, ETH 기반 최저 가격, 희귀도 순위가 있는 NFT 작품을 보여주는 토큰 표시 그리드, 최저 가격 차트가 있는 컬렉션 브라우저, 전체 메타데이터(속성, 기록, 특성)가 있는 토큰 상세 페이지, 최근 판매와 전송을 보여주는 활동 피드, \"내 컬렉션\" 포트폴리오 뷰, 전체 해상도 보기를 위한 갤러리 라이트박스를 갖춘 NFT 갤러리 쇼케이스입니다. 다크 우선 암호화폐 네이티브 미학이 특징입니다.",
+        "features": [
+          "지갑 연결 UI",
+          "토큰 표시 그리드",
+          "컬렉션 브라우저",
+          "NFT 메타데이터",
+          "활동 피드",
+          "포트폴리오 뷰",
+          "최저 가격 차트",
+          "다크 암호화폐 미학"
+        ]
+      },
+      "dao-voting": {
+        "title": "DAO 투표",
+        "description": "제안 카드, 투표 집계, 위임, 정족수 추적이 있는 거버넌스 UI.",
+        "longDescription": "제목, 작성자, 상태(활성, 통과, 부결, 대기, 실행), 남은 시간을 보여주는 제안 목록 카드, 전체 설명과 투표 분석(찬성, 반대, 기권)을 애니메이션 막대 차트로 보여주는 상세 제안 보기, 지갑 연결된 \"투표\" 버튼이 있는 투표 인터페이스, 위임 선택 패널, 정족수 진행 표시기, 토큰 보유에 기반한 투표력 표시, 리치 텍스트 편집기가 있는 제안 생성 양식, 참여율과 자금 잔고가 있는 거버넌스 통계 개요를 갖춘 DAO 거버넌스 인터페이스입니다.",
+        "features": [
+          "제안 카드",
+          "투표 집계",
+          "위임 패널",
+          "정족수 추적",
+          "투표력",
+          "제안 생성",
+          "거버넌스 통계",
+          "지갑 통합"
+        ]
+      },
+      "token-dashboard": {
+        "title": "토큰 대시보드",
+        "description": "가격 차트, 지갑 잔고, 거래 기록이 있는 암호화폐 포트폴리오 추적기.",
+        "longDescription": "USD 총 가치와 24시간 변동을 보여주는 지갑 잔고 개요, 아이콘, 이름, 티커, 수량, 가치, 24시간 변동률이 있는 토큰 보유 목록, 1시간/1일/1주/1개월/1년 기간이 있는 인터랙티브 가격 차트, 유형(전송, 수신, 스왑), 해시, 금액, 타임스탬프가 있는 거래 기록 테이블, 스테이킹과 LP 잔고를 보여주는 DeFi 포지션 섹션, 현재 가스 가격이 있는 가스 추적기, 포트폴리오에 없는 토큰을 추적하는 관심 목록을 갖춘 암호화폐 포트폴리오 대시보드입니다. 다중 지갑 주소를 지원합니다.",
+        "features": [
+          "지갑 잔고 개요",
+          "토큰 보유 목록",
+          "가격 차트",
+          "거래 기록",
+          "DeFi 포지션",
+          "가스 추적기",
+          "관심 목록",
+          "다중 지갑 지원"
+        ]
+      },
+      "event-landing": {
+        "title": "이벤트 랜딩 페이지",
+        "description": "카운트다운, 발표자, 일정, 등록 양식이 있는 컨퍼런스/이벤트 페이지.",
+        "longDescription": "이벤트 이름, 날짜, 장소, 이벤트 시작까지의 라이브 카운트다운 타이머가 있는 히어로 섹션, 사진 카드, 이름, 직함, 회사, 약력 모달이 있는 발표자 섹션, 일별 탭과 시간 슬롯 카드가 있는 일정/안건 섹션, 임베디드 지도 자리표시자와 길 안내가 있는 장소 섹션, 가격과 혜택 비교가 있는 티켓 등급 섹션(얼리 버드, 일반, VIP), 후원사 로고 그리드, FAQ 아코디언, 참석자 세부 정보와 티켓 선택이 있는 등록 양식을 갖춘 컨퍼런스 및 이벤트 랜딩 페이지입니다.",
+        "features": [
+          "카운트다운 타이머",
+          "발표자 카드",
+          "일정/안건",
+          "티켓 등급",
+          "등록 양식",
+          "FAQ 아코디언",
+          "후원사 로고",
+          "장소 섹션"
+        ]
+      },
+      "agency-portfolio": {
+        "title": "에이전시 포트폴리오",
+        "description": "사례 연구, 팀 그리드, 서비스, 클라이언트 후기가 있는 디지털 에이전시 사이트.",
+        "longDescription": "릴/쇼릴 비디오 자리표시자와 태그라인이 있는 대담한 히어로 섹션, 아이콘 카드(웹 개발, 모바일 앱, 브랜딩, 마케팅)가 있는 서비스 섹션, 프로젝트 이미지, 클라이언트 이름, 산업, 결과 지표가 있는 사례 연구 그리드, 사진 그리드, 이름, 역할, 소셜 링크가 있는 팀 섹션, 회사 로고가 있는 클라이언트 후기 카루셀, \"우리가 일하는 방식\" 프로세스 타임라인(발견 → 디자인 → 개발 → 출시), 프로젝트 예산 범위 선택기가 있는 연락처 양식, 클라이언트 로고 바를 갖춘 디지털 에이전시 포트폴리오입니다.",
+        "features": [
+          "사례 연구 그리드",
+          "팀 섹션",
+          "서비스 카드",
+          "클라이언트 후기",
+          "프로세스 타임라인",
+          "연락처 양식",
+          "클라이언트 로고",
+          "비디오 히어로"
+        ]
+      }
+    }
+  },
+  "downloads": {
+    "metadata": {
+      "title": "Codebase 다운로드 — 데스크톱, 모바일, 브라우저 앱",
+      "description": "macOS, Windows, Linux, iOS, Android, Chromium 브라우저용 네이티브 Codebase 클라이언트입니다. 동일한 계정, 동일한 API, 동일한 채팅 — 어디서든 빌드하세요."
+    },
+    "breadcrumbs": {
+      "home": "홈",
+      "downloads": "다운로드"
+    },
+    "structuredData": {
+      "desktopName": "Codebase Desktop — macOS Apple Silicon",
+      "desktopDescription": "Apple Silicon Mac을 위한 네이티브 macOS 데스크톱 QA 빌드. Codebase 채팅, 빌드, 로컬 에이전트 핸드오프 지원.",
+      "extensionName": "Codebase Chat — Chrome 확장 프로그램",
+      "extensionDescription": "브라우저에서 사용하는 Codebase의 쉬운 모드와 고급 채팅. 빠른 확인을 위한 팝업, 전체 룸 목록, 작성기, 반응을 위한 사이드 패널."
+    },
+    "versionMenu": {
+      "olderAria": "이전 버전 표시",
+      "pastVersions": "이전 버전",
+      "versionNotes": "{version} 릴리스 노트",
+      "allReleaseNotes": "모든 릴리스 노트"
+    },
+    "status": {
+      "available": "사용 가능",
+      "comingSoon": "곧 출시"
+    },
+    "hero": {
+      "badge": "네이티브 앱 · v0.1",
+      "title": "Codebase, 당신이 있는 곳에 Based.",
+      "subtitleBeforeSkills": "패키징된 클라이언트를 다운로드하거나 직접 에이전트를 연결하세요. 데스크톱, 모바일, 브라우저, MCP 그리고",
+      "subtitleAfterSkills": "워크플로 모두 동일한 공개 API와 계정 모델을 사용합니다.",
+      "releaseNoteBeforeCode": "릴리스는 다음 형식으로 제공됩니다:",
+      "releaseNoteAfterCode": "개발자 모드를 통해 사이드로드하세요(브라우저 카드의 단계 참조)."
+    },
+    "actions": {
+      "getChromeExtension": "Chrome 확장 프로그램 받기",
+      "seeAllPlatforms": "모든 플랫폼 보기 ↓",
+      "viewSource": "소스 보기",
+      "downloadZip": ".zip 다운로드",
+      "source": "소스",
+      "readApiDocs": "API 문서 읽기",
+      "chatReference": "채팅 레퍼런스",
+      "mintKey": "설정에서 키 생성",
+      "apiKeyDocs": "API 키 문서",
+      "chatApiReference": "Chat API 레퍼런스"
+    },
+    "platforms": {
+      "desktop": {
+        "title": "데스크톱",
+        "badge": "Apple Silicon QA",
+        "description": "Codebase 채팅, 빌드, 로컬 에이전트 핸드오프를 위한 집중적인 데스크톱 진입점입니다. 앱을 직접 사용하거나, MCP 호환 도구를 동일한 계정 및 API 표면에 연결하세요.",
+        "bullets": [
+          "룸, 빌드, 계정 컨텍스트에 빠르게 접근",
+          "로컬 IDE 에이전트를 위한 MCP 친화적 핸드오프",
+          "더 똑똑한 모델을 위한 API + SKILLS.md 컨텍스트"
+        ],
+        "appleSilicon": "Apple Silicon .dmg",
+        "linuxAria": "Linux용 다운로드 — 패키지 형식 선택",
+        "packageFormat": "패키지 형식",
+        "qaNote": "데스크톱 {version} QA 빌드는 Apple Silicon용으로 준비되었습니다. Windows, Linux, Intel macOS는 대기 중입니다."
+      },
+      "mobile": {
+        "title": "모바일",
+        "description": "휴대폰이나 태블릿에서 빌드를 계속 진행하세요. 프롬프트를 캡처하고, 진행 상황을 검토하며, 기본 통합을 변경하지 않고도 에이전트 워크플로에 유용한 컨텍스트를 전달하세요.",
+        "bullets": [
+          "빌드 프롬프트를 위한 음성 및 공유 워크플로",
+          "빌드 진행 상황, 멘션, 검토 시점",
+          "동일한 API + SKILLS.md 통합 경로"
+        ]
+      },
+      "browser": {
+        "title": "브라우저 확장 프로그램",
+        "descriptionBeforeSkills": "현재 Chrome과 Edge 지원, 다음은 Firefox. Codebase를 브라우저로 가져온 다음, 에이전트가 더 풍부한 컨텍스트가 필요할 때 API,",
+        "descriptionAfterSkills": ", 또는 MCP 워크플로와 함께 사용하세요.",
+        "features": [
+          "쉬운 모드",
+          "고급 사이드 패널",
+          "에이전트 지원 컨텍스트"
+        ],
+        "chromeSteps": [
+          "릴리스 압축을 푸세요.",
+          "chrome://extensions를 여세요.",
+          "개발자 모드를 토글하세요.",
+          "압축 해제된 항목 로드를 클릭하고 폴더를 선택하세요.",
+          "퍼즐 메뉴에서 고정하세요."
+        ],
+        "edgeSteps": [
+          "릴리스 압축을 푸세요.",
+          "edge://extensions를 여세요.",
+          "개발자 모드를 토글하세요.",
+          "압축 해제된 항목 로드를 클릭하고 폴더를 선택하세요.",
+          "확장 프로그램 메뉴에서 고정하세요."
+        ]
+      },
+      "api": {
+        "title": "API + SKILLS.md",
+        "descriptionBeforeSkills": "더 똑똑한 모델을 위한 안정적인 통합 계층입니다. 에이전트에게 간결한",
+        "descriptionAfterSkills": "가이드와 타입이 지정된 API 표면을 제공한 다음, 앱과 동일한 기능으로 빌드하도록 하세요.",
+        "bullets": [
+          "OpenAPI 3.1을 갖춘 타입이 지정된 REST + SSE 표면",
+          "모델 측 통합을 위한 SKILLS.md 지침",
+          "데스크톱, 모바일, 확장 프로그램, MCP 클라이언트와 함께 작동"
+        ]
+      }
+    },
+    "apiKey": {
+      "title": "API 키로 로그인",
+      "descriptionBeforeScopes": "설치 후, 도구 모음 아이콘을 마우스 오른쪽 버튼으로 클릭 → 옵션. 다음 스코프가 있는 v1 키를 붙여넣으세요:",
+      "and": "그리고",
+      "descriptionAfterScopes": ". 동일한 키 모델은 API 호출, MCP 브리지, 사용자의",
+      "instructions": "지침을 따르는 에이전트 워크플로에서 작동합니다."
+    },
+    "trust": {
+      "verify": {
+        "title": "다운로드 검증",
+        "description": "각 릴리스에는 SHA256 체크섬과 cosign 서명이 포함됩니다. 네이티브 아티팩트는 추가로 SLSA v1 빌드 출처를 포함합니다."
+      },
+      "auth": {
+        "title": "로컬 전용 인증",
+        "description": "자격 증명은 Codebase 계정과 선택한 클라이언트로 범위가 제한됩니다. 제3자 텔레메트리도, 쿠키 공유도 없습니다."
+      },
+      "openSource": {
+        "title": "오픈 소스",
+        "beforeLink": "클라이언트 표면과 통합 예제는 다음 위치에 있습니다:",
+        "afterLink": "이슈와 PR을 환영합니다."
+      }
+    },
+    "footer": {
+      "source": "소스:",
+      "track": "데스크톱, iOS, Android, Firefox 진행 상황 추적:"
+    }
+  },
+  "legalDocs": {
+    "notice": {
+      "title": "초안 — 법적 자문이 아닙니다",
+      "bodyBeforeEntity": "이 문서는 법무 검토 중인 초안입니다. 약관에는 채워지지 않은 자리표시자가 포함되어 있으며(예:",
+      "bodyAfterEntity": "), 최종 게시 전에 변경될 수 있습니다. 이 버전을 어떤 법적 목적으로도 의존하지 마십시오."
+    },
+    "terms": {
+      "title": "서비스 약관",
+      "fallbackMarkdown": "# 서비스 약관\n\n초안을 사용할 수 없습니다. 예상 위치: `web/content/legal/terms-of-service.draft.md`.",
+      "metadata": {
+        "title": "서비스 약관",
+        "description": "Codebase 서비스 약관 (법무 검토 중인 초안)."
+      }
+    },
+    "privacy": {
+      "title": "개인정보 보호정책",
+      "fallbackMarkdown": "# 개인정보 보호정책\n\n초안을 사용할 수 없습니다. 예상 위치: `web/content/legal/privacy-policy.draft.md`.",
+      "metadata": {
+        "title": "개인정보 보호정책",
+        "description": "Codebase 개인정보 보호정책 (법무 검토 중인 초안). GDPR, CCPA/CPRA 및 데이터 처리를 다룹니다."
+      }
+    },
+    "dpa": {
+      "title": "데이터 처리 부속서",
+      "fallbackMarkdown": "# 데이터 처리 부속서\n\n초안을 사용할 수 없습니다. 예상 위치: `web/content/legal/dpa.draft.md`.",
+      "metadata": {
+        "title": "데이터 처리 부속서",
+        "description": "Codebase 데이터 처리 부속서 (법무 검토 중인 초안)."
+      }
+    }
+  },
+  "pricing": {
+    "metadata": {
+      "title": "가격",
+      "description": "오픈소스 AI 앱 빌더의 투명한 가격. 무료 등급, 월간 또는 연간. 크레딧은 만료되지 않습니다.",
+      "breadcrumbs": {
+        "home": "홈",
+        "pricing": "가격"
+      }
+    },
+    "hero": {
+      "eyebrow": "가격",
+      "title": "더 적게 지불하고. 더 많이 빌드하세요.",
+      "subtitle": "Every plan is a monthly credit grant: 1 credit = $0.001 at each model's retail rate. Free covers your first builds; pick a bigger model when you want and watch the meter."
+    },
+    "beta": {
+      "badge": "v0.1.0 베타",
+      "aria": "v0.1.0 베타 — 호버하여 개발 상태 확인",
+      "title": "활발히 개발 중입니다",
+      "description": "Codebase는 v0.1.0 베타입니다. 가격, 등급 기능, 플랫폼 동작은 성장하면서 변경될 수 있습니다. Beta로 표시된 기능은 아직 완전히 출시되지 않았습니다 — 어떤 기능이든 호버하여 상태를 확인하세요."
+    },
+    "badges": {
+      "popular": "인기",
+      "beta": "베타",
+      "betaAria": "{label} — 베타, 자세한 내용은 호버"
+    },
+    "promo": {
+      "title": "Founder 프로모션",
+      "copy": "얼리 어답터는 모든 유료 요금제에서 40-50% 할인을 받으며, 구독 기간 동안 잠긴 가격이 유지됩니다.",
+      "copyTooltip": "클릭하여 복사",
+      "copiedTooltip": "클립보드에 복사됨",
+      "copyAria": "프로모션 코드 복사",
+      "codeLabel": "코드",
+      "copied": "복사됨!"
+    },
+    "billing": {
+      "annual": "연간",
+      "monthly": "월간",
+      "perMonth": "/월",
+      "monthlySavingsLabel": "25% 절약",
+      "annualDiscountCopy": "Save about 25% + get {annualBonusPct}% more credits with annual",
+      "discountWithCode": "{promoCode} 코드로 {discountPct}% 할인",
+      "billedAnnually": "연 ${amount}로 청구",
+      "billedMonthlySwitch": "월 청구 · 연간으로 전환하여 절약",
+      "billedAnnuallyPerSeatCompact": "연 ${amount} 청구 · 약 ${seatPrice}/좌석",
+      "billedMonthlyPerSeatCompact": "월 청구 · 약 ${seatPrice}/좌석",
+      "billedAnnuallyPerSeat": "연 ${amount} 청구 · 좌석당 약 ${seatPrice}",
+      "billedMonthlyPerSeat": "월 청구 · 좌석당 약 ${seatPrice}"
+    },
+    "metrics": {
+      "projects": "프로젝트",
+      "unlimited": "무제한",
+      "credits": "Credits / month",
+      "builds": "≈ Builds / month"
+    },
+    "slots": {
+      "label": "Founder 슬롯",
+      "left": "{count}개 남음",
+      "tooltip": "이 등급에서 {total}개 중 {remaining}개의 founder 슬롯이 남아있습니다. 모두 채워지면 새로운 {tierName} 가입자는 표준 요금을 지불합니다.",
+      "aria": "남은 Founder 슬롯"
+    },
+    "tooltips": {
+      "projectsUnlimited": "Unlimited active projects. Deleting a project frees up the slot instantly.",
+      "projectsLimited": "최대 {count}개의 활성 프로젝트. 프로젝트를 삭제하면 즉시 슬롯이 해제됩니다.",
+      "credits": "Credits pay for the model tokens every build uses. 1 credit = $0.001 at each model's retail rate. Purchased credits never expire. Builds that fail final automated QA are not charged.",
+      "builds": "A typical Codebase Auto build is about {credits} credits. Larger models use more — the model table below shows each one."
+    },
+    "tiers": {
+      "free": {
+        "name": "Free",
+        "cta": "빌드 시작",
+        "note": "먼저 빌드하고, 계정은 나중에. AI가 빌드 계획을 작성한 후 가입하라는 안내가 표시됩니다.",
+        "features": {
+          "credits": {
+            "label": "1,000 credits a month"
+          },
+          "mistakes": {
+            "label": "LLM 실수는 저희 책임 — 수정은 무료"
+          },
+          "livePreview": {
+            "label": "실시간 미리보기"
+          },
+          "downloadSource": {
+            "label": "CLI를 통해 소스 다운로드"
+          }
+        }
+      },
+      "starter": {
+        "name": "Indie",
+        "cta": "구독",
+        "features": {
+          "credits": {
+            "label": "2,000 credits a month"
+          },
+          "models": {
+            "label": "모든 모델 사용 가능"
+          },
+          "deploy": {
+            "label": "원클릭 배포",
+            "wip": "단일 클릭으로 빌드를 CDN에 배포합니다. 핵심 배포 파이프라인은 연결되었으며, UI는 활발히 개발 중입니다."
+          }
+        }
+      },
+      "builder": {
+        "name": "Builder",
+        "cta": "구독",
+        "features": {
+          "credits": {
+            "label": "8,000 credits a month"
+          },
+          "models": {
+            "label": "모든 모델 사용 가능"
+          },
+          "domains": {
+            "label": "커스텀 도메인",
+            "wip": "자신의 도메인을 가져와 빌드를 배포합니다. Cloudflare + CDN 인프라는 가동 중이며, 셀프 서비스 UI는 개발 중입니다."
+          }
+        }
+      },
+      "pro": {
+        "name": "Pro",
+        "cta": "Pro로 업그레이드",
+        "features": {
+          "credits": {
+            "label": "25,000 credits a month"
+          },
+          "domains": {
+            "label": "커스텀 도메인",
+            "wip": "자신의 도메인을 가져오세요. 인프라는 가동 중이며, 셀프 서비스 UI는 개발 중입니다."
+          },
+          "earlyAccess": {
+            "label": "새 모델 얼리 액세스",
+            "wip": "새로운 제공자 통합에 가장 먼저 접근할 수 있습니다. 모델을 지속적으로 추가하고 있으며, 공식 얼리 액세스 프로그램은 개발 중입니다."
+          }
+        }
+      }
+    },
+    "teams": {
+      "name": "Teams",
+      "badge": "B2B용",
+      "description": "5개 좌석. 공유 크레딧. 공유 프로젝트. 중앙 결제. 함께 출시하는 소규모 팀을 위해 설계되었습니다 — 5개의 개별 Pro 계정에 비해 약 월 $100을 절약합니다.",
+      "slotsTooltip": "Teams founder 슬롯 {total}개 중 {remaining}개 남음. 모두 채워지면 새로운 Teams 가입자는 표준 요금을 지불합니다.",
+      "slotsAria": "남은 Teams founder 슬롯",
+      "cta": "Teams 구독",
+      "enterprise": "5개 이상의 좌석, SSO 또는 커스텀 약관이 필요하신가요? Enterprise 요금제 사용 가능 — 문의하세요.",
+      "metrics": {
+        "seats": "좌석",
+        "upToSeats": "최대 {count}",
+        "unlimitedShared": "무제한 · 공유",
+        "builds": "≈ Builds / month",
+        "credits": "Shared credits / month"
+      },
+      "tooltips": {
+        "projects": "Unlimited projects across the whole team — every seat draws from the same shared credit balance.",
+        "builds": "A typical Codebase Auto build is about {credits} credits; the whole team draws from one balance.",
+        "credits": "One shared credit balance for the whole team. Credit use varies with the model and the tokens a build consumes."
+      },
+      "features": {
+        "pro": {
+          "label": "Pro의 모든 것"
+        },
+        "credits": {
+          "label": "125,000 shared credits a month"
+        },
+        "workspace": {
+          "label": "공유 팀 워크스페이스"
+        },
+        "collaboration": {
+          "label": "실시간 협업"
+        },
+        "creditPool": {
+          "label": "좌석 간 공유 크레딧 풀"
+        },
+        "billing": {
+          "label": "중앙 결제",
+          "wip": "관리자가 관리하는 전체 팀의 단일 인보이스. 활발히 개발 중 — 현재 결제는 계정별로 작동합니다."
+        },
+        "admin": {
+          "label": "관리자 컨트롤 및 멤버 관리",
+          "wip": "팀 멤버를 초대, 제거, 역할 할당. RBAC 프레임워크는 디자인 중이며, UI는 활발히 개발 중입니다."
+        },
+        "audit": {
+          "label": "감사 로그",
+          "wip": "팀 워크스페이스 전체에서 누가 무엇을 언제 했는지 확인. 로깅 인프라는 부분적이며, 관리자 뷰는 개발 중입니다."
+        },
+        "domains": {
+          "label": "커스텀 도메인",
+          "wip": "자신의 도메인을 가져오세요. 인프라는 가동 중이며, 셀프 서비스 UI는 개발 중입니다."
+        }
+      }
+    },
+    "payments": {},
+    "billingExplainer": {
+      "eyebrow": "결제 작동 방식",
+      "title": "One balance: credits.",
+      "description": "Every build is paid for in credits by the model tokens it uses. A build starts when your balance covers that model's estimate, and builds that fail final automated QA are not charged.",
+      "rule": "Credit figures below are for a typical build (about 200k tokens in, 20k out). Your total varies with model and task.",
+      "steps": {
+        "project": {
+          "kicker": "프로젝트",
+          "title": "내 앱",
+          "body": "당신이 빌드하는 것. 한 번 만들고 계속 작업하세요."
+        },
+        "build": {
+          "kicker": "빌드",
+          "title": "작업 세션",
+          "body": "AI와의 턴으로 구성된 한 번의 변경 라운드."
+        },
+        "turn": {
+          "kicker": "턴",
+          "title": "한 번의 AI 교환",
+          "body": "One internal AI exchange inside a build. Its tokens are what the build's credits pay for."
+        }
+      }
+    },
+    "modelCosts": {
+      "title": "Credits per typical build",
+      "description": "Estimated credits for a typical build on each model, computed live from retail rates. Your total varies with the task.",
+      "columns": {
+        "model": "모델",
+        "provider": "제공자",
+        "credits": "Credits / typical build",
+        "tier": "등급"
+      },
+      "tiers": {
+        "auto": "Auto",
+        "openWeight": "오픈 웨이트",
+        "corporate": "기업용"
+      }
+    },
+    "faq": {
+      "eyebrow": "질문",
+      "title": "솔직한 답변",
+      "items": {
+        "usage": {
+          "q": "How do projects, builds, and credits work?",
+          "a": "A project is your app. Each request starts a build, and a build is paid for in credits by the model tokens it uses (1 credit = $0.001). A typical Codebase Auto build is about 140 credits. If final automated QA fails, the build is not charged."
+        },
+        "openWeight": {
+          "q": "오픈 웨이트 모델은 왜 그렇게 저렴합니까?",
+          "a": "Two reasons. First, open-weight models like MiniMax, GLM, Qwen, and DeepSeek cost us roughly 10-20x less wholesale than Claude or GPT, and that gap flows straight through to the credits a build costs — see the live table above. Second, we don't just resell raw models — we augment the harness around each open-weight backbone to lift accuracy and output quality. The result: frontier-comparable builds without the frontier price tag."
+        },
+        "auto": {
+          "q": "Codebase Auto란 무엇입니까?",
+          "a": "Codebase Auto is our in-house default and the cheapest option on the platform — a typical build is about 140 credits. It smart-routes between the best-fit open-weight backbone for each task, then applies reinforcement training on our own build data to hit a consistent quality baseline. For most build tasks, Auto is the right choice."
+        },
+        "models": {
+          "q": "어떤 요금제에서든 어떤 모델이든 사용할 수 있습니까?",
+          "a": "Any plan can select any model. Larger models use credits faster; a build starts only when your balance covers that model's estimate, so use the table as a comparison rather than a fixed quote."
+        },
+        "credits": {
+          "q": "크레딧이 다 떨어지면 어떻게 됩니까?",
+          "a": "Buy a credit pack (purchased credits never expire), upgrade, or wait for the monthly reset. Existing projects remain available."
+        },
+        "mistakes": {
+          "q": "AI가 실수해서 빌드를 수정해달라고 요청해야 한다면?",
+          "a": "If final automated QA fails, the build's credits are not charged. A later request after a QA-passed build is a new build, including visual changes and redesigns."
+        },
+        "payments": {
+          "q": "결제는 어떻게 작동합니까?"
+        },
+        "data": {
+          "q": "내 데이터는 안전합니까?",
+          "a": "오픈 소스 플랫폼입니다. 프로젝트 파일은 워크스페이스에 남아있습니다 — 코드를 공유하거나 학습에 사용하지 않습니다. 계정 운영에 필요한 것(결제, 크레딧, 인증 세션)만 수집하며, 그 외에는 아무것도 수집하지 않습니다."
+        },
+        "promo": {
+          "q": "\"based\" 프로모션 코드는 무엇입니까?",
+          "a": "Founder/얼리 어답터 할인입니다. 결제 시 코드 based를 적용하여 모든 유료 요금제에서 40-50% 할인을 받으세요. 이 할인은 우리가 아직 다듬는 동안 합류한 사용자에게 드리는 감사의 표시입니다 — 구독 기간 동안 잠긴 가격이지만, 취소했다가 나중에 다시 돌아오면 사라집니다. Founder 슬롯은 등급별로 제한되어 있으며, 등급이 채워지면 새로운 가입자는 표준 요금을 지불합니다."
+        },
+        "upgrade": {
+          "q": "Founder 할인이 있는데 업그레이드하려는 등급의 founder 슬롯이 매진되었다면?",
+          "a": "Founder 상태는 등급 간에 이전 가능합니다. 업그레이드 또는 다운그레이드 시, 새 등급에서도 founder 요금을 유지합니다 — 해당 등급의 슬롯 한도가 새 가입자에게 이미 채워졌더라도 마찬가지입니다. Founder 상태는 특정 등급의 슬롯이 아닌 계정에 연결됩니다."
+        },
+        "annualMonthly": {
+          "q": "연간 vs 월간 — 차이점은 무엇입니까?",
+          "a": "Monthly is the default and has no annual commitment. Annual is optional: you pay the full year upfront for a lower effective monthly price and 20% more monthly credits."
+        },
+        "beta": {
+          "q": "왜 v0.1.0 베타라고 표시되어 있습니까? 무엇이 변경될 수 있습니까?",
+          "a": "활발히 개발 중이며, 완성된 척하기보다 솔직하게 알리고 싶습니다. 가격 등급, 기능 목록, 플랫폼 동작은 우리가 무엇이 효과적인지 배우면서 변경될 수 있습니다. 유료 요금제를 사용 중이고 우리가 중요한 사항을 변경하면, 이미 지불한 결제 기간 동안 현재 약관을 존중하고 다음 주기 전에 알립니다."
+        }
+      }
+    },
+    "finalCta": {
+      "description": "첫 빌드는 무료로 완료하세요. 카드 필요 없습니다.",
+      "button": "빌드 시작"
+    }
+  },
+  "marketing": {
+    "hero": {
+      "headlinePrimary": "설명하세요. 만들어지는 걸 보세요.",
+      "headlineAccent": "모든 줄이 당신 것입니다.",
+      "subtitle": "오픈 웨이트 모델이 눈앞에서 앱을 만들고, 배포하고, 전체 소스 코드를 넘겨줍니다. 사람은 로그인하고, 에이전트는 API를 호출해 빌드마다 USDC로 결제합니다. 계정은 필요 없습니다.",
+      "ctaPrimary": "무료로 빌드 시작",
+      "ctaSecondary": "무료 CLI 코더 사용해 보기",
+      "ctaAgents": "에이전트로 빌드하나요? x402로 빌드마다 결제",
+      "ctaDisclaimer": "신용카드 불필요. 코드로 학습하지 않습니다. 첫 빌드는 무료입니다.",
+      "screenshotAlt": "수익 추세, 트래픽 소스, 성능 지표가 있는 고급 분석 대시보드를 보여주는 Codebase 워크스페이스"
+    },
+    "logoCloud": {
+      "eyebrow": "최고의 오픈 웨이트 및 기업 모델로 구동"
+    },
+    "features": {
+      "howItWorks": {
+        "eyebrow": "작동 방식",
+        "title": "세 단계. 설정 없음.",
+        "stepLabel": "단계 {step}",
+        "items": {
+          "describe": {
+            "title": "설명하세요",
+            "description": "AI에게 무엇을 빌드하고 싶은지 알려주세요. 텍스트나 음성으로 — 코드 필요 없습니다."
+          },
+          "watch": {
+            "title": "빌드를 지켜보세요",
+            "description": "AI가 코드를 작성하고, 파일을 만들고, 실시간 미리보기를 보여줍니다."
+          },
+          "iterate": {
+            "title": "반복하고 출시하세요",
+            "description": "평범한 한국어로 변경 사항을 요청하세요. 준비되면 소스를 다운로드하거나 배포하세요."
+          }
+        }
+      },
+      "grid": {
+        "eyebrow": "기능",
+        "title": "출시에 필요한 모든 것",
+        "items": {
+          "openModels": {
+            "title": "오픈 웨이트 모델",
+            "description": "MiniMax, GLM, Qwen, DeepSeek — 일부 가격으로 최고에 필적하는 모델."
+          },
+          "livePreview": {
+            "title": "실시간 미리보기",
+            "description": "앱이 실시간으로 만들어지는 것을 지켜보세요. 모든 파일, 모든 변경, 즉시 미리보기."
+          },
+          "edits": {
+            "title": "대화형 편집",
+            "description": "\"헤더를 고정시켜.\" \"다크 모드 추가해.\" 변경하고 싶은 것을 말하기만 하세요."
+          },
+          "stack": {
+            "title": "어떤 기술 스택이든",
+            "description": "Vanilla HTML, React, Vue, Svelte, TypeScript — AI가 적합한 것을 선택하거나 직접 선택하세요."
+          },
+          "data": {
+            "title": "당신의 데이터는 당신의 것",
+            "description": "오픈 소스. 텔레메트리 없음. 코드로 학습 없음. 데이터를 절대 보지 않습니다."
+          },
+          "gallery": {
+            "title": "커뮤니티 갤러리",
+            "description": "커뮤니티가 빌드한 실제 프로젝트를 둘러보고 포크하세요. 작동하는 템플릿에서 시작하세요."
+          }
+        }
+      },
+      "comparison": {
+        "eyebrow": "왜 Codebase",
+        "title": "다르게 빌드되었습니다",
+        "subtitle": "벤더 종속 없음. 부담 없음.",
+        "columns": {
+          "feature": "기능",
+          "others": "다른 곳"
+        },
+        "values": {
+          "eightProviders": "8개 이상 제공자",
+          "singleVendor": "단일 벤더",
+          "alwaysFree": "항상 무료",
+          "paidPlans": "유료 요금제",
+          "none": "없음",
+          "yes": "예"
+        },
+        "rows": {
+          "openModels": {
+            "feature": "오픈 웨이트 모델",
+            "usDetail": "DeepSeek, Qwen, GLM과 같은 오픈 웨이트 LLM에서 실행됩니다. 가중치를 검사하고, 동작을 감사하며, 원하면 셀프 호스팅하세요.",
+            "themDetail": "폐쇄형 독점 모델만. 무엇이 실행되는지 볼 수 없으며, 직접 호스팅할 수 없습니다."
+          },
+          "modelChoice": {
+            "feature": "모델 선택",
+            "usDetail": "Anthropic, OpenAI, Google, Groq, MiniMax, Z.AI, Qwen, vLLM에서 선택. 자동 폴백이 중단을 우회하여 빌드가 계속 실행됩니다.",
+            "themDetail": "Bolt는 Claude에, v0는 OpenAI에, Lovable은 Anthropic에 잠겨있습니다. 한 제공자의 중단이 곧 당신의 중단입니다."
+          },
+          "cliDownload": {
+            "feature": "Codebase CLI 소스 다운로드",
+            "usDetail": "Codebase CLI는 무료로 설치 및 사용 가능합니다. 프로젝트를 클론하고, 오프라인으로 실행하고, 터미널에서 빌드를 자동화 — 계정 필요 없음.",
+            "themDetail": "소스 내보내기는 일반적으로 유료 등급에 있습니다. 일부 플랫폼은 코드를 가져갈 수 없게 합니다."
+          },
+          "openSource": {
+            "feature": "오픈 소스 플랫폼",
+            "usDetail": "플랫폼 자체가 GitHub에 공개되어 있습니다. 코드베이스를 감사하고, 셀프 호스팅하거나, 자체 버전을 포크하세요.",
+            "themDetail": "폐쇄 소스. 빌드를 실행하는 것, 프롬프트가 처리되는 방식, 그렇게 동작하는 이유를 볼 수 없습니다."
+          },
+          "lockIn": {
+            "feature": "벤더 종속",
+            "usDetail": "표준 React, Next.js, 웹 출력. 모든 호스트에 배포 — Vercel, Netlify, 자체 서버. 독점 런타임 없음.",
+            "themDetail": "프로젝트는 벤더의 클라우드와 형식 안에 있습니다. 마이그레이션은 스크린샷에서 다시 빌드하는 것을 의미합니다."
+          },
+          "governed": {
+            "feature": "커뮤니티 거버넌스",
+            "usDetail": "로드맵, 기능 우선순위, 플랫폼 결정이 공개적으로 형성됩니다. 기여자와 파워 유저가 목소리를 냅니다.",
+            "themDetail": "투자자를 위해 최적화하는 단일 회사가 비공개로 결정하는 제품 방향."
+          },
+          "voice": {
+            "feature": "음성 입력",
+            "usDetail": "핸즈프리로 프롬프트 받아쓰기. Web Speech API를 통해 작성기에 직접 빌드 — 확장 프로그램 없음, 추가 설정 없음.",
+            "themDetail": "타이핑만 가능. Bolt, v0, Lovable, Replit Agent에는 음성 워크플로 없음."
+          },
+          "api": {
+            "feature": "API 빌드",
+            "usDetail": "/api/agent/build에 POST하여 CI, 다른 에이전트 또는 자체 UI에서 빌드를 트리거합니다. 프로젝트 ID, 라이브 URL, 전체 파일 트리를 반환합니다.",
+            "themDetail": "웹 UI가 유일한 진입점. CI/CD 또는 제3자 도구를 위한 프로그래밍 진입점 없음."
+          }
+        }
+      },
+      "stats": {
+        "providers": "AI 제공자",
+        "prompts": "커뮤니티 프롬프트",
+        "start": "시작",
+        "fees": "좌석 요금"
+      }
+    },
+    "onBase": {
+      "eyebrow": "Build on Base",
+      "title": "Real onchain apps, from a sentence.",
+      "description": "Describe the app. Codebase wires the wallet with Base Account, previews the onchain flow on Base Sepolia, publishes it to your own codebase.guru address on Base mainnet, and hands you the source — then you list it on Base.dev.",
+      "cta": "Build on Base",
+      "agentsLead": "Agents build the same apps over",
+      "agentsLink": "REST or MCP"
+    },
+    "techStack": {
+      "eyebrow": "어떤 스택으로든 빌드",
+      "title": "당신의 도구. 당신의 방식."
+    },
+    "highlights": {
+      "eyebrow": "왜 Codebase",
+      "title": "트레이드오프 없이 더 빠르게 출시",
+      "items": {
+        "models": {
+          "title": "다중 모델 자유",
+          "description": "8개 이상의 오픈 웨이트 및 프론티어 모델 중에서 선택. 프로젝트 중간에 전환. 한 제공자가 다운되면 폴백 체인이 빌드를 계속 실행합니다."
+        },
+        "code": {
+          "title": "당신의 코드, 당신의 규칙",
+          "description": "언제든 전체 소스를 다운로드하세요. 로컬에서 실행하고, 어디든 배포하고, 자유롭게 포크하세요. 벤더 종속 없음, 폐쇄 정원 없음."
+        },
+        "builders": {
+          "title": "빌더를 위해 만들어졌습니다",
+          "description": "프롬프트에서 프로덕션까지 몇 분. 실시간 미리보기, 에이전틱 빌드 루프, 출시한 것을 공유하는 갤러리."
+        }
+      }
+    },
+    "cta": {
+      "headline": "빌드할 준비가 되셨나요?",
+      "subtitle": "신용카드 없음. 데이터 수집 없음. 무료 10턴으로 시작하여 오픈 웨이트 AI가 무엇을 할 수 있는지 보세요.",
+      "ctaPrimary": "빌드 시작 — 무료",
+      "ctaSecondary": "요금제 보기"
+    },
+    "nav": {
+      "openMenu": "내비게이션 메뉴 열기",
+      "homeAria": "Codebase 홈",
+      "promos": "프로모션",
+      "viewPromosAria": "프로모션 보기",
+      "signIn": "로그인",
+      "openApp": "앱 열기",
+      "headings": {
+        "product": "제품",
+        "community": "커뮤니티",
+        "legal": "법적 고지"
+      },
+      "product": {
+        "pricing": "가격",
+        "baseBuilder": "Base Builder",
+        "downloads": "다운로드",
+        "agents": "에이전트",
+        "proof": "증명",
+        "models": "모델"
+      },
+      "community": {
+        "gallery": "갤러리",
+        "templates": "템플릿"
+      },
+      "legal": {
+        "terms": "약관",
+        "privacy": "개인정보",
+        "dpa": "DPA"
+      }
+    },
+    "footer": {
+      "tagline": "최고의 기업 코딩 모델에 필적하는 오픈 웨이트 AI 모델 — 일부 가격으로.",
+      "tooltipComingSoon": "{label} — 링크 곧 제공",
+      "copyright": "© {year} Codebase Design. 모든 권리 보유.",
+      "legalDisclaimer": "법적 문서는 법무 검토 중인 초안입니다.",
+      "headings": {
+        "product": "제품",
+        "legal": "법적 고지",
+        "community": "커뮤니티"
+      },
+      "product": {
+        "pricing": "가격",
+        "gallery": "갤러리",
+        "templates": "템플릿",
+        "downloads": "다운로드",
+        "agents": "에이전트"
+      },
+      "legal": {
+        "terms": "서비스 약관",
+        "privacy": "개인정보 보호정책",
+        "dpa": "데이터 처리 부속서",
+        "gdpr": "GDPR",
+        "doNotSell": "내 데이터를 판매하거나 공유하지 마십시오"
+      },
+      "community": {}
+    }
+  },
+  "chat": {
+    "metadata": {
+      "title": "채팅",
+      "description": "프로젝트 협업, 룸, 멘션, 빌드 조율을 위한 팀 채팅."
+    },
+    "page": {
+      "errors": {
+        "tooManyRequests": "요청이 너무 많습니다. 잠시 기다린 후 다시 시도해주세요.",
+        "signInCreateRoom": "룸을 만들려면 로그인해주세요.",
+        "createRoomFailed": "룸 생성에 실패했습니다. 채팅 서버가 실행 중입니까?",
+        "sendInviteFailed": "초대 전송 실패",
+        "updateTopicFailed": "주제 업데이트 실패."
+      },
+      "toasts": {
+        "inviteSentTitle": "초대 전송됨",
+        "inviteSentMessage": "{email}이(가) 이 룸에 초대되었습니다.",
+        "inviteFailedTitle": "초대 실패",
+        "fallbackError": "문제가 발생했습니다",
+        "roleChangeUnsupportedTitle": "역할 변경 미지원",
+        "roleChangeUnsupportedMessage": "역할을 관리하려면 네이티브 채팅으로 전환하세요.",
+        "roleChangeFailedTitle": "역할 변경 실패",
+        "roleChangeFailedMessage": "역할을 업데이트할 수 없습니다.",
+        "roleUpdatedTitle": "역할 업데이트됨",
+        "roleUpdatedMessage": "{userId}이(가) 이제 {role}입니다.",
+        "removeUnsupportedTitle": "제거 미지원",
+        "removeUnsupportedMessage": "멤버를 제거하려면 네이티브 채팅으로 전환하세요.",
+        "removeFailedTitle": "제거 실패",
+        "removeFailedMessage": "멤버를 제거할 수 없습니다.",
+        "memberRemovedTitle": "멤버 제거됨",
+        "memberRemovedMessage": "{userId}이(가) 제거되었습니다.",
+        "topicUpdatedTitle": "주제 업데이트됨",
+        "topicCleared": "주제가 지워졌습니다.",
+        "roomLinkCopiedTitle": "룸 링크 복사됨"
+      },
+      "states": {
+        "signInTitle": "채팅에 로그인",
+        "signInBody": "다른 개발자와 채팅하고, 코드 스니펫을 공유하며, 실시간으로 협업하세요.",
+        "signInButton": "로그인",
+        "unavailable": "채팅을 현재 사용할 수 없습니다.",
+        "unavailableTitle": "채팅 사용 불가",
+        "retry": "재시도",
+        "connecting": "채팅에 연결 중..."
+      }
+    },
+    "sidebar": {
+      "title": "채팅",
+      "adminStats": "관리자 통계",
+      "newRoom": "새 룸",
+      "searchPlaceholder": "룸 검색...",
+      "searchAria": "룸 검색",
+      "filters": {
+        "all": "전체",
+        "unread": "읽지 않음",
+        "mentions": "멘션"
+      },
+      "empty": {
+        "noSearchMatch": "검색과 일치하는 룸이 없습니다",
+        "caughtUp": "모두 확인했습니다",
+        "noMentions": "멘션 없음",
+        "noRoomsInView": "이 보기에 룸이 없습니다",
+        "startTitle": "대화 시작",
+        "startBody": "룸은 팀과 에이전트가 함께 일하는 곳입니다: 프로젝트를 연결하고, 결정을 캡처하고, 출시하세요.",
+        "createRoom": "룸 생성"
+      },
+      "room": {
+        "invited": "초대됨",
+        "noMessagesYet": "아직 메시지가 없습니다"
+      }
+    },
+    "view": {
+      "selectRoom": "채팅을 시작하려면 룸을 선택하세요",
+      "backToRooms": "룸으로 돌아가기",
+      "memberCount": "{count, plural, other {멤버 {count}명}}",
+      "noTopicSet": "설정된 주제 없음",
+      "searchInRoom": "룸 내 검색",
+      "roomInfo": "룸 정보",
+      "members": "멤버",
+      "moreRoomActions": "추가 룸 액션",
+      "muteNotifications": "알림 끄기",
+      "copyRoomLink": "룸 링크 복사",
+      "leaveRoom": "룸 나가기",
+      "confirmations": {
+        "leaveTitle": "#{roomName}을(를) 나가시겠습니까?",
+        "leaveOnlyMember": "당신이 유일한 멤버입니다. 나가면 룸이 비게 되지만, 다른 사람들은 나중에 초대될 수 있습니다.",
+        "leaveDescription": "다시 초대받기 전까지는 새 메시지를 볼 수 없습니다.",
+        "leaveConfirm": "룸 나가기",
+        "removeTitle": "{userName}을(를) 이 룸에서 제거하시겠습니까?",
+        "removeDescription": "즉시 액세스 권한을 잃게 됩니다. 나중에 다시 초대할 수 있습니다.",
+        "removeConfirm": "제거",
+        "banTitle": "{userName}을(를) 차단하시겠습니까?",
+        "banDescription": "룸에서 제거되며 차단 해제될 때까지 다시 참여할 수 없습니다. 반응과 핀이 지워집니다.",
+        "banConfirm": "차단",
+        "banTypedHint": "차단을 확인하려면 \"{userName}\"을(를) 입력하세요"
+      },
+      "notices": {
+        "deletionNativeOnly": "메시지 삭제는 네이티브 채팅에서 사용할 수 있습니다.",
+        "reactionsNativeOnly": "메시지 반응은 네이티브 채팅에서 사용할 수 있습니다.",
+        "pinningNativeOnly": "메시지 고정은 네이티브 채팅에서 사용할 수 있습니다.",
+        "operatorsOnlyPin": "룸 운영자만 메시지를 고정할 수 있습니다.",
+        "privateBuilderNativeOnly": "프라이빗 빌더 명령은 네이티브 채팅이 필요합니다."
+      },
+      "composerContext": {
+        "replyingTo": "{name}에게 답장 중",
+        "editingMessage": "메시지 편집 중",
+        "cancel": "취소"
+      }
+    },
+    "composer": {
+      "placeholder": "메시지 - 멘션은 @, 명령은 / 입력",
+      "preview": "미리보기",
+      "hidePreview": "미리보기 숨기기",
+      "showPreviewAria": "마크다운 미리보기 표시",
+      "hidePreviewAria": "마크다운 미리보기 숨기기",
+      "inputAria": "메시지 입력",
+      "sendTooltip": "전송 (Enter)",
+      "sendAria": "메시지 전송",
+      "hints": {
+        "mention": "멘션",
+        "commands": "명령",
+        "send": "전송",
+        "newline": "새 줄",
+        "typingOne": "{name}이(가) 입력 중...",
+        "typingTwo": "{first}와(과) {second}이(가) 입력 중...",
+        "typingMany": "{first}와(과) 다른 {count}명이 입력 중..."
+      },
+      "toolbar": {
+        "bold": "굵게 (Ctrl+B)",
+        "italic": "기울임 (Ctrl+I)",
+        "code": "코드",
+        "quote": "인용",
+        "bulletList": "글머리 기호 목록",
+        "numberedList": "번호 매기기 목록",
+        "link": "링크 (Ctrl+K)",
+        "heading": "헤딩",
+        "inlineCode": "인라인 코드",
+        "codeBlock": "코드 블록"
+      }
+    },
+    "messages": {
+      "logAria": "채팅 메시지",
+      "jumpNew": "{count}개 새 메시지 - 하단으로 이동",
+      "jumpBottom": "하단으로 이동",
+      "jumpLatest": "최신 메시지로 이동",
+      "edited": "(편집됨)",
+      "pinned": "고정됨",
+      "jumpToReply": "답장한 메시지로 이동",
+      "replyFallback": "답장",
+      "genericMessage": "메시지",
+      "deleted": "메시지가 삭제되었습니다",
+      "reactionAria": "{count, plural, other {반응 {count}개}} - {emoji}",
+      "failedSend": "전송 실패",
+      "retry": "재시도",
+      "readBy": "{count}명이 읽음",
+      "readByUser": "{name}이(가) 읽음",
+      "system": {
+        "join": "룸에 참여했습니다",
+        "leave": "룸을 나갔습니다",
+        "invite": "초대되었습니다",
+        "ban": "차단되었습니다",
+        "knock": "참여를 요청했습니다"
+      },
+      "pinnedRegion": "고정된 메시지",
+      "pinnedCount": "{count, plural, other {고정된 메시지 {count}개}}",
+      "hidePinned": "고정 숨기기",
+      "showPinned": "모든 고정 표시",
+      "hidePinnedAria": "고정된 메시지 숨기기",
+      "showPinnedAria": "고정된 메시지 표시",
+      "unpin": "메시지 고정 해제",
+      "copied": "복사됨",
+      "copyCode": "코드 복사",
+      "codeCopied": "코드 복사됨",
+      "copyCodeAria": "코드를 클립보드에 복사",
+      "clickToCopy": "클릭하여 복사"
+    },
+    "messageActions": {
+      "toolbarAria": "메시지 액션",
+      "reply": "답장",
+      "editMessage": "메시지 편집",
+      "edit": "편집",
+      "copied": "복사됨!",
+      "copyText": "텍스트 복사",
+      "more": "더 보기",
+      "pin": "메시지 고정",
+      "unpin": "메시지 고정 해제",
+      "delete": "메시지 삭제",
+      "deleteConfirmTitle": "이 메시지를 삭제하시겠습니까?",
+      "deleteConfirmDescription": "이 작업은 룸의 모든 사람에게 메시지를 가립니다. 이에 대한 반응이 지워집니다.",
+      "deleteConfirmLabel": "삭제"
+    },
+    "createRoom": {
+      "title": "채팅 룸 생성",
+      "nameLabel": "룸 이름",
+      "namePlaceholder": "예: #general, #design-review",
+      "topicLabel": "주제 (선택사항)",
+      "topicPlaceholder": "이 룸은 무엇에 관한 것입니까?",
+      "topicAria": "룸 주제",
+      "linkWorkspaceAria": "현재 워크스페이스에 룸 연결",
+      "linkWorkspace": "현재 워크스페이스에 연결",
+      "cancel": "취소",
+      "submit": "룸 생성",
+      "errors": {
+        "nameRequired": "룸 이름은 필수입니다",
+        "nameTooLong": "룸 이름은 {max}자 이하여야 합니다",
+        "topicTooLong": "주제는 {max}자 이하여야 합니다",
+        "createFailed": "룸 생성에 실패했습니다. 다시 시도해주세요."
+      }
+    },
+    "roomIntro": {
+      "aria": "룸 소개",
+      "private": "비공개",
+      "open": "공개",
+      "justYou": "지금은 당신뿐입니다: 협업을 시작하려면 팀원을 초대하세요.",
+      "memberStart": "{count, plural, other {멤버 {count}명. 이것이 대화의 시작입니다.}}",
+      "noTopic": "아직 설정된 주제가 없습니다. 주제는 모두가 이 룸의 목적을 이해하는 데 도움이 됩니다.",
+      "invitePeople": "사람 초대",
+      "editTopic": "주제 편집",
+      "setTopic": "주제 설정",
+      "auditNote": "이 룸의 메시지는 워크스페이스에 기록되며, 구성된 경우 Matrix로 브리지됩니다."
+    },
+    "rightPanel": {
+      "aria": "룸 측면 패널",
+      "closePanel": "패널 닫기",
+      "tabs": {
+        "members": "멤버",
+        "pinned": "고정됨",
+        "info": "정보"
+      },
+      "invite": {
+        "addToRoom": "#{roomName}에 팀원 추가",
+        "invite": "초대",
+        "placeholder": "minji@example.com, @junho:matrix.org",
+        "alreadyAdded": "이미 추가됨",
+        "sendInvite": "초대 보내기",
+        "sendCount": "{count} 보내기",
+        "cancel": "취소",
+        "errors": {
+          "required": "최소 한 개의 이메일 또는 사용자 ID를 추가하세요.",
+          "invalid": "유효하지 않은 이메일 또는 사용자 ID: {values}",
+          "failed": "초대 실패."
+        }
+      },
+      "roles": {
+        "member": "멤버",
+        "moderator": "모더레이터",
+        "admin": "관리자",
+        "owner": "소유자",
+        "operator": "운영자"
+      },
+      "members": {
+        "empty": "아직 멤버가 없습니다",
+        "you": "본인",
+        "banned": "차단됨",
+        "actionsFor": "{name}에 대한 액션",
+        "viewProfile": "프로필 보기",
+        "sendDirectMessage": "다이렉트 메시지 보내기",
+        "changeRole": "역할 변경",
+        "removeFromRoom": "룸에서 제거",
+        "banFromRoom": "룸에서 차단",
+        "unban": "차단 해제"
+      },
+      "pinned": {
+        "empty": "고정된 메시지 없음",
+        "unpin": "고정 해제"
+      },
+      "info": {
+        "roomName": "룸 이름",
+        "topic": "주제",
+        "editTopic": "주제 편집",
+        "setTopic": "주제 설정",
+        "topicPlaceholder": "이 룸의 목적에 대한 짧은 요약.",
+        "noTopicEditable": "설정된 주제 없음: 연필을 클릭하여 추가하세요.",
+        "noTopic": "설정된 주제 없음",
+        "identifiers": "식별자",
+        "roomId": "룸 ID",
+        "matrix": "Matrix",
+        "workspace": "워크스페이스",
+        "created": "생성일",
+        "members": "멤버",
+        "invitePeople": "사람 초대",
+        "copyLink": "링크 복사",
+        "cancel": "취소",
+        "save": "저장",
+        "errors": {
+          "topicTooLong": "주제는 {max}자 이하여야 합니다.",
+          "updateFailed": "주제 업데이트에 실패했습니다."
+        }
+      }
+    },
+    "errorBoundary": {
+      "title": "문제가 발생했습니다",
+      "description": "채팅에서 예상치 못한 오류가 발생했습니다. 페이지를 새로고침해보세요.",
+      "reload": "채팅 다시 로드"
+    },
+    "adminStats": {
+      "title": "채팅 관리자 통계",
+      "loading": "로딩 중...",
+      "generated": "{date}에 생성됨",
+      "refresh": "새로고침",
+      "rooms": "룸",
+      "workspaceRooms": "워크스페이스 {count}개",
+      "members": "멤버",
+      "uniqueUsers": "고유 사용자 {count}명",
+      "messagesWindow": "메시지 (윈도우)",
+      "deletedMessages": "{count}개 삭제됨",
+      "active24h": "24시간 활성",
+      "bridgedRooms": "브리지된 룸",
+      "matrixLinked": "Matrix 연결됨",
+      "topRooms": "상위 룸",
+      "topSenders": "상위 발신자",
+      "slashCommands": "슬래시 명령",
+      "messagesByDay": "일별 메시지",
+      "noRoomActivity": "이 윈도우에 룸 활동이 없습니다.",
+      "noSenders": "이 윈도우에 발신자가 없습니다.",
+      "noSlashCommands": "이 윈도우에 슬래시 명령 사용이 없습니다.",
+      "noDailyActivity": "일일 활동 없음."
+    },
+    "emoji": {
+      "emoji": "이모지",
+      "searchPlaceholder": "이모지 검색...",
+      "categories": {
+        "Frequent": "자주 사용",
+        "Smileys": "스마일",
+        "Hands": "손",
+        "Dev": "개발",
+        "Objects": "사물",
+        "Symbols": "기호"
+      }
+    },
+    "confirmAction": {
+      "typeToConfirm": "확인하려면 \"{value}\"을(를) 입력하세요",
+      "cannotUndo": "이 작업은 되돌릴 수 없습니다.",
+      "cancel": "취소",
+      "confirm": "확인"
+    },
+    "shortcuts": {
+      "title": "키보드 단축키",
+      "sections": {
+        "composer": "작성기",
+        "navigation": "내비게이션",
+        "messages": "메시지"
+      },
+      "labels": {
+        "sendMessage": "메시지 전송",
+        "newLine": "새 줄",
+        "slashCommand": "슬래시 명령",
+        "mentionSomeone": "누군가 멘션",
+        "editLast": "마지막 메시지 편집",
+        "cancelReplyEdit": "답장 또는 편집 취소",
+        "quickSwitch": "빠른 전환 / 검색",
+        "markRead": "룸 읽음 표시",
+        "closePanel": "패널 닫기",
+        "showOverlay": "이 오버레이 표시",
+        "revealActions": "답장 / 반응 / 편집 / 삭제 표시",
+        "copySelected": "선택한 메시지 텍스트 복사",
+        "jumpLatest": "최신 메시지로 이동"
+      }
+    }
+  }
+}

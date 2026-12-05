@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 600" fill="none">
+  <defs>
+    <linearGradient id="gr-bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0A1A3F"/><stop offset="1" stop-color="#06070D"/>
+    </linearGradient>
+    <radialGradient id="gr-orb" cx="0.5" cy="0.45" r="0.6">
+      <stop offset="0" stop-color="#3B82F6"/><stop offset="0.6" stop-color="#0052FF"/><stop offset="1" stop-color="#0033A0"/>
+    </radialGradient>
+  </defs>
+  <rect x="6" y="6" width="288" height="588" rx="46" fill="#05060A" stroke="#1C2433" stroke-width="2"/>
+  <rect x="16" y="16" width="268" height="568" rx="38" fill="url(#gr-bg)"/>
+  <rect x="116" y="26" width="68" height="14" rx="7" fill="#05060A"/>
+  <!-- status -->
+  <text x="34" y="58" font-family="monospace" font-size="11" fill="#7C8BA5">9:41</text>
+  <circle cx="252" cy="54" r="3" fill="#3B82F6"/><circle cx="262" cy="54" r="3" fill="#3B82F6"/><circle cx="272" cy="54" r="3" fill="#2A3A57"/>
+  <!-- base chip -->
+  <rect x="34" y="78" width="100" height="26" rx="13" fill="#0F1830" stroke="#1E3A6E"/>
+  <circle cx="50" cy="91" r="7" fill="#0052FF"/><rect x="48.5" y="86" width="3" height="10" rx="1.5" fill="#0A1A3F"/>
+  <text x="64" y="95" font-family="sans-serif" font-size="11" font-weight="700" fill="#9DB4E0">BASE</text>
+  <text x="232" y="95" font-family="monospace" font-size="11" fill="#5BE6B0">0.42 Ξ</text>
+  <!-- title -->
+  <text x="34" y="150" font-family="sans-serif" font-size="22" font-weight="800" fill="#F0F4FF">Reaction</text>
+  <text x="34" y="176" font-family="sans-serif" font-size="22" font-weight="800" fill="#3B82F6">Rush</text>
+  <!-- big orb -->
+  <circle cx="150" cy="330" r="92" fill="url(#gr-orb)"/>
+  <circle cx="150" cy="330" r="92" fill="none" stroke="#5B9BFF" stroke-width="2" opacity="0.6"/>
+  <text x="150" y="318" font-family="sans-serif" font-size="44" font-weight="800" fill="#FFFFFF" text-anchor="middle">TAP</text>
+  <text x="150" y="350" font-family="monospace" font-size="14" fill="#CFE0FF" text-anchor="middle">+10 pts</text>
+  <!-- score row -->
+  <rect x="34" y="452" width="110" height="58" rx="14" fill="#0F1830"/>
+  <text x="50" y="478" font-family="sans-serif" font-size="10" fill="#7C8BA5">SCORE</text>
+  <text x="50" y="500" font-family="monospace" font-size="22" font-weight="700" fill="#F0F4FF">1,280</text>
+  <rect x="156" y="452" width="110" height="58" rx="14" fill="#0F1830"/>
+  <text x="172" y="478" font-family="sans-serif" font-size="10" fill="#7C8BA5">STREAK</text>
+  <text x="172" y="500" font-family="monospace" font-size="22" font-weight="700" fill="#5BE6B0">x14</text>
+  <!-- cta -->
+  <rect x="34" y="528" width="232" height="44" rx="22" fill="#0052FF"/>
+  <text x="150" y="556" font-family="sans-serif" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="middle">Play onchain</text>
+</svg>

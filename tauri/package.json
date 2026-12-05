@@ -1,0 +1,21 @@
+{
+  "name": "codebase-tauri",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Tauri shell tooling — desktop + mobile builds for the Codebase web app.",
+  "scripts": {
+    "tauri": "tauri",
+    "ios:dev": "tauri ios dev",
+    "ios:dev:device": "tauri ios dev --force-ip-prompt",
+    "ios:build:sim": "tauri ios build --target aarch64-sim --debug --ci",
+    "ios:build:device": "tauri ios build --target aarch64",
+    "android:dev": "tauri android dev",
+    "android:build:debug": "tauri android build --debug --apk",
+    "desktop:dev": "tauri dev",
+    "desktop:build:arm64": "tauri build --target aarch64-apple-darwin",
+    "desktop:build:x64": "tauri build --target x86_64-apple-darwin"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.0.0"
+  }
+}

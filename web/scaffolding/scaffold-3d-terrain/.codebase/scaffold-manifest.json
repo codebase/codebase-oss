@@ -1,0 +1,160 @@
+{
+  "$schema": "../../scaffold-manifest.schema.json",
+  "scaffoldId": "scaffold-3d-terrain",
+  "version": "1.0.0",
+  "framework": "threejs-vite",
+  "projectType": "built-frontend",
+  "routing": {
+    "family": "game",
+    "kind": "game",
+    "tier": "bundled",
+    "label": "3D open terrain (Three.js)",
+    "use": "Games set on a large procedurally generated OUTDOOR landscape you traverse — deserts, snowfields, moorland, alien planets, tundra. Exploration, wayfinding, survival treks, hunting, rally across open ground, anything where the terrain itself is the content. Ships wind-sheared multi-scale noise terrain, LOD rings, and a material with detail normals, subsurface scattering and aerial perspective so the ground reads as real material rather than coloured polygons.",
+    "avoid": "Bounded arenas (scaffold-3d-arena), block worlds you can edit (scaffold-3d-voxel), and games where the ground is just a floor rather than the subject.",
+    "order": 14
+  },
+  "prompt": {
+    "orientation": ".codebase/ORIENTATION.md",
+    "conventions": ".codebase/CONVENTIONS.md",
+    "digest": {
+      "files": [
+        "package.json",
+        "index.html",
+        "src/main.js",
+        "src/noise.js",
+        "ART.md"
+      ],
+      "required": [
+        "package.json",
+        "index.html",
+        "src/main.js",
+        "src/noise.js"
+      ],
+      "byteCap": 34000
+    }
+  },
+  "workflow": {
+    "mode": "planned",
+    "prebuildPlan": true
+  },
+  "check": {
+    "rules": [
+      {
+        "id": "vite-build",
+        "options": {
+          "dependencies": [
+            "three"
+          ]
+        }
+      },
+      {
+        "id": "binary-assets",
+        "options": {
+          "medium": "generated geometry/textures + synth SFX",
+          "hint": "See ART.md: CanvasTexture and composed geometry replace image and model files."
+        }
+      },
+      {
+        "id": "typed-js"
+      },
+      {
+        "id": "bare-imports",
+        "options": {
+          "mode": "package"
+        }
+      },
+      {
+        "id": "frame-loop",
+        "options": {
+          "mode": "three",
+          "extraRaf": "src/engine.js already owns the loop."
+        }
+      },
+      {
+        "id": "three-terrain"
+      },
+      {
+        "id": "svg-path-syntax"
+      },
+      {
+        "id": "missing-named-export"
+      }
+    ]
+  },
+  "kit": {
+    "files": [
+      {
+        "from": "game/sfx.js",
+        "to": "src/sfx.js"
+      },
+      {
+        "from": "game/hiscore-3d.js",
+        "to": "src/hiscore.js"
+      },
+      {
+        "from": "game/engine-three.js",
+        "to": "src/engine.js"
+      },
+      {
+        "from": "game/input.js",
+        "to": "src/input.js"
+      }
+    ]
+  },
+  "node": "22.x",
+  "packageManager": "npm@10",
+  "buildCommand": "npm run build",
+  "lintCommand": "npx tsc --noEmit",
+  "buildOutput": "dist",
+  "previewMode": "static",
+  "previewCommand": "npm run dev -- --host 0.0.0.0 --port $PORT --strictPort",
+  "previewCwd": ".",
+  "previewReadyPath": "/",
+  "previewPortEnv": "PORT",
+  "checkCommand": "npm run codebase:check",
+  "expectedEntry": "dist/index.html",
+  "entryFiles": [
+    "index.html",
+    "src/main.js",
+    "src/engine.js",
+    "src/noise.js",
+    "src/terrain.js",
+    "src/terrainMaterial.js",
+    "src/sky.js",
+    "vite.config.js",
+    "package.json",
+    ".codebase/codebase-check.mjs"
+  ],
+  "editableFiles": [
+    "src/**/*.js",
+    "styles/**/*.css",
+    "index.html"
+  ],
+  "guardedFiles": [
+    "vite.config.js",
+    "tsconfig.json",
+    "package.json",
+    ".codebase/scaffold-manifest.json",
+    ".codebase/codebase-check.mjs",
+    "dist/**/*",
+    "RULES.md",
+    "ART.md",
+    "CONTEXT.md"
+  ],
+  "preinstalledModules": false,
+  "needsInstall": true,
+  "smokeTest": {
+    "command": "npm run build",
+    "expectedExitCode": 0,
+    "expectedDistCount": ">=3"
+  },
+  "lastTestedAt": "2026-10-03T07:21:40.555Z",
+  "lastTestedSha": "39735fa3",
+  "lastTestedStages": [
+    "build",
+    "check",
+    "install",
+    "play",
+    "typecheck"
+  ]
+}

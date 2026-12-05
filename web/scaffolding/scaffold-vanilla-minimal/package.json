@@ -1,0 +1,8 @@
+{
+  "name": "scaffold-vanilla-minimal",
+  "private": true,
+  "scripts": {
+    "codebase:check": "node .codebase/codebase-check.mjs",
+    "dev": "npx --yes serve -l 5173 ."
+  }
+}

@@ -1,0 +1,14 @@
+ARG NODE_VERSION=22.16.0
+FROM node:${NODE_VERSION}-slim
+
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends git ca-certificates ripgrep \
+    && rm -rf /var/lib/apt/lists/* \
+    && groupadd -r builder && useradd -r -g builder -d /build -s /usr/sbin/nologin builder \
+    && mkdir -p /build \
+    && chown builder:builder /build
+
+WORKDIR /build
+USER builder
+
+CMD ["sh", "-c", "npm install --no-audit --no-fund --ignore-scripts 2>&1 && npm run build 2>&1"]

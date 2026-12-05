@@ -1,0 +1,47 @@
+/* Page-specific styles. Keep global patterns in components.css; use
+   this file for one-off layout. */
+
+/* ── Hero (landing pages) ──────────────────────────────────────── */
+.hero {
+  padding: var(--space-12) 0;
+  text-align: center;
+}
+
+.hero__eyebrow {
+  color: var(--primary);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: var(--space-2);
+}
+
+.hero__title {
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  letter-spacing: -0.02em;
+  margin-bottom: var(--space-4);
+}
+
+.hero__subtitle {
+  color: var(--muted-foreground);
+  font-size: var(--text-lg);
+  max-width: 540px;
+  margin: 0 auto var(--space-6);
+}
+
+/* ── Counter page ──────────────────────────────────────────────── */
+.counter {
+  max-width: 26rem;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.counter__value {
+  font-size: calc(var(--text-2xl) * 2);
+  font-weight: 700;
+  line-height: var(--leading-tight);
+  font-variant-numeric: tabular-nums;
+  padding: var(--space-4) 0;
+}
+
+.counter__actions { justify-content: center; }

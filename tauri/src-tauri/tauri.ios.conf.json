@@ -1,0 +1,18 @@
+{
+  "bundle": {
+    "iOS": {
+      "developmentTeam": null,
+      "minimumSystemVersion": "13.0"
+    }
+  },
+  "plugins": {
+    "deep-link": {
+      "mobile": [
+        {
+          "host": "auth",
+          "pathPrefix": ["/callback"]
+        }
+      ]
+    }
+  }
+}

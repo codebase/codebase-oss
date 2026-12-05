@@ -1,0 +1,141 @@
+# Dependencies
+node_modules/
+**/node_modules/**
+# a node_modules symlink is a file, so the directory patterns above miss it
+**/node_modules
+
+# Build artifacts — built in CI, not committed
+web/backend/dist/
+# Also the bare name: a worktree may symlink these generated folders, and a
+# symlink is a file, which the directory patterns above do not match.
+web/backend/dist
+web/.source
+web/spacetimedb/**/target/
+deploy/spacetimedb/tls/*
+!deploy/spacetimedb/tls/README.md
+
+# Tauri shell — Rust target dirs, generated platform projects, signing artifacts
+tauri/src-tauri/target/
+tauri/src-tauri/gen/
+tauri/src-tauri/Cargo.lock
+tauri/dist-bundle/
+*.p12
+*.jks
+*.keystore
+*.mobileprovision
+
+# Generated / runtime artifacts
+web/backend/generated-projects/
+web/backend/logs/
+web/backend/data/
+web/backend/ssl/
+web/backend/test-project-*/
+web/generated-projects/
+web/logs/
+web/.next/
+.next/
+
+# Convex generated / duplicate dirs (and symlinks)
+web/convex/convex
+web/convex/convex/
+web/backend/convex
+web/backend/convex/
+web/backend/dist/convex/
+
+# AI tooling — local only
+.claude/
+
+# Generated prompt-library census snapshot (uploaded by CI as an artifact)
+web/scripts/.prompts-census.json
+
+# Secrets / credentials
+*.conf
+.env*
+!.env.example
+!.env.docker
+
+# Stale / duplicate hooks (canonical: web/lib/hooks/)
+web/hooks/
+
+# Root-level projects — TBD for submodules
+/agent-os/
+/antiox/
+/chef/
+/rivet/
+/rivet-skills/
+/sandbox-agent/
+/.agent-os/
+/.antiox/
+/.chef/
+/.dual-graph/
+/.llm-library/
+/.rivet/
+/.rivet-skills/
+/.sandbox-agent/
+/.typia/
+
+# Unrelated local projects
+/codex/
+/.codex/
+/openclaw/
+/codebase-memory-mcp/
+/context-compass/
+/typia/
+# First-party onchain packages live under /contracts. Keep local build output
+# ignored by each package instead of excluding protocol source at the root.
+/element-web/
+/.element-web/
+/.killbill/
+/paperclip/
+/prompts/
+/codebase-cli/
+web/lib/prompts/spacetime/
+falla.txt
+.npm-cache/
+web3_docs.zip
+
+# Editor / OS noise
+.vscode/
+.DS_Store
+**/.DS_Store
+
+.bruin.yml
+.dual-graph/
+.pi-mono/
+.pi-subagents/
+/codebase/
+.dual-graph-context/
+.grapesjs/
+.tiptap/
+.playwright-cli/
+output/
+web/data/
+
+# Reference games — cloned upstream repos studied for scaffold research.
+# Never committed: third-party source (mixed licenses), studied not vendored.
+/reference-games/
+
+# Sweep runner output — large, regenerated, not for git
+docs/benchmarks/sweep-runs/
+
+# Hourly benchmark scheduler output — runtime artifacts, not for git
+web/backend/benchmark/data/
+
+# Beads / Dolt files (added by bd init)
+.dolt/
+*.db
+
+# deploy.sh rollback state and snapshots (host only)
+/.deploy-ref
+/.deploy-rollback
+/.deploy-prev/
+
+# Build output and test reports. Bare (no trailing slash) so a symlinked
+# worktree copy is ignored too, not only a real directory.
+/web/.next
+/web/.next-dev
+/extensions/chrome/dist
+/web/backend/coverage/
+/web/test-results/
+/web/playwright-report/
+/web/.lighthouseci/

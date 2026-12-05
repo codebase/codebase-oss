@@ -1,0 +1,7 @@
+# Generated from the spec — reproducible via `node clients/generate.mjs`.
+openapi.json
+typescript/
+swift/
+kotlin/
+.openapi-generator-ignore
+openapitools.json

@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Codebase</title>
+    <link rel="stylesheet" href="../styles/theme.css" />
+    <link rel="stylesheet" href="../styles/chat.css" />
+    <link rel="stylesheet" href="./sidepanel.css" />
+  </head>
+  <body>
+    <main class="panel">
+      <aside class="rooms" aria-label="Rooms">
+        <header class="rooms-head">
+          <span class="wordmark" aria-label="Codebase">
+            <svg class="brand-mark" width="16" height="16" viewBox="7 6 6 7" shape-rendering="crispEdges" aria-hidden="true">
+              <g class="fg">
+                <rect width="1" height="1" x="9" y="7" />
+                <rect width="1" height="1" x="10" y="7" />
+                <rect width="1" height="1" x="11" y="7" />
+                <rect width="1" height="1" x="8" y="8" />
+                <rect width="1" height="1" x="8" y="9" />
+                <rect width="1" height="1" x="8" y="10" />
+                <rect width="1" height="1" x="9" y="11" />
+                <rect width="1" height="1" x="10" y="11" />
+                <rect width="1" height="1" x="11" y="11" />
+              </g>
+            </svg>
+            <span class="word">odebase</span>
+          </span>
+          <div class="rooms-actions">
+            <button id="newRoom" class="icon" title="New room (⌘N)" aria-label="New room">＋</button>
+            <button id="reload" class="icon" title="Refresh" aria-label="Refresh">↻</button>
+          </div>
+        </header>
+        <div class="rooms-search">
+          <input id="roomFilter" type="search" placeholder="Filter rooms…" aria-label="Filter rooms" />
+        </div>
+        <ul id="roomList" class="room-list" role="list"></ul>
+        <footer class="rooms-foot">
+          <button id="palette" class="icon-row" type="button" title="Command palette (⌘K)">
+            <span>Command</span><kbd>⌘K</kbd>
+          </button>
+          <button id="settings" class="icon-row" type="button" title="Settings">
+            <span>Settings</span><kbd>⚙</kbd>
+          </button>
+        </footer>
+      </aside>
+
+      <section class="thread-pane" aria-label="Conversation">
+        <header class="thread-head">
+          <div class="thread-title">
+            <h2 id="roomName">Select a room</h2>
+            <span id="roomTopic" class="muted small"></span>
+          </div>
+          <div class="thread-actions">
+            <span id="status-pill" class="chip"><span class="dot"></span><span class="conn-label">…</span></span>
+            <button id="toggleMembers" class="icon" title="Members" aria-label="Toggle members">👥</button>
+          </div>
+        </header>
+
+        <div id="members" class="members" hidden></div>
+
+        <div id="messages" class="thread" aria-live="polite">
+          <div class="empty-state" id="emptyHint">
+            <span class="muted small">Pick a room on the left to get started.</span>
+          </div>
+        </div>
+
+        <div id="banner" class="banner hidden" role="alert"></div>
+
+        <footer class="composer">
+          <div id="suggest" class="suggest" hidden></div>
+          <div class="row">
+            <textarea id="input" rows="1" placeholder="Write a message…  ⌘K for commands" aria-label="Message" disabled></textarea>
+            <button id="send" class="primary" type="button" disabled>Send</button>
+          </div>
+          <div class="composer-hint">
+            <span><kbd>Enter</kbd> send</span>
+            <span><kbd>⇧Enter</kbd> newline</span>
+            <span><kbd>/</kbd> commands</span>
+            <span><kbd>@</kbd> mention</span>
+          </div>
+        </footer>
+
+        <div class="docs-rail" id="docs"></div>
+      </section>
+
+      <div id="palette-overlay" class="palette-overlay" hidden>
+        <div class="palette" role="dialog" aria-label="Command palette">
+          <input id="palette-input" type="text" placeholder="Jump to a room or run a command…" autocomplete="off" />
+          <ul id="palette-results" role="listbox"></ul>
+          <footer class="palette-foot muted tiny">
+            <span><kbd>↑↓</kbd> navigate</span>
+            <span><kbd>↵</kbd> select</span>
+            <span><kbd>esc</kbd> close</span>
+          </footer>
+        </div>
+      </div>
+
+      <div id="newroom-overlay" class="palette-overlay" hidden>
+        <div class="palette" role="dialog" aria-label="Create room">
+          <header class="newroom-head"><strong>New room</strong></header>
+          <div class="newroom-body">
+            <label class="field"><span>Name</span><input id="newroom-name" type="text" placeholder="e.g. Builders Lounge" /></label>
+            <label class="field"><span>Topic <em class="muted small">(optional)</em></span><input id="newroom-topic" type="text" placeholder="What's this room about?" /></label>
+          </div>
+          <footer class="newroom-foot">
+            <button id="newroom-cancel" type="button">Cancel</button>
+            <button id="newroom-create" class="primary" type="button">Create</button>
+          </footer>
+        </div>
+      </div>
+    </main>
+
+    <script type="module" src="./sidepanel.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,135 @@
+/* Fullscreen 3D game shell. Three.js owns the <canvas>; CSS only guarantees
+   the page never scrolls, never rubber-bands, and never shows a white flash.
+   The HUD is a DOM overlay layered above the WebGL canvas. */
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #0b0b12;
+  overscroll-behavior: none;
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+  font-family: system-ui, -apple-system, sans-serif;
+  color: #e5e7eb;
+}
+
+canvas {
+  display: block;
+  outline: none;
+}
+
+#app {
+  position: fixed;
+  inset: 0;
+}
+
+/* HUD + screens overlay the canvas. Pointer-events off by default so the
+   canvas keeps input; interactive screens re-enable it. */
+.hud {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.hud .score {
+  position: absolute;
+  top: 16px;
+  left: 20px;
+  font-size: 34px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: #facc15;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+}
+
+.screen {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  text-align: center;
+  pointer-events: auto;
+  background: radial-gradient(circle at center, rgba(11, 11, 18, 0.35), rgba(11, 11, 18, 0.8));
+}
+
+.screen h1 {
+  margin: 0;
+  font-size: clamp(32px, 8vw, 56px);
+  letter-spacing: 1px;
+  color: #22d3ee;
+}
+
+.screen p {
+  margin: 0;
+  font-size: clamp(15px, 4vw, 20px);
+  color: #94a3b8;
+}
+
+.screen .prompt {
+  margin-top: 8px;
+  font-size: clamp(16px, 4.5vw, 22px);
+  color: #facc15;
+  animation: pulse 1.4s ease-in-out infinite;
+}
+
+.screen.hidden {
+  display: none;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 0.5; }
+  50% { opacity: 1; }
+}
+
+/* ── voxel HUD ────────────────────────────────────────────────────────── */
+.crosshair {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 18px;
+  height: 18px;
+  margin: -9px 0 0 -9px;
+  pointer-events: none;
+}
+.crosshair::before,
+.crosshair::after {
+  content: '';
+  position: absolute;
+  background: rgba(255, 255, 255, 0.85);
+  box-shadow: 0 0 2px rgba(0, 0, 0, 0.9);
+}
+.crosshair::before { left: 8px; top: 0; width: 2px; height: 18px; }
+.crosshair::after { top: 8px; left: 0; height: 2px; width: 18px; }
+
+.hotbar {
+  position: absolute;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 6px;
+  pointer-events: none;
+}
+.hotbar .slot {
+  padding: 6px 11px;
+  border-radius: 6px;
+  font-size: 12px;
+  letter-spacing: 0.02em;
+  color: #e5e7eb;
+  background: rgba(10, 14, 22, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+}
+.hotbar .slot.on {
+  background: rgba(250, 204, 21, 0.22);
+  border-color: #facc15;
+  color: #facc15;
+  font-weight: 700;
+}

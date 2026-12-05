@@ -1,0 +1,12 @@
+## This project
+- Scaffold: **scaffold-3d-fps** — a browser 3D FIRST-PERSON game (shooter/explorer) on the **Three.js** engine, vendored at `vendor/three.module.js` (+ `vendor/three.core.js`), import-map resolved (`import * as THREE from 'three'`). **No bundler, no build step, no npm installs, no CDN scripts.**
+{{THREE_INSTANCED_COLOR_RULE}}
+- Entry: `src/main.js` — it contains a complete reference game (BREACH: first-person wave-survival shooter). **Replace its logic with the user's game**; keep the structure: menu / play / gameover states and the `engine.onFrame(dt => …)` loop.
+- **Creative latitude.** The reference game shows you working STRUCTURE, not the game to build. Its theme, title, palette, props, enemies, camera framing and weapon behaviour are DEFAULTS — replace them freely to match what the user asked for. Shipping something that looks like the reference game is a failure, not compliance. Read `ART.md` before choosing the look: composed multi-part meshes, `LatheGeometry`/`ExtrudeGeometry`/`TubeGeometry` forms, procedural `CanvasTexture` materials, emissive accents, rim lighting and `InstancedMesh` crowds are all zero-byte. Untextured boxes and spheres under-use this scaffold.
+- Boot kernel: `src/engine.js` is the SHARED 3D kernel. The GAME drives `engine.camera` as a FIRST-PERSON eye: set `camera.position` (eye height) and `camera.rotation` (order `YXZ`, yaw then pitch) every frame. Stable infrastructure.
+- **NO pointer lock** (the preview may deny it): look = DRAG (pointer down + move), shoot = TAP (a press that isn't a drag) or a key, move = WASD relative to look yaw. Fire via a `THREE.Raycaster` from screen centre. The reference game works entirely without pointer lock — keep it that way.
+- **Zero binary assets.** Geometry + pooled `THREE.Points` particles; audio = `src/sfx.js`; scores = `src/hiscore.js`. Never use `TextureLoader`/`GLTFLoader` URLs.
+- **POOL all spawners** (enemies, particles) with `pool()` and recycle by visible toggle — never create meshes in the update loop. **No physics engine** (kinematic movement, clamped to the arena).
+- The engine owns the single loop: `engine.onFrame`; **all motion is `value * dt`** (delta clamped). Never write your own `requestAnimationFrame`/`setInterval`.
+- Juice (DESIGN.md): SFX, muzzle flash, `engine.shake()` on hits, hit-flash vignette + invulnerability window, instant retry. The crosshair is a DOM element.
+- First move: `read_file src/main.js` and `read_file src/AGENTS.md`, then rewrite the logic for the user's game. Don't narrate — act.

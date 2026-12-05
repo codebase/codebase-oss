@@ -1,0 +1,152 @@
+{
+  "$schema": "../../scaffold-manifest.schema.json",
+  "scaffoldId": "scaffold-game",
+  "version": "1.0.0",
+  "framework": "vanilla-html-js",
+  "projectType": "static",
+  "routing": {
+    "family": "game",
+    "kind": "game",
+    "tier": "instant",
+    "label": "Arcade mini-game (KAPLAY)",
+    "use": "Single-screen 2D arcade and puzzle games: snake, tetris, breakout, pong, flappy, match-3, memory, whack-a-mole, clickers, simple top-down games. The safest default for a 2D game with no other signal.",
+    "avoid": "Side-scrolling platformers with real jump physics (scaffold-2d-platformer) and bullet-hell shooters (scaffold-2d-shooter).",
+    "order": 4,
+    "default": "game"
+  },
+  "prompt": {
+    "orientation": ".codebase/ORIENTATION.md",
+    "conventions": ".codebase/CONVENTIONS.md",
+    "digest": {
+      "files": [
+        "package.json",
+        "index.html",
+        "src/game.js",
+        "src/sfx.js",
+        "src/hiscore.js",
+        "RULES.md",
+        "styles/game.css"
+      ],
+      "required": [
+        "package.json",
+        "index.html",
+        "src/game.js",
+        "src/sfx.js",
+        "src/hiscore.js"
+      ],
+      "byteCap": 22000
+    }
+  },
+  "model": {
+    "firstBuild": "mid"
+  },
+  "workflow": {
+    "mode": "planned",
+    "prebuildPlan": true,
+    "boundedFirstBuild": {
+      "entry": "src/game.js"
+    }
+  },
+  "check": {
+    "browserSmoke": [
+      "game"
+    ],
+    "rules": [
+      {
+        "id": "harness-only-package",
+        "options": {
+          "codePrefix": "game",
+          "label": "The KAPLAY scaffold",
+          "allowScripts": [
+            "dev"
+          ]
+        }
+      },
+      {
+        "id": "typed-js"
+      },
+      {
+        "id": "bare-imports",
+        "options": {
+          "mode": "https-allowed"
+        }
+      },
+      {
+        "id": "index-references",
+        "options": {
+          "entry": "src/game.js"
+        }
+      },
+      {
+        "id": "kaplay"
+      },
+      {
+        "id": "svg-path-syntax"
+      },
+      {
+        "id": "missing-named-export"
+      }
+    ]
+  },
+  "kit": {
+    "files": [
+      {
+        "from": "game/sfx.js",
+        "to": "src/sfx.js"
+      },
+      {
+        "from": "game/hiscore.js",
+        "to": "src/hiscore.js"
+      }
+    ]
+  },
+  "node": null,
+  "packageManager": null,
+  "buildCommand": null,
+  "lintCommand": null,
+  "buildOutput": null,
+  "previewMode": "static",
+  "previewCommand": null,
+  "previewCwd": null,
+  "previewReadyPath": "/",
+  "previewPortEnv": null,
+  "checkCommand": "npm run codebase:check",
+  "expectedEntry": "index.html",
+  "entryFiles": [
+    "index.html",
+    "src/game.js",
+    "vendor/kaplay.js",
+    "package.json",
+    ".codebase/codebase-check.mjs"
+  ],
+  "editableFiles": [
+    "index.html",
+    "src/**/*.js",
+    "styles/**/*.css",
+    "types/**/*.d.ts",
+    "assets/**/*"
+  ],
+  "guardedFiles": [
+    "vendor/**",
+    "tsconfig.json",
+    "package.json",
+    ".codebase/scaffold-manifest.json",
+    ".codebase/codebase-check.mjs",
+    "RULES.md",
+    "CONTEXT.md"
+  ],
+  "preinstalledModules": false,
+  "needsInstall": false,
+  "smokeTest": {
+    "command": "npx tsc --noEmit",
+    "expectedExitCode": 0,
+    "expectedDistCount": null
+  },
+  "lastTestedAt": "2026-10-03T07:21:40.555Z",
+  "lastTestedSha": "39735fa3",
+  "lastTestedStages": [
+    "check",
+    "play",
+    "typecheck"
+  ]
+}

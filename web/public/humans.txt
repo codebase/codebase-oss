@@ -1,0 +1,16 @@
+/* TEAM */
+Codebase Design
+Site: https://codebase.design
+Contact: contact@codebase.design
+X: @codeaboratory
+GitHub: https://github.com/codebase-design
+
+/* THANKS */
+The open-source community shipping open-weight models.
+
+/* SITE */
+Standards: HTML5, CSS3, ES2024
+Components: React 19, Next.js 15 App Router, Mantine UI
+Data: Convex
+Built with: TypeScript, Tabler Icons, Motion
+License: Managed web service; open-source CLI

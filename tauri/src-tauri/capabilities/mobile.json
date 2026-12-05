@@ -1,0 +1,8 @@
+{
+  "$schema": "../gen/schemas/mobile-schema.json",
+  "identifier": "mobile",
+  "description": "Mobile-only scopes. Biometric and push are placeholders for v1.1 features and granted nothing today.",
+  "platforms": ["iOS", "android"],
+  "windows": ["main"],
+  "permissions": []
+}

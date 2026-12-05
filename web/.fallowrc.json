@@ -1,0 +1,11 @@
+{
+  "ignorePatterns": [
+    "scaffolding/**",
+    "public/arcade/**",
+    "public/downloads/**",
+    "backend/dist/**",
+    "backend/generated-projects/**",
+    "scripts/seed-prompts.ts",
+    "scripts/prompt-data-topup*.ts"
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "windowMs": 604800000,
+  "generatedAt": "2026-04-20T09:00:00.000Z",
+  "filter": {
+    "model": null,
+    "template": null,
+    "excludeQa": true,
+    "qaOnly": false
+  },
+  "byModel": [
+    {
+      "model": "sonnet",
+      "total": 120,
+      "succeeded": 96,
+      "rate": 0.8,
+      "costMicrodollars": 240000000,
+      "inputTokens": 150000,
+      "outputTokens": 300000,
+      "costPerSuccessMicrodollars": 2500000
+    }
+  ],
+  "byTemplate": [
+    {
+      "template": "next",
+      "total": 120,
+      "succeeded": 96,
+      "rate": 0.8,
+      "costMicrodollars": 240000000,
+      "inputTokens": 150000,
+      "outputTokens": 300000,
+      "costPerSuccessMicrodollars": 2500000
+    }
+  ],
+  "byOutcome": [
+    { "outcome": "success", "count": 96, "share": 0.8 },
+    { "outcome": "failed", "count": 24, "share": 0.2 }
+  ],
+  "daily": [],
+  "offenders": [],
+  "total": 120,
+  "succeeded": 96,
+  "rate": 0.8,
+  "totals": {
+    "costMicrodollars": 240000000,
+    "inputTokens": 150000,
+    "outputTokens": 300000,
+    "costPerSuccessMicrodollars": 2500000
+  },
+  "previous": {
+    "total": 100,
+    "succeeded": 60,
+    "rate": 0.6,
+    "deltaPp": 20
+  }
+}

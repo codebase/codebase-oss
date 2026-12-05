@@ -1,0 +1,33 @@
+{
+  "name": "codebase-design",
+  "license": "AGPL-3.0-only",
+  "private": true,
+  "description": "Codebase — AI App Builder (monorepo root)",
+  "scripts": {
+    "prepare": "husky"
+  },
+  "devDependencies": {
+    "husky": "^9.1.0",
+    "lint-staged": "^15.2.0"
+  },
+  "lint-staged": {
+    "web/app/**/*.{ts,tsx}": [
+      "bash -c 'cd web && npx eslint --no-warn-ignored \"$@\"' --"
+    ],
+    "web/components/**/*.{ts,tsx}": [
+      "bash -c 'cd web && npx eslint --no-warn-ignored \"$@\"' --"
+    ],
+    "web/lib/**/*.{ts,tsx}": [
+      "bash -c 'cd web && npx eslint --no-warn-ignored \"$@\"' --"
+    ],
+    "web/hooks/**/*.{ts,tsx}": [
+      "bash -c 'cd web && npx eslint --no-warn-ignored \"$@\"' --"
+    ],
+    "web/backend/**/*.{js,ts}": [
+      "bash -c 'cd web && npx eslint --no-warn-ignored \"$@\"' --"
+    ],
+    "web/convex/**/*.{ts,tsx}": [
+      "bash -c 'cd web && npx eslint --no-warn-ignored \"$@\"' --"
+    ]
+  }
+}

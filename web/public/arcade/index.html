@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ARCADE</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#0d1117;min-height:100vh;display:flex;align-items:safe center;justify-content:center;font-family:'Fira Code','Cascadia Code','JetBrains Mono','SFMono-Regular','Consolas',monospace;color:#abb2bf;overflow-y:auto;overflow-x:hidden}
+#scan{position:fixed;inset:0;pointer-events:none;z-index:10;background:repeating-linear-gradient(0deg,transparent,transparent 1px,rgba(0,0,0,0.06) 1px,rgba(0,0,0,0.06) 2px)}
+#vig{position:fixed;inset:0;pointer-events:none;z-index:11;background:radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,0.55) 100%)}
+.wrap{padding:24px;max-width:720px;width:100%}
+h1{font-size:22px;color:#56b6c2;letter-spacing:2px;text-align:center;margin-bottom:4px}
+h1 .blink{animation:blink 1s steps(1) infinite;color:#98c379}
+@keyframes blink{50%{opacity:0}}
+.sub{text-align:center;color:#5c6370;font-size:11px;margin-bottom:28px}
+.cabs{display:flex;flex-wrap:wrap;gap:16px;justify-content:center}
+a.cab{display:block;flex:1 1 280px;max-width:340px;background:#161b22;border:1px solid #30363d;border-radius:6px;padding:18px;text-decoration:none;color:inherit;transition:all .15s;position:relative;overflow:hidden}
+a.cab:hover{border-color:#528bff;transform:translateY(-2px);box-shadow:0 6px 24px rgba(82,139,255,0.12)}
+.cab .t{font-size:16px;font-weight:bold;margin-bottom:6px}
+.cab .d{font-size:11px;color:#5c6370;line-height:1.6;margin-bottom:12px}
+.cab .meta{font-size:10px;color:#5c6370;display:flex;justify-content:space-between}
+.cab .play{color:#98c379}
+.cab.dbg .t{color:#61afef}
+.cab.so .t{color:#e06c75}
+.cab.cr .t{color:#98c379}
+.cab.oc .t{color:#d19a66}
+.cab .shot{display:block;width:100%;height:148px;object-fit:cover;object-position:center;border:1px solid #30363d;border-radius:4px;margin-bottom:12px;filter:saturate(1.08);transition:border-color .15s}
+a.cab:hover .shot{border-color:#528bff}
+.foot{text-align:center;margin-top:26px;font-size:10px;color:#30363d}
+</style>
+</head>
+<body>
+<div id="scan"></div><div id="vig"></div>
+<div class="wrap">
+  <h1>// ARCADE<span class="blink">_</span></h1>
+  <div class="sub">insert coin · builds compile faster when you're not watching</div>
+  <div class="cabs">
+    <a class="cab dbg" href="debug-protocol/index.html">
+      <img class="shot" src="thumbs/debug-protocol.jpg" alt="Debug Protocol gameplay">
+      <div class="t">DEBUG PROTOCOL</div>
+      <div class="d">Twin-stick bug extermination. The codebase is infested — clear it wave by wave. Bosses every 5 waves.</div>
+      <div class="meta"><span>shooter · 4 bosses · touch ready</span><span class="play">&gt; play</span></div>
+    </a>
+    <a class="cab so" href="stack-overflow/index.html">
+      <img class="shot" src="thumbs/stack-overflow.jpg" alt="Stack Overflow gameplay">
+      <div class="t">STACK OVERFLOW</div>
+      <div class="d">Stack the call frames. Slice the overhang. Perfect drops are tail-call optimized. How deep can you push?</div>
+      <div class="meta"><span>stacker · one tap · touch ready</span><span class="play">&gt; play</span></div>
+    </a>
+    <a class="cab cr" href="code-review/index.html">
+      <img class="shot" src="thumbs/code-review.jpg" alt="Code Review gameplay">
+      <div class="t">CODE REVIEW</div>
+      <div class="d">Tinder for diffs. Swipe right to LGTM, left to request changes. Some PRs hide real bugs — 3 incidents and you're fired.</div>
+      <div class="meta"><span>judgment · swipe · touch ready</span><span class="play">&gt; play</span></div>
+    </a>
+    <a class="cab oc" href="on-call/index.html">
+      <img class="shot" src="thumbs/on-call.jpg" alt="On-Call gameplay">
+      <div class="t">ON-CALL</div>
+      <div class="d">It's 3am. Exceptions rain on prod and you're the patch battery. Intercept, chain multi-kills, watch the DDoS split mid-air.</div>
+      <div class="meta"><span>defense · point &amp; shoot · touch ready</span><span class="play">&gt; play</span></div>
+    </a>
+  </div>
+  <div class="foot">high scores are forever · git blame is not</div>
+</div>
+</body>
+</html>

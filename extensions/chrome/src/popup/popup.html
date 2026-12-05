@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Codebase</title>
+    <link rel="stylesheet" href="../styles/theme.css" />
+    <link rel="stylesheet" href="../styles/chat.css" />
+    <link rel="stylesheet" href="./popup.css" />
+  </head>
+  <body>
+    <main class="popup">
+      <header class="bar">
+        <div class="bar-left">
+          <span class="wordmark" aria-label="Codebase">
+            <svg class="brand-mark" width="16" height="16" viewBox="7 6 6 7" shape-rendering="crispEdges" aria-hidden="true">
+              <g class="fg">
+                <rect width="1" height="1" x="9" y="7" />
+                <rect width="1" height="1" x="10" y="7" />
+                <rect width="1" height="1" x="11" y="7" />
+                <rect width="1" height="1" x="8" y="8" />
+                <rect width="1" height="1" x="8" y="9" />
+                <rect width="1" height="1" x="8" y="10" />
+                <rect width="1" height="1" x="9" y="11" />
+                <rect width="1" height="1" x="10" y="11" />
+                <rect width="1" height="1" x="11" y="11" />
+              </g>
+            </svg>
+            <span class="word">odebase</span>
+          </span>
+          <select id="roomPicker" aria-label="Active room"></select>
+        </div>
+        <div class="bar-right">
+          <span id="status-pill" class="chip" title="Connection status"><span class="dot"></span><span class="conn-label">…</span></span>
+          <button id="advanced" class="icon" title="Open advanced view (side panel)" aria-label="Open advanced view">⤢</button>
+          <button id="settings" class="icon" title="Settings" aria-label="Settings">⚙</button>
+        </div>
+      </header>
+
+      <section id="messages" class="thread" aria-live="polite">
+        <div class="empty-state" id="loadingState">
+          <span class="muted small">Loading…</span>
+        </div>
+      </section>
+
+      <div id="banner" class="banner hidden" role="alert"></div>
+
+      <footer class="composer">
+        <div id="suggest" class="suggest" hidden></div>
+        <div class="row">
+          <textarea id="input" rows="1" placeholder="Send a message…  (try /docs, /help)" aria-label="Message"></textarea>
+          <button id="send" class="primary" type="button" disabled>Send</button>
+        </div>
+        <div class="composer-hint">
+          <span><kbd>Enter</kbd> send · <kbd>⇧Enter</kbd> newline</span>
+          <span><kbd>/</kbd> commands</span>
+        </div>
+      </footer>
+
+      <div class="docs-rail" id="docs"></div>
+    </main>
+
+    <script type="module" src="./popup.ts"></script>
+  </body>
+</html>

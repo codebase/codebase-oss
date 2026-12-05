@@ -1,0 +1,20 @@
+version: 2
+updates:
+  # Security advisories matter most on the production web/backend tree.
+  - package-ecosystem: npm
+    directory: /web
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    # Routine version bumps are noise at this stage; security PRs are
+    # always opened regardless of this filter.
+    allow:
+      - dependency-type: production
+
+  - package-ecosystem: npm
+    directory: /web/backend
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    allow:
+      - dependency-type: production

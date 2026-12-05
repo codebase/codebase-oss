@@ -1,0 +1,19 @@
+<!--
+  Codebase brand mark — same 9-pixel "C" shipped at /web/public/favicon.svg
+  and /web/components/layout/Footer.tsx, set on the brand-black square so the
+  Chrome toolbar icon stays legible on every browser theme.
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 18 18" shape-rendering="crispEdges">
+  <rect width="18" height="18" rx="3" ry="3" fill="#000" />
+  <g fill="#ffffff">
+    <rect width="1" height="1" x="9" y="6" />
+    <rect width="1" height="1" x="10" y="6" />
+    <rect width="1" height="1" x="11" y="6" />
+    <rect width="1" height="1" x="8" y="7" />
+    <rect width="1" height="1" x="8" y="8" />
+    <rect width="1" height="1" x="8" y="9" />
+    <rect width="1" height="1" x="9" y="10" />
+    <rect width="1" height="1" x="10" y="10" />
+    <rect width="1" height="1" x="11" y="10" />
+  </g>
+</svg>

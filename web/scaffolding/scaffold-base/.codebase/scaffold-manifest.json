@@ -1,0 +1,110 @@
+{
+  "$schema": "../../scaffold-manifest.schema.json",
+  "scaffoldId": "scaffold-base",
+  "version": "1.0.0",
+  "framework": "nextjs-app-router",
+  "projectType": "nextjs",
+  "routing": {
+    "family": "base",
+    "kind": "app",
+    "tier": "bundled",
+    "label": "Base App (Next.js + wagmi)",
+    "use": "A Base App chosen from the Base builder: a Next.js 15 app wired to Base with wagmi, viem and the Base Account connector, shaped by a recipe (payments, social, game, mint). Ships a guarded canvas game runtime and hooks for the shared base-kit contracts (scores, posts, tips).",
+    "avoid": "Never routed from a freeform prompt — reachable only by an explicit pin with a recipe.",
+    "pinOnly": true
+  },
+  "prompt": {
+    "orientation": ".codebase/ORIENTATION.md",
+    "digest": {
+      "files": []
+    }
+  },
+  "workflow": {
+    "mode": "planned",
+    "prebuildPlan": true
+  },
+  "check": {
+    "rules": [
+      {
+        "id": "base-app"
+      },
+      {
+        "id": "svg-path-syntax"
+      },
+      {
+        "id": "missing-named-export"
+      },
+      {
+        "id": "page-without-main"
+      }
+    ]
+  },
+  "node": "20.x",
+  "packageManager": "npm@10",
+  "buildCommand": "npm run build",
+  "lintCommand": null,
+  "buildOutput": "out",
+  "previewMode": "proxy",
+  "previewCommand": "npm run dev -- -H 0.0.0.0 -p $PORT",
+  "previewCwd": ".",
+  "previewReadyPath": "/",
+  "previewPortEnv": "PORT",
+  "checkCommand": "npm run codebase:check",
+  "expectedEntry": null,
+  "entryFiles": [
+    "package.json",
+    "tsconfig.json",
+    "next.config.ts",
+    "app/layout.tsx",
+    "app/page.tsx",
+    "app/providers.tsx",
+    "lib/web3/config.ts",
+    ".codebase/codebase-check.mjs",
+    "components/game/GameCanvas.tsx",
+    "lib/game/engine.ts",
+    "lib/onchain/index.ts",
+    "lib/onchain/kit/index.ts",
+    "app/game/page.tsx"
+  ],
+  "editableFiles": [
+    "app/page.tsx",
+    "app/layout.tsx",
+    "app/globals.css",
+    "app/**/*.{tsx,ts}",
+    "app/game/**/*",
+    "components/**/*",
+    "lib/web3/config.ts",
+    "public/**/*",
+    ".env.example"
+  ],
+  "guardedFiles": [
+    "next.config.ts",
+    "tsconfig.json",
+    "package.json",
+    ".codebase/codebase-check.mjs",
+    ".codebase/scaffold-manifest.json",
+    ".next/**/*",
+    "lib/contract/collection.ts",
+    "lib/contract/CodebaseCollection.sol",
+    "app/ConnectWallet.tsx",
+    "components/game/GameCanvas.tsx",
+    "lib/game/**/*",
+    "lib/onchain/**/*"
+  ],
+  "preinstalledModules": false,
+  "needsInstall": true,
+  "smokeTest": {
+    "command": "npm run build",
+    "expectedExitCode": 0,
+    "expectedDistCount": null
+  },
+  "lastTestedAt": "2026-10-03T10:27:16.583Z",
+  "lastTestedSha": "5c44356c",
+  "lastTestedStages": [
+    "build",
+    "check",
+    "install",
+    "play",
+    "typecheck"
+  ]
+}

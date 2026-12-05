@@ -1,0 +1,61 @@
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+
+# dependencies
+/node_modules
+/.pnp
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
+
+# testing
+/coverage
+.cypress-cache/
+/cypress/screenshots/
+/cypress/videos/
+
+# npm temp cache
+.npm-tmp-cache/
+
+# next.js
+/.next/
+/.next-dev/
+/.source/
+/out/
+/public/vendor/scalar/
+
+# production
+/build
+
+# misc
+.DS_Store
+*.pem
+
+# debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# env files
+.env*
+.env.keys
+!.env.example
+!.env.production
+!.env.dev
+
+# vercel
+.vercel
+
+# typescript
+*.tsbuildinfo
+next-env.d.ts
+
+# turbopack
+.turbo
+
+# Convex build artifacts (must not coexist with .ts sources)
+convex/*.js
+convex/*.d.ts
+!convex/_generated/

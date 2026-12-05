@@ -1,0 +1,9 @@
+{
+  "name": "codebase-scaffold-vanilla",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "codebase:check": "node .codebase/codebase-check.mjs"
+  }
+}

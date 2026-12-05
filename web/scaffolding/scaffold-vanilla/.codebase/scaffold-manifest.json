@@ -1,0 +1,164 @@
+{
+  "$schema": "../../scaffold-manifest.schema.json",
+  "scaffoldId": "scaffold-vanilla",
+  "version": "1.0.0",
+  "framework": "vanilla-html-js",
+  "projectType": "static",
+  "routing": {
+    "family": "app",
+    "kind": "app",
+    "tier": "instant",
+    "label": "Vanilla SPA (HTML/CSS/JS)",
+    "use": "Multi-page or multi-view sites and tools with no framework requirement: dashboards, landing pages, portfolios, blogs, admin panels, trackers, CRUD tools. Ships a router, store, theming and toast primitives. This is the DEFAULT for anything that is a website or web app and does not clearly need something else, and the closest fit when the user asks for Svelte (no Svelte scaffold exists).",
+    "avoid": "Anything playable. Anything where the user explicitly named React or Next.",
+    "order": 0,
+    "default": "app"
+  },
+  "prompt": {
+    "orientation": ".codebase/ORIENTATION.md",
+    "conventions": ".codebase/CONVENTIONS.md",
+    "digest": {
+      "files": [
+        "package.json",
+        "index.html",
+        "src/main.js",
+        "src/router.js",
+        "src/store.js",
+        "src/dom.js",
+        "src/storage.js",
+        "src/toast.js",
+        "src/pages/home.js",
+        "styles/tokens.css",
+        "styles/base.css",
+        "styles/components.css",
+        "styles/app.css"
+      ],
+      "required": [
+        "package.json",
+        "index.html",
+        "src/main.js",
+        "src/router.js",
+        "src/store.js",
+        "src/dom.js",
+        "src/storage.js",
+        "src/toast.js",
+        "src/pages/home.js",
+        "styles/tokens.css",
+        "styles/components.css"
+      ],
+      "inline": [
+        "src/main.js"
+      ],
+      "byteCap": 36000
+    }
+  },
+  "workflow": {
+    "mode": "direct",
+    "prebuildPlan": true
+  },
+  "check": {
+    "rules": [
+      {
+        "id": "harness-only-package",
+        "options": {
+          "codePrefix": "vanilla",
+          "label": "Vanilla",
+          "allowScripts": [
+            "dev"
+          ]
+        }
+      },
+      {
+        "id": "flat-layout"
+      },
+      {
+        "id": "vanilla-conventions",
+        "options": {
+          "label": "Vanilla",
+          "primitives": true
+        }
+      },
+      {
+        "id": "typed-js"
+      },
+      {
+        "id": "bare-imports",
+        "options": {
+          "mode": "https-allowed"
+        }
+      },
+      {
+        "id": "index-references",
+        "options": {
+          "entry": "src/main.js"
+        }
+      },
+      {
+        "id": "undefined-css-var"
+      },
+      {
+        "id": "svg-path-syntax"
+      },
+      {
+        "id": "missing-named-export"
+      },
+      {
+        "id": "unregistered-hash-route"
+      },
+      {
+        "id": "starter-file-still-present"
+      }
+    ]
+  },
+  "node": null,
+  "packageManager": null,
+  "buildCommand": null,
+  "lintCommand": null,
+  "buildOutput": null,
+  "previewMode": "static",
+  "previewCommand": null,
+  "previewCwd": null,
+  "previewReadyPath": "/",
+  "previewPortEnv": null,
+  "checkCommand": "npm run codebase:check",
+  "expectedEntry": "index.html",
+  "entryFiles": [
+    "index.html",
+    "src/main.js",
+    "package.json",
+    ".codebase/codebase-check.mjs"
+  ],
+  "editableFiles": [
+    "index.html",
+    "src/**/*.js",
+    "styles/**/*.css",
+    "assets/**/*"
+  ],
+  "starterFiles": [
+    "src/pages/home.js",
+    "src/pages/counter.js",
+    "src/pages/settings.js"
+  ],
+  "guardedFiles": [
+    "tsconfig.json",
+    "package.json",
+    ".codebase/scaffold-manifest.json",
+    ".codebase/codebase-check.mjs",
+    "RULES.md",
+    "CONTEXT.md"
+  ],
+  "preinstalledModules": false,
+  "needsInstall": false,
+  "smokeTest": {
+    "command": "npm run codebase:check",
+    "expectedExitCode": 0,
+    "expectedDistCount": null
+  },
+  "lastTestedAt": "2026-10-03T07:21:40.555Z",
+  "lastTestedSha": "39735fa3",
+  "lastTestedStages": [
+    "check",
+    "play",
+    "typecheck"
+  ]
+}

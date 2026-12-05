@@ -1,0 +1,10 @@
+{
+  "title": "Codebase Docs",
+  "pages": [
+    "index",
+    "quickstart",
+    "api",
+    "builds",
+    "deploy-secrets"
+  ]
+}

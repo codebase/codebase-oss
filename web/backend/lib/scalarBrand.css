@@ -1,0 +1,92 @@
+/*
+ * Scalar API Reference — Codebase brand overlay (in-app /api-docs)
+ *
+ * Mirrors `.settings/features/api-scalar/theme/codebase.css` (the hosted
+ * docs theme) but trimmed to selectors that apply inside the embedded
+ * reference shell — no docs-site sidebar/footer chrome.
+ *
+ * Loaded once at boot by routes/apiDocs.js. Only writes documented
+ * `--scalar-*` CSS custom properties so Scalar version bumps don't
+ * break the overlay.
+ */
+
+:root {
+  --scalar-color-1: #0f172a;
+  --scalar-color-2: #374151;
+  --scalar-color-3: #6b7280;
+  --scalar-color-accent: #2563eb;
+
+  --scalar-background-1: #f4f6fb;
+  --scalar-background-2: rgba(235, 237, 242, 0.9);
+  --scalar-background-3: rgba(255, 255, 255, 0.95);
+  --scalar-background-accent: rgba(37, 99, 235, 0.08);
+
+  --scalar-border-color: rgba(0, 0, 0, 0.08);
+  --scalar-border-color-strong: rgba(0, 0, 0, 0.18);
+
+  --scalar-font: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --scalar-font-code: ui-monospace, "SF Mono", Menlo, monospace;
+  --scalar-radius: 8px;
+  --scalar-radius-lg: 12px;
+}
+
+.dark-mode,
+[data-color-scheme="dark"] {
+  --scalar-color-1: #f3f3f3;
+  --scalar-color-2: #a3a3a3;
+  --scalar-color-3: #737373;
+  --scalar-color-accent: #3b82f6;
+
+  --scalar-background-1: #060010;
+  --scalar-background-2: rgba(20, 20, 28, 0.7);
+  --scalar-background-3: rgba(8, 8, 12, 0.85);
+  --scalar-background-accent: rgba(59, 130, 246, 0.14);
+
+  --scalar-border-color: rgba(255, 255, 255, 0.07);
+  --scalar-border-color-strong: rgba(255, 255, 255, 0.12);
+}
+
+/* Method badges — match the workspace multiplier-badge palette */
+.scalar-method--get    { --scalar-method-bg: rgba(34, 197, 94,  0.12); --scalar-method-fg: #22c55e; }
+.scalar-method--post   { --scalar-method-bg: rgba(59, 130, 246, 0.14); --scalar-method-fg: #3b82f6; }
+.scalar-method--put,
+.scalar-method--patch  { --scalar-method-bg: rgba(245, 158, 11, 0.14); --scalar-method-fg: #f59e0b; }
+.scalar-method--delete { --scalar-method-bg: rgba(239, 68,  68, 0.14); --scalar-method-fg: #ef4444; }
+
+/* ── Brand logo in the sidebar header ────────────────────────────
+ * Scalar churns sidebar class names between 1.x minor versions, so we
+ * target every selector that has plausibly identified the sidebar header
+ * region across recent releases. Only one needs to match; the rest are
+ * silent no-ops.
+ *
+ * The mark is the favicon (the pixel-art "C") served at
+ * /api-docs/assets/favicon.svg. The wordmark is rendered as plain text
+ * so it inherits Scalar's title typography and color tokens — keeps the
+ * logo legible whichever theme/scheme is active.
+ */
+.references-sidebar > div:first-child::before,
+.t-doc__sidebar > div:first-child::before,
+.scalar-app__sidebar header::before,
+aside[aria-label="Sidebar"] header::before,
+nav.references-sidebar > :first-child::before {
+  content: '';
+  display: inline-block;
+  width: 22px;
+  height: 22px;
+  margin-right: 8px;
+  vertical-align: middle;
+  background-image: url('/api-docs/assets/favicon.svg');
+  background-repeat: no-repeat;
+  background-size: contain;
+  /* Favicon is white-on-transparent; tint with currentColor in light mode
+   * so the C stays visible on the light background. */
+  filter: var(--scalar-logo-filter, none);
+}
+
+:root {
+  --scalar-logo-filter: invert(1) brightness(0.2);
+}
+.dark-mode,
+[data-color-scheme="dark"] {
+  --scalar-logo-filter: none;
+}

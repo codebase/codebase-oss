@@ -1,0 +1,378 @@
+/**
+ * Group 6 third-wave reserve families.
+ *
+ * Closes the three "pending" reserve rows in
+ * `feature-prompts-library-expansion.md` §"Reserve families":
+ *   - ai-agents               (target ≥ 500; this wave seeds 1,200)
+ *   - creator-economy         (target ≥ 500; this wave seeds 1,200)
+ *   - enterprise-internal-tools (target ≥ 500; this wave seeds 1,200)
+ *
+ * Sizing per category: 50 entries × 4 shapes × 6 shared angles = 1,200.
+ * 3 categories × 1,200 = 3,600 unique prompts (plus minor dedupe loss).
+ *
+ * Each shape array intentionally mixes scaffolds so the wave also nudges
+ * the corpus toward the plan's 30/20/45/5/5 vanilla/svelte/next/react/
+ * chatbot target — every category includes a `svelte` shape so the
+ * long-undersized svelte slice gets density.
+ */
+
+import {
+  TOPUP_ANGLES_6,
+  type TopupCategory,
+  type TopupEntry,
+  type TopupShape,
+} from './prompt-data-topup';
+
+// ─── Shapes ──────────────────────────────────────────────────────────
+
+const AI_AGENTS_SHAPES: TopupShape[] = [
+  {
+    suffix: 'Agent Console',
+    scaffold: 'next',
+    describe: 'Operator console for ${niche} with run history, logs, and replay.',
+    features: [
+      'Live run list with status, duration, tool-call count, and last error',
+      'Run detail with prompt+response timeline, tool-call expansion, and token spend',
+      'Inline replay with edited inputs against the same agent version',
+      'Per-agent switches: enabled/disabled, sandbox mode, rate limit, model override',
+      'Audit log of every action taken against a production agent',
+    ],
+    design: 'Ops-console aesthetic. Three-pane layout: left run list, center timeline, right tool details. Status pills. Mobile reduces to stacked cards with collapsible timeline.',
+  },
+  {
+    suffix: 'Agent Builder',
+    scaffold: 'react',
+    describe: 'Drag-and-drop builder for ${niche} agents with prompt + tool wiring.',
+    features: [
+      'Tool palette grouped by capability (browse / call API / write file / query DB)',
+      'Prompt editor with variable insertion and live token counter',
+      'Wiring canvas connecting tools, conditions, and outputs',
+      'Test panel that runs a single example end-to-end against a chosen model',
+      'Versioning panel with diff view between two builds and rollback',
+    ],
+    design: 'Builder-tool aesthetic. Left tool palette, center canvas, right inspector. Drag handles on every node. Mobile shows a read-only canvas with tap-to-inspect.',
+  },
+  {
+    suffix: 'Eval Harness',
+    scaffold: 'svelte',
+    describe: 'Live eval dashboard for ${niche} with test cases, scoring, and regression diff.',
+    features: [
+      'Test-case suite list with last-run status, pass rate, and flake score',
+      'Per-case detail with expected vs actual, latency, and judge score',
+      'Run-comparison diff between two builds with regressions highlighted',
+      'Custom judge LLM picker with rubric editor and weight sliders',
+      'Schedule recurring runs with Slack alerting when pass rate drops',
+    ],
+    design: 'Reactive analytics aesthetic with snappy filter chips. Heatmap of passes-by-test across runs. Dark mode default for analyst workflow.',
+  },
+  {
+    suffix: 'Playground',
+    scaffold: 'vanilla',
+    describe: 'Single-page playground for ${niche} that streams responses with no signup.',
+    features: [
+      'System + user message editor with token counter',
+      'Streaming response panel with stop button and copy-as-markdown',
+      'Tool-call inspector that expands JSON arguments and results inline',
+      'Shareable permalink encoding the full conversation in the URL',
+      'Theme toggle and font-size control persisted in localStorage',
+    ],
+    design: 'Dev-tool aesthetic. Split-pane editor / output. Monospace bodies. Mobile collapses to tabs (Edit / Run).',
+  },
+];
+
+const CREATOR_SHAPES: TopupShape[] = [
+  {
+    suffix: 'Tip Jar',
+    scaffold: 'vanilla',
+    describe: 'Single-page tip collector for a ${niche} creator with on-chain or fiat rails.',
+    features: [
+      'Hero with creator avatar, headline, and recent supporters strip',
+      'Quick-tip presets (1, 5, 25, 100) and custom-amount field',
+      'Wallet-connect or card-checkout toggle with provider selection',
+      'Thank-you state with shareable receipt and follow CTA',
+      'Goal bar showing progress to a public funding milestone',
+    ],
+    design: 'Trust-forward layout. Bold creator portrait, generous whitespace, accent-colored CTA. Mobile-first single-column.',
+  },
+  {
+    suffix: 'Subscription Hub',
+    scaffold: 'next',
+    describe: '${niche} subscription hub with tiers, paywall, and member-only content.',
+    features: [
+      'Tier comparison table with month / annual toggle and per-tier CTA',
+      'Member-only library page with locked previews for non-members',
+      'Account page showing plan, billing history, and downgrade path',
+      'Creator dashboard with MRR, churn, and tier mix charts',
+      'Cancellation flow with retention offer and exit-survey logging',
+    ],
+    design: 'Editorial subscription aesthetic. Strong typography, soft colour palette. Member dashboard reads like a private newsletter HQ.',
+  },
+  {
+    suffix: 'Live Tip Ticker',
+    scaffold: 'svelte',
+    describe: 'Live overlay for streamers showing realtime ${niche} tips and goals.',
+    features: [
+      'Ticker bar that animates each new tip with name, amount, and message',
+      'Goal thermometer that fills as tips arrive',
+      'Hype meter that pulses on high-value tips and combos',
+      'Customizable colours, fonts, and corner placement saved per stream',
+      'WebSocket connection with auto-reconnect and heartbeat indicator',
+    ],
+    design: 'Stream-overlay aesthetic. Transparent background, motion-rich, bright accent colours. Mobile preview shows the overlay against a sample feed.',
+  },
+  {
+    suffix: 'Creator Studio',
+    scaffold: 'next',
+    describe: 'Multi-page creator studio for ${niche} with post composer, audience, and earnings.',
+    features: [
+      'Post composer with multi-platform crosspost toggles and scheduling',
+      'Audience explorer with cohort filters and superfan leaderboard',
+      'Earnings page with per-platform split, tips, and payout calendar',
+      'Collab inbox for brand inquiries with reply templates',
+      'Asset library for thumbnails, sound bites, and reusable copy',
+    ],
+    design: 'Studio aesthetic with left-rail nav. Charts and tables coexist with a content composer. Mobile reduces to a focused composer + earnings summary.',
+  },
+];
+
+const ENTERPRISE_SHAPES: TopupShape[] = [
+  {
+    suffix: 'Admin Console',
+    scaffold: 'next',
+    describe: 'Internal admin console for ${niche} with users, roles, and audit log.',
+    features: [
+      'User table with search, status filters, and bulk role assignment',
+      'Role / permission matrix editable inline with diff preview',
+      'Audit log with actor, target, action, and reason chips',
+      'Impersonation flow gated behind a justification + approval step',
+      'Bulk-action queue with progress, partial failure, and retry',
+    ],
+    design: 'Dense admin aesthetic. Dark or muted-light theme. Sticky filter rails. Mobile drops to a compressed user list with detail drawer.',
+  },
+  {
+    suffix: 'Approval Workflow',
+    scaffold: 'next',
+    describe: '${niche} approval workflow with multi-step routing, SLAs, and reminders.',
+    features: [
+      'Workflow designer with parallel + sequential branches and SLA fields',
+      'Inbox of pending approvals with per-step context and policy hints',
+      'SLA dashboard with breach alerts and reassignment shortcuts',
+      'Templated rationale prompts on approve / reject for traceability',
+      'Slack + email reminders configured per step with quiet-hours respect',
+    ],
+    design: 'Workflow-tool aesthetic with horizontal step canvas. Inbox view emphasises speed of action: keyboard shortcuts, single-click approvals.',
+  },
+  {
+    suffix: 'Live Ops Monitor',
+    scaffold: 'svelte',
+    describe: 'Realtime ops monitor for ${niche} with active sessions, alerts, and replay.',
+    features: [
+      'Active-session grid that updates without page reloads',
+      'Alert ticker with severity colour, ack/snooze, and on-call lookup',
+      'Session replay scrubber with redacted PII for compliance',
+      'Top-N latency / error tables with click-to-filter',
+      'Status-page integration showing current public incident state',
+    ],
+    design: 'Ops-NOC aesthetic with dark default and vivid alert colours. Mobile keeps the alert ticker primary.',
+  },
+  {
+    suffix: 'Internal Portal',
+    scaffold: 'vanilla',
+    describe: 'Single-page ${niche} internal portal with quick-links and announcements.',
+    features: [
+      'Announcement banner with dismiss-state in localStorage',
+      'Quick-link grid grouped by team with usage counters',
+      'Search across portal pages, docs, and wiki entries',
+      'Personalised "your tasks" rail synced with the assignee',
+      'Footer with on-call rota and incident hotline',
+    ],
+    design: 'Friendly internal-tool aesthetic. Wide cards, soft shadows. Mobile collapses to a single column with sticky search.',
+  },
+];
+
+// ─── Entries (50 each) ───────────────────────────────────────────────
+
+const AI_AGENTS_ENTRIES: TopupEntry[] = [
+  { name: 'Customer Support Triage', niche: 'classifying support tickets and proposing first-pass replies', tags: ['ai-agents', 'support'] },
+  { name: 'Sales Outreach', niche: 'researching prospects and drafting personalised emails', tags: ['ai-agents', 'sales'] },
+  { name: 'Inbox Zero', niche: 'summarising and triaging an executive inbox', tags: ['ai-agents', 'productivity'] },
+  { name: 'Calendar Negotiation', niche: 'scheduling meetings across multi-party calendars', tags: ['ai-agents', 'productivity'] },
+  { name: 'Code Review', niche: 'auto-reviewing pull requests against a style guide', tags: ['ai-agents', 'developer'] },
+  { name: 'Bug Reproduction', niche: 'reading a bug report and synthesising a minimal repro', tags: ['ai-agents', 'developer'] },
+  { name: 'Release Notes Writer', niche: 'turning a merged-PR list into customer-ready release notes', tags: ['ai-agents', 'developer', 'content'] },
+  { name: 'Onboarding Buddy', niche: 'walking new hires through systems with grounded answers', tags: ['ai-agents', 'productivity'] },
+  { name: 'Compliance Auditor', niche: 'scanning policies and flagging gaps against a framework', tags: ['ai-agents', 'compliance'] },
+  { name: 'Legal Contract Reviewer', niche: 'flagging risky clauses in a contract draft', tags: ['ai-agents', 'legal'] },
+  { name: 'Recruiting Sourcer', niche: 'matching candidates to roles across multiple boards', tags: ['ai-agents', 'productivity'] },
+  { name: 'Interview Prep Coach', niche: 'simulating interviews and giving structured feedback', tags: ['ai-agents', 'education'] },
+  { name: 'Knowledge-Base Editor', niche: 'maintaining a docs site as the product evolves', tags: ['ai-agents', 'content'] },
+  { name: 'Slack Summary', niche: 'distilling Slack channels into per-team daily digests', tags: ['ai-agents', 'productivity'] },
+  { name: 'Meeting Notes', niche: 'turning meeting transcripts into action items', tags: ['ai-agents', 'productivity'] },
+  { name: 'Research Analyst', niche: 'compiling a market briefing from primary sources', tags: ['ai-agents', 'analytics'] },
+  { name: 'Competitive Tracker', niche: 'watching competitors and surfacing meaningful changes', tags: ['ai-agents', 'analytics'] },
+  { name: 'Pricing Optimiser', niche: 'simulating pricing changes against historical demand', tags: ['ai-agents', 'analytics'] },
+  { name: 'Data Cleaner', niche: 'normalising messy CSVs into a clean schema', tags: ['ai-agents', 'analytics'] },
+  { name: 'SQL Generator', niche: 'turning English questions into validated SQL', tags: ['ai-agents', 'developer', 'analytics'] },
+  { name: 'Spreadsheet Wrangler', niche: 'building and explaining complex spreadsheet formulas', tags: ['ai-agents', 'productivity'] },
+  { name: 'PDF Extractor', niche: 'pulling structured data from contracts and statements', tags: ['ai-agents', 'productivity'] },
+  { name: 'Invoice Reconciler', niche: 'matching invoices to PO and ledger entries', tags: ['ai-agents', 'finance'] },
+  { name: 'Expense Auditor', niche: 'flagging policy-violating expenses for approval', tags: ['ai-agents', 'finance'] },
+  { name: 'Travel Planner', niche: 'optimising multi-leg business travel for cost and comfort', tags: ['ai-agents', 'travel'] },
+  { name: 'Event Marketer', niche: 'planning event campaigns with multi-channel scheduling', tags: ['ai-agents', 'marketing'] },
+  { name: 'Newsletter Editor', niche: 'curating links and writing weekly newsletter digests', tags: ['ai-agents', 'content', 'marketing'] },
+  { name: 'Tweet Composer', niche: 'turning long-form posts into thread-ready tweets', tags: ['ai-agents', 'social', 'marketing'] },
+  { name: 'Brand Voice Editor', niche: 'rewriting copy in a consistent brand voice', tags: ['ai-agents', 'content', 'marketing'] },
+  { name: 'Localisation Reviewer', niche: 'reviewing translated copy for cultural accuracy', tags: ['ai-agents', 'content'] },
+  { name: 'SEO Strategist', niche: 'finding keyword gaps and proposing content briefs', tags: ['ai-agents', 'marketing', 'analytics'] },
+  { name: 'Ad Copy Generator', niche: 'spinning ad-copy variants per platform and audience', tags: ['ai-agents', 'marketing'] },
+  { name: 'Press Release Drafter', niche: 'turning a brief into a placement-ready release', tags: ['ai-agents', 'content'] },
+  { name: 'Investor Update Drafter', niche: 'compiling a weekly investor update from internal metrics', tags: ['ai-agents', 'finance'] },
+  { name: 'Dashboard Narrator', niche: 'turning live dashboards into a written executive brief', tags: ['ai-agents', 'analytics'] },
+  { name: 'Forecasting Assistant', niche: 'building short-horizon forecasts with explanations', tags: ['ai-agents', 'analytics', 'finance'] },
+  { name: 'A/B Test Designer', niche: 'proposing experiments and powering them correctly', tags: ['ai-agents', 'analytics', 'marketing'] },
+  { name: 'Funnel Doctor', niche: 'spotting funnel drop-offs and proposing fixes', tags: ['ai-agents', 'analytics', 'marketing'] },
+  { name: 'Cohort Explorer', niche: 'comparing cohort behaviours across products and tiers', tags: ['ai-agents', 'analytics'] },
+  { name: 'Catalog Enricher', niche: 'enriching product catalogs with attributes and images', tags: ['ai-agents', 'e-commerce'] },
+  { name: 'Returns Triage', niche: 'classifying return requests and routing approvals', tags: ['ai-agents', 'support', 'e-commerce'] },
+  { name: 'Inventory Forecaster', niche: 'predicting per-SKU demand and reorder timing', tags: ['ai-agents', 'analytics', 'e-commerce'] },
+  { name: 'Helpdesk Macro Builder', niche: 'turning support patterns into reusable macros', tags: ['ai-agents', 'support'] },
+  { name: 'Onboarding Orchestrator', niche: 'driving new-customer onboarding via multi-step actions', tags: ['ai-agents', 'productivity'] },
+  { name: 'Lead Enricher', niche: 'enriching inbound leads with firmographic data', tags: ['ai-agents', 'sales'] },
+  { name: 'Pipeline Coach', niche: 'coaching reps on stuck deals with playbook nudges', tags: ['ai-agents', 'sales'] },
+  { name: 'RFP Assistant', niche: 'drafting RFP responses by reusing prior winning text', tags: ['ai-agents', 'sales'] },
+  { name: 'Security Triage', niche: 'classifying security alerts and recommending playbooks', tags: ['ai-agents', 'compliance'] },
+  { name: 'Privacy Request Handler', niche: 'orchestrating GDPR / CCPA data subject requests', tags: ['ai-agents', 'compliance'] },
+  { name: 'Risk Memo Drafter', niche: 'drafting risk memos from policy + telemetry context', tags: ['ai-agents', 'compliance', 'finance'] },
+];
+
+const CREATOR_ECONOMY_ENTRIES: TopupEntry[] = [
+  { name: 'Indie Musician', niche: 'an independent musician monetising directly with fans', tags: ['creator-economy', 'music'] },
+  { name: 'Beat Producer', niche: 'a producer selling beats and stems to artists', tags: ['creator-economy', 'music'] },
+  { name: 'Podcaster', niche: 'a podcaster bundling episodes with bonus content', tags: ['creator-economy', 'podcast'] },
+  { name: 'Audio Drama Studio', niche: 'an audio drama studio releasing serialised seasons', tags: ['creator-economy', 'media'] },
+  { name: 'Newsletter Author', niche: 'a paid newsletter author with a freemium tier', tags: ['creator-economy', 'content'] },
+  { name: 'Long-Form Essayist', niche: 'a long-form essayist running a paid archive', tags: ['creator-economy', 'content'] },
+  { name: 'Comic Artist', niche: 'a comic artist serialising chapters to subscribers', tags: ['creator-economy', 'creative'] },
+  { name: 'Webtoon Creator', niche: 'a webtoon creator with vertical-scroll episodes', tags: ['creator-economy', 'creative'] },
+  { name: 'Illustrator', niche: 'an illustrator commissioning work and selling prints', tags: ['creator-economy', 'creative'] },
+  { name: 'Photographer', niche: 'a photographer selling prints and licensing edits', tags: ['creator-economy', 'photography'] },
+  { name: 'Travel Vlogger', niche: 'a travel vlogger funded by city-by-city memberships', tags: ['creator-economy', 'travel'] },
+  { name: 'Cooking Vlogger', niche: 'a cooking vlogger with ingredient-list memberships', tags: ['creator-economy', 'food'] },
+  { name: 'Fitness Coach', niche: 'a fitness coach selling programs and live classes', tags: ['creator-economy', 'fitness'] },
+  { name: 'Wellness Coach', niche: 'a wellness coach with weekly live group calls', tags: ['creator-economy', 'wellness'] },
+  { name: 'Yoga Teacher', niche: 'a yoga teacher running an online studio', tags: ['creator-economy', 'wellness'] },
+  { name: 'Meditation Guide', niche: 'a meditation guide selling guided sessions', tags: ['creator-economy', 'wellness'] },
+  { name: 'Game Streamer', niche: 'a game streamer with a tipping and goal community', tags: ['creator-economy', 'gaming'] },
+  { name: 'Speedrunner', niche: 'a speedrunner archiving runs and selling commentary', tags: ['creator-economy', 'gaming'] },
+  { name: 'Esports Coach', niche: 'an esports coach selling VOD reviews to subscribers', tags: ['creator-economy', 'gaming'] },
+  { name: 'Tabletop GM', niche: 'a tabletop GM publishing campaigns to subscribers', tags: ['creator-economy', 'gaming'] },
+  { name: 'Fiction Writer', niche: 'a fiction writer serialising novels chapter-by-chapter', tags: ['creator-economy', 'content'] },
+  { name: 'Poet', niche: 'a poet running a small subscriber-supported chapbook', tags: ['creator-economy', 'content'] },
+  { name: 'Comedian', niche: 'a comedian releasing tour clips to fan-club members', tags: ['creator-economy', 'media'] },
+  { name: 'Dance Instructor', niche: 'a dance instructor with class videos by level', tags: ['creator-economy', 'fitness'] },
+  { name: 'Language Tutor', niche: 'a language tutor selling level-based courses', tags: ['creator-economy', 'education'] },
+  { name: 'Maths Tutor', niche: 'a maths tutor running a problem-of-the-day club', tags: ['creator-economy', 'education'] },
+  { name: 'Coding Mentor', niche: 'a coding mentor reviewing PRs for paying juniors', tags: ['creator-economy', 'education', 'developer'] },
+  { name: 'Design Critique', niche: 'a designer running a paid weekly portfolio critique', tags: ['creator-economy', 'creative'] },
+  { name: 'UX Researcher', niche: 'a UX researcher selling redacted research synth reports', tags: ['creator-economy', 'analytics'] },
+  { name: 'Game Designer', niche: 'a game designer publishing prototypes to a fan club', tags: ['creator-economy', 'gaming'] },
+  { name: 'Hardware Hacker', niche: 'a hardware hacker selling kits and build logs', tags: ['creator-economy', 'developer'] },
+  { name: '3D Artist', niche: 'a 3D artist selling assets on a per-licence basis', tags: ['creator-economy', 'creative'] },
+  { name: 'Pixel Artist', niche: 'a pixel artist selling tilesets and sprite packs', tags: ['creator-economy', 'creative', 'gaming'] },
+  { name: 'Sound Designer', niche: 'a sound designer selling FX libraries to filmmakers', tags: ['creator-economy', 'media'] },
+  { name: 'VFX Artist', niche: 'a VFX artist selling project files and presets', tags: ['creator-economy', 'media'] },
+  { name: 'Filmmaker', niche: 'an independent filmmaker funding shorts via memberships', tags: ['creator-economy', 'media'] },
+  { name: 'Documentarian', niche: 'a documentarian releasing episodes to backers', tags: ['creator-economy', 'media'] },
+  { name: 'Crypto Educator', niche: 'a crypto educator selling cohort-based courses', tags: ['creator-economy', 'crypto', 'education'] },
+  { name: 'Investing Educator', niche: 'an investing educator running a paid research letter', tags: ['creator-economy', 'finance', 'content'] },
+  { name: 'Career Coach', niche: 'a career coach selling resume reviews and mock interviews', tags: ['creator-economy', 'education'] },
+  { name: 'Maker Vlogger', niche: 'a maker vlogger funded by quarterly project drops', tags: ['creator-economy', 'creative'] },
+  { name: 'Studio Tour Host', niche: 'a studio tour host selling behind-the-scenes access', tags: ['creator-economy', 'media'] },
+  { name: 'Live Event Host', niche: 'a host selling live-event tickets to a fan community', tags: ['creator-economy', 'events'] },
+  { name: 'Workshop Leader', niche: 'a workshop leader running ticketed online sessions', tags: ['creator-economy', 'education'] },
+  { name: 'Cookbook Author', niche: 'a cookbook author selling annual recipe bundles', tags: ['creator-economy', 'food'] },
+  { name: 'Mixology Creator', niche: 'a mixology creator with monthly cocktail courses', tags: ['creator-economy', 'food'] },
+  { name: 'Plant Care Coach', niche: 'a plant care coach with habit-based subscriptions', tags: ['creator-economy', 'wellness'] },
+  { name: 'Gardening Vlogger', niche: 'a gardening vlogger with seed-swap perks for members', tags: ['creator-economy', 'community'] },
+  { name: 'Hobby Knitter', niche: 'a knitter selling pattern bundles with video walkthroughs', tags: ['creator-economy', 'creative'] },
+  { name: 'Ceramicist', niche: 'a ceramicist with quarterly studio drops for members', tags: ['creator-economy', 'creative'] },
+];
+
+const ENTERPRISE_TOOLS_ENTRIES: TopupEntry[] = [
+  { name: 'Employee Onboarding', niche: 'an internal new-hire onboarding portal', tags: ['enterprise-internal-tools', 'productivity'] },
+  { name: 'Offboarding Workflow', niche: 'an internal offboarding checklist with system access removal', tags: ['enterprise-internal-tools', 'productivity'] },
+  { name: 'Access Review Console', niche: 'a quarterly access-review console for SOC2', tags: ['enterprise-internal-tools', 'compliance'] },
+  { name: 'Change Management', niche: 'a change-management system for production rollouts', tags: ['enterprise-internal-tools', 'devops'] },
+  { name: 'Incident Tracker', niche: 'an incident tracker with timelines and postmortems', tags: ['enterprise-internal-tools', 'devops'] },
+  { name: 'On-Call Schedule', niche: 'an on-call schedule with overrides and escalation policies', tags: ['enterprise-internal-tools', 'devops'] },
+  { name: 'Runbook Library', niche: 'an internal runbook library indexed by service', tags: ['enterprise-internal-tools', 'devops'] },
+  { name: 'Service Catalog', niche: 'a service catalog with owners, SLOs, and dependencies', tags: ['enterprise-internal-tools', 'devops'] },
+  { name: 'Resource Catalog', niche: 'a resource catalog of internal datasets and dashboards', tags: ['enterprise-internal-tools', 'analytics'] },
+  { name: 'Data Request Portal', niche: 'an internal data-request portal with approvals', tags: ['enterprise-internal-tools', 'analytics'] },
+  { name: 'ETL Job Console', niche: 'an internal ETL job console with retries and lineage', tags: ['enterprise-internal-tools', 'analytics'] },
+  { name: 'Data Lineage Explorer', niche: 'a lineage explorer showing upstream and downstream tables', tags: ['enterprise-internal-tools', 'analytics'] },
+  { name: 'Internal Wiki', niche: 'an internal wiki with semantic search and freshness signals', tags: ['enterprise-internal-tools', 'productivity'] },
+  { name: 'Project Pipeline', niche: 'a project pipeline view with owner / status / blockers', tags: ['enterprise-internal-tools', 'productivity'] },
+  { name: 'Resource Allocation', niche: 'a resource-allocation tool for headcount and budget', tags: ['enterprise-internal-tools', 'productivity'] },
+  { name: 'Procurement Workflow', niche: 'a procurement workflow with vendor selection and approvals', tags: ['enterprise-internal-tools', 'finance'] },
+  { name: 'Vendor Onboarding', niche: 'a vendor onboarding portal with security questionnaires', tags: ['enterprise-internal-tools', 'compliance'] },
+  { name: 'Contract Repository', niche: 'a searchable contract repository with renewal alerts', tags: ['enterprise-internal-tools', 'legal'] },
+  { name: 'NDA Tracker', niche: 'an NDA tracker with countersigned-document storage', tags: ['enterprise-internal-tools', 'legal'] },
+  { name: 'Policy Acknowledgement', niche: 'a policy acknowledgement portal for periodic attestations', tags: ['enterprise-internal-tools', 'compliance'] },
+  { name: 'Training Tracker', niche: 'a training tracker with required-by-role courses', tags: ['enterprise-internal-tools', 'compliance', 'education'] },
+  { name: 'Engineering Ladder', niche: 'an engineering-ladder explorer for promotions', tags: ['enterprise-internal-tools', 'productivity'] },
+  { name: 'Performance Review', niche: 'a performance-review console for 360 feedback', tags: ['enterprise-internal-tools', 'productivity'] },
+  { name: 'Compensation Review', niche: 'a compensation-review tool with band visualisations', tags: ['enterprise-internal-tools', 'finance'] },
+  { name: 'Equity Refresh', niche: 'an equity-refresh planner with vesting curve previews', tags: ['enterprise-internal-tools', 'finance'] },
+  { name: 'Travel Approval', niche: 'a travel-approval workflow with budget guard-rails', tags: ['enterprise-internal-tools', 'finance'] },
+  { name: 'Expense Approval', niche: 'an expense-approval queue with receipt OCR review', tags: ['enterprise-internal-tools', 'finance'] },
+  { name: 'Card Issuance', niche: 'a virtual-card issuance portal with spend controls', tags: ['enterprise-internal-tools', 'finance'] },
+  { name: 'Subscription Tracker', niche: 'a SaaS-subscription tracker with renewal alerts', tags: ['enterprise-internal-tools', 'finance'] },
+  { name: 'License Allocation', niche: 'a per-tool license allocator with seat reclamation', tags: ['enterprise-internal-tools', 'productivity'] },
+  { name: 'Office Booking', niche: 'an office desk-booking tool with neighbourhood maps', tags: ['enterprise-internal-tools', 'productivity'] },
+  { name: 'Visitor Check-In', niche: 'a visitor check-in kiosk with badge printing', tags: ['enterprise-internal-tools', 'compliance'] },
+  { name: 'Mailroom', niche: 'an internal mailroom log with notify-on-arrival', tags: ['enterprise-internal-tools', 'productivity'] },
+  { name: 'Asset Management', niche: 'a hardware-asset management portal with lifecycle states', tags: ['enterprise-internal-tools', 'productivity'] },
+  { name: 'License Compliance', niche: 'an open-source license compliance scanner for repos', tags: ['enterprise-internal-tools', 'compliance', 'developer'] },
+  { name: 'Secret Rotation', niche: 'a secret-rotation orchestrator across services', tags: ['enterprise-internal-tools', 'devops', 'compliance'] },
+  { name: 'Permission Request', niche: 'a permission-request portal with reason capture', tags: ['enterprise-internal-tools', 'compliance'] },
+  { name: 'Customer Issue Console', niche: 'an internal customer-issue console for support escalations', tags: ['enterprise-internal-tools', 'support'] },
+  { name: 'Refund Approval', niche: 'a refund-approval workflow with policy guard-rails', tags: ['enterprise-internal-tools', 'support', 'finance'] },
+  { name: 'Customer Health Console', niche: 'an internal customer-health console for CSMs', tags: ['enterprise-internal-tools', 'analytics'] },
+  { name: 'Lead Routing', niche: 'a lead-routing console with territory and quota awareness', tags: ['enterprise-internal-tools', 'sales'] },
+  { name: 'Discount Approval', niche: 'a discount-approval workflow tied to deal size', tags: ['enterprise-internal-tools', 'sales'] },
+  { name: 'Quote Builder', niche: 'an internal quote builder with bundle and pricebook logic', tags: ['enterprise-internal-tools', 'sales'] },
+  { name: 'Renewal Console', niche: 'a renewal console for CSMs with at-risk flags', tags: ['enterprise-internal-tools', 'sales'] },
+  { name: 'Call Coaching', niche: 'a call-coaching console for sales-leader feedback', tags: ['enterprise-internal-tools', 'sales'] },
+  { name: 'Marketing Calendar', niche: 'an internal marketing calendar with channel + audience views', tags: ['enterprise-internal-tools', 'marketing'] },
+  { name: 'Brand Asset Library', niche: 'an internal brand-asset library with version control', tags: ['enterprise-internal-tools', 'marketing'] },
+  { name: 'PR Tracker', niche: 'a PR tracker with media list and pitch states', tags: ['enterprise-internal-tools', 'marketing'] },
+  { name: 'Competitive War-Room', niche: 'a war-room view of competitor moves and counter-plays', tags: ['enterprise-internal-tools', 'marketing'] },
+  { name: 'Board Reporting', niche: 'a board-reporting tool that compiles a quarterly pack', tags: ['enterprise-internal-tools', 'finance'] },
+];
+
+// ─── Categories ──────────────────────────────────────────────────────
+
+export const TOPUP_CATEGORIES_3: TopupCategory[] = [
+  {
+    leaf: 'ai-agents',
+    extraTags: ['ai-chat', 'productivity'],
+    shapes: AI_AGENTS_SHAPES,
+    angles: TOPUP_ANGLES_6,
+    entries: AI_AGENTS_ENTRIES,
+  },
+  {
+    leaf: 'creator-economy',
+    extraTags: ['community', 'subscription'],
+    shapes: CREATOR_SHAPES,
+    angles: TOPUP_ANGLES_6,
+    entries: CREATOR_ECONOMY_ENTRIES,
+  },
+  {
+    leaf: 'enterprise-internal-tools',
+    extraTags: ['business', 'admin'],
+    shapes: ENTERPRISE_SHAPES,
+    angles: TOPUP_ANGLES_6,
+    entries: ENTERPRISE_TOOLS_ENTRIES,
+  },
+];

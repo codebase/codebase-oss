@@ -1,0 +1,2469 @@
+{
+  "common": {
+    "loading": "Betöltés…",
+    "save": "Mentés",
+    "cancel": "Mégse",
+    "close": "Bezárás",
+    "back": "Vissza",
+    "next": "Tovább",
+    "continue": "Folytatás",
+    "confirm": "Megerősítés",
+    "delete": "Törlés",
+    "edit": "Szerkesztés",
+    "settings": "Beállítások"
+  },
+  "appShell": {
+    "sidebar": {
+      "newChat": "Új Chat",
+      "collapseSidebar": "Oldalsáv összecsukása",
+      "expandSidebar": "Oldalsáv kibontása",
+      "searchPlaceholder": "Keresés...",
+      "searchShortcut": "Keresés (⌘K)",
+      "searchCommandAria": "Keresés (Command+K)",
+      "currentProject": "Aktuális projekt",
+      "building": "építés...",
+      "untitled": "Névtelen",
+      "settings": "Beállítások",
+      "connected": "Kapcsolódva",
+      "reconnecting": "Újracsatlakozás...",
+      "reconnectingWithCount": "Újracsatlakozás... ({count})",
+      "retryNow": "Újracsatlakozás... kattints az azonnali újrapróbálkozáshoz",
+      "retryNowWithCount": "Újracsatlakozás ({count}. próbálkozás) - kattints az azonnali újrapróbálkozáshoz",
+      "reconnect": "Újracsatlakozás",
+      "nav": {
+        "build": "Építés",
+        "home": "Főoldal",
+        "projects": "Projektek",
+        "templates": "Sablonok",
+        "chat": "Csevegés",
+        "referrals": "Ajánlások"
+      },
+      "community": {
+        "gallery": "Galéria"
+      },
+      "sections": {
+        "favorites": "Kedvencek",
+        "recentProjects": "Legutóbbi projektek"
+      },
+      "empty": {
+        "gallery": "Még nincsenek galériaelemek",
+        "favorites": "Még nincsenek kedvencek",
+        "recentProjects": "Nincsenek legutóbbi projektek"
+      }
+    }
+  },
+  "settings": {
+    "status": {
+      "loadingAccountSettings": "Fiókbeállítások betöltése",
+      "authRequiredTitle": "Hitelesítés szükséges",
+      "authRequiredBody": "A fiókbeállítások csak bejelentkezett felhasználók számára érhetők el."
+    },
+    "language": {
+      "title": "Nyelv",
+      "description": "Válaszd ki az alkalmazásban használt nyelvet. A le nem fordított szövegek angolul jelennek meg.",
+      "label": "Megjelenítési nyelv",
+      "saved": "Nyelv frissítve",
+      "saveError": "A nyelv frissítése nem sikerült. Próbáld újra."
+    },
+    "tabs": {
+      "profile": {
+        "title": "Profil",
+        "description": "Identitás és fiókalapok",
+        "pageDescription": "Az identitásod és a fiók metaadatai."
+      },
+      "development": {
+        "title": "Fejlesztés",
+        "description": "Alapértékek a build-folyamathoz",
+        "pageDescription": "Alapértékek a szerkesztéshez, modellválasztáshoz és felület viselkedéséhez."
+      },
+      "billing": {
+        "title": "Számlázás",
+        "description": "Csomag, kreditek és használati kontextus",
+        "pageDescription": "Aktuális csomag és kreditállás az élő számlázási rendszerből."
+      },
+      "security": {
+        "title": "Biztonság",
+        "description": "Aktuális auth- és wallet-állapot",
+        "pageDescription": "Aktuális hitelesítési helyzet és wallet/fiók-állapot."
+      },
+      "team": {
+        "title": "Csapat",
+        "description": "Helyek, szerepkörök, számlázási tulajdonos és átruházások",
+        "pageDescription": "Reserve team seats, roles, billing-owner, shared credential, team API-key, and project-transfer controls."
+      },
+      "usage": {
+        "title": "Usage",
+        "description": "Live build, token, and invoice telemetry",
+        "pageDescription": "Track live token, billing, rate-limit, and build-queue telemetry for this account."
+      },
+      "notifications": {
+        "title": "Notifications",
+        "description": "Deploy, domain, billing, and incident email",
+        "pageDescription": "Choose which deployment, domain, billing, security, and incident emails reach your inbox."
+      },
+      "privacy": {
+        "title": "Privacy",
+        "description": "Data export and account deletion",
+        "pageDescription": "Export your account data or request reviewed account deletion with billing, project, referral, and audit-log warnings."
+      },
+      "domains": {
+        "title": "Domains",
+        "description": "DNS, TLS, and custom hostname status",
+        "pageDescription": "Inspect DNS, verification, and TLS state for Codebase-managed and custom hostnames."
+      },
+      "api-keys": {
+        "title": "API Keys",
+        "description": "Scoped access for CLI and integrations",
+        "pageDescription": "Create, rotate, and revoke scoped credentials for integrations and automation."
+      },
+      "credentials": {
+        "title": "Credentials",
+        "description": "Encrypted deploy and service secrets",
+        "pageDescription": "Store encrypted deploy and service secrets for first-party and third-party integrations."
+      },
+      "webhooks": {
+        "title": "Webhooks",
+        "description": "Build, deploy, and billing event delivery",
+        "pageDescription": "Review the supported event catalog, delivery semantics, retry schedule, and signing requirements."
+      },
+      "referrals": {
+        "title": "Ajánlások",
+        "description": "Oszd meg a kódod, szerezz krediteket",
+        "pageDescription": "Hívd meg a barátaidat, és szerezz krediteket, amikor építenek."
+      },
+      "legal": {
+        "title": "Jogi",
+        "description": "Felhasználási feltételek és adatvédelmi szabályzat",
+        "pageDescription": "Felhasználási feltételek, adatvédelmi szabályzat és az adatjogaid."
+      },
+      "invites": {
+        "title": "Meghívók",
+        "description": "Meghívókódjaid barátaidnak",
+        "pageDescription": "Ossz meg meghívókódokat, hogy mások is csatlakozhassanak a Codebase-hez."
+      }
+    },
+    "profile": {
+      "accountInformation": {
+        "title": "Fiókinformációk",
+        "description": "Kezeld a fiókodhoz jelenleg tárolt alapvető identitásmezőket.",
+        "unnamedAccount": "Névtelen fiók",
+        "noEmail": "Nincs rögzített e-mail",
+        "memberSince": "Tag {date} óta",
+        "developmentPreview": "Fejlesztői előnézet"
+      },
+      "fields": {
+        "displayName": "Megjelenített név",
+        "email": "E-mail",
+        "avatarUrl": "Profilkép URL",
+        "accountId": "Fiókazonosító"
+      },
+      "errors": {
+        "displayNameRequired": "A megjelenített név megadása kötelező.",
+        "avatarProtocol": "Az avatar URL-nek http vagy https protokollt kell használnia.",
+        "avatarInvalid": "Az avatar URL érvényes URL kell legyen."
+      },
+      "actions": {
+        "saveProfile": "Profil mentése"
+      },
+      "notifications": {
+        "savedTitle": "Profil mentve",
+        "savedMessage": "A fiók profilod frissítve lett.",
+        "saveFailedTitle": "Mentés sikertelen",
+        "saveFailedMessage": "A profil mentése nem sikerült."
+      }
+    },
+    "referrals": {
+      "panel": {
+        "authRequired": "Jelentkezz be a meghívási vezérlőpult eléréséhez.",
+        "code": {
+          "currentLabel": "Az ajánlókódod",
+          "changeTitle": "Ajánlókód módosítása",
+          "generateTitle": "Ajánlókód generálása",
+          "formatDescription": "Formátum: név-számjegyek (pl. josh-42069). A számjegyek nélküli vanity kódok csak adminisztrátoroknak.",
+          "claim": "Igénylés",
+          "autoGenerate": "Automatikus generálás",
+          "cancel": "Mégse",
+          "generateError": "Nem sikerült a kódgenerálás ({status})",
+          "networkError": "Hálózati hiba",
+          "invalidFormat": "Format: letters, digits, and hyphens. 3–24 chars."
+        },
+        "copy": {
+          "copied": "Másolva!",
+          "copyLink": "Link másolása",
+          "editCode": "Kód szerkesztése",
+          "copyReferralLink": "Ajánlólink másolása"
+        },
+        "share": {
+          "share": "Megosztás",
+          "title": "Oszd meg a linked",
+          "navigatorTitle": "Csatlakozz a Codebase-hez",
+          "xText": "Ez mindent megváltoztat. Ez az eszköz 9 hónap és sok ezer dollár fejlesztést takarított meg nekem egy óra alatt — anélkül, hogy egyetlen sor kódot írtam volna.",
+          "onX": "Megosztás X-en",
+          "onLinkedIn": "Megosztás LinkedInen",
+          "onReddit": "Megosztás Redditen",
+          "redditTitle": "Készíts alkalmazásokat kódírás nélkül",
+          "helper": "Oszd meg a linked bárhol. Minden kattintás közelebb visz a következő szinthez."
+        },
+        "metrics": {
+          "clicks": "Kattintások",
+          "signups": "Regisztrációk",
+          "conversions": "Konverziók",
+          "hosting": "Tárhely"
+        },
+        "events": {
+          "title": "Legutóbbi aktivitás",
+          "empty": "Még nincsenek események. Oszd meg a kódod a kezdéshez!",
+          "headers": {
+            "event": "Esemény",
+            "when": "Mikor"
+          }
+        },
+        "rewards": {
+          "title": "Megszerzett kreditek",
+          "note": "Minden jutalom 30 nap után (Net 30) válik elérhetővé. A függő jutalmak kifizetés előtt csalásra ellenőrizhetők.",
+          "headers": {
+            "type": "Típus",
+            "credits": "Kreditek",
+            "status": "Állapot",
+            "when": "Mikor"
+          },
+          "statuses": {
+            "paid": "Kifizetve",
+            "pending": "Függőben",
+            "vesting": "Vesting · {days} nap"
+          },
+          "vestsOn": "Elérhető: {date}",
+          "types": {
+            "tierBonus": "{tier}. szint bónusz"
+          }
+        },
+        "network": {
+          "title": "Ajánlói hálózat",
+          "empty": "Az ajánlói hálózatod itt fog növekedni, ahogy mások használják a kódod. Minden résztvevő végighalad a szakaszokon: kattintás → regisztráció → konverzió → tárhely.",
+          "count": "{count, plural, other {# meghívott felhasználó a hálózatodban}}",
+          "more": "+{count} további a hálózatodban",
+          "userFallback": "Felhasználó: {id}",
+          "stageDescriptions": {
+            "click": "Megnyitotta a linket",
+            "signup": "Fiókot hozott létre",
+            "conversion": "Első fizetett build",
+            "hosting": "Projektet telepített"
+          },
+          "headers": {
+            "user": "Felhasználó",
+            "stage": "Szakasz",
+            "joined": "Csatlakozott"
+          }
+        },
+        "stages": {
+          "click": "Kattintás",
+          "signup": "Regisztráció",
+          "conversion": "Konverzió",
+          "hosting": "Tárhely"
+        },
+        "tiers": {
+          "title": "Szint előrehaladás",
+          "none": "Még nincs szint",
+          "conversionCount": "{count, plural, other {# konverzió}}",
+          "maxReached": "Maximális szint elérve!",
+          "next": "Következő: {label} a(z) {threshold} értéknél ({credits} bónusz kredit)",
+          "start": "Oszd meg a kódod, hogy elkezdj szintet lépni",
+          "threshold": "{count} konverzió",
+          "bonusCredits": "+{credits} kredit",
+          "labels": {
+            "referrer": "Ajánló",
+            "connector": "Kapcsolatépítő",
+            "superReferrer": "Szuper ajánló",
+            "communityBuilder": "Közösségépítő",
+            "foundingPartner": "Alapító partner"
+          }
+        },
+        "chart": {
+          "title": "Ajánlói aktivitás (60 nap)",
+          "empty": "Még nincsenek ajánlói események. Oszd meg a kódod, hogy itt aktivitást láss.",
+          "series": {
+            "clicks": "Kattintások",
+            "signups": "Regisztrációk",
+            "conversions": "Konverziók",
+            "hosting": "Tárhely"
+          }
+        },
+        "errors": {
+          "genericTitle": "Couldn't load this section",
+          "retry": "Try again"
+        }
+      }
+    },
+    "saveStatus": {
+      "saving": "Mentés…",
+      "saved": "Mentve",
+      "error": "A mentés nem sikerült"
+    },
+    "billing": {
+      "usageDashboard": {
+        "tabs": {
+          "usage": "Használat",
+          "invoices": "Számlák ({count})"
+        },
+        "summary": {
+          "totalTokens": "Összes token",
+          "totalCost": "Teljes költség",
+          "builds30d": "Buildek (30 nap)",
+          "modelsUsed": "Használt modellek"
+        },
+        "charts": {
+          "dailyTokensTitle": "Napi tokenek",
+          "dailyCostTitle": "Napi költség",
+          "noUsage": "Az elmúlt 30 napban nem volt rögzített használat.",
+          "noCost": "Az elmúlt 30 napban nem volt rögzített költség.",
+          "tokens": "Tokenek",
+          "cost": "Költség",
+          "dateLabel": "{label}"
+        },
+        "models": {
+          "title": "Fogyasztás modellenként",
+          "empty": "Még nincs modellhasználat.",
+          "headers": {
+            "model": "Modell",
+            "inputTokens": "Bemeneti tokenek",
+            "outputTokens": "Kimeneti tokenek",
+            "cost": "Költség",
+            "builds": "Buildek"
+          }
+        },
+        "invoiceFilters": {
+          "all": "Összes ({count})",
+          "current": "Folyamatban",
+          "closed": "Lezárt"
+        },
+        "invoiceStatuses": {
+          "current": "Folyamatban",
+          "currentInProgress": "Folyamatban (feldolgozás alatt)",
+          "closed": "Lezárt"
+        },
+        "invoices": {
+          "download": "Letöltés",
+          "successFailure": "{success} sikeres · {failed} sikertelen",
+          "empty": {
+            "noInvoices": "Még nincsenek számlák. Az első számlázási időszak lezárásakor jelennek meg.",
+            "noFilteredInvoices": "Egy számla sem felel meg a(z) {filter} szűrőnek."
+          },
+          "headers": {
+            "period": "Időszak",
+            "status": "Állapot",
+            "builds": "Buildek",
+            "models": "Modellek",
+            "tokens": "Tokenek",
+            "grossCost": "Bruttó költség",
+            "due": "Fizetendő összeg"
+          }
+        },
+        "statement": {
+          "title": "CODEBASE HASZNÁLATI KIMUTATÁS",
+          "period": "Időszak: {period}",
+          "builds": "Buildek: {count}",
+          "successful": "Sikeres: {count}",
+          "failed": "Sikertelen: {count}",
+          "tokens": "Tokenek: {tokens}",
+          "modelsUsed": "Használt modellek: {count}",
+          "costSummary": "KÖLTSÉGÖSSZESÍTŐ",
+          "grossCost": "Bruttó költség: {cost}",
+          "creditsApplied": "Beszámított kredit: -{cost}",
+          "researchDiscount": "Kutatási program kedvezménye: 100%",
+          "amountDue": "Fizetendő összeg: $0.00",
+          "status": "Állapot: {status}",
+          "generated": "Létrehozva: {date}",
+          "researchNote": "A kutatási program alatti használat nem kerül felszámításra.",
+          "portalNote": "Az áfás számlákat és a fizetési előzményeket a Stripe számlázási portálon találod."
+        }
+      }
+    }
+  },
+  "projects": {
+    "metadata": {
+      "title": "Projektek",
+      "description": "Kezeld a projektjeidet. Rendszerezd mappákkal, keress, rendezz, és kövesd a build állapotát."
+    },
+    "table": {
+      "name": "Név",
+      "status": "Állapot",
+      "model": "Modell",
+      "created": "Létrehozva",
+      "updated": "Frissítve",
+      "files": "Fájlok",
+      "builds": "Buildek"
+    },
+    "status": {
+      "created": "Létrehozva",
+      "building": "Építés",
+      "completed": "Befejezve",
+      "failed": "Sikertelen"
+    },
+    "time": {
+      "justNow": "épp most",
+      "minutesAgo": "{count} perce",
+      "hoursAgo": "{count} órája",
+      "daysAgo": "{count} napja",
+      "monthsAgo": "{count} hónapja"
+    },
+    "folders": {
+      "title": "Mappák",
+      "live": "Élő",
+      "allProjects": "Minden projekt",
+      "newFolder": "Új mappa",
+      "folderName": "Mappa neve",
+      "rename": "Átnevezés",
+      "delete": "Törlés",
+      "create": "Létrehozás"
+    },
+    "page": {
+      "title": "Projektek",
+      "projectCount": "{count, plural, one {# projekt} other {# projekt}}",
+      "inThisFolder": "ebben a mappában",
+      "untitled": "Névtelen projekt"
+    },
+    "sections": {
+      "favorites": "Kedvencek",
+      "recent": "Legutóbbi",
+      "showLess": "Mutass kevesebbet",
+      "more": "továbbiak...",
+      "allProjects": "Minden projekt"
+    },
+    "controls": {
+      "searchPlaceholder": "Projektek keresése...",
+      "visibilityAll": "Mind",
+      "visibilityPrivate": "Privát",
+      "visibilityPublic": "Nyilvános",
+      "sortUpdatedAt": "Utoljára frissítve",
+      "sortCreatedAt": "Létrehozás dátuma",
+      "sortName": "Név",
+      "sortStatus": "Állapot",
+      "newProject": "Új projekt",
+      "openFolders": "Mappák megnyitása"
+    },
+    "empty": {
+      "noProjectsFound": "Nem található projekt",
+      "connecting": "Csatlakozás...",
+      "tryDifferentSearch": "Próbálj másik keresési kifejezést",
+      "noPrivateProjects": "Nincsenek privát projektek",
+      "noPublicProjects": "Nincsenek nyilvános projektek",
+      "createFirst": "Hozd létre az első projektedet a kezdéshez",
+      "waitingForDatabase": "Várakozás az adatbázis-kapcsolatra",
+      "createProject": "Projekt létrehozása"
+    },
+    "actions": {
+      "openWorkspace": "Megnyitás a Munkaterületen",
+      "downloading": "Letöltés...",
+      "download": "Letöltés",
+      "rename": "Átnevezés",
+      "moveToFolder": "Áthelyezés mappába",
+      "makePublic": "Nyilvánossá tétel",
+      "makePrivate": "Priváttá tétel",
+      "removeTemplate": "Sablon eltávolítása",
+      "setAsTemplate": "Beállítás sablonként",
+      "copyLink": "Link másolása",
+      "delete": "Törlés",
+      "renameProject": "Projekt átnevezése",
+      "projectName": "Projekt neve",
+      "moveTitle": "Áthelyezés mappába",
+      "selectFolder": "Mappa kiválasztása",
+      "chooseFolder": "Válassz egy mappát",
+      "rootFolder": "Minden projekt (gyökér)",
+      "templateTitle": "Beállítás sablonként",
+      "templateDescription": "Ha sablonná teszed ezt a projektet, az nyilvánossá válik, és mások kiindulási pontként használhatják a saját buildjeikhez.",
+      "templateDescriptionLabel": "Sablon leírása (opcionális)",
+      "templateDescriptionPlaceholder": "Írd le, mit hoz létre ez a sablon...",
+      "deleteTitle": "Projekt törlése",
+      "deleteDescriptionBefore": "Biztosan törölni szeretnéd ezt: ",
+      "deleteDescriptionAfter": "? Ez a művelet nem vonható vissza."
+    }
+  },
+  "workspace": {
+    "redirect": {
+      "creating": "Munkaterület létrehozása..."
+    },
+    "notifications": {
+      "exportStartedTitle": "Exportálás megkezdve",
+      "exportStartedMessage": "A projekt ZIP fájlja letöltődik.",
+      "downloadFailedTitle": "Letöltés sikertelen",
+      "downloadFailedMessage": "Hiba történt a projekt exportálása során.",
+      "downloadSignInRequired": "Jelentkezz be a projekt ZIP-ként való letöltéséhez.",
+      "connectionLostTitle": "Kapcsolat megszakadt",
+      "connectionLostMessage": "Nem sikerült elérni a backendet. Próbáld újra.",
+      "couldNotGoBackTitle": "Nem sikerült visszamenni",
+      "couldNotGoBackMessage": "A kapcsolat megszakadt - csatlakozz újra, és próbáld meg ismét."
+    },
+    "advanced": {
+      "progress": {
+        "analyzing": "Kérés elemzése...",
+        "revisingPlan": "Terv felülvizsgálata...",
+        "startingBuild": "Build indítása...",
+        "startingFromPlan": "Build indítása a tervből...",
+        "loadingPreviousQuestion": "Előző kérdés betöltése...",
+        "fixingPreviewErrors": "Előnézeti hibák javítása..."
+      },
+      "messages": {
+        "uploadedPlan": "plan.md feltöltve"
+      }
+    },
+    "easy": {
+      "headlines": [
+        "Építs meg bármit, amit elképzelsz",
+        "Építsd élőben. Minden sor a tiéd.",
+        "Ötlettől appig percek alatt",
+        "Írd le. Mi megépítjük."
+      ],
+      "subtitle": "Indulj egy egyszerű prompttal, és nézd, ahogy az appod életre kel.",
+      "describeNext": "Írd le, mit építsünk legközelebb...",
+      "describeChanges": "Írd le a változtatásokat...",
+      "openMenu": "Menü megnyitása",
+      "planName": "{planName} csomag",
+      "creditsRemaining": "{count} kredit maradt",
+      "buildLog": "Build napló",
+      "closeLog": "Naplópanel bezárása",
+      "waitingForActivity": "Várakozás build aktivitásra...",
+      "stepsCompleted": "{count, plural, one {# lépés befejezve} other {# lépés befejezve}}",
+      "tapForDetails": "koppints, hogy lásd, mi történik",
+      "viewDetails": "Részletek",
+      "yourApp": "Az appod",
+      "toolbar": {
+        "mobile": "Mobil",
+        "tablet": "Táblagép",
+        "desktop": "Asztali",
+        "openNewTab": "Megnyitás új lapon",
+        "downloadZip": "ZIP letöltése",
+        "download": "Letöltés",
+        "publishGallery": "Közzététel a Galériában",
+        "unpublish": "Közzététel visszavonása",
+        "published": "Közzétéve",
+        "publish": "Közzététel",
+        "advanced": "Haladó",
+        "appPreview": "App előnézet"
+      },
+      "connecting": "Csatlakozás a szerverhez..."
+    },
+    "tabBar": {
+      "files": "Fájlok",
+      "settings": "Beállítások"
+    },
+    "bottomPanel": {
+      "logs": "Naplók",
+      "history": "Előzmények"
+    },
+    "logsPanel": {
+      "building": "Építés",
+      "waitingActivity": "Várakozás aktivitásra",
+      "eventCount": "{count, plural, one {# esemény} other {# esemény}}",
+      "waitingEvents": "Várakozás build eseményekre...",
+      "eventsStream": "Az események valós időben streamelődnek",
+      "buildLogsAppear": "A build naplók itt jelennek meg",
+      "copy": "Másolás",
+      "copied": "Másolva",
+      "sendToChat": "Küldés a chatre"
+    },
+    "editPanel": {
+      "fileUpdated": "Fájl frissítve.",
+      "applyingEdits": "Szerkesztések alkalmazása a fájlon...",
+      "backendFailed": "Nem sikerült elérni a szerkesztő backendet. Próbáld újra.",
+      "selectFilePrefix": "Válassz egy fájlt, és kattints a",
+      "aiSuggestions": "AI javaslatok",
+      "selectFileSuffix": "gombra a szerkesztés megkezdéséhez.",
+      "editingFile": "{path} szerkesztése",
+      "emptyFile": "Írd le a fájlon végrehajtandó változtatást.",
+      "you": "Te",
+      "ai": "AI",
+      "thinking": "Gondolkodom...",
+      "placeholder": "Kérj egy szerkesztést...",
+      "send": "Küldés"
+    },
+    "promptBar": {
+      "placeholder": "Beszélgess egy app megépítéséhez...",
+      "clearInput": "Bemenet törlése",
+      "selectModel": "Modell kiválasztása",
+      "selectAiModel": "AI modell kiválasztása",
+      "free": "Ingyenes",
+      "usePlan": "plan.md használata",
+      "enhancePrompt": "Prompt javítása",
+      "expandEditor": "Szerkesztő kibontása",
+      "expandPromptEditor": "Prompt szerkesztő kibontása",
+      "create": "Létrehozás",
+      "editPrompt": "Prompt szerkesztése",
+      "enhanceWithAi": "Javítás AI-jal",
+      "charCount": "{count} karakter",
+      "undo": "Visszavonás",
+      "errors": {
+        "rateLimit": "Túl sok kérés. Próbáld újra egy pillanat múlva.",
+        "enhancementUnavailable": "A prompt javítása nem érhető el.",
+        "alreadyGood": "Ez a prompt már elég konkrét."
+      }
+    },
+    "planImport": {
+      "title": "plan.md használata",
+      "upload": "Feltöltés",
+      "charCount": "{count} karakter",
+      "placeholder": "Illeszd be a plan.md tartalmát ide...",
+      "textareaAria": "Markdown terv tartalma",
+      "cancel": "Mégse",
+      "startBuild": "Build indítása"
+    },
+    "filesPanel": {
+      "confirmDelete": "Töröljük: {name}?",
+      "filePlaceholder": "fajl-nev.tsx",
+      "folderPlaceholder": "mappa-nev",
+      "newFile": "Új fájl",
+      "newFolder": "Új mappa",
+      "rename": "Átnevezés",
+      "delete": "Törlés",
+      "projectFiles": "Projekt fájlok",
+      "documentation": "Dokumentáció",
+      "emptyTitle": "Még nincsenek fájlok",
+      "emptyBody": "A fájlok a build után jelennek meg itt."
+    },
+    "completionCard": {
+      "ready": "Kész"
+    }
+  },
+  "gallery": {
+    "metadata": {
+      "title": "Galéria",
+      "description": "Böngéssz a közösség által épített appok között. Tekintsd meg, forkold és használd bármelyik projektet kiindulási pontként a sajátodhoz.",
+      "breadcrumbs": {
+        "home": "Kezdőlap",
+        "gallery": "Galéria"
+      }
+    },
+    "hero": {
+      "title": "Galéria",
+      "subtitle": "A közösség által épített appok. Böngéssz, tekintsd meg, és használd bármelyik projektet kiindulási pontként a sajátodhoz."
+    },
+    "search": {
+      "placeholder": "Projektek keresése...",
+      "aria": "Keresés a galéria projektjeiben"
+    },
+    "sort": {
+      "aria": "Projektek rendezése",
+      "recent": "Legutóbbi",
+      "views": "Legtöbbet megtekintett",
+      "forks": "Legtöbbet forkolt"
+    },
+    "filters": {
+      "openAria": "Projektek szűrése",
+      "tagPlaceholder": "Szűrés címke szerint...",
+      "allProjects": "Minden projekt",
+      "groupAria": "Szűrés címke szerint",
+      "showAllAria": "Minden projekt megjelenítése",
+      "all": "Mind",
+      "byTagAria": "Szűrés erre: {tag}"
+    },
+    "results": {
+      "project": "{count, plural, one {projekt} other {projekt}}",
+      "count": "{formattedCount} {countLabel}",
+      "tagged": "címkével: \"{tag}\"",
+      "matching": "egyezve: \"{search}\""
+    },
+    "empty": {
+      "title": "Még nincsenek projektek",
+      "description": "Építs valamit a munkaterületen, és tedd közzé, hogy megoszthasd a közösséggel.",
+      "filteredTitle": "Nincs egyező projekt",
+      "filteredDescription": "Próbálj másik keresést, vagy töröld a szűrőket."
+    },
+    "actions": {
+      "clearFilters": "Szűrők törlése",
+      "buildSomething": "Építs valamit",
+      "loadMore": "Többet tölteni"
+    },
+    "card": {
+      "useAsTemplate": "Használat sablonként"
+    },
+    "trustBadges": {
+      "source": "Forráskód mellékelve",
+      "sourceTooltip": "Minden galériaprojekt teljes forráskóddal érkezik. Használd sablonként, vagy exportáld a munkaterületedről.",
+      "sast": "SAST tiszta",
+      "sastTooltip": "Átment az automatikus biztonsági mintaellenőrzésünkön a közzététel előtt",
+      "publisher": "Hitelesített közzétevő",
+      "publisherTooltip": "A közzétevő identitása hitelesítve",
+      "scaffold": "Ismert scaffold",
+      "scaffoldTooltip": "A {scaffold} scaffoldra építve"
+    },
+    "notifications": {
+      "forkFailedTitle": "Fork sikertelen",
+      "unknownError": "Ismeretlen hiba"
+    },
+    "detail": {
+      "metadata": {
+        "title": "Projekt {id}",
+        "description": "Egy Codebase-szel - egy nyílt forráskódú AI app builderrel - épített app. Tekintsd meg, forkold, vagy használd kiindulási pontként."
+      },
+      "breadcrumbs": {
+        "home": "Főoldal",
+        "gallery": "Galéria",
+        "project": "Projekt"
+      },
+      "structuredData": {
+        "projectName": "Codebase projekt {id}"
+      },
+      "actions": {
+        "gallery": "Galéria",
+        "backToGallery": "Vissza a Galériához",
+        "useAsTemplate": "Használat sablonként"
+      },
+      "notFound": {
+        "title": "Projekt nem található"
+      },
+      "notifications": {
+        "forkFailedTitle": "Fork sikertelen",
+        "unknownError": "Ismeretlen hiba"
+      }
+    }
+  },
+  "templates": {
+    "metadata": {
+      "title": "Sablonok",
+      "description": "Production-ready app sablonok. Válassz egy startert, szabd személyre, és szállítsd ki percek alatt."
+    },
+    "tabs": {
+      "community": "Közösségi sablonok",
+      "yours": "Saját sablonok"
+    },
+    "hero": {
+      "title": "Indulj egy sablonnal",
+      "subtitle": "Fedezz fel production-ready appokat, komponenseket és startereket a közösségtől."
+    },
+    "search": {
+      "placeholder": "Sablonok keresése..."
+    },
+    "sections": {
+      "categories": "Kategóriák",
+      "featured": "Kiemelt sablonok",
+      "allTemplates": "Minden sablon",
+      "keyFeatures": "Kulcsfunkciók"
+    },
+    "categories": {
+      "all": "Mind",
+      "landing-page": "Landing oldalak",
+      "dashboard": "Vezérlőpultok",
+      "e-commerce": "E-kereskedelem",
+      "saas": "SaaS",
+      "portfolio": "Portfólió",
+      "ai-chat": "MI / Csevegés",
+      "blog": "Blogok",
+      "productivity": "Produktivitás",
+      "game": "Játékok",
+      "internal-tool": "Belső eszközök",
+      "documentation": "Dokumentáció",
+      "api": "API",
+      "social": "Közösségi",
+      "web3": "Web3"
+    },
+    "complexity": {
+      "beginner": "Kezdő",
+      "intermediate": "Középhaladó",
+      "advanced": "Haladó"
+    },
+    "sort": {
+      "trending": "Felkapott",
+      "newest": "Legújabb"
+    },
+    "actions": {
+      "browseAll": "Mind böngészése",
+      "quickBuild": "Gyors Build",
+      "use": "Használat",
+      "useTemplate": "Sablon használata",
+      "viewDetails": "Részletek",
+      "getStarted": "Kezdés",
+      "createProject": "Projekt létrehozása"
+    },
+    "counts": {
+      "templates": "{formattedCount} {count, plural, one {sablon} other {sablon}}",
+      "forks": "{formattedCount} {count, plural, one {fork} other {fork}}",
+      "files": "{formattedCount} {count, plural, one {fájl} other {fájl}}",
+      "tools": "{formattedCount} {count, plural, one {eszköz} other {eszköz}}"
+    },
+    "price": {
+      "free": "Ingyenes"
+    },
+    "badges": {
+      "verified": "Hitelesített"
+    },
+    "empty": {
+      "filtered": "Nincs sablon, amely megfelelne a szűrőknek. Próbálj másik keresést vagy kategóriát."
+    },
+    "yourTemplates": {
+      "title": "Saját sablonok",
+      "subtitle": "Projektek, amiket újrahasználható sablonként tettél közzé.",
+      "signInDescription": "Jelentkezz be, hogy saját sablonokat hozhass létre és kezelhess.",
+      "emptyTitle": "Még nem tettél közzé sablonokat.",
+      "emptyDescription": "Építs egy projektet, majd jelöld meg sablonként a Beállításokban, hogy megoszthasd a közösséggel."
+    },
+    "notifications": {
+      "usingTitle": "\"{title}\" használata",
+      "usingMessage": "Munkaterület megnyitása a sablonnal...",
+      "quickBuildingTitle": "Gyors Build: \"{title}\"",
+      "quickBuildingMessage": "Build azonnali indítása...",
+      "linkCopiedTitle": "Link másolva",
+      "linkCopiedMessage": "Sablonlink a vágólapra másolva."
+    },
+    "detail": {
+      "metadata": {
+        "notFoundTitle": "Sablon nem található",
+        "notFoundDescription": "A keresett sablon nem létezik."
+      },
+      "breadcrumbs": {
+        "home": "Főoldal"
+      },
+      "notFound": {
+        "title": "Sablon nem található",
+        "description": "A(z) \"{slug}\" sablon nem létezik."
+      },
+      "actions": {
+        "backToTemplates": "Vissza a Sablonokhoz",
+        "report": "Jelentés",
+        "like": "Tetszik",
+        "unlike": "Tetszés visszavonása",
+        "copied": "Másolva!",
+        "copyFileContent": "Fájl tartalmának másolása",
+        "copyFilePath": "Fájl elérési útjának másolása",
+        "copyLink": "Link másolása",
+        "shareOnX": "Megosztás az X-en",
+        "shareOnFacebook": "Megosztás a Facebookon"
+      },
+      "previewComingSoon": "Az előnézet hamarosan",
+      "selectFile": "Válassz egy fájlt az előnézethez",
+      "lastUpdated": "Utoljára frissítve: nemrég",
+      "stats": {
+        "files": "Fájlok",
+        "stack": "Technológia",
+        "complexity": "Bonyolultság",
+        "license": "Licenc",
+        "licenseValue": "MIT · Ingyenes"
+      },
+      "sections": {
+        "about": "Rólunk",
+        "included": "Mi van benne",
+        "files": "Fájlok ({formattedCount})",
+        "tags": "Címkék",
+        "share": "Megosztás",
+        "related": "Kapcsolódó sablonok"
+      }
+    },
+    "untitled": "Névtelen",
+    "author": {
+      "codebaseTeam": "Codebase csapat"
+    },
+    "preview": {
+      "todo": {
+        "title": "Feladataim",
+        "add": "+ Hozzáadás",
+        "filters": [
+          "Mind",
+          "Aktív",
+          "Kész"
+        ],
+        "tasks": [
+          {
+            "title": "Landing oldal tervezése",
+            "priority": "🔴"
+          },
+          {
+            "title": "API dokumentáció írása",
+            "priority": "🟡"
+          },
+          {
+            "title": "CI/CD beállítása",
+            "priority": "🟢"
+          },
+          {
+            "title": "Felhasználói tesztelés",
+            "priority": "🟡"
+          }
+        ]
+      }
+    },
+    "items": {
+      "saas-landing": {
+        "title": "SaaS landing oldal",
+        "description": "Modern landing oldal hero szekcióval, funkciók ráccsal, árazási táblával, ajánlásokkal és CTA láblécvel.",
+        "longDescription": "Egy kifinomult, production-ready SaaS termék landing oldal szemantikus HTML-lel, modern CSS-szel (egyedi tulajdonságok, grid, flexbox) és vanilla JavaScripttel. Tartalmaz egy gradiens hero szekciót animált CTA-val, egy 3 oszlopos funkciórácsot hover-lift ikonokkal, egy reszponzív árazási táblát 3 szinttel (Free, Pro, Enterprise), egy automatikusan forgó ajánlások karusszelt, hírlevél-feliratkozást a láblécben, sima görgetésű navigációt, mobil-reszponzív hamburger menüt, és egy beépített sötét/világos mód váltót. Készen áll a kiszállításra - csak cseréld le a szövegeket és színeket.",
+        "features": [
+          "Reszponzív hero szekció",
+          "Árazási tábla (3 szint)",
+          "Ajánlások karusszel",
+          "Sötét/világos mód",
+          "Mobil hamburger menü",
+          "Sima görgetésű nav",
+          "Hírlevél-feliratkozás",
+          "Gradiens animációk"
+        ]
+      },
+      "analytics-dashboard": {
+        "title": "Analitikai vezérlőpult",
+        "description": "Adatvezérelt vezérlőpult metrikakártyákkal, diagramokkal, szűrhető adattáblával és oldalsáv navigációval.",
+        "longDescription": "Egy átfogó analitikai vezérlőpult összecsukható oldalsávval és ikonos navigációval, 4 KPI statisztika kártyával beágyazott sparkline diagramokkal, egy területdiagrammal gradiens kitöltéssel, egy oszlopdiagram összehasonlító nézettel, egy kereshető és szűrhető adattáblával rendezhető oszlopokkal és lapozással, egy dátumtartomány-választóval idő alapú elemzéshez, és egy CSV exportgombbal. Chart.js-szel az adatvizualizációhoz és reszponzív CSS griddel az elrendezéshez. Tökéletes SaaS admin panelekhez, analitikai eszközökhöz vagy belső jelentési vezérlőpultokhoz.",
+        "features": [
+          "4 KPI statisztika kártya",
+          "Terület és oszlopdiagramok",
+          "Adattábla lapozással",
+          "Összecsukható oldalsáv",
+          "Dátumtartomány-választó",
+          "CSV-exportálás",
+          "Chart.js integráció",
+          "Reszponzív rács elrendezés"
+        ]
+      },
+      "kanban-board": {
+        "title": "Kanban tábla",
+        "description": "Interaktív drag-and-drop feladattábla oszlopokkal, kártyalétrehozással és prioritáscímkékkel.",
+        "longDescription": "Egy teljesen interaktív Kanban tábla drag-and-drop feladatkezeléssel az oszlopok között. 3 alapértelmezett oszlop (Tennivaló, Folyamatban, Kész), új feladatok hozzáadásának lehetősége modal ablakon keresztül cím, leírás, prioritás és felelős mezőkkel, színkódolt prioritáscímkék (Alacsony, Közepes, Magas, Sürgős), feladatszám oszloponként, reszponzív oszlop elrendezés, ami mobilon egymás alá rendezi, és helyi tárolós perzisztencia, hogy a feladatok túléljék a böngészőfrissítést.",
+        "features": [
+          "Húzd és ejtsd",
+          "3 alapértelmezett oszlop",
+          "Színes prioritáscímkék",
+          "Feladat hozzáadása modal",
+          "Helyi tárolós perzisztencia",
+          "Feladatszám badge",
+          "Reszponzív elrendezés"
+        ]
+      },
+      "ecommerce-storefront": {
+        "title": "E-Commerce áruház",
+        "description": "Termékkatalógus kereséssel, szűrőkkel, kosár oldalsávval és checkout folyamattal.",
+        "longDescription": "Egy teljes e-commerce áruház reszponzív termékráccsal, ami kártyákat mutat (kép, cím, ár, értékelés), kategória oldalsáv-szűrőkkel, ársávszűrővel, automatikus kiegészítéses kereséssel, kicsúszó kosár oldalsávval mennyiségvezérlőkkel és rendelési összeggel, termék részletes modal ablakkal képgalériával, és egy többlépéses checkout űrlappal számlázási/szállítási szakaszokkal és rendelési összegzéssel. A reszponzív termékrács 1-4 oszlopra állítódik a viewport alapján.",
+        "features": [
+          "Termékrács",
+          "Kategóriaszűrők",
+          "Kosár oldalsáv",
+          "Checkout űrlap",
+          "Keresés automatikus kiegészítéssel",
+          "Termék részletes modal",
+          "Ársávszűrő",
+          "Reszponzív rács"
+        ]
+      },
+      "developer-portfolio": {
+        "title": "Fejlesztői portfólió",
+        "description": "Személyes portfólió projektrácssal, rólunk szekcióval, készségek progressz sávokkal és kapcsolatfelvételi űrlappal.",
+        "longDescription": "Egy kifinomult fejlesztői portfólió oldal hero szekcióval, ami nevet, címet és közösségi linkeket tartalmaz, egy rólunk szekcióval életrajzzal, egy készségrácssal animált progressz sávokkal, egy projekt-bemutatóval téglafal vagy rács elrendezésben projekt részletes modal ablakokkal képernyőképekkel, kapcsolatfelvételi űrlap kliensoldali validációval, animált szekcióátmenetek görgetéskor, beépített sötét mód váltó, és sima görgetésű navigáció minden szekcióhoz.",
+        "features": [
+          "Hero szekció",
+          "Készségrács",
+          "Projektbemutató",
+          "Kapcsolatfelvételi űrlap",
+          "Sima görgetés",
+          "Sötét mód",
+          "Görgetési animációk",
+          "Közösségi linkek"
+        ]
+      },
+      "chat-interface": {
+        "title": "Chat felület",
+        "description": "Valós idejű chat UI üzenetelőzményekkel, gépelési indikátorokkal, avatarokkal és szoba oldalsávval.",
+        "longDescription": "Egy valós idejű chat alkalmazás UI küldő/fogadó üzenetbuborékokkal, gépelési indikátor animációval pattogó pontokkal, felhasználói avatar rendszerrel, üzenet bemenettel emoji támogatással, időbélyeg csoportosítással (Ma, Tegnap), online/offline felhasználói státusz indikátorokkal, chat szoba oldalsávval csatornák közötti váltáshoz, fájlcsatolmány helykitöltővel, és automatikus görgetéssel a legújabb üzenetre. Tiszta, WebSocket-kész architektúra.",
+        "features": [
+          "Üzenetbuborékok",
+          "Gépelési indikátor",
+          "Felhasználói avatarok",
+          "Szoba oldalsáv",
+          "Automatikus görgetés",
+          "Emoji támogatás",
+          "Online státusz",
+          "Fájlcsatolmányok"
+        ]
+      },
+      "admin-panel": {
+        "title": "Admin panel",
+        "description": "Teljes funkciós admin panel CRUD táblával, felhasználókezeléssel, szerepvezérlőkkel és beállításokkal.",
+        "longDescription": "Egy átfogó admin panel áttekintő vezérlőpulttal, ami statisztikákat mutat, felhasználókezelő táblával kereséssel, szűréssel és lapozással, szerepalapú hozzáférés-vezérlés UI-val engedélyváltókkal, létrehozás/szerkesztés/törlés modal ablakokkal, beállításoldallal kapcsolókkal és űrlap mezőkkel, aktivitási napló táblával, oldalsávval beágyazott navigációval, breadcrumb navigációval, és toast értesítési rendszerrel. Ideális belső eszközök és admin felületek építéséhez.",
+        "features": [
+          "Felhasználói CRUD tábla",
+          "Szerepalapú hozzáférés UI",
+          "Aktivitási napló",
+          "Beállítások oldal",
+          "Beágyazott oldalsáv nav",
+          "Breadcrumb",
+          "Toast értesítések",
+          "Keresés és szűrés"
+        ]
+      },
+      "blog-cms": {
+        "title": "Blog / Tartalomkezelő",
+        "description": "Tartalomvezérelt blog cikklistákkal, kategóriákkal, olvasási idővel és szerzői életrajzokkal.",
+        "longDescription": "Egy tiszta, olvasásközpontú blog cikklistával hero poszttal, kategória szűrő oldalsávval, cikk részletes nézettel gyönyörű tipográfiával, automatikusan generált tartalomjegyzékkel a címsorokból, szerzői életrajz kártyával, kapcsolódó cikkek szekcióval, olvasási idő becsléssel, közösségi megosztó gombokkal, és reszponzív tipográfiai skálával. Markdown-renderelt tartalom a könnyű szerkesztéshez.",
+        "features": [
+          "Cikklista",
+          "Kategória szűrő",
+          "Tartalomjegyzék",
+          "Szerző életrajz",
+          "Olvasási idő",
+          "Közösségi megosztás",
+          "Kapcsolódó posztok",
+          "Reszponzív tipográfia"
+        ]
+      },
+      "quiz-game": {
+        "title": "Kvíz / Trivia játék",
+        "description": "Interaktív kvíz pontozással, időmérővel, többszörös választással és eredmények bontásával.",
+        "longDescription": "Egy magával ragadó interaktív kvíz alkalmazás üdvözlőképernyővel és kategóriaválasztással, kérdésmegjelenítéssel többszörös választású válaszokkal, animált progressz sávval és kérdésszámlálóval, konfigurálható időmérővel kérdésenként, helyes/helytelen visszajelzés animációval színes kiemelésekkel, futó pontkövetéssel, eredménysor összegzéssel teljesítménybontással kategória szerinti pontossággal, ismétlési opcióval, és helyi tárolós magas pontszám perzisztenciával.",
+        "features": [
+          "Kérdésmegjelenítés",
+          "Pontkövetés",
+          "Időmérő",
+          "Eredmények összegzése",
+          "Magas pontszám tárolása",
+          "Kategóriaválasztás",
+          "Progressz sáv",
+          "Visszajelzés animációk"
+        ]
+      },
+      "form-builder": {
+        "title": "Űrlapépítő",
+        "description": "Drag-and-drop űrlapépítő mezőtípusokkal, validációs szabályokkal és élő előnézettel.",
+        "longDescription": "Egy vizuális űrlapépítő mezőpalettával (szöveg, e-mail, szám, dátum, választás, jelölőnégyzet, rádió, szövegterület), drag-and-drop mezőelrendezéssel, mezőkonfigurációs panellel a címke, helykitöltő, kötelező és egyéni validációs szabályok beállításához, osztott élő űrlap-előnézettel, űrlap-beküldési előnézettel, ami megmutatja a rögzített adatokat, űrlap exportálással JSON sémaként, reszponzív űrlap elrendezéssel, és validációs hiba megjelenítési rendszerrel.",
+        "features": [
+          "Drag-and-drop mezők",
+          "Mezőkonfigurációs panel",
+          "Élő előnézet",
+          "JSON-exportálás",
+          "Validáció",
+          "Több mezőtípus",
+          "Reszponzív elrendezés",
+          "Beküldés előnézet"
+        ]
+      },
+      "realtime-monitor": {
+        "title": "Valós idejű vezérlőpult",
+        "description": "Élő frissítésű monitorozó vezérlőpult streamelő diagramokkal, mérőkkel és riasztási feeddel.",
+        "longDescription": "Egy élő frissítésű monitorozó vezérlőpult WebSocket-szimulált adatfeedekkel. Animált élő metrika-számlálók, valós idejű vonaldiagram streamelő adatokkal, szerverállapot rács piros/zöld/sárga állapotjelzőkkel, riasztási/értesítési feed súlyossági szintekkel, rendszer-erőforrás mérők (CPU, memória, lemez) animált progressz ívekkel, üzemidő százalékos megjelenítés, automatikus frissítési intervallumvezérlők (1mp, 5mp, 30mp), és kapcsolatállapot indikátor újracsatlakozási logikával.",
+        "features": [
+          "Élő számlálók",
+          "Streamelő diagram",
+          "Állapotjelzők",
+          "Rendszer mérők",
+          "Riasztási feed",
+          "Automatikus frissítés vezérlők",
+          "Üzemidő megjelenítés",
+          "Újracsatlakozási logika"
+        ]
+      },
+      "docs-site": {
+        "title": "Dokumentációs oldal",
+        "description": "Tiszta dokumentációs oldal oldalsáv navigációval, kereséssel, kódblokkokkal és verzióválasztóval.",
+        "longDescription": "Egy tiszta, professzionális dokumentációs oldal összecsukható oldalsáv navigációval szekciókkal és aloldalakkal, parancspaletta-kereséssel (Cmd+K), Markdown-renderelt tartalmi területtel szintaxiskiemeléssel, kódmásolás gombbal a kódblokkokon, tartalomjegyzék oldalsávval az oldal címsoraiból generálva, előző/következő oldal navigációval, verzióválasztó legördülővel, sötét/világos mód váltóval, és reszponzív elrendezéssel mobilbarát hamburger navigációval.",
+        "features": [
+          "Oldalsáv navigáció",
+          "Keresés (Cmd+K)",
+          "Kódkiemelés",
+          "Kódmásolás gomb",
+          "Sötét/világos mód",
+          "Verzióválasztó",
+          "Oldal nav (előző/következő)",
+          "Mobil nav"
+        ]
+      },
+      "saas-starter": {
+        "title": "SaaS kezdőcsomag",
+        "description": "Teljes SaaS alkalmazás-shell auth-tal, vezérlőpulttal, beállításokkal és számlázási UI-val.",
+        "longDescription": "Egy teljes SaaS alkalmazás starter bejelentkezési/regisztrációs hitelesítési folyamattal, fő vezérlőpulttal oldalsáv navigációval, beállítások oldallal profil, csapat és számlázás fülekkel, számlázási/előfizetési UI-val, ami mutatja a csomagszinteket és használatmérőket, értesítési központtal toast és legördülő üzenetekkel, breadcrumb navigációval, és reszponzív elrendezéssel. Tartalmaz szimulált auth állapotgépet, védett route struktúrát és csapatmeghívási folyamatot. A tökéletes alap bármely SaaS termékhez - csak add hozzá az üzleti logikát.",
+        "features": [
+          "Auth folyamat (login/signup)",
+          "Vezérlőpult oldalsávval",
+          "Beállítások oldal",
+          "Számlázási/előfizetési UI",
+          "Csapatkezelés",
+          "Értesítési központ",
+          "Védett route-ok",
+          "Reszponzív elrendezés"
+        ]
+      },
+      "todo-app": {
+        "title": "Teendők app",
+        "description": "Tiszta feladatkezelő alkalmazás kategóriákkal, prioritásokkal, határidőkkel és helyi perzisztenciával.",
+        "longDescription": "Egy gyönyörűen tervezett teendőlista alkalmazás feladatlétrehozással cím, leírás, prioritási szintek (Alacsony, Közepes, Magas), határidők és kategóriacímkék mezőkkel. Soron belüli szerkesztés, drag-átrendezés, tömeges műveletek (összes befejezése, befejezettek törlése), keresési/szűrési sáv, kategóriaalapú csoportosítás, befejezési statisztikák progressz gyűrűvel, és helyi tárolós perzisztencia. Billentyűparancsok power userekhez (Ctrl+N új feladathoz, Ctrl+F kereséshez). Sötét/világos mód támogatás.",
+        "features": [
+          "Feladat CRUD",
+          "Prioritási szintek",
+          "Határidők",
+          "Kategóriacímkék",
+          "Drag-átrendezés",
+          "Keresés és szűrés",
+          "Progressz statisztikák",
+          "Helyi tárolás"
+        ]
+      },
+      "rest-api-starter": {
+        "title": "REST API kezdőcsomag",
+        "description": "Interaktív API explorer endpoint listával, kérésépítővel és válasznézővel.",
+        "longDescription": "Egy vizuális REST API starter és dokumentációs eszköz interaktív endpoint explorerrel. Erőforrás szerint csoportosított endpoint lista (Felhasználók, Termékek, Rendelések), kérésépítő method választóval (GET, POST, PUT, DELETE), URL paraméterekkel, fejléc szerkesztővel, JSON body szerkesztő szintaxiskiemeléssel, válasznéző állapotkóddal, válaszidővel, fejlécekkel és formázott JSON body-val. Tartalmaz cURL exportot, kérésnaplót, és mock szervert, ami szimulál realisztikus válaszokat konfigurálható késleltetéssel.",
+        "features": [
+          "Végpont-böngésző",
+          "Kérésépítő",
+          "Válasznéző",
+          "Method választó",
+          "JSON body szerkesztő",
+          "cURL-exportálás",
+          "Kérésnapló",
+          "Mock szerver"
+        ]
+      },
+      "product-launch": {
+        "title": "Termékindítás / várólista",
+        "description": "Indítási visszaszámláló oldal e-mail rögzítéssel, progressz sávval és közösségi bizonyítékokkal.",
+        "longDescription": "Egy elegáns termékindítási és várólista landing oldal visszaszámláló időmérővel az indítási dátumig, animált e-mail rögzítő űrlappal validációval és sikerállapottal, várólista progressz sávval, ami mutatja a feliratkozásokat a cél felé, közösségi bizonyíték szekcióval feliratkozók számával és ajánlásokkal, funkció előzetes kártyákkal felfedési animációkkal, közösségi megosztó gombokkal, korai hozzáférési szint magyarázattal (Ingyenes vs Alapító tag), és teljesen reszponzív egyoldalas elrendezéssel sima görgetésű szekciókkal.",
+        "features": [
+          "Visszaszámláló időmérő",
+          "E-mail rögzítő űrlap",
+          "Várólista progressz sáv",
+          "Közösségi bizonyíték szekció",
+          "Funkció előzetesek",
+          "Közösségi megosztás",
+          "Korai hozzáférési szintek",
+          "Reszponzív elrendezés"
+        ]
+      },
+      "weather-dashboard": {
+        "title": "Időjárás vezérlőpult",
+        "description": "Időjárás app várossal, 5 napos előrejelzéssel és animált időjárás-ikonokkal.",
+        "longDescription": "Egy gyönyörű időjárás vezérlőpult város automatikus kiegészítéses kereséssel, aktuális körülmények megjelenítéssel animált időjárás-ikonokkal (nap, felhők, eső, hó), hőmérséklet °C/°F váltóval, páratartalom, szélsebesség és irány, UV index, 5 napos előrejelzéses sávval napi maximumokkal/minimumokkal, óránkénti hőmérsékleti diagrammal, napkelte/napnyugta idővel vizuális ívvel, és a legutóbb keresett városok listájával egy kattintásos váltással. Egy szimulált időjárás API-t használ, ami realisztikus adatokat ad vissza bármely városhoz.",
+        "features": [
+          "Város keresés",
+          "Aktuális körülmények",
+          "Animált időjárás-ikonok",
+          "5 napos előrejelzés",
+          "Óránkénti diagram",
+          "Hőmérséklet egység váltó",
+          "Napkelte/napnyugta ív",
+          "Legutóbbi városok"
+        ]
+      },
+      "photography-portfolio": {
+        "title": "Fotográfus portfólió",
+        "description": "Téglafal rács galéria lightboxszal, kategóriákkal és EXIF adat megjelenítéssel.",
+        "longDescription": "Egy lenyűgöző fotográfus portfólió reszponzív téglafal rács elrendezéssel, teljes képernyős lightboxszal billentyűzet navigációval (nyilak, Escape), kategóriaalapú szűréssel (Tájkép, Portré, Utca, Építészet), kép lazy loadinggal blur-up helykitöltőkkel, EXIF adat megjelenítéssel (kamera, objektív, rekesz, ISO, zársebesség), testreszabható rólunk oldallal fotós életrajzzal, ügyfél logó sávval, kapcsolatfelvételi űrlappal, és Instagram-stílusú kép hover effektekkel, amik címet és kategóriát mutatnak.",
+        "features": [
+          "Téglafal rács",
+          "Lightbox néző",
+          "Kategória szűrők",
+          "EXIF adat megjelenítés",
+          "Lusta betöltés",
+          "Rólunk oldal",
+          "Kapcsolatfelvételi űrlap",
+          "Hover effektek"
+        ]
+      },
+      "markdown-blog": {
+        "title": "Markdown blog",
+        "description": "Egyszerű személyes blog markdown rendereléssel, címkékkel és RSS-kész struktúrával.",
+        "longDescription": "Egy tiszta, minimalista személyes blog markdown-első tartalomszerkesztéshez. Poszt lista dátummal, olvasási idővel és címke badgekkel, beágyazott markdown renderelés szintaxis-kiemelt kódblokkokkal, automatikus tartalomjegyzék-generálás, címke alapú szűrés, szerző kártya közösségi linkekkel, lebegő \"Vissza a tetejére\" gomb, becsült olvasási idő számítás, és RSS-kész JSON feed struktúra. Olvashatóságra optimalizálva nagy tartalomoszlopal és nagyvonalú tipográfiával.",
+        "features": [
+          "Markdown renderelés",
+          "Kódkiemelés",
+          "Címke szűrés",
+          "Tartalomjegyzék",
+          "Olvasási idő",
+          "Szerző kártya",
+          "RSS-kész feed",
+          "Minimalista design"
+        ]
+      },
+      "ai-doc-reader": {
+        "title": "AI dokumentumolvasó",
+        "description": "Tölts fel dokumentumokat, és tegyél fel kérdéseket egy AI-vezérelt Q&A felülettel.",
+        "longDescription": "Egy AI-vezérelt dokumentumolvasó drag-and-drop fájlfeltöltő zónával, ami támogatja a PDF, TXT és MD fájlokat, dokumentumnéző panellel oldal navigációval, chat-stílusú Q&A felülettel, ahol a felhasználók kérdéseket tehetnek fel a feltöltött tartalomról, kiemelt válaszhivatkozásokkal, amik visszamutatnak a dokumentum forráshelyeire, beszélgetéselőzmény oldalsávval, automatikus dokumentum-összegzővel, kulcs-megállapítás-kinyeréssel és Q&A munkamenetek exportjával. Osztott panel elrendezés átméretezhető panelekkel.",
+        "features": [
+          "Drag-and-drop feltöltés",
+          "Dokumentumnéző",
+          "Q&A chat felület",
+          "Válaszhivatkozások",
+          "Beszélgetéselőzmények",
+          "Automatikus összegzés",
+          "Kulcs-megállapítások",
+          "Osztott panel elrendezés"
+        ]
+      },
+      "product-catalog": {
+        "title": "Termékkatalógus",
+        "description": "Csak böngészhető termékrács kategória-navigációval, gyorsnézettel és összehasonlítással.",
+        "longDescription": "Egy tiszta termékkatalógus, ami a böngészésre és felfedezésre fókuszál (kosár/checkout nélkül). Hierarchikus kategória oldalsáv-navigáció, termékrács képpel, címmel, árral és értékelő csillagokkal, gyorsnéző modal képgalériával és specifikációs táblázattal, termékösszehasonlítási funkció (válassz max 3 terméket egymás melletti specifikációkhoz), ársáv csúszka, rendezés ár/értékelés/legújabb szerint, és \"Legutóbb megnézett\" szekció. Tartalmaz breadcrumb útvonalat és termékszám indikátort.",
+        "features": [
+          "Kategórianavigáció",
+          "Termékrács",
+          "Gyorsnéző modal",
+          "Termékösszehasonlítás",
+          "Ársáv szűrő",
+          "Rendezési vezérlők",
+          "Legutóbb megnézett",
+          "Breadcrumb"
+        ]
+      },
+      "crm-dashboard": {
+        "title": "CRM vezérlőpult",
+        "description": "Ügyfélkapcsolat-kezelés pipeline nézettel, kapcsolatokkal és üzletkövetéssel.",
+        "longDescription": "Egy B2B CRM vezérlőpult drag-and-drop üzleti pipeline-nal (Kanban-stílusú oszlopok: Lead, Minősített, Ajánlat, Tárgyalás, Lezárt-Nyert, Lezárt-Vesztett), kapcsolatok táblával kereséssel, cég/státusz szerinti szűréssel, és részletes fiókkal, üzlet kártyákkal, amik mutatják az értéket, céget és lezárási dátumot, pipeline bevétel-összegekkel szakaszonként, aktivitási idővonal feeddel (hívások, e-mailek, megbeszélések), csapatteljesítmény-rangsorral, és vezérlőpult áttekintéssel konverziós tölcsérdiagrammal, bevétel-előrejelzéssel és top fiókokkal.",
+        "features": [
+          "Üzleti pipeline (Kanban)",
+          "Kapcsolatkezelés",
+          "Aktivitási idővonal",
+          "Bevétel-előrejelzés",
+          "Konverziós tölcsér",
+          "Csapat rangsor",
+          "Üzlet részletes fiók",
+          "Pipeline összegek"
+        ]
+      },
+      "multi-tenant-app": {
+        "title": "Multi-tenant app",
+        "description": "SaaS multi-tenant shell munkaterület-váltással, csapatszerepekkel és szervezeti beállításokkal.",
+        "longDescription": "Egy multi-tenant SaaS alkalmazás shell munkaterület-váltó legördülővel, csapattag meghívással és szerepkezeléssel (Tulajdonos, Admin, Tag, Néző), szervezeti beállítások panellel munkaterületenkénti számlázással, munkaterület-szintű feature flagekkel, megosztott navigációs elrendezéssel munkaterület-kontextus indikátorral, audit naplóval, ami mutatja a munkaterületek közötti műveleteket, munkaterület-létrehozási varázslóval, és adatszigetelési indikátorokkal. Ideális csapat-/szervezeti funkcionalitású B2B SaaS termékek építéséhez.",
+        "features": [
+          "Munkaterület-váltó",
+          "Csapatkezelés",
+          "Szerepalapú hozzáférés",
+          "Szervezeti beállítások",
+          "Munkaterület feature flagek",
+          "Audit napló",
+          "Létrehozási varázsló",
+          "Munkaterületenkénti számlázás"
+        ]
+      },
+      "graphql-api-starter": {
+        "title": "GraphQL API kezdőcsomag",
+        "description": "GraphQL playground sémaexplorerrel, lekérdezésépítővel és valós idejű subscriptionokkel.",
+        "longDescription": "Egy GraphQL API starter interaktív GraphQL playgrounddal, ami többfüles lekérdezés szerkesztőt tartalmaz szintaxiskiemeléssel és automatikus kiegészítéssel, sémaexplorerrel, ami fa nézetben mutatja a típusokat, lekérdezéseket, mutációkat és subscriptionöket, lekérdezésváltozó szerkesztővel, válaszpanellel formázott JSON-nal és végrehajtási idővel, lekérdezéselőzményekkel és kedvencekkel, beépített séma-dokumentációs böngészővel, valós idejű subscription nézővel élő adatfeeddel, és HTTP fejlécek konfigurációval. Tartalmaz mock GraphQL szervert minta e-commerce sémával.",
+        "features": [
+          "Lekérdezés szerkesztő",
+          "Sémaexplorer",
+          "Automatikus kiegészítés",
+          "Lekérdezéselőzmények",
+          "Változószerkesztő",
+          "Subscription néző",
+          "Dokumentációs böngésző",
+          "Mock GraphQL szerver"
+        ]
+      },
+      "social-feed": {
+        "title": "Közösségi feed",
+        "description": "Közösségi média feed posztokkal, lájkokkal, kommentekkel és felhasználói profilokkal.",
+        "longDescription": "Egy közösségi média feed alkalmazás, amelyet a Twitter/Instagram inspirált, görgethető poszt feeddel, ami szöveget, képeket és linkelőnézeteket tartalmaz, lájk/szív gomb animált számlálóval, fonalas komment rendszer válaszláncokkal, új poszt szerkesztő karakterszámmal és képcsatolással, felhasználói profilkártyák avatarral, életrajzzal és követés gombbal, felkapott/felfedezés oldalsáv, értesítési indikátorok, és végtelen görgetésű lapozás. Optimisztikus UI frissítések a lájkokhoz és tiszta átmenet animációk.",
+        "features": [
+          "Poszt feed",
+          "Lájk/szív animáció",
+          "Fonalas kommentek",
+          "Poszt szerkesztő",
+          "Felhasználói profilok",
+          "Felkapott oldalsáv",
+          "Végtelen görgetés",
+          "Értesítések"
+        ]
+      },
+      "calendar-scheduler": {
+        "title": "Naptár / ütemező",
+        "description": "Interaktív naptár hónap/hét/nap nézetekkel, eseménylétrehozással és drag-átméretezéssel.",
+        "longDescription": "Egy interaktív naptár és ütemező hónap, hét és nap nézetekkel, eseménylétrehozó modallal cím, leírás, időtartam, színcímke és ismétlési opciókkal, drag-and-drop esemény-átütemezéssel, drag-átméretezéssel az esemény időtartamához, mini hónapnavigátorral, ma gombbal sima görgetéssel, eseménykategóriák színkódolással, és oldalsáv eseménylista a közelgő eseményekkel. Támogatja az egész napos eseményeket, többnapos eseményeket és az átfedő események megjelenítését. Helyi tárolós perzisztencia.",
+        "features": [
+          "Hónap/hét/nap nézetek",
+          "Eseménylétrehozó modal",
+          "Húzd és ejtsd",
+          "Drag-átméretezés",
+          "Színkategóriák",
+          "Mini hónap nav",
+          "Ismétlődő események",
+          "Helyi tárolás"
+        ]
+      },
+      "memory-card-game": {
+        "title": "Memóriakártya-játék",
+        "description": "Kártyapárosító játék fordítási animációkkal, pontozással, nehézségi szintekkel és témákkal.",
+        "longDescription": "Egy vizuálisan kifinomult memóriakártya-párosító játék sima 3D kártya fordítási animációkkal, konfigurálható rácsméretekkel (4x3 Könnyű, 4x4 Közepes, 6x4 Nehéz), több ikontéma (Állatok, Étel, Űr, Sport), lépésszámláló és csillag értékelő rendszer (3 csillag az optimális lépésekért, csökkenő), játékidőmérő, győzelmi ünneplés animáció konfetti részecskékkel, magas pontszám rangsor helyi tárolással, újraindítás gomb, és párosított kártya elhalványulási effektek. Teljesen reszponzív rács, ami alkalmazkodik a képernyőmérethez.",
+        "features": [
+          "Kártya fordítási animáció",
+          "Nehézségi szintek",
+          "Több téma",
+          "Lépésszámláló",
+          "Csillag értékelés",
+          "Játékidőmérő",
+          "Magas pontszámok",
+          "Győzelmi ünneplés"
+        ]
+      },
+      "markdown-editor": {
+        "title": "Markdown szerkesztő",
+        "description": "Osztott panelű élő markdown szerkesztő eszköztárral, szintaxiskiemeléssel és exporttal.",
+        "longDescription": "Egy osztott panelű markdown szerkesztő élő előnézeti panellel, ami valós időben frissül gépelés közben. Formázó eszköztár (félkövér, dőlt, címsor, link, kép, kódblokk, lista, idézet), szintaxiskiemelés a szerkesztő panelen, görgetés szinkron a szerkesztő és előnézet között, teljes képernyős mód a zavarmentes íráshoz, szó- és karakterszám, exportálás HTML-be és PDF-be, importálás fájlból, billentyűparancsok minden formázó parancshoz, és táblázat-beillesztési párbeszéd. Támogatja a GitHub Flavored Markdownt, beleértve a táblázatokat, feladatlistákat és áthúzást.",
+        "features": [
+          "Osztott panel elrendezés",
+          "Élő előnézet",
+          "Formázó eszköztár",
+          "Szintaxiskiemelés",
+          "Görgetés szinkron",
+          "Exportálás HTML/PDF formátumba",
+          "Billentyűparancsok",
+          "GFM támogatás"
+        ]
+      },
+      "api-reference-docs": {
+        "title": "API referencia dokumentáció",
+        "description": "OpenAPI-stílusú API dokumentáció endpoint listával, kipróbálással és kódmintákkal.",
+        "longDescription": "Egy API referencia dokumentációs oldal a Stripe/Twilio dokumentációk stílusában háromoszlopos elrendezéssel: oldalsáv navigáció, tartalmi terület és kódpéldák. Endpoint listát erőforrás szerint csoportosítva HTTP method badgekkel (GET, POST, PUT, DELETE), paramétertáblákat típus, kötelező és leírás oszlopokkal, \"Próbáld ki\" interaktív kérésépítővel endpointonként, válasz séma megjelenítést példa JSON-nal, kódmintákat több nyelven (cURL, JavaScript, Python, Ruby), hitelesítési szakaszt API kulcs bemenettel, ráta-korlát dokumentációt, és változtatási napló idővonalat tartalmaz.",
+        "features": [
+          "Háromoszlopos elrendezés",
+          "Method badge-ek",
+          "Próbáld ki építő",
+          "Kódminták",
+          "Paramétertáblák",
+          "Válasz sémák",
+          "Auth szakasz",
+          "Változtatási napló"
+        ]
+      },
+      "checkout-flow": {
+        "title": "Checkout folyamat",
+        "description": "Többlépéses checkout kosár áttekintéssel, szállítással, fizetési űrlappal és rendelési visszaigazolással.",
+        "longDescription": "Egy többlépéses checkout folyamat kosár áttekintési lépéssel, ami megmutatja a tételek listáját mennyiség-állítókkal és összeggel, szállítási információs űrlappal cím automatikus kiegészítéssel és szállítási mód választással, fizetési űrlappal hitelkártya bemenetével (kártyaszám-formázás, lejárat, CVV) és alternatív fizetési mód fülekkel (Hitelkártya, PayPal, Apple Pay, Crypto), rendelési összegzés oldalsáv kedvezménykód bemenettel, adószámítással és végösszeggel, rendelési visszaigazoló oldal rendelési számmal és becsült szállítással, és progressz lépésjelzővel, ami mutatja az aktuális/befejezett/közelgő lépéseket.",
+        "features": [
+          "Többlépéses űrlap",
+          "Kosár áttekintés",
+          "Szállítási űrlap",
+          "Fizetési űrlap",
+          "Kártyaformázás",
+          "Kedvezménykódok",
+          "Rendelési visszaigazolás",
+          "Progressz lépésjelző"
+        ]
+      },
+      "devops-monitor": {
+        "title": "DevOps monitor",
+        "description": "Infrastruktúra-monitorozás állapottáblákkal, üzemidő-diagramokkal és incidens-idővonallal.",
+        "longDescription": "Egy DevOps infrastruktúra-monitorozó vezérlőpult szolgáltatás-állapot táblával, ami valós idejű egészséget mutat minden szolgáltatáshoz (API, Adatbázis, CDN, Sor, Cache) színes indikátorokkal, üzemidő százalékos diagramokkal 30/60/90 napos ablakokban, incidens-idővonallal súlyossági szintekkel (Kritikus, Figyelmeztetés, Info) és megoldási státusszal, telepítési előzményekkel rollback gombokkal, erőforrás-kihasználtsági mérőkkel (CPU, memória, lemez, hálózat), naplófolyam nézővel kereséssel és súlyossági szűréssel, és konfigurálható riasztási szabályokkal. Tartalmaz nyilvános állapotoldal nézetet.",
+        "features": [
+          "Szolgáltatás-állapot tábla",
+          "Üzemidő-diagramok",
+          "Incidens-idővonal",
+          "Telepítési előzmények",
+          "Erőforrás-mérők",
+          "Naplófolyam néző",
+          "Riasztási szabályok",
+          "Nyilvános állapotoldal"
+        ]
+      },
+      "pomodoro-timer": {
+        "title": "Pomodoro időmérő",
+        "description": "Fókusz időmérő munka/szünet ciklusokkal, munkamenet-előzményekkel és háttérhangokkal.",
+        "longDescription": "Egy gyönyörűen animált Pomodoro időmérő nagy körkörös progressz gyűrűvel, konfigurálható munka (25 perc), rövid szünet (5 perc) és hosszú szünet (15 perc) időtartamokkal, automatikus ciklus-progresszióval (4 munkamenet, majd hosszú szünet), munkamenet-előzménynaplóval napi/heti statisztikákkal, feladatcímke bemenettel, hogy megjelölhesd, min dolgozol, háttér ambient hangokkal (eső, kávézó, fehér zaj) hangerőszabályozással, böngésző-értesítésekkel a munkamenet-átmenetekhez, és sorozatszámlálóval. Billentyűparancsok play/pause-hoz (Space) és kihagyáshoz (Enter).",
+        "features": [
+          "Körkörös progressz gyűrű",
+          "Munka/szünet ciklusok",
+          "Munkamenet-előzmények",
+          "Háttérhangok",
+          "Böngésző-értesítések",
+          "Sorozatszámláló",
+          "Billentyűparancsok",
+          "Napi statisztikák"
+        ]
+      },
+      "nft-gallery": {
+        "title": "NFT galéria",
+        "description": "NFT bemutató wallet csatlakozással, token megjelenítéssel, gyűjtemény böngészővel és metaadatokkal.",
+        "longDescription": "Egy NFT galéria bemutató szimulált wallet csatlakozó gombbal (MetaMask, WalletConnect, Coinbase), token megjelenítő ráccsal, ami NFT műalkotásokat mutat névvel, gyűjteménnyel, padlóárral ETH-ban és ritkasági ranggal, gyűjtemény böngésző padlóár-diagramokkal, token részletes oldal teljes metaadattal (tulajdonságok, előzmények, vonások), aktivitási feed legutóbbi eladásokkal és átvitelekkel, \"Saját gyűjtemény\" portfólió nézet, és galéria lightbox teljes felbontású megtekintéshez. Sötét-első kripto-natív esztétika.",
+        "features": [
+          "Wallet csatlakozó UI",
+          "Token megjelenítő rács",
+          "Gyűjtemény böngésző",
+          "NFT metaadatok",
+          "Aktivitási feed",
+          "Portfólió nézet",
+          "Padlóár-diagramok",
+          "Sötét kripto esztétika"
+        ]
+      },
+      "dao-voting": {
+        "title": "DAO szavazás",
+        "description": "Kormányzási UI javaslatkártyákkal, szavazatszámlálással, delegálással és quorum követéssel.",
+        "longDescription": "Egy DAO kormányzási felület javaslatlistázó kártyákkal, amik mutatják a címet, szerzőt, státuszt (Aktív, Elfogadott, Elutasított, Sorban, Végrehajtva) és a hátralévő időt, részletes javaslatnézettel teljes leírással és szavazat-bontással (Mellette, Ellene, Tartózkodás) animált oszlopdiagramokként, szavazási felülettel wallet-csatlakoztatott \"Szavazat leadása\" gombokkal, delegáltválasztó panellel, quorum progressz indikátorral, szavazási súly megjelenítésével a token-tartás alapján, javaslat-létrehozási űrlap rich text szerkesztővel, és kormányzási statisztika áttekintéssel részvételi rátával és államkincstár-egyenleggel.",
+        "features": [
+          "Javaslatkártyák",
+          "Szavazatszámlálás",
+          "Delegálási panel",
+          "Quorum követés",
+          "Szavazási súly",
+          "Javaslatlétrehozás",
+          "Kormányzási statisztikák",
+          "Wallet integráció"
+        ]
+      },
+      "token-dashboard": {
+        "title": "Token vezérlőpult",
+        "description": "Kripto portfólió-követő ár-diagramokkal, wallet egyenleggel és tranzakció-előzményekkel.",
+        "longDescription": "Egy kripto portfólió vezérlőpult wallet egyenleg áttekintéssel, ami megmutatja a teljes értéket USD-ben és a 24 órás változást, token-tartás listával ikonnal, névvel, tickerrel, mennyiséggel, értékkel és 24 órás százalékos változással, interaktív ár-diagramokkal 1Ó/1N/1H/1Hó/1É időkeretekkel, tranzakció-előzmény táblával típus szerint (Küldés, Fogadás, Csere), hash-sel, mennyiséggel és időbélyeggel, DeFi pozíciók szakasszal, ami mutatja a stake-elési és LP egyenlegeket, gáz-követővel aktuális gázárakkal, és figyelőlistával olyan tokenekhez, amik nincsenek a portfólióban. Több wallet címet támogat.",
+        "features": [
+          "Wallet egyenleg áttekintés",
+          "Token-tartás lista",
+          "Ár-diagramok",
+          "Tranzakció-előzmények",
+          "DeFi pozíciók",
+          "Gáz-követő",
+          "Figyelőlista",
+          "Multi-wallet támogatás"
+        ]
+      },
+      "event-landing": {
+        "title": "Esemény landing oldal",
+        "description": "Konferencia/esemény oldal visszaszámlálóval, előadókkal, programmal és regisztrációs űrlappal.",
+        "longDescription": "Egy konferencia és esemény landing oldal hero szekcióval, ami az esemény nevét, dátumát, helyét és élő visszaszámláló időmérőt tartalmaz az esemény kezdetéig, előadók szekcióval fotókártyákkal, névvel, címmel, céggel és életrajz modal ablakkal, program/agenda szekcióval nap fülekkel és időpont-kártyákkal, helyszín szekcióval beágyazott térkép helykitöltővel és útmutatóval, jegyszint szekcióval (Korai madár, Általános, VIP) árazással és előny-összehasonlítással, szponzor logórács, FAQ akkordeon, és regisztrációs űrlap résztvevői adatokkal és jegyválasztással.",
+        "features": [
+          "Visszaszámláló időmérő",
+          "Előadó kártyák",
+          "Program/agenda",
+          "Jegyszintek",
+          "Regisztrációs űrlap",
+          "FAQ akkordeon",
+          "Szponzor logók",
+          "Helyszín szekció"
+        ]
+      },
+      "agency-portfolio": {
+        "title": "Ügynökség portfólió",
+        "description": "Digitális ügynökség oldal esettanulmányokkal, csapatráccsal, szolgáltatásokkal és ügyfél-ajánlásokkal.",
+        "longDescription": "Egy digitális ügynökség portfólió merész hero szekcióval reel/showreel videó helykitöltővel és szlogennel, szolgáltatások szekcióval ikon kártyákkal (Webfejlesztés, Mobilappok, Branding, Marketing), esettanulmány ráccsal projektképekkel, ügyfél névvel, iparággal és eredmény metrikákkal, csapat szekció fotórácssal, névvel, szereppel és közösségi linkekkel, ügyfél-ajánlások karusszel céglogókkal, \"Hogyan dolgozunk\" folyamat-idővonal (Felfedezés → Tervezés → Fejlesztés → Indítás), kapcsolatfelvételi űrlap projekt-költségvetés tartomány-választóval, és ügyfél logósávval.",
+        "features": [
+          "Esettanulmány-rács",
+          "Csapat szekció",
+          "Szolgáltatás kártyák",
+          "Ügyfél-ajánlások",
+          "Folyamat-idővonal",
+          "Kapcsolatfelvételi űrlap",
+          "Ügyfél logók",
+          "Videós hero"
+        ]
+      }
+    }
+  },
+  "downloads": {
+    "metadata": {
+      "title": "Codebase letöltése — Asztali, mobil és böngészős appok",
+      "description": "Natív Codebase kliensek macOS-re, Windowsra, Linuxra, iOS-re, Androidra és Chromium böngészőkre. Ugyanaz a fiók, ugyanaz az API, ugyanaz a chat — bárhol, ahol építesz."
+    },
+    "breadcrumbs": {
+      "home": "Főoldal",
+      "downloads": "Letöltések"
+    },
+    "structuredData": {
+      "desktopName": "Codebase asztali — macOS Apple Silicon",
+      "desktopDescription": "Natív macOS asztali QA build Apple Silicon Mac-ekhez Codebase chattel, buildekkel és helyi agent átadással.",
+      "extensionName": "Codebase Chat — Chrome bővítmény",
+      "extensionDescription": "Egyszerű és haladó chat a Codebase-hez, a böngésződben. Popup gyors ellenőrzésekhez, oldalpanel a teljes szobalistához, szerkesztőhöz és reakciókhoz."
+    },
+    "versionMenu": {
+      "olderAria": "Régebbi verziók megjelenítése",
+      "pastVersions": "Korábbi verziók",
+      "versionNotes": "{version} kiadási megjegyzések",
+      "allReleaseNotes": "Összes kiadási megjegyzés"
+    },
+    "status": {
+      "available": "Elérhető",
+      "comingSoon": "Hamarosan"
+    },
+    "hero": {
+      "badge": "Natív appok · v0.1",
+      "title": "Codebase, alapozva oda, ahol vagy.",
+      "subtitleBeforeSkills": "Töltsd le a csomagolt klienseket, vagy közvetlenül kösd be a saját agentedet. Asztali, mobil, böngésző, MCP és",
+      "subtitleAfterSkills": "munkafolyamatok mind ugyanazon a nyilvános API-n és fiókmodellen mennek.",
+      "releaseNoteBeforeCode": "A kiadások",
+      "releaseNoteAfterCode": "formátumban érkeznek. Side-load a Fejlesztői mód segítségével (lépések a Böngésző kártyán)."
+    },
+    "actions": {
+      "getChromeExtension": "Töltsd le a Chrome bővítményt",
+      "seeAllPlatforms": "Lásd az összes platformot ↓",
+      "viewSource": "Forrás megtekintése",
+      "downloadZip": ".zip letöltése",
+      "source": "Forrás",
+      "readApiDocs": "Olvasd el az API dokumentációt",
+      "chatReference": "Chat referencia",
+      "mintKey": "Generálj kulcsot a Beállításokban",
+      "apiKeyDocs": "API kulcs dokumentáció",
+      "chatApiReference": "Chat API referencia"
+    },
+    "platforms": {
+      "desktop": {
+        "title": "Asztali",
+        "badge": "Apple Silicon QA",
+        "description": "Egy fókuszált asztali belépési pont a Codebase chathez, buildekhez és helyi agent átadáshoz. Használd közvetlenül az appot, vagy csatlakoztass MCP-képes eszközöket ugyanahhoz a fiókhoz és API felülethez.",
+        "bullets": [
+          "Gyors hozzáférés a szobákhoz, buildekhez és fiók-kontextushoz",
+          "MCP-barát átadás helyi IDE agenteknek",
+          "API + SKILLS.md kontextus okosabb modellekhez"
+        ],
+        "appleSilicon": "Apple Silicon .dmg",
+        "linuxAria": "Letöltés Linuxra — válassz csomagformátumot",
+        "packageFormat": "Csomagformátum",
+        "qaNote": "Az asztali {version} QA build kész Apple Silicon-ra. Windows, Linux és Intel macOS sorban van."
+      },
+      "mobile": {
+        "title": "Mobil",
+        "description": "Tartsd mozgásban a buildeket a telefonodról vagy tabletedről. Rögzíts promptokat, nézd át a haladást, és adj hasznos kontextust az agent munkafolyamatoknak anélkül, hogy az alatta lévő integráción változtatnál.",
+        "bullets": [
+          "Hang és megosztási munkafolyamatok build promptokhoz",
+          "Build haladás, említések és átnézési pillanatok",
+          "Ugyanaz az API + SKILLS.md integrációs út"
+        ]
+      },
+      "browser": {
+        "title": "Böngésző bővítmény",
+        "descriptionBeforeSkills": "Chrome és Edge ma; Firefox legközelebb. Hozd be a Codebase-t a böngészőbe, majd párosítsd API-val,",
+        "descriptionAfterSkills": ", vagy MCP munkafolyamatokkal, amikor egy agentnek gazdagabb kontextusra van szüksége.",
+        "features": [
+          "Egyszerű mód",
+          "Haladó oldalpanel",
+          "Agent-kész kontextus"
+        ],
+        "chromeSteps": [
+          "Csomagold ki a kiadást.",
+          "Nyisd meg a chrome://extensions oldalt.",
+          "Kapcsold be a Fejlesztői módot.",
+          "Tölts be kicsomagolva, válaszd ki a mappát.",
+          "Rögzítsd a puzzle menüből."
+        ],
+        "edgeSteps": [
+          "Csomagold ki a kiadást.",
+          "Nyisd meg a edge://extensions oldalt.",
+          "Kapcsold be a Fejlesztői módot.",
+          "Tölts be kicsomagolva, válaszd ki a mappát.",
+          "Rögzítsd a bővítmények menüből."
+        ]
+      },
+      "api": {
+        "title": "API + SKILLS.md",
+        "descriptionBeforeSkills": "A tartós integrációs réteg az okosabb modellekhez. Adj egy agentnek egy kompakt",
+        "descriptionAfterSkills": "útmutatót plusz a típusos API felületet, majd hagyd, hogy ugyanazokkal a képességekkel építsen, mint az appok.",
+        "bullets": [
+          "Típusos REST + SSE felület OpenAPI 3.1-gyel",
+          "SKILLS.md utasítások modell-oldali integrációhoz",
+          "Az asztali, mobil, bővítmény és MCP kliensekkel együtt működik"
+        ]
+      }
+    },
+    "apiKey": {
+      "title": "Bejelentkezés API kulccsal",
+      "descriptionBeforeScopes": "Telepítés után jobb klikk az eszköztár ikonon → Beállítások. Illessz be egy v1 kulcsot",
+      "and": "és",
+      "descriptionAfterScopes": "scope-okkal. Ugyanaz a kulcs modell működik API hívásokhoz, MCP hidakhoz, és olyan agent munkafolyamatokhoz, amik a",
+      "instructions": "utasításaidat követik."
+    },
+    "trust": {
+      "verify": {
+        "title": "Ellenőrizd a letöltésedet",
+        "description": "Minden kiadás SHA256 ellenőrzőösszeggel és cosign aláírással érkezik. A natív artefaktumok ezenfelül SLSA v1 build provenance-ot is hordoznak."
+      },
+      "auth": {
+        "title": "Csak helyi auth",
+        "description": "A hitelesítő adatok a Codebase fiókodra és az általad választott kliensre korlátozódnak. Nincs harmadik féltől származó telemetria, nincs cookie megosztás."
+      },
+      "openSource": {
+        "title": "Nyílt forráskód",
+        "beforeLink": "A kliens felületek és integrációs példák itt élnek:",
+        "afterLink": "Issue-k és PR-ek üdvözlendők."
+      }
+    },
+    "footer": {
+      "source": "Forrás:",
+      "track": "Kövesd az asztali, iOS, Android és Firefox haladását itt:"
+    }
+  },
+  "legalDocs": {
+    "notice": {
+      "title": "Tervezet — nem jogi tanács",
+      "bodyBeforeEntity": "Ez a dokumentum egy tervezet ügyvédi felülvizsgálat alatt. A feltételek kitöltetlen helykitöltőket tartalmaznak (pl.",
+      "bodyAfterEntity": "), és a végleges közzététel előtt változhatnak. Ne támaszkodj erre a verzióra semmilyen jogi célra."
+    },
+    "terms": {
+      "title": "Felhasználási feltételek",
+      "fallbackMarkdown": "# Felhasználási feltételek\n\nTervezet nem elérhető. Várt helye: `web/content/legal/terms-of-service.draft.md`.",
+      "metadata": {
+        "title": "Felhasználási feltételek",
+        "description": "Codebase Felhasználási feltételek (tervezet ügyvédi felülvizsgálat alatt)."
+      }
+    },
+    "privacy": {
+      "title": "Adatvédelmi szabályzat",
+      "fallbackMarkdown": "# Adatvédelmi szabályzat\n\nTervezet nem elérhető. Várt helye: `web/content/legal/privacy-policy.draft.md`.",
+      "metadata": {
+        "title": "Adatvédelmi szabályzat",
+        "description": "Codebase Adatvédelmi szabályzat (tervezet ügyvédi felülvizsgálat alatt). Lefedi a GDPR-t, CCPA/CPRA-t és az adatkezelést."
+      }
+    },
+    "dpa": {
+      "title": "Adatkezelési Kiegészítés",
+      "fallbackMarkdown": "# Adatkezelési Kiegészítés\n\nTervezet nem elérhető. Várt helye: `web/content/legal/dpa.draft.md`.",
+      "metadata": {
+        "title": "Adatkezelési Kiegészítés",
+        "description": "Codebase Adatkezelési Kiegészítés (tervezet ügyvédi felülvizsgálat alatt)."
+      }
+    }
+  },
+  "pricing": {
+    "metadata": {
+      "title": "Árazás",
+      "description": "Átlátható árazás a nyílt forráskódú AI app builderhez. Free szint, havi vagy éves. A kreditek soha nem járnak le.",
+      "breadcrumbs": {
+        "home": "Főoldal",
+        "pricing": "Árazás"
+      }
+    },
+    "hero": {
+      "eyebrow": "Árazás",
+      "title": "Fizess kevesebbet. Építs többet.",
+      "subtitle": "Every plan is a monthly credit grant: 1 credit = $0.001 at each model's retail rate. Free covers your first builds; pick a bigger model when you want and watch the meter."
+    },
+    "beta": {
+      "badge": "v0.1.0 Béta",
+      "aria": "v0.1.0 Béta — vidd fölé az egeret a fejlesztési státuszért",
+      "title": "Aktív fejlesztés alatt vagyunk",
+      "description": "A Codebase v0.1.0 Béta. Az árazás, szintfunkciók és platform-viselkedés változhat, ahogy növekszünk. A Béta címkével ellátott funkciók még nem teljesen készek — vidd fölé az egeret bármely funkcióra a státuszáért."
+    },
+    "badges": {
+      "popular": "Népszerű",
+      "beta": "Béta",
+      "betaAria": "{label} — béta, vidd fölé az egeret a részletekért"
+    },
+    "promo": {
+      "title": "Founder promó",
+      "copy": "A korai felhasználók 40-50% kedvezményt kapnak minden fizetős csomagra, az előfizetésük teljes élettartamára rögzítve.",
+      "copyTooltip": "Kattints a másoláshoz",
+      "copiedTooltip": "A vágólapra másolva",
+      "copyAria": "Promó kód másolása",
+      "codeLabel": "Kód",
+      "copied": "Másolva!"
+    },
+    "billing": {
+      "annual": "Éves",
+      "monthly": "Havi",
+      "perMonth": "/hó",
+      "monthlySavingsLabel": "Spórolj 25%-ot",
+      "annualDiscountCopy": "Save about 25% + get {annualBonusPct}% more credits with annual",
+      "discountWithCode": "{discountPct}% kedvezmény a {promoCode} kóddal",
+      "billedAnnually": "Évente számlázva ${amount}",
+      "billedMonthlySwitch": "Havonta számlázva · válts évesre, hogy spórolj",
+      "billedAnnuallyPerSeatCompact": "Évente számlázva ${amount} · ~${seatPrice}/hely",
+      "billedMonthlyPerSeatCompact": "Havonta számlázva · ~${seatPrice}/hely",
+      "billedAnnuallyPerSeat": "Évente számlázva ${amount} · ~${seatPrice} helyenként",
+      "billedMonthlyPerSeat": "Havonta számlázva · ~${seatPrice} helyenként"
+    },
+    "metrics": {
+      "projects": "Projektek",
+      "unlimited": "Korlátlan",
+      "credits": "Credits / month",
+      "builds": "≈ Builds / month"
+    },
+    "slots": {
+      "label": "Founder helyek",
+      "left": "{count} maradt",
+      "tooltip": "{remaining} a {total} founder helyből maradt ezen a szinten. Ha betelik, az új {tierName} előfizetők standard árat fizetnek.",
+      "aria": "Hátralévő founder helyek"
+    },
+    "tooltips": {
+      "projectsUnlimited": "Unlimited active projects. Deleting a project frees up the slot instantly.",
+      "projectsLimited": "Akár {count} aktív projekt. Egy projekt törlése azonnal felszabadítja a helyet.",
+      "credits": "Credits pay for the model tokens every build uses. 1 credit = $0.001 at each model's retail rate. Purchased credits never expire. Builds that fail final automated QA are not charged.",
+      "builds": "A typical Codebase Auto build is about {credits} credits. Larger models use more — the model table below shows each one."
+    },
+    "tiers": {
+      "free": {
+        "name": "Free",
+        "cta": "Kezdj el építeni",
+        "note": "Először építs, fiók utána. Akkor kérünk regisztrációt, amikor az AI megalkotta a build tervedet.",
+        "features": {
+          "credits": {
+            "label": "1,000 credits a month"
+          },
+          "mistakes": {
+            "label": "Az LLM hibái a mi gondunk — a javítások ingyenesek"
+          },
+          "livePreview": {
+            "label": "Élő előnézet"
+          },
+          "downloadSource": {
+            "label": "Forrás letöltése a CLI-vel"
+          }
+        }
+      },
+      "starter": {
+        "name": "Indie",
+        "cta": "Feliratkozás",
+        "features": {
+          "credits": {
+            "label": "2,000 credits a month"
+          },
+          "models": {
+            "label": "Minden modell elérhető"
+          },
+          "deploy": {
+            "label": "Egy kattintásos deploy",
+            "wip": "Tedd közzé a buildedet a CDN-ünkön egyetlen kattintással. A core deploy pipeline készen áll; a UI aktív fejlesztés alatt."
+          }
+        }
+      },
+      "builder": {
+        "name": "Builder",
+        "cta": "Feliratkozás",
+        "features": {
+          "credits": {
+            "label": "8,000 credits a month"
+          },
+          "models": {
+            "label": "Minden modell elérhető"
+          },
+          "domains": {
+            "label": "Egyedi domainek",
+            "wip": "Hozd a saját domainedet, és telepítsd rá a buildjeidet. A Cloudflare + CDN infrastruktúra él; az önkiszolgáló UI fejlesztés alatt."
+          }
+        }
+      },
+      "pro": {
+        "name": "Pro",
+        "cta": "Lépj Pro-ra",
+        "features": {
+          "credits": {
+            "label": "25,000 credits a month"
+          },
+          "domains": {
+            "label": "Egyedi domainek",
+            "wip": "Hozd a saját domainedet. Az infrastruktúra él; az önkiszolgáló UI fejlesztés alatt."
+          },
+          "earlyAccess": {
+            "label": "Korai hozzáférés új modellekhez",
+            "wip": "Elsőként az új szolgáltató-integrációkhoz. Folyamatosan adunk hozzá modelleket; a hivatalos korai hozzáférési program fejlesztés alatt."
+          }
+        }
+      }
+    },
+    "teams": {
+      "name": "Teams",
+      "badge": "B2B-nek",
+      "description": "Öt hely. Megosztott kreditek. Megosztott projektek. Központosított számlázás. Kis csapatoknak épül, akik együtt szállítanak — nagyjából $100/hó megtakarítást jelent öt egyéni Pro fiókkal szemben.",
+      "slotsTooltip": "{remaining} a {total} founder Teams helyből maradt. Ha betelik, az új Teams előfizetők standard árat fizetnek.",
+      "slotsAria": "Hátralévő Teams founder helyek",
+      "cta": "Feliratkozás Teams-re",
+      "enterprise": "Több, mint 5 helyre, SSO-ra vagy egyedi feltételekre van szükséged? Enterprise csomagok elérhetők — vedd fel a kapcsolatot velünk.",
+      "metrics": {
+        "seats": "Helyek",
+        "upToSeats": "Akár {count}",
+        "unlimitedShared": "Korlátlan · Megosztott",
+        "builds": "≈ Builds / month",
+        "credits": "Shared credits / month"
+      },
+      "tooltips": {
+        "projects": "Unlimited projects across the whole team — every seat draws from the same shared credit balance.",
+        "builds": "A typical Codebase Auto build is about {credits} credits; the whole team draws from one balance.",
+        "credits": "One shared credit balance for the whole team. Credit use varies with the model and the tokens a build consumes."
+      },
+      "features": {
+        "pro": {
+          "label": "Minden, ami a Pro-ban"
+        },
+        "credits": {
+          "label": "125,000 shared credits a month"
+        },
+        "workspace": {
+          "label": "Megosztott csapat-munkaterület"
+        },
+        "collaboration": {
+          "label": "Valós idejű együttműködés"
+        },
+        "creditPool": {
+          "label": "Megosztott kreditpool a helyek között"
+        },
+        "billing": {
+          "label": "Központosított számlázás",
+          "wip": "Egyetlen számla az egész csapatra, az admin által kezelve. Aktív fejlesztés alatt — ma a számlázás fiókonként működik."
+        },
+        "admin": {
+          "label": "Admin vezérlők és tagkezelés",
+          "wip": "Csapattagok meghívása, eltávolítása és szerepek hozzárendelése. RBAC keretrendszer tervezés alatt; a UI aktív fejlesztés alatt."
+        },
+        "audit": {
+          "label": "Audit naplók",
+          "wip": "Lásd, ki, mit és mikor tett a csapat-munkaterületen. A naplózási infrastruktúra részleges; az admin-felé néző nézet fejlesztés alatt."
+        },
+        "domains": {
+          "label": "Egyedi domainek",
+          "wip": "Hozd a saját domainedet. Az infrastruktúra él; az önkiszolgáló UI fejlesztés alatt."
+        }
+      }
+    },
+    "payments": {},
+    "billingExplainer": {
+      "eyebrow": "Hogyan működik a számlázás",
+      "title": "One balance: credits.",
+      "description": "Every build is paid for in credits by the model tokens it uses. A build starts when your balance covers that model's estimate, and builds that fail final automated QA are not charged.",
+      "rule": "Credit figures below are for a typical build (about 200k tokens in, 20k out). Your total varies with model and task.",
+      "steps": {
+        "project": {
+          "kicker": "Projekt",
+          "title": "Az appod",
+          "body": "A dolog, amit építesz. Hozd létre egyszer, dolgozz rajta tovább."
+        },
+        "build": {
+          "kicker": "Építés",
+          "title": "Egy munkamenet",
+          "body": "Egy kör változtatás, körökből áll össze az AI-jal."
+        },
+        "turn": {
+          "kicker": "Kör",
+          "title": "Egy AI csere",
+          "body": "One internal AI exchange inside a build. Its tokens are what the build's credits pay for."
+        }
+      }
+    },
+    "modelCosts": {
+      "title": "Credits per typical build",
+      "description": "Estimated credits for a typical build on each model, computed live from retail rates. Your total varies with the task.",
+      "columns": {
+        "model": "Modell",
+        "provider": "Szolgáltató",
+        "credits": "Credits / typical build",
+        "tier": "Szint"
+      },
+      "tiers": {
+        "auto": "Auto",
+        "openWeight": "Nyílt súlyú",
+        "corporate": "Vállalati"
+      }
+    },
+    "faq": {
+      "eyebrow": "Kérdések",
+      "title": "Egyenes válaszok",
+      "items": {
+        "usage": {
+          "q": "How do projects, builds, and credits work?",
+          "a": "A project is your app. Each request starts a build, and a build is paid for in credits by the model tokens it uses (1 credit = $0.001). A typical Codebase Auto build is about 140 credits. If final automated QA fails, the build is not charged."
+        },
+        "openWeight": {
+          "q": "Miért olyan sokkal olcsóbbak a nyílt súlyú modellek?",
+          "a": "Two reasons. First, open-weight models like MiniMax, GLM, Qwen, and DeepSeek cost us roughly 10-20x less wholesale than Claude or GPT, and that gap flows straight through to the credits a build costs — see the live table above. Second, we don't just resell raw models — we augment the harness around each open-weight backbone to lift accuracy and output quality. The result: frontier-comparable builds without the frontier price tag."
+        },
+        "auto": {
+          "q": "Mi az a Codebase Auto?",
+          "a": "Codebase Auto is our in-house default and the cheapest option on the platform — a typical build is about 140 credits. It smart-routes between the best-fit open-weight backbone for each task, then applies reinforcement training on our own build data to hit a consistent quality baseline. For most build tasks, Auto is the right choice."
+        },
+        "models": {
+          "q": "Bármelyik csomagon használhatok bármilyen modellt?",
+          "a": "Any plan can select any model. Larger models use credits faster; a build starts only when your balance covers that model's estimate, so use the table as a comparison rather than a fixed quote."
+        },
+        "credits": {
+          "q": "Mi történik, ha kifogyok a kreditekből?",
+          "a": "Buy a credit pack (purchased credits never expire), upgrade, or wait for the monthly reset. Existing projects remain available."
+        },
+        "mistakes": {
+          "q": "Mi van, ha az AI hibát csinál, és meg kell kérnem, hogy javítsa a buildet?",
+          "a": "If final automated QA fails, the build's credits are not charged. A later request after a QA-passed build is a new build, including visual changes and redesigns."
+        },
+        "payments": {
+          "q": "Hogyan működnek a fizetések?"
+        },
+        "data": {
+          "q": "Biztonságban vannak az adataim?",
+          "a": "Nyílt forráskódú platform. A projekt fájljaid a munkaterületeden maradnak — nem osztjuk meg, és nem tanítjuk a kódoddal. Csak azt gyűjtjük, ami a fiókod futtatásához szükséges (számlázás, kreditek, auth munkamenetek), és semmi mást."
+        },
+        "promo": {
+          "q": "Mi a \"based\" promó kód?",
+          "a": "A founder/korai felhasználó kedvezményünk. Alkalmazd a based kódot a checkoutnál, hogy 40-50% kedvezményt kapj bármely fizetős csomagra. A kedvezmény a köszönetünk azoknak a felhasználóknak, akik akkor csatlakoznak, amikor még csiszolunk — az előfizetésed teljes élettartamára rögzítve, de eltűnik, ha lemondsz, és később visszajössz. A founder helyek szintenként sapkázva vannak; ha egy szint betelik, az új előfizetők standard árat fizetnek."
+        },
+        "upgrade": {
+          "q": "Mi van, ha founder kedvezményem van, és a szint, amire fel akarok lépni, kifogyott a founder helyekből?",
+          "a": "A founder státuszod hordozható a szintek között. Amikor upgrade-elsz vagy downgrade-elsz, megtartod a founder árat az új szinten — még akkor is, ha annak a szintnek a hely-sapkája már betelt új regisztrációknak. A founder státusz a fiókodhoz van kötve, nem egy konkrét szint helyéhez."
+        },
+        "annualMonthly": {
+          "q": "Éves vs havi — mi a különbség?",
+          "a": "Monthly is the default and has no annual commitment. Annual is optional: you pay the full year upfront for a lower effective monthly price and 20% more monthly credits."
+        },
+        "beta": {
+          "q": "Miért írja, hogy v0.1.0 Béta? Mi változhat?",
+          "a": "Aktív fejlesztés alatt vagyunk, és inkább őszinték vagyunk ezzel kapcsolatban, mint hogy úgy tegyünk, mintha készen lennénk. Az ár-szintek, funkciólisták és platform-viselkedés változhat, ahogy tanuljuk, mi működik. Ha fizetős csomagon vagy, és valami lényegeset változtatunk, tiszteletben tartjuk az aktuális feltételeidet a már kifizetett számlázási időszakra, és értesítünk a következő ciklus előtt."
+        }
+      }
+    },
+    "finalCta": {
+      "description": "Fejezd be az első buildedet ingyen. Nincs kártya szükséges.",
+      "button": "Kezdj el építeni"
+    }
+  },
+  "marketing": {
+    "hero": {
+      "headlinePrimary": "Írd le. Nézd, ahogy elkészül.",
+      "headlineAccent": "Minden sor a tiéd.",
+      "subtitle": "Nyílt súlyú modellek a szemed előtt építik meg az appodat, publikálják, és átadják a teljes forráskódot. Az emberek bejelentkeznek; az ügynökök az API-t hívják, és buildenként USDC-ben fizetnek, fiók nélkül.",
+      "ctaPrimary": "Kezdj építeni — ingyen",
+      "ctaSecondary": "Próbáld ki az ingyenes CLI codert",
+      "ctaAgents": "Ügynökként építesz? Fizess buildenként x402-vel",
+      "ctaDisclaimer": "Nincs bankkártya. Nem tanítunk a kódodon. Az első build ingyenes.",
+      "screenshotAlt": "Codebase munkaterület egy haladó analitikai vezérlőpulttal, ami bevétel-trendeket, forgalmi forrásokat és teljesítmény-metrikákat mutat"
+    },
+    "logoCloud": {
+      "eyebrow": "A legjobb nyílt súlyú és vállalati modellek hajtják"
+    },
+    "features": {
+      "howItWorks": {
+        "eyebrow": "Hogyan működik",
+        "title": "Három lépés. Nincs setup.",
+        "stepLabel": "{step}. LÉPÉS",
+        "items": {
+          "describe": {
+            "title": "Írd le",
+            "description": "Mondd el az AI-nak, mit szeretnél építeni. Szöveggel vagy hanggal — nincs szükség kódra."
+          },
+          "watch": {
+            "title": "Nézd, ahogy épít",
+            "description": "Az AI kódot ír, fájlokat hoz létre, és valós időben mutat élő előnézetet."
+          },
+          "iterate": {
+            "title": "Iterálj és szállíts",
+            "description": "Kérj változtatásokat egyszerű magyarul. Töltsd le a forrást, vagy telepítsd, ha készen állsz."
+          }
+        }
+      },
+      "grid": {
+        "eyebrow": "Funkciók",
+        "title": "Minden, amire szükséged van a szállításhoz",
+        "items": {
+          "openModels": {
+            "title": "Nyílt súlyú modellek",
+            "description": "MiniMax, GLM, Qwen, DeepSeek — modellek, amik felveszik a versenyt a legjobbakkal az ár töredékéért."
+          },
+          "livePreview": {
+            "title": "Élő előnézet",
+            "description": "Nézd, ahogy az appod összeáll valós időben. Minden fájl, minden változás, azonnali előnézet."
+          },
+          "edits": {
+            "title": "Beszélgető szerkesztések",
+            "description": "\"Tedd ragadóssá a fejlécet.\" \"Adj hozzá sötét módot.\" Csak mondd el, mit szeretnél megváltoztatni."
+          },
+          "stack": {
+            "title": "Bármilyen tech stack",
+            "description": "Vanilla HTML, React, Vue, Svelte, TypeScript — az AI választ, ami illik, vagy te döntesz."
+          },
+          "data": {
+            "title": "Az adataid a tieid maradnak",
+            "description": "Nyílt forráskód. Nincs telemetria. Nincs tanítás a kódoddal. Soha nem látjuk az adataidat."
+          },
+          "gallery": {
+            "title": "Közösségi galéria",
+            "description": "Böngéssz és forkolj valódi projekteket, amiket a közösség épített. Indulj egy működő sablonból."
+          }
+        }
+      },
+      "comparison": {
+        "eyebrow": "Miért Codebase",
+        "title": "Másképp építve",
+        "subtitle": "Nincs vendor lock-in. Nincsenek feltételek.",
+        "columns": {
+          "feature": "Funkció",
+          "others": "Mások"
+        },
+        "values": {
+          "eightProviders": "8+ szolgáltató",
+          "singleVendor": "Egy szolgáltató",
+          "alwaysFree": "Mindig ingyenes",
+          "paidPlans": "Fizetős csomagok",
+          "none": "Nincs",
+          "yes": "Igen"
+        },
+        "rows": {
+          "openModels": {
+            "feature": "Nyílt súlyú modellek",
+            "usDetail": "Nyílt súlyú LLM-eken futunk, mint a DeepSeek, Qwen és GLM. Vizsgáld meg a súlyokat, auditáld a viselkedést, self-host-old, ha akarod.",
+            "themDetail": "Csak zárt, szabadalmaztatott modellek. Nem látod, mi fut, és nem hostolhatod magad."
+          },
+          "modelChoice": {
+            "feature": "Modellválasztás",
+            "usDetail": "Válassz Anthropic, OpenAI, Google, Groq, MiniMax, Z.AI, Qwen és vLLM közül. Az automatikus fallback megkerüli a kieséseket, így a buildjeid futnak tovább.",
+            "themDetail": "A Bolt Claude-hoz, a v0 OpenAI-hoz, a Lovable Anthropichez van kötve. Egy szolgáltató kiesése a te kiesésed."
+          },
+          "cliDownload": {
+            "feature": "Forrás Codebase CLI letöltés",
+            "usDetail": "A Codebase CLI ingyenesen telepíthető és használható. Klónozd a projektedet, futtasd offline-ban, automatizáld a buildeket a terminálodból — nem szükséges fiók.",
+            "themDetail": "A forrás exportálása általában fizetős szint mögött van. Néhány platform soha nem hagyja, hogy elvidd a kódot."
+          },
+          "openSource": {
+            "feature": "Nyílt forráskódú platform",
+            "usDetail": "Maga a platform nyilvános a GitHubon. Auditáld a codebase-t, self-host-old, vagy forkolj saját verziót.",
+            "themDetail": "Zárt forráskód. Nem látod, mi futtatja a buildedet, hogy kezelik a promptokat, vagy miért viselkedik úgy, ahogy."
+          },
+          "lockIn": {
+            "feature": "Szállítói függőség",
+            "usDetail": "Standard React, Next.js és web kimenet. Telepítsd bármely hostra — Vercel, Netlify, saját szervered. Nincs szabadalmaztatott runtime.",
+            "themDetail": "A projektek a vendor felhőjében és formátumában élnek. A migráció screenshotokból való újraépítést jelent."
+          },
+          "governed": {
+            "feature": "Közösség által kormányzott",
+            "usDetail": "A roadmap, funkcióprioritások és platform-döntések nyíltan formálódnak. A közreműködőknek és power usereknek van hangjuk.",
+            "themDetail": "A termékirány zárt ajtók mögött dől el egy cég által, aki a befektetőire optimalizál."
+          },
+          "voice": {
+            "feature": "Hangbevitel",
+            "usDetail": "Diktálj promptokat hands-free. Egyenesen a szerkesztőbe építve a Web Speech API-n keresztül — nincs bővítmény, nincs extra setup.",
+            "themDetail": "Csak gépelés. Nincs hang munkafolyamat a Boltban, v0-ban, Lovable-ben vagy Replit Agentben."
+          },
+          "api": {
+            "feature": "API építés",
+            "usDetail": "POST a /api/agent/build-re, és indíts buildet CI-ből, másik agentből, vagy a saját UI-odból. Visszaadja a projekt ID-t, élő URL-t és teljes fájlfát.",
+            "themDetail": "A Web UI az egyetlen út befelé. Nincs programozási belépési pont CI/CD-hez vagy harmadik fél eszközökhöz."
+          }
+        }
+      },
+      "stats": {
+        "providers": "AI szolgáltatók",
+        "prompts": "Közösségi promptok",
+        "start": "A kezdéshez",
+        "fees": "Hely-díjak"
+      }
+    },
+    "onBase": {
+      "eyebrow": "Build on Base",
+      "title": "Real onchain apps, from a sentence.",
+      "description": "Describe the app. Codebase wires the wallet with Base Account, previews the onchain flow on Base Sepolia, publishes it to your own codebase.guru address on Base mainnet, and hands you the source — then you list it on Base.dev.",
+      "cta": "Build on Base",
+      "agentsLead": "Agents build the same apps over",
+      "agentsLink": "REST or MCP"
+    },
+    "techStack": {
+      "eyebrow": "Építs bármilyen stackkel",
+      "title": "A te eszközeid. A te módodon."
+    },
+    "highlights": {
+      "eyebrow": "Miért Codebase",
+      "title": "Szállíts gyorsabban kompromisszumok nélkül",
+      "items": {
+        "models": {
+          "title": "Multi-Modell szabadság",
+          "description": "Válassz 8+ nyílt súlyú és frontier modell közül. Válts projekt közben. Ha egy szolgáltató leáll, a fallback láncok fenntartják a buildedet."
+        },
+        "code": {
+          "title": "A kódod, a te szabályaid",
+          "description": "Töltsd le a teljes forrásodat bármikor. Futtasd helyben, telepítsd bárhova, forkold szabadon. Nincs vendor lock-in, nincs zárt kert."
+        },
+        "builders": {
+          "title": "Builderekért építve",
+          "description": "Prompttól produkcióig percek alatt. Valós idejű előnézet, agentes build hurok, és galéria a szállított dolgaid megosztásához."
+        }
+      }
+    },
+    "cta": {
+      "headline": "Készen állsz az építésre?",
+      "subtitle": "Nincs hitelkártya. Nincs adatgyűjtés. Indulj 10 ingyenes körrel, és nézd, mit tud a nyílt súlyú AI.",
+      "ctaPrimary": "Kezdj el építeni — ingyen",
+      "ctaSecondary": "Lásd a csomagokat"
+    },
+    "nav": {
+      "openMenu": "Navigációs menü megnyitása",
+      "homeAria": "Codebase főoldal",
+      "promos": "Promók",
+      "viewPromosAria": "Promók megtekintése",
+      "signIn": "Bejelentkezés",
+      "openApp": "App megnyitása",
+      "headings": {
+        "product": "Termék",
+        "community": "Közösség",
+        "legal": "Jogi"
+      },
+      "product": {
+        "pricing": "Árazás",
+        "baseBuilder": "Base Builder",
+        "downloads": "Letöltések",
+        "agents": "Ügynökök",
+        "proof": "Bizonyíték",
+        "models": "Modellek"
+      },
+      "community": {
+        "gallery": "Galéria",
+        "templates": "Sablonok"
+      },
+      "legal": {
+        "terms": "Feltételek",
+        "privacy": "Adatvédelem",
+        "dpa": "DPA"
+      }
+    },
+    "footer": {
+      "tagline": "Nyílt súlyú AI modellek, amik megegyeznek a legjobb vállalati kódoló modellekkel — az ár töredékéért.",
+      "tooltipComingSoon": "{label} — link hamarosan",
+      "copyright": "© {year} Codebase Design. Minden jog fenntartva.",
+      "legalDisclaimer": "A jogi dokumentumok tervezetek, ügyvédi felülvizsgálat alatt.",
+      "headings": {
+        "product": "Termék",
+        "legal": "Jogi",
+        "community": "Közösség"
+      },
+      "product": {
+        "pricing": "Árazás",
+        "gallery": "Galéria",
+        "templates": "Sablonok",
+        "downloads": "Letöltések",
+        "agents": "Ügynökök"
+      },
+      "legal": {
+        "terms": "Felhasználási feltételek",
+        "privacy": "Adatvédelmi szabályzat",
+        "dpa": "Adatkezelési Kiegészítés",
+        "gdpr": "GDPR",
+        "doNotSell": "Ne add el vagy oszd meg az adataimat"
+      },
+      "community": {}
+    }
+  },
+  "chat": {
+    "metadata": {
+      "title": "Csevegés",
+      "description": "Csapat chat projekt-együttműködéshez, szobákhoz, említésekhez és build-koordinációhoz."
+    },
+    "page": {
+      "errors": {
+        "tooManyRequests": "Túl sok kérés. Kérlek, várj egy pillanatot, és próbáld újra.",
+        "signInCreateRoom": "Kérlek, jelentkezz be szoba létrehozásához.",
+        "createRoomFailed": "Nem sikerült szobát létrehozni. Fut a chat szerver?",
+        "sendInviteFailed": "Nem sikerült meghívót küldeni",
+        "updateTopicFailed": "Nem sikerült frissíteni a témát."
+      },
+      "toasts": {
+        "inviteSentTitle": "Meghívó elküldve",
+        "inviteSentMessage": "{email} meghívást kapott ebbe a szobába.",
+        "inviteFailedTitle": "Meghívó sikertelen",
+        "fallbackError": "Valami hiba történt",
+        "roleChangeUnsupportedTitle": "Szerepváltás nem támogatott",
+        "roleChangeUnsupportedMessage": "Válts natív chatre a szerepek kezeléséhez.",
+        "roleChangeFailedTitle": "Szerepváltás sikertelen",
+        "roleChangeFailedMessage": "Nem sikerült frissíteni a szerepet.",
+        "roleUpdatedTitle": "Szerep frissítve",
+        "roleUpdatedMessage": "{userId} most már {role}.",
+        "removeUnsupportedTitle": "Eltávolítás nem támogatott",
+        "removeUnsupportedMessage": "Válts natív chatre tagok eltávolításához.",
+        "removeFailedTitle": "Eltávolítás sikertelen",
+        "removeFailedMessage": "Nem sikerült eltávolítani a tagot.",
+        "memberRemovedTitle": "Tag eltávolítva",
+        "memberRemovedMessage": "{userId} eltávolítva.",
+        "topicUpdatedTitle": "Téma frissítve",
+        "topicCleared": "Téma törölve.",
+        "roomLinkCopiedTitle": "Szobalink másolva"
+      },
+      "states": {
+        "signInTitle": "Jelentkezz be a chathez",
+        "signInBody": "Chatelj más fejlesztőkkel, ossz meg kódrészleteket, és működj együtt valós időben.",
+        "signInButton": "Bejelentkezés",
+        "unavailable": "A chat jelenleg nem elérhető.",
+        "unavailableTitle": "Chat nem elérhető",
+        "retry": "Újrapróbálkozás",
+        "connecting": "Csatlakozás a chathez..."
+      }
+    },
+    "sidebar": {
+      "title": "Csevegés",
+      "adminStats": "Admin statisztikák",
+      "newRoom": "Új szoba",
+      "searchPlaceholder": "Szobák keresése...",
+      "searchAria": "Szobák keresése",
+      "filters": {
+        "all": "Mind",
+        "unread": "Olvasatlan",
+        "mentions": "Említések"
+      },
+      "empty": {
+        "noSearchMatch": "Nincs szoba, ami megfelelne a keresésednek",
+        "caughtUp": "Mindennel naprakész vagy",
+        "noMentions": "Nincsenek említések",
+        "noRoomsInView": "Nincsenek szobák ebben a nézetben",
+        "startTitle": "Kezdj egy beszélgetést",
+        "startBody": "A szobák azok, ahol a csapatod és az agentek együtt dolgoznak: kösd össze a projekteket, rögzítsd a döntéseket, szállíts.",
+        "createRoom": "Szoba létrehozása"
+      },
+      "room": {
+        "invited": "Meghívva",
+        "noMessagesYet": "Még nincsenek üzenetek"
+      }
+    },
+    "view": {
+      "selectRoom": "Válassz egy szobát a chateléshez",
+      "backToRooms": "Vissza a szobákhoz",
+      "memberCount": "{count, plural, one {# tag} other {# tag}}",
+      "noTopicSet": "Nincs beállított téma",
+      "searchInRoom": "Keresés a szobában",
+      "roomInfo": "Szoba információ",
+      "members": "Tagok",
+      "moreRoomActions": "További szoba műveletek",
+      "muteNotifications": "Értesítések némítása",
+      "copyRoomLink": "Szobalink másolása",
+      "leaveRoom": "Szoba elhagyása",
+      "confirmations": {
+        "leaveTitle": "Elhagyod a #{roomName}-t?",
+        "leaveOnlyMember": "Te vagy az egyetlen tag. A távozás üresen hagyja a szobát, de mások továbbra is meghívhatók később.",
+        "leaveDescription": "Nem fogod látni az új üzeneteket itt, amíg újra meg nem hívnak.",
+        "leaveConfirm": "Szoba elhagyása",
+        "removeTitle": "Eltávolítod {userName}-t ebből a szobából?",
+        "removeDescription": "Azonnal elveszítik a hozzáférést. Később újra meghívhatod őket.",
+        "removeConfirm": "Eltávolítás",
+        "banTitle": "Kitiltod {userName}-t?",
+        "banDescription": "Eltávolításra kerül a szobából, és nem csatlakozhat újra, amíg fel nem oldják a tiltást. A reakciói és pinjei törlődnek.",
+        "banConfirm": "Tiltás",
+        "banTypedHint": "Írd be a \"{userName}\"-t a tiltás megerősítéséhez"
+      },
+      "notices": {
+        "deletionNativeOnly": "Az üzenettörlés a natív chatben érhető el.",
+        "reactionsNativeOnly": "Az üzenetreakciók a natív chatben érhetők el.",
+        "pinningNativeOnly": "Az üzenet kitűzése a natív chatben érhető el.",
+        "operatorsOnlyPin": "Csak a szoba operátorai tűzhetnek ki üzeneteket.",
+        "privateBuilderNativeOnly": "A privát builder parancsok natív chatet igényelnek."
+      },
+      "composerContext": {
+        "replyingTo": "Válasz erre: {name}",
+        "editingMessage": "Üzenet szerkesztése",
+        "cancel": "Mégse"
+      }
+    },
+    "composer": {
+      "placeholder": "Üzenet - írj @-ot említéshez, /-t parancsokhoz",
+      "preview": "Előnézet",
+      "hidePreview": "Előnézet elrejtése",
+      "showPreviewAria": "Markdown előnézet megjelenítése",
+      "hidePreviewAria": "Markdown előnézet elrejtése",
+      "inputAria": "Üzenet bemenet",
+      "sendTooltip": "Küldés (Enter)",
+      "sendAria": "Üzenet küldése",
+      "hints": {
+        "mention": "említés",
+        "commands": "parancsok",
+        "send": "küldés",
+        "newline": "új sor",
+        "typingOne": "{name} ír...",
+        "typingTwo": "{first} és {second} írnak...",
+        "typingMany": "{first} és {count} mások írnak..."
+      },
+      "toolbar": {
+        "bold": "Félkövér (Ctrl+B)",
+        "italic": "Dőlt (Ctrl+I)",
+        "code": "Kód",
+        "quote": "Idézet",
+        "bulletList": "Felsorolás",
+        "numberedList": "Számozott lista",
+        "link": "Hivatkozás (Ctrl+K)",
+        "heading": "Címsor",
+        "inlineCode": "Inline kód",
+        "codeBlock": "Kódblokk"
+      }
+    },
+    "messages": {
+      "logAria": "Chat üzenetek",
+      "jumpNew": "{count} új - ugorj az aljára",
+      "jumpBottom": "Ugrás az aljára",
+      "jumpLatest": "Ugrás a legújabb üzenetre",
+      "edited": "(szerkesztve)",
+      "pinned": "Kitűzve",
+      "jumpToReply": "Ugrás a válaszolt üzenetre",
+      "replyFallback": "Válasz",
+      "genericMessage": "Üzenet",
+      "deleted": "Üzenet törölve",
+      "reactionAria": "{count, plural, one {# reakció} other {# reakció}} ezzel: {emoji}",
+      "failedSend": "Küldés sikertelen",
+      "retry": "Újrapróbálkozás",
+      "readBy": "Olvasta {count}",
+      "readByUser": "Olvasta {name}",
+      "system": {
+        "join": "csatlakozott a szobához",
+        "leave": "elhagyta a szobát",
+        "invite": "meghívást kapott",
+        "ban": "kitiltották",
+        "knock": "csatlakozási kérelmet küldött"
+      },
+      "pinnedRegion": "Kitűzött üzenetek",
+      "pinnedCount": "{count, plural, one {# kitűzött üzenet} other {# kitűzött üzenet}}",
+      "hidePinned": "Kitűzöttek elrejtése",
+      "showPinned": "Minden kitűzött megjelenítése",
+      "hidePinnedAria": "Kitűzött üzenetek elrejtése",
+      "showPinnedAria": "Kitűzött üzenetek megjelenítése",
+      "unpin": "Üzenet kitűzésének feloldása",
+      "copied": "Másolva",
+      "copyCode": "Kód másolása",
+      "codeCopied": "Kód másolva",
+      "copyCodeAria": "Kód másolása a vágólapra",
+      "clickToCopy": "Kattints a másoláshoz"
+    },
+    "messageActions": {
+      "toolbarAria": "Üzenet műveletek",
+      "reply": "Válasz",
+      "editMessage": "Üzenet szerkesztése",
+      "edit": "Szerkesztés",
+      "copied": "Másolva!",
+      "copyText": "Szöveg másolása",
+      "more": "Több",
+      "pin": "Üzenet kitűzése",
+      "unpin": "Üzenet kitűzésének feloldása",
+      "delete": "Üzenet törlése",
+      "deleteConfirmTitle": "Töröljük ezt az üzenetet?",
+      "deleteConfirmDescription": "Ez az üzenetet mindenkinél kitakarja a szobában. A rajta lévő reakciók törlődnek.",
+      "deleteConfirmLabel": "Törlés"
+    },
+    "createRoom": {
+      "title": "Chat szoba létrehozása",
+      "nameLabel": "Szoba neve",
+      "namePlaceholder": "pl. #general, #design-review",
+      "topicLabel": "Téma (opcionális)",
+      "topicPlaceholder": "Miről szól ez a szoba?",
+      "topicAria": "Szoba témája",
+      "linkWorkspaceAria": "Szoba összekapcsolása az aktuális munkaterülettel",
+      "linkWorkspace": "Összekapcsolás az aktuális munkaterülettel",
+      "cancel": "Mégse",
+      "submit": "Szoba létrehozása",
+      "errors": {
+        "nameRequired": "A szoba neve kötelező",
+        "nameTooLong": "A szoba neve legfeljebb {max} karakter lehet",
+        "topicTooLong": "A téma legfeljebb {max} karakter lehet",
+        "createFailed": "Nem sikerült szobát létrehozni. Próbáld újra."
+      }
+    },
+    "roomIntro": {
+      "aria": "Szoba bemutatása",
+      "private": "Privát",
+      "open": "Nyitott",
+      "justYou": "Egyelőre csak te: hívj meg csapattársakat az együttműködéshez.",
+      "memberStart": "{count, plural, one {# tag. Itt kezdődik a beszélgetés.} other {# tag. Itt kezdődik a beszélgetés.}}",
+      "noTopic": "Még nincs beállítva téma. Egy téma segít mindenkinek megérteni, miről szól ez a szoba.",
+      "invitePeople": "Embereket hívni",
+      "editTopic": "Téma szerkesztése",
+      "setTopic": "Téma beállítása",
+      "auditNote": "Az ebben a szobában lévő üzenetek a munkaterületeden naplózódnak, és a Matrixhoz hídolódnak, ha be van állítva."
+    },
+    "rightPanel": {
+      "aria": "Szoba oldalpanelje",
+      "closePanel": "Panel bezárása",
+      "tabs": {
+        "members": "Tagok",
+        "pinned": "Kitűzött",
+        "info": "Információ"
+      },
+      "invite": {
+        "addToRoom": "Csapattársak hozzáadása a #{roomName}-hez",
+        "invite": "Meghívás",
+        "placeholder": "anna@example.com, @bence:matrix.org",
+        "alreadyAdded": "Már hozzáadva",
+        "sendInvite": "Meghívó küldése",
+        "sendCount": "Küldés: {count}",
+        "cancel": "Mégse",
+        "errors": {
+          "required": "Adj meg legalább egy e-mailt vagy felhasználói azonosítót.",
+          "invalid": "Nem érvényes e-mail vagy felhasználói azonosító: {values}",
+          "failed": "Meghívó sikertelen."
+        }
+      },
+      "roles": {
+        "member": "Tag",
+        "moderator": "Moderátor",
+        "admin": "Adminisztrátor",
+        "owner": "Tulajdonos",
+        "operator": "Operátor"
+      },
+      "members": {
+        "empty": "Még nincsenek tagok",
+        "you": "te",
+        "banned": "kitiltva",
+        "actionsFor": "Műveletek erre: {name}",
+        "viewProfile": "Profil megtekintése",
+        "sendDirectMessage": "Közvetlen üzenet küldése",
+        "changeRole": "Szerep megváltoztatása",
+        "removeFromRoom": "Eltávolítás a szobából",
+        "banFromRoom": "Tiltás a szobából",
+        "unban": "Tiltás feloldása"
+      },
+      "pinned": {
+        "empty": "Nincsenek kitűzött üzenetek",
+        "unpin": "Kitűzés feloldása"
+      },
+      "info": {
+        "roomName": "Szoba neve",
+        "topic": "Téma",
+        "editTopic": "Téma szerkesztése",
+        "setTopic": "Téma beállítása",
+        "topicPlaceholder": "Egy rövid összefoglaló arról, miről szól ez a szoba.",
+        "noTopicEditable": "Nincs beállítva téma: kattints a ceruzára egyhez.",
+        "noTopic": "Nincs beállított téma",
+        "identifiers": "Azonosítók",
+        "roomId": "Szoba ID",
+        "matrix": "Matrix",
+        "workspace": "Munkaterület",
+        "created": "Létrehozva",
+        "members": "Tagok",
+        "invitePeople": "Embereket hívni",
+        "copyLink": "Link másolása",
+        "cancel": "Mégse",
+        "save": "Mentés",
+        "errors": {
+          "topicTooLong": "A téma legfeljebb {max} karakter lehet.",
+          "updateFailed": "Nem sikerült frissíteni a témát."
+        }
+      }
+    },
+    "errorBoundary": {
+      "title": "Valami hiba történt",
+      "description": "A chat váratlan hibát észlelt. Megpróbálhatod frissíteni az oldalt.",
+      "reload": "Chat újratöltése"
+    },
+    "adminStats": {
+      "title": "Chat admin statisztikák",
+      "loading": "Betöltés...",
+      "generated": "Generálva: {date}",
+      "refresh": "Frissítés",
+      "rooms": "Szobák",
+      "workspaceRooms": "{count} munkaterület",
+      "members": "Tagok",
+      "uniqueUsers": "{count} egyedi felhasználó",
+      "messagesWindow": "Üzenetek (ablak)",
+      "deletedMessages": "{count} törölt",
+      "active24h": "Aktív 24ó",
+      "bridgedRooms": "Hídolt szobák",
+      "matrixLinked": "Matrix-csatolt",
+      "topRooms": "Top szobák",
+      "topSenders": "Top küldők",
+      "slashCommands": "Slash parancsok",
+      "messagesByDay": "Üzenetek napok szerint",
+      "noRoomActivity": "Nincs szobaaktivitás ebben az ablakban.",
+      "noSenders": "Nincsenek küldők ebben az ablakban.",
+      "noSlashCommands": "Nincs slash parancs használat ebben az ablakban.",
+      "noDailyActivity": "Nincs napi aktivitás."
+    },
+    "emoji": {
+      "emoji": "Emodzsi",
+      "searchPlaceholder": "Emoji keresése...",
+      "categories": {
+        "Frequent": "Gyakori",
+        "Smileys": "Smiley-k",
+        "Hands": "Kezek",
+        "Dev": "Fejlesztő",
+        "Objects": "Tárgyak",
+        "Symbols": "Szimbólumok"
+      }
+    },
+    "confirmAction": {
+      "typeToConfirm": "Írd be a \"{value}\"-t a megerősítéshez",
+      "cannotUndo": "Ez a művelet nem vonható vissza.",
+      "cancel": "Mégse",
+      "confirm": "Megerősítés"
+    },
+    "shortcuts": {
+      "title": "Billentyűparancsok",
+      "sections": {
+        "composer": "Szerkesztő",
+        "navigation": "Navigáció",
+        "messages": "Üzenetek"
+      },
+      "labels": {
+        "sendMessage": "Üzenet küldése",
+        "newLine": "Új sor",
+        "slashCommand": "Slash parancs",
+        "mentionSomeone": "Valaki említése",
+        "editLast": "Utolsó üzeneted szerkesztése",
+        "cancelReplyEdit": "Válasz vagy szerkesztés megszakítása",
+        "quickSwitch": "Gyors váltás / keresés",
+        "markRead": "Szoba olvasottnak jelölése",
+        "closePanel": "Panel bezárása",
+        "showOverlay": "Ennek az overlay-nek a megjelenítése",
+        "revealActions": "Válasz / reagálás / szerkesztés / törlés felfedése",
+        "copySelected": "Kiválasztott üzenet szövegének másolása",
+        "jumpLatest": "Ugrás a legújabb üzenetre"
+      }
+    }
+  }
+}

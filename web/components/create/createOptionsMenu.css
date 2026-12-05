@@ -1,0 +1,189 @@
+/* Draft options menu — the Type/Look flyout inside the composer.
+   Colour tokens come from .create-composer by inheritance (create.css owns
+   them); this file only lays the menu out. */
+
+/* ── Trigger ────────────────────────────────────────────────────────── */
+
+.create-menu-wrap {
+  position: relative;
+  display: flex;
+}
+
+/* ── Menu surface ───────────────────────────────────────────────────── */
+
+.create-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  z-index: 40;
+  overflow: hidden;
+  border: 1px solid light-dark(rgba(15, 23, 42, 0.14), rgba(255, 255, 255, 0.13));
+  border-radius: 14px;
+  color: var(--create-text);
+  background: var(--create-solid);
+  box-shadow: light-dark(0 24px 60px rgba(15, 23, 42, 0.2), 0 26px 64px rgba(0, 0, 0, 0.72));
+}
+
+.create-menu-list {
+  display: flex;
+  flex-direction: column;
+  width: 234px;
+  padding: 6px;
+}
+
+.create-menu-row {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 34px;
+  padding: 0 9px;
+  border: 0;
+  border-radius: 9px;
+  color: var(--create-text);
+  background: transparent;
+  font-size: 12.5px;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+
+.create-menu-row:hover,
+.create-menu-row:focus-visible {
+  outline: 0;
+  color: var(--create-text);
+  background: var(--create-raised);
+}
+
+.create-menu-divider {
+  height: 1px;
+  margin: 5px 9px;
+  background: var(--create-border);
+}
+
+.create-menu-row-label {
+  flex: 1;
+}
+
+.create-menu-row-value {
+  color: var(--create-muted);
+  font-weight: 500;
+}
+
+.create-menu-panel {
+  display: grid;
+  grid-template-columns: 172px 246px;
+}
+
+.create-menu-options {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  padding: 6px;
+  border-right: 1px solid var(--create-border);
+}
+
+.create-menu-back {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 28px;
+  margin-bottom: 3px;
+  padding: 0 7px;
+  border: 0;
+  border-radius: 8px;
+  color: var(--create-muted);
+  background: transparent;
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  cursor: pointer;
+}
+
+.create-menu-back:hover {
+  color: var(--create-text);
+}
+
+.create-menu-option {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 32px;
+  padding: 0 9px;
+  border: 0;
+  border-radius: 9px;
+  color: var(--create-text);
+  background: transparent;
+  font-size: 12.5px;
+  font-weight: 550;
+  text-align: left;
+  cursor: pointer;
+  transition: color 0.12s ease, background-color 0.12s ease;
+}
+
+.create-menu-option-label {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.create-menu-option > svg:first-child {
+  flex-shrink: 0;
+  color: var(--option-accent, var(--create-muted));
+}
+
+.create-menu-option:hover,
+.create-menu-option:focus-visible {
+  outline: 0;
+  color: var(--create-text);
+  background: var(--create-raised);
+}
+
+.create-menu-option[data-selected] {
+  color: var(--create-text);
+}
+
+.create-menu-option[data-selected] > svg:last-child {
+  flex-shrink: 0;
+  color: var(--create-accent-bright);
+}
+
+.create-menu-preview {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 12px;
+}
+
+.create-menu-preview strong {
+  font-size: 12.5px;
+  font-weight: 660;
+}
+
+.create-menu-preview > span:last-child {
+  color: var(--create-muted);
+  font-size: 11px;
+  line-height: 1.45;
+}
+
+/* ── Responsive ─────────────────────────────────────────────────────── */
+
+@media (max-width: 620px) {
+  /* Two columns will not fit; keep the option list and drop the preview. */
+  .create-menu-panel {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .create-menu-options {
+    border-right: 0;
+  }
+
+  .create-menu-preview {
+    display: none;
+  }
+
+  .create-menu-list {
+    width: min(78vw, 234px);
+  }
+}

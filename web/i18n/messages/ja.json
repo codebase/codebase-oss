@@ -1,0 +1,2469 @@
+{
+  "common": {
+    "loading": "読み込み中…",
+    "save": "保存",
+    "cancel": "キャンセル",
+    "close": "閉じる",
+    "back": "戻る",
+    "next": "次へ",
+    "continue": "続行",
+    "confirm": "確認",
+    "delete": "削除",
+    "edit": "編集",
+    "settings": "設定"
+  },
+  "appShell": {
+    "sidebar": {
+      "newChat": "新しいチャット",
+      "collapseSidebar": "サイドバーを折りたたむ",
+      "expandSidebar": "サイドバーを展開",
+      "searchPlaceholder": "検索...",
+      "searchShortcut": "検索（⌘K）",
+      "searchCommandAria": "検索（Command+K）",
+      "currentProject": "現在のプロジェクト",
+      "building": "ビルド中...",
+      "untitled": "無題",
+      "settings": "設定",
+      "connected": "接続済み",
+      "reconnecting": "再接続中...",
+      "reconnectingWithCount": "再接続中...（{count}）",
+      "retryNow": "再接続中...クリックして今すぐ再試行",
+      "retryNowWithCount": "再接続中（{count}回目）- クリックして今すぐ再試行",
+      "reconnect": "再接続",
+      "nav": {
+        "build": "ビルド",
+        "home": "ホーム",
+        "projects": "プロジェクト",
+        "templates": "テンプレート",
+        "chat": "チャット",
+        "referrals": "紹介"
+      },
+      "community": {
+        "gallery": "ギャラリー"
+      },
+      "sections": {
+        "favorites": "お気に入り",
+        "recentProjects": "最近のプロジェクト"
+      },
+      "empty": {
+        "gallery": "ギャラリーにはまだ何もありません",
+        "favorites": "お気に入りはまだありません",
+        "recentProjects": "最近のプロジェクトはありません"
+      }
+    }
+  },
+  "settings": {
+    "status": {
+      "loadingAccountSettings": "アカウント設定を読み込み中",
+      "authRequiredTitle": "認証が必要です",
+      "authRequiredBody": "アカウント設定はサインイン済みのユーザーのみご利用いただけます。"
+    },
+    "language": {
+      "title": "言語",
+      "description": "アプリ全体で使用する言語を選択します。未翻訳の文字列は英語にフォールバックします。",
+      "label": "表示言語",
+      "saved": "言語を更新しました",
+      "saveError": "言語を更新できませんでした。もう一度お試しください。"
+    },
+    "tabs": {
+      "profile": {
+        "title": "プロフィール",
+        "description": "本人確認とアカウントの基本情報",
+        "pageDescription": "本人確認情報とアカウントメタデータです。"
+      },
+      "development": {
+        "title": "開発",
+        "description": "ビルドワークフローのデフォルト",
+        "pageDescription": "編集、モデル選択、インターフェイス動作のデフォルトです。"
+      },
+      "billing": {
+        "title": "課金",
+        "description": "プラン、クレジット、利用状況",
+        "pageDescription": "ライブ課金システムからの現在のプランとクレジット状態です。"
+      },
+      "security": {
+        "title": "セキュリティ",
+        "description": "現在の認証とウォレットの状態",
+        "pageDescription": "現在の認証状況とウォレット／アカウントの状態です。"
+      },
+      "team": {
+        "title": "チーム",
+        "description": "シート、ロール、請求先オーナー、譲渡",
+        "pageDescription": "Reserve team seats, roles, billing-owner, shared credential, team API-key, and project-transfer controls."
+      },
+      "usage": {
+        "title": "Usage",
+        "description": "Live build, token, and invoice telemetry",
+        "pageDescription": "Track live token, billing, rate-limit, and build-queue telemetry for this account."
+      },
+      "notifications": {
+        "title": "Notifications",
+        "description": "Deploy, domain, billing, and incident email",
+        "pageDescription": "Choose which deployment, domain, billing, security, and incident emails reach your inbox."
+      },
+      "privacy": {
+        "title": "Privacy",
+        "description": "Data export and account deletion",
+        "pageDescription": "Export your account data or request reviewed account deletion with billing, project, referral, and audit-log warnings."
+      },
+      "domains": {
+        "title": "Domains",
+        "description": "DNS, TLS, and custom hostname status",
+        "pageDescription": "Inspect DNS, verification, and TLS state for Codebase-managed and custom hostnames."
+      },
+      "api-keys": {
+        "title": "API Keys",
+        "description": "Scoped access for CLI and integrations",
+        "pageDescription": "Create, rotate, and revoke scoped credentials for integrations and automation."
+      },
+      "credentials": {
+        "title": "Credentials",
+        "description": "Encrypted deploy and service secrets",
+        "pageDescription": "Store encrypted deploy and service secrets for first-party and third-party integrations."
+      },
+      "webhooks": {
+        "title": "Webhooks",
+        "description": "Build, deploy, and billing event delivery",
+        "pageDescription": "Review the supported event catalog, delivery semantics, retry schedule, and signing requirements."
+      },
+      "referrals": {
+        "title": "紹介",
+        "description": "コードを共有してクレジットを獲得",
+        "pageDescription": "友人を招待し、ビルドに応じてクレジットを獲得します。"
+      },
+      "legal": {
+        "title": "法務",
+        "description": "利用規約とプライバシーポリシー",
+        "pageDescription": "利用規約、プライバシーポリシー、データに関する権利。"
+      },
+      "invites": {
+        "title": "招待",
+        "description": "友達向けの招待コード",
+        "pageDescription": "招待コードを共有して、他のユーザーを Codebase に招待できます。"
+      }
+    },
+    "profile": {
+      "accountInformation": {
+        "title": "アカウント情報",
+        "description": "現在アカウントに保存されている主要な本人確認項目を管理します。",
+        "unnamedAccount": "名称未設定のアカウント",
+        "noEmail": "メールアドレスが登録されていません",
+        "memberSince": "登録日：{date}",
+        "developmentPreview": "開発プレビュー"
+      },
+      "fields": {
+        "displayName": "表示名",
+        "email": "メールアドレス",
+        "avatarUrl": "アバターURL",
+        "accountId": "アカウントID"
+      },
+      "errors": {
+        "displayNameRequired": "表示名は必須です。",
+        "avatarProtocol": "アバターURLは http または https を使用してください。",
+        "avatarInvalid": "アバターURLは有効なURLである必要があります。"
+      },
+      "actions": {
+        "saveProfile": "プロフィールを保存"
+      },
+      "notifications": {
+        "savedTitle": "プロフィールを保存しました",
+        "savedMessage": "アカウントプロフィールを更新しました。",
+        "saveFailedTitle": "保存に失敗しました",
+        "saveFailedMessage": "プロフィールを保存できません。"
+      }
+    },
+    "referrals": {
+      "panel": {
+        "authRequired": "リファラルダッシュボードを表示するにはサインインしてください。",
+        "code": {
+          "currentLabel": "あなたのリファラルコード",
+          "changeTitle": "リファラルコードを変更",
+          "generateTitle": "リファラルコードを生成",
+          "formatDescription": "形式: 名前-数字（例: josh-42069）。数字を含まないバニティコードは管理者専用です。",
+          "claim": "登録",
+          "autoGenerate": "自動生成",
+          "cancel": "キャンセル",
+          "generateError": "コードを生成できませんでした ({status})",
+          "networkError": "ネットワークエラー",
+          "invalidFormat": "Format: letters, digits, and hyphens. 3–24 chars."
+        },
+        "copy": {
+          "copied": "コピーしました！",
+          "copyLink": "リンクをコピー",
+          "editCode": "コードを編集",
+          "copyReferralLink": "リファラルリンクをコピー"
+        },
+        "share": {
+          "share": "共有",
+          "title": "リンクを共有",
+          "navigatorTitle": "Codebaseに参加",
+          "xText": "これはすべてを変える。このツールのおかげで、9か月と数千ドルの開発を1時間以内で節約できた — 一行のコードも書かずに。",
+          "onX": "Xで共有",
+          "onLinkedIn": "LinkedInで共有",
+          "onReddit": "Redditで共有",
+          "redditTitle": "コードを書かずにアプリを作る",
+          "helper": "リンクをどこにでも共有しよう。クリックごとに次のティアに近づきます。"
+        },
+        "metrics": {
+          "clicks": "クリック",
+          "signups": "登録",
+          "conversions": "コンバージョン",
+          "hosting": "ホスティング"
+        },
+        "events": {
+          "title": "最近のアクティビティ",
+          "empty": "まだイベントはありません。コードを共有して始めましょう！",
+          "headers": {
+            "event": "イベント",
+            "when": "いつ"
+          }
+        },
+        "rewards": {
+          "title": "獲得クレジット",
+          "note": "すべての報酬は30日後（Net 30）に確定します。保留中の報酬は支払い前に不正チェックが行われる場合があります。",
+          "headers": {
+            "type": "種類",
+            "credits": "クレジット",
+            "status": "ステータス",
+            "when": "いつ"
+          },
+          "statuses": {
+            "paid": "支払い済み",
+            "pending": "保留中",
+            "vesting": "ベスティング · {days}日"
+          },
+          "vestsOn": "{date}に確定",
+          "types": {
+            "tierBonus": "ティア{tier}ボーナス"
+          }
+        },
+        "network": {
+          "title": "リファラルネットワーク",
+          "empty": "あなたのコードを使う人が増えるにつれて、ネットワークがここで成長します。各ユーザーは段階を進みます：クリック → 登録 → コンバージョン → ホスティング。",
+          "count": "{count, plural, other {ネットワーク内に紹介ユーザーが#人}}",
+          "more": "ネットワークに他 +{count}",
+          "userFallback": "ユーザー {id}",
+          "stageDescriptions": {
+            "click": "リンクを訪問",
+            "signup": "アカウント作成",
+            "conversion": "初回有料ビルド",
+            "hosting": "プロジェクトをデプロイ"
+          },
+          "headers": {
+            "user": "ユーザー",
+            "stage": "段階",
+            "joined": "参加日"
+          }
+        },
+        "stages": {
+          "click": "クリック",
+          "signup": "登録",
+          "conversion": "コンバージョン",
+          "hosting": "ホスティング"
+        },
+        "tiers": {
+          "title": "ティアの進捗",
+          "none": "ティアなし",
+          "conversionCount": "{count, plural, other {#件のコンバージョン}}",
+          "maxReached": "最高ティアに到達しました！",
+          "next": "次: {threshold}で{label}（ボーナス{credits}クレジット）",
+          "start": "コードを共有してティアを上げ始めましょう",
+          "threshold": "{count}件のコンバージョン",
+          "bonusCredits": "+{credits}クレジット",
+          "labels": {
+            "referrer": "リファラー",
+            "connector": "コネクター",
+            "superReferrer": "スーパーリファラー",
+            "communityBuilder": "コミュニティビルダー",
+            "foundingPartner": "創業パートナー"
+          }
+        },
+        "chart": {
+          "title": "リファラルアクティビティ（60日）",
+          "empty": "まだリファラルイベントはありません。コードを共有してアクティビティを確認しましょう。",
+          "series": {
+            "clicks": "クリック",
+            "signups": "登録",
+            "conversions": "コンバージョン",
+            "hosting": "ホスティング"
+          }
+        },
+        "errors": {
+          "genericTitle": "Couldn't load this section",
+          "retry": "Try again"
+        }
+      }
+    },
+    "saveStatus": {
+      "saving": "保存中…",
+      "saved": "保存しました",
+      "error": "保存に失敗しました"
+    },
+    "billing": {
+      "usageDashboard": {
+        "tabs": {
+          "usage": "使用状況",
+          "invoices": "請求書 ({count})"
+        },
+        "summary": {
+          "totalTokens": "合計トークン",
+          "totalCost": "合計コスト",
+          "builds30d": "ビルド (30日)",
+          "modelsUsed": "使用モデル数"
+        },
+        "charts": {
+          "dailyTokensTitle": "日次トークン",
+          "dailyCostTitle": "日次コスト",
+          "noUsage": "過去30日間の使用記録はありません。",
+          "noCost": "過去30日間のコスト記録はありません。",
+          "tokens": "トークン",
+          "cost": "コスト",
+          "dateLabel": "{label}"
+        },
+        "models": {
+          "title": "モデル別の消費",
+          "empty": "まだモデルの使用はありません。",
+          "headers": {
+            "model": "モデル",
+            "inputTokens": "入力トークン",
+            "outputTokens": "出力トークン",
+            "cost": "コスト",
+            "builds": "ビルド"
+          }
+        },
+        "invoiceFilters": {
+          "all": "すべて ({count})",
+          "current": "進行中",
+          "closed": "確定済み"
+        },
+        "invoiceStatuses": {
+          "current": "進行中",
+          "currentInProgress": "進行中 (処理中)",
+          "closed": "確定済み"
+        },
+        "invoices": {
+          "download": "ダウンロード",
+          "successFailure": "成功 {success} · 失敗 {failed}",
+          "empty": {
+            "noInvoices": "まだ請求書はありません。最初の請求期間が終了すると表示されます。",
+            "noFilteredInvoices": "{filter} フィルターに一致する請求書はありません。"
+          },
+          "headers": {
+            "period": "期間",
+            "status": "ステータス",
+            "builds": "ビルド",
+            "models": "モデル",
+            "tokens": "トークン",
+            "grossCost": "総コスト",
+            "due": "請求額"
+          }
+        },
+        "statement": {
+          "title": "CODEBASE 使用明細",
+          "period": "期間: {period}",
+          "builds": "ビルド: {count}",
+          "successful": "成功: {count}",
+          "failed": "失敗: {count}",
+          "tokens": "トークン: {tokens}",
+          "modelsUsed": "使用モデル数: {count}",
+          "costSummary": "コスト概要",
+          "grossCost": "総コスト: {cost}",
+          "creditsApplied": "適用クレジット: -{cost}",
+          "researchDiscount": "研究プログラム割引: 100%",
+          "amountDue": "請求額: $0.00",
+          "status": "ステータス: {status}",
+          "generated": "作成日時: {date}",
+          "researchNote": "研究プログラム期間中の使用は課金されません。",
+          "portalNote": "税務用請求書と支払い履歴は Stripe の請求ポータルでご確認ください。"
+        }
+      }
+    }
+  },
+  "projects": {
+    "metadata": {
+      "title": "プロジェクト",
+      "description": "プロジェクトを管理します。フォルダで整理し、検索、並べ替え、ビルドステータスの追跡が行えます。"
+    },
+    "table": {
+      "name": "名前",
+      "status": "ステータス",
+      "model": "モデル",
+      "created": "作成日",
+      "updated": "更新日",
+      "files": "ファイル",
+      "builds": "ビルド"
+    },
+    "status": {
+      "created": "作成済み",
+      "building": "ビルド中",
+      "completed": "完了",
+      "failed": "失敗"
+    },
+    "time": {
+      "justNow": "たった今",
+      "minutesAgo": "{count}分前",
+      "hoursAgo": "{count}時間前",
+      "daysAgo": "{count}日前",
+      "monthsAgo": "{count}ヶ月前"
+    },
+    "folders": {
+      "title": "フォルダ",
+      "live": "ライブ",
+      "allProjects": "すべてのプロジェクト",
+      "newFolder": "新しいフォルダ",
+      "folderName": "フォルダ名",
+      "rename": "名前を変更",
+      "delete": "削除",
+      "create": "作成"
+    },
+    "page": {
+      "title": "プロジェクト",
+      "projectCount": "{count, plural, other {{count} 件のプロジェクト}}",
+      "inThisFolder": "このフォルダ内",
+      "untitled": "無題のプロジェクト"
+    },
+    "sections": {
+      "favorites": "お気に入り",
+      "recent": "最近",
+      "showLess": "折りたたむ",
+      "more": "さらに...",
+      "allProjects": "すべてのプロジェクト"
+    },
+    "controls": {
+      "searchPlaceholder": "プロジェクトを検索...",
+      "visibilityAll": "すべて",
+      "visibilityPrivate": "非公開",
+      "visibilityPublic": "公開",
+      "sortUpdatedAt": "最終更新",
+      "sortCreatedAt": "作成日",
+      "sortName": "名前",
+      "sortStatus": "ステータス",
+      "newProject": "新規プロジェクト",
+      "openFolders": "フォルダを開く"
+    },
+    "empty": {
+      "noProjectsFound": "プロジェクトが見つかりません",
+      "connecting": "接続中...",
+      "tryDifferentSearch": "別の検索語をお試しください",
+      "noPrivateProjects": "非公開プロジェクトはありません",
+      "noPublicProjects": "公開プロジェクトはありません",
+      "createFirst": "最初のプロジェクトを作成して始めましょう",
+      "waitingForDatabase": "データベース接続を待機中",
+      "createProject": "プロジェクトを作成"
+    },
+    "actions": {
+      "openWorkspace": "ワークスペースで開く",
+      "downloading": "ダウンロード中...",
+      "download": "ダウンロード",
+      "rename": "名前を変更",
+      "moveToFolder": "フォルダへ移動",
+      "makePublic": "公開にする",
+      "makePrivate": "非公開にする",
+      "removeTemplate": "テンプレートを解除",
+      "setAsTemplate": "テンプレートに設定",
+      "copyLink": "リンクをコピー",
+      "delete": "削除",
+      "renameProject": "プロジェクト名を変更",
+      "projectName": "プロジェクト名",
+      "moveTitle": "フォルダへ移動",
+      "selectFolder": "フォルダを選択",
+      "chooseFolder": "フォルダを選んでください",
+      "rootFolder": "すべてのプロジェクト（ルート）",
+      "templateTitle": "テンプレートに設定",
+      "templateDescription": "このプロジェクトをテンプレートにすると公開され、他のユーザーがビルドの出発点として利用できます。",
+      "templateDescriptionLabel": "テンプレートの説明（任意）",
+      "templateDescriptionPlaceholder": "このテンプレートが何を作成するかを記載します...",
+      "deleteTitle": "プロジェクトを削除",
+      "deleteDescriptionBefore": "本当に削除しますか：",
+      "deleteDescriptionAfter": "？この操作は取り消せません。"
+    }
+  },
+  "workspace": {
+    "redirect": {
+      "creating": "ワークスペースを作成中..."
+    },
+    "notifications": {
+      "exportStartedTitle": "エクスポートを開始しました",
+      "exportStartedMessage": "プロジェクト ZIP をダウンロード中です。",
+      "downloadFailedTitle": "ダウンロードに失敗しました",
+      "downloadFailedMessage": "プロジェクトのエクスポート中に問題が発生しました。",
+      "downloadSignInRequired": "このプロジェクトをZIPでダウンロードするにはサインインしてください。",
+      "connectionLostTitle": "接続が切れました",
+      "connectionLostMessage": "バックエンドに到達できませんでした。もう一度お試しください。",
+      "couldNotGoBackTitle": "戻ることができませんでした",
+      "couldNotGoBackMessage": "接続が切断されました - 再接続してもう一度お試しください。"
+    },
+    "advanced": {
+      "progress": {
+        "analyzing": "リクエストを分析中...",
+        "revisingPlan": "プランを修正中...",
+        "startingBuild": "ビルドを開始中...",
+        "startingFromPlan": "プランからビルドを開始中...",
+        "loadingPreviousQuestion": "前の質問を読み込み中...",
+        "fixingPreviewErrors": "プレビューエラーを修正中..."
+      },
+      "messages": {
+        "uploadedPlan": "plan.md をアップロードしました"
+      }
+    },
+    "easy": {
+      "headlines": [
+        "想像できるものは何でもビルドできます",
+        "ライブでビルド。全行があなたのもの。",
+        "アイデアからアプリへ、数分で。",
+        "説明してください。私たちが作ります。"
+      ],
+      "subtitle": "シンプルなプロンプトから始め、アプリが形になっていく様子をご覧ください。",
+      "describeNext": "次に何をビルドするか説明...",
+      "describeChanges": "変更内容を説明...",
+      "openMenu": "メニューを開く",
+      "planName": "{planName} プラン",
+      "creditsRemaining": "残り {count} クレジット",
+      "buildLog": "ビルドログ",
+      "closeLog": "ログパネルを閉じる",
+      "waitingForActivity": "ビルドアクティビティを待機中...",
+      "stepsCompleted": "{count, plural, other {{count} ステップ完了}}",
+      "tapForDetails": "タップして詳細を表示",
+      "viewDetails": "詳細を表示",
+      "yourApp": "あなたのアプリ",
+      "toolbar": {
+        "mobile": "モバイル",
+        "tablet": "タブレット",
+        "desktop": "デスクトップ",
+        "openNewTab": "新しいタブで開く",
+        "downloadZip": "ZIP をダウンロード",
+        "download": "ダウンロード",
+        "publishGallery": "ギャラリーに公開",
+        "unpublish": "非公開にする",
+        "published": "公開済み",
+        "publish": "公開",
+        "advanced": "アドバンスト",
+        "appPreview": "アプリプレビュー"
+      },
+      "connecting": "サーバーに接続中..."
+    },
+    "tabBar": {
+      "files": "ファイル",
+      "settings": "設定"
+    },
+    "bottomPanel": {
+      "logs": "ログ",
+      "history": "履歴"
+    },
+    "logsPanel": {
+      "building": "ビルド中",
+      "waitingActivity": "アクティビティを待機中",
+      "eventCount": "{count, plural, other {{count} 件のイベント}}",
+      "waitingEvents": "ビルドイベントを待機中...",
+      "eventsStream": "イベントはリアルタイムで配信されます",
+      "buildLogsAppear": "ここにビルドログが表示されます",
+      "copy": "コピー",
+      "copied": "コピーしました",
+      "sendToChat": "チャットに送信"
+    },
+    "editPanel": {
+      "fileUpdated": "ファイルを更新しました。",
+      "applyingEdits": "ファイルに編集を適用中...",
+      "backendFailed": "編集バックエンドに到達できませんでした。もう一度お試しください。",
+      "selectFilePrefix": "ファイルを選択し、",
+      "aiSuggestions": "AI 提案",
+      "selectFileSuffix": "をクリックして編集を開始してください。",
+      "editingFile": "{path} を編集中",
+      "emptyFile": "このファイルでの変更内容を説明してください。",
+      "you": "あなた",
+      "ai": "AI",
+      "thinking": "考え中...",
+      "placeholder": "編集を依頼...",
+      "send": "送信"
+    },
+    "promptBar": {
+      "placeholder": "チャットでアプリをビルド...",
+      "clearInput": "入力をクリア",
+      "selectModel": "モデルを選択",
+      "selectAiModel": "AI モデルを選択",
+      "free": "無料",
+      "usePlan": "plan.md を使用",
+      "enhancePrompt": "プロンプトを強化",
+      "expandEditor": "エディタを展開",
+      "expandPromptEditor": "プロンプトエディタを展開",
+      "create": "作成",
+      "editPrompt": "プロンプトを編集",
+      "enhanceWithAi": "AI で強化",
+      "charCount": "{count} 文字",
+      "undo": "元に戻す",
+      "errors": {
+        "rateLimit": "リクエストが多すぎます。少し待ってもう一度お試しください。",
+        "enhancementUnavailable": "プロンプト強化を利用できません。",
+        "alreadyGood": "このプロンプトはすでに十分具体的です。"
+      }
+    },
+    "planImport": {
+      "title": "plan.md を使用",
+      "upload": "アップロード",
+      "charCount": "{count} 文字",
+      "placeholder": "ここに plan.md を貼り付け...",
+      "textareaAria": "Markdown プランの内容",
+      "cancel": "キャンセル",
+      "startBuild": "ビルドを開始"
+    },
+    "filesPanel": {
+      "confirmDelete": "{name} を削除しますか？",
+      "filePlaceholder": "file-name.tsx",
+      "folderPlaceholder": "folder-name",
+      "newFile": "新規ファイル",
+      "newFolder": "新規フォルダ",
+      "rename": "名前を変更",
+      "delete": "削除",
+      "projectFiles": "プロジェクトファイル",
+      "documentation": "ドキュメント",
+      "emptyTitle": "ファイルはまだありません",
+      "emptyBody": "ビルド後にここにファイルが表示されます。"
+    },
+    "completionCard": {
+      "ready": "準備完了"
+    }
+  },
+  "gallery": {
+    "metadata": {
+      "title": "ギャラリー",
+      "description": "コミュニティが作成したアプリを閲覧できます。プレビュー、フォーク、または任意のプロジェクトを出発点として活用できます。",
+      "breadcrumbs": {
+        "home": "ホーム",
+        "gallery": "ギャラリー"
+      }
+    },
+    "hero": {
+      "title": "ギャラリー",
+      "subtitle": "コミュニティが作成したアプリです。閲覧、プレビューし、任意のプロジェクトを自分のビルドの出発点として活用できます。"
+    },
+    "search": {
+      "placeholder": "プロジェクトを検索...",
+      "aria": "ギャラリープロジェクトを検索"
+    },
+    "sort": {
+      "aria": "プロジェクトを並べ替え",
+      "recent": "新着",
+      "views": "閲覧数順",
+      "forks": "フォーク数順"
+    },
+    "filters": {
+      "openAria": "プロジェクトを絞り込み",
+      "tagPlaceholder": "タグで絞り込み...",
+      "allProjects": "すべてのプロジェクト",
+      "groupAria": "タグで絞り込み",
+      "showAllAria": "すべてのプロジェクトを表示",
+      "all": "すべて",
+      "byTagAria": "{tag} で絞り込み"
+    },
+    "results": {
+      "project": "{count, plural, other {プロジェクト}}",
+      "count": "{formattedCount} {countLabel}",
+      "tagged": "「{tag}」でタグ付け",
+      "matching": "「{search}」に一致"
+    },
+    "empty": {
+      "title": "プロジェクトはまだありません",
+      "description": "ワークスペースで何かを作成し、コミュニティに公開しましょう。",
+      "filteredTitle": "一致するプロジェクトはありません",
+      "filteredDescription": "検索条件を変えるか、フィルターをクリアしてください。"
+    },
+    "actions": {
+      "clearFilters": "フィルターをクリア",
+      "buildSomething": "何か作る",
+      "loadMore": "さらに読み込む"
+    },
+    "card": {
+      "useAsTemplate": "テンプレートとして使用"
+    },
+    "trustBadges": {
+      "source": "ソースコード付き",
+      "sourceTooltip": "ギャラリーのすべてのプロジェクトに完全なソースコードが含まれています。テンプレートとして使うか、ワークスペースからエクスポートできます。",
+      "sast": "SAST 通過",
+      "sastTooltip": "公開前に自動セキュリティパターンスキャンを通過しました",
+      "publisher": "認証済みパブリッシャー",
+      "publisherTooltip": "パブリッシャーの本人確認済み",
+      "scaffold": "既知のスキャフォールド",
+      "scaffoldTooltip": "{scaffold} スキャフォールドを基にビルド"
+    },
+    "notifications": {
+      "forkFailedTitle": "フォークに失敗しました",
+      "unknownError": "不明なエラー"
+    },
+    "detail": {
+      "metadata": {
+        "title": "プロジェクト {id}",
+        "description": "オープンソースのAIアプリビルダー Codebase で作成されたアプリです。プレビュー、フォーク、または出発点として活用できます。"
+      },
+      "breadcrumbs": {
+        "home": "ホーム",
+        "gallery": "ギャラリー",
+        "project": "プロジェクト"
+      },
+      "structuredData": {
+        "projectName": "Codebase プロジェクト {id}"
+      },
+      "actions": {
+        "gallery": "ギャラリー",
+        "backToGallery": "ギャラリーに戻る",
+        "useAsTemplate": "テンプレートとして使用"
+      },
+      "notFound": {
+        "title": "プロジェクトが見つかりません"
+      },
+      "notifications": {
+        "forkFailedTitle": "フォークに失敗しました",
+        "unknownError": "不明なエラー"
+      }
+    }
+  },
+  "templates": {
+    "metadata": {
+      "title": "テンプレート",
+      "description": "本番運用に対応したアプリテンプレート。スターターを選んでカスタマイズし、数分でリリースできます。"
+    },
+    "tabs": {
+      "community": "コミュニティテンプレート",
+      "yours": "あなたのテンプレート"
+    },
+    "hero": {
+      "title": "テンプレートから始める",
+      "subtitle": "コミュニティが作成した本番品質のアプリ、コンポーネント、スターターを発見できます。"
+    },
+    "search": {
+      "placeholder": "テンプレートを検索..."
+    },
+    "sections": {
+      "categories": "カテゴリ",
+      "featured": "注目のテンプレート",
+      "allTemplates": "すべてのテンプレート",
+      "keyFeatures": "主な機能"
+    },
+    "categories": {
+      "all": "すべて",
+      "landing-page": "ランディングページ",
+      "dashboard": "ダッシュボード",
+      "e-commerce": "Eコマース",
+      "saas": "SaaS",
+      "portfolio": "ポートフォリオ",
+      "ai-chat": "AI／チャット",
+      "blog": "ブログ",
+      "productivity": "生産性",
+      "game": "ゲーム",
+      "internal-tool": "社内ツール",
+      "documentation": "ドキュメント",
+      "api": "API",
+      "social": "ソーシャル",
+      "web3": "Web3"
+    },
+    "complexity": {
+      "beginner": "初級",
+      "intermediate": "中級",
+      "advanced": "上級"
+    },
+    "sort": {
+      "trending": "トレンド",
+      "newest": "新着"
+    },
+    "actions": {
+      "browseAll": "すべて見る",
+      "quickBuild": "クイックビルド",
+      "use": "使用",
+      "useTemplate": "テンプレートを使用",
+      "viewDetails": "詳細を見る",
+      "getStarted": "始める",
+      "createProject": "プロジェクトを作成"
+    },
+    "counts": {
+      "templates": "{formattedCount} {count, plural, other {テンプレート}}",
+      "forks": "{formattedCount} {count, plural, other {フォーク}}",
+      "files": "{formattedCount} {count, plural, other {ファイル}}",
+      "tools": "{formattedCount} {count, plural, other {ツール}}"
+    },
+    "price": {
+      "free": "無料"
+    },
+    "badges": {
+      "verified": "認証済み"
+    },
+    "empty": {
+      "filtered": "フィルター条件に一致するテンプレートはありません。検索条件やカテゴリを変えてお試しください。"
+    },
+    "yourTemplates": {
+      "title": "あなたのテンプレート",
+      "subtitle": "再利用可能なテンプレートとして公開したプロジェクトです。",
+      "signInDescription": "サインインして自分のテンプレートを作成・管理しましょう。",
+      "emptyTitle": "まだテンプレートを公開していません。",
+      "emptyDescription": "プロジェクトを作成し、設定でテンプレートに指定するとコミュニティと共有できます。"
+    },
+    "notifications": {
+      "usingTitle": "「{title}」を使用中",
+      "usingMessage": "テンプレートでワークスペースを開いています...",
+      "quickBuildingTitle": "「{title}」をクイックビルド中",
+      "quickBuildingMessage": "ビルドをすぐに開始しています...",
+      "linkCopiedTitle": "リンクをコピーしました",
+      "linkCopiedMessage": "テンプレートのリンクをクリップボードにコピーしました。"
+    },
+    "detail": {
+      "metadata": {
+        "notFoundTitle": "テンプレートが見つかりません",
+        "notFoundDescription": "お探しのテンプレートは存在しません。"
+      },
+      "breadcrumbs": {
+        "home": "ホーム"
+      },
+      "notFound": {
+        "title": "テンプレートが見つかりません",
+        "description": "テンプレート「{slug}」は存在しません。"
+      },
+      "actions": {
+        "backToTemplates": "テンプレートに戻る",
+        "report": "報告",
+        "like": "いいね",
+        "unlike": "いいねを取り消す",
+        "copied": "コピーしました！",
+        "copyFileContent": "ファイル内容をコピー",
+        "copyFilePath": "ファイルパスをコピー",
+        "copyLink": "リンクをコピー",
+        "shareOnX": "X で共有",
+        "shareOnFacebook": "Facebook で共有"
+      },
+      "previewComingSoon": "プレビューは近日公開",
+      "selectFile": "プレビューするファイルを選択",
+      "lastUpdated": "最終更新：最近",
+      "stats": {
+        "files": "ファイル",
+        "stack": "スタック",
+        "complexity": "難易度",
+        "license": "ライセンス",
+        "licenseValue": "MIT · 無料"
+      },
+      "sections": {
+        "about": "概要",
+        "included": "含まれるもの",
+        "files": "ファイル（{formattedCount}）",
+        "tags": "タグ",
+        "share": "共有",
+        "related": "関連テンプレート"
+      }
+    },
+    "untitled": "無題",
+    "author": {
+      "codebaseTeam": "Codebase チーム"
+    },
+    "preview": {
+      "todo": {
+        "title": "マイタスク",
+        "add": "+ 追加",
+        "filters": [
+          "すべて",
+          "実行中",
+          "完了"
+        ],
+        "tasks": [
+          {
+            "title": "ランディングページのデザイン",
+            "priority": "🔴"
+          },
+          {
+            "title": "API ドキュメントを作成",
+            "priority": "🟡"
+          },
+          {
+            "title": "CI/CD のセットアップ",
+            "priority": "🟢"
+          },
+          {
+            "title": "ユーザーテスト",
+            "priority": "🟡"
+          }
+        ]
+      }
+    },
+    "items": {
+      "saas-landing": {
+        "title": "SaaS ランディングページ",
+        "description": "ヒーロー、機能グリッド、価格表、お客様の声、CTA フッターを備えたモダンなランディングページ。",
+        "longDescription": "セマンティック HTML、モダン CSS（カスタムプロパティ、グリッド、フレックスボックス）、バニラ JavaScript で作られた洗練された本番品質の SaaS 製品ランディングページ。アニメーション付き CTA を備えたグラデーションヒーロー、ホバーリフトアイコン付き 3 カラム機能グリッド、3 ティア（Free、Pro、Enterprise）のレスポンシブ価格表、自動回転するお客様の声カルーセル、フッターのニュースレター登録、スムーススクロールナビ、モバイル対応ハンバーガーメニュー、内蔵のダーク／ライトモード切り替えを含みます。コピーと色を差し替えるだけですぐにリリース可能。",
+        "features": [
+          "レスポンシブヒーローセクション",
+          "価格表（3 ティア）",
+          "お客様の声カルーセル",
+          "ダーク／ライトモード",
+          "モバイルハンバーガーメニュー",
+          "スムーススクロールナビ",
+          "ニュースレター登録",
+          "グラデーションアニメーション"
+        ]
+      },
+      "analytics-dashboard": {
+        "title": "アナリティクスダッシュボード",
+        "description": "メトリクスカード、チャート、フィルタ可能なデータテーブル、サイドバーナビを備えたデータドリブンなダッシュボード。",
+        "longDescription": "アイコンナビ付き折りたたみサイドバー、スパークラインチャートを埋め込んだ 4 つの KPI 統計カード、グラデーション塗りのエリアチャート、棒グラフ比較ビュー、検索・フィルタ・並べ替え・ページネーション対応のデータテーブル、期間ベース分析用の日付範囲ピッカー、CSV エクスポートボタンを備えた包括的なアナリティクスダッシュボード。データ可視化に Chart.js、レイアウトにレスポンシブ CSS グリッドを使用。SaaS 管理画面、アナリティクスツール、社内レポートに最適。",
+        "features": [
+          "4 つの KPI 統計カード",
+          "エリア＆棒グラフ",
+          "ページネーション付きデータテーブル",
+          "折りたたみサイドバー",
+          "日付範囲ピッカー",
+          "CSV エクスポート",
+          "Chart.js 連携",
+          "レスポンシブグリッドレイアウト"
+        ]
+      },
+      "kanban-board": {
+        "title": "カンバンボード",
+        "description": "カラム、カード作成、優先度ラベルを備えたインタラクティブなドラッグ＆ドロップタスクボード。",
+        "longDescription": "カラム間のドラッグ＆ドロップ式タスク管理に対応した、完全インタラクティブなカンバンボード。3 つのデフォルトカラム（To Do、進行中、完了）、タイトル・説明・優先度・担当者フィールドを持つモーダルでの新規タスク追加、カラーラベル付き優先度（低、中、高、緊急）、カラム別タスク数、モバイルでスタックするレスポンシブカラムレイアウト、ブラウザ更新後もタスクが残るローカルストレージ保存を備えています。",
+        "features": [
+          "ドラッグ＆ドロップ",
+          "3 つのデフォルトカラム",
+          "優先度カラーラベル",
+          "タスク追加モーダル",
+          "ローカルストレージ保存",
+          "タスクカウントバッジ",
+          "レスポンシブレイアウト"
+        ]
+      },
+      "ecommerce-storefront": {
+        "title": "Eコマースストアフロント",
+        "description": "検索、フィルター、ショッピングカートサイドバー、チェックアウトフローを備えた商品カタログ。",
+        "longDescription": "カード（画像、タイトル、価格、評価）を表示するレスポンシブな商品グリッド、カテゴリサイドバーフィルター、価格帯フィルター、オートコンプリート付き検索、数量コントロールと注文合計を備えたスライドアウト式カートサイドバー、画像ギャラリー付き商品詳細モーダル、請求／配送セクションと注文サマリーを備えたマルチステップチェックアウトフォームを含む完全な Eコマースストアフロント。レスポンシブグリッドはビューポートに応じて 1〜4 カラムで切り替わります。",
+        "features": [
+          "商品グリッド",
+          "カテゴリフィルター",
+          "カートサイドバー",
+          "チェックアウトフォーム",
+          "オートコンプリート検索",
+          "商品詳細モーダル",
+          "価格帯フィルター",
+          "レスポンシブグリッド"
+        ]
+      },
+      "developer-portfolio": {
+        "title": "デベロッパーポートフォリオ",
+        "description": "プロジェクトグリッド、自己紹介、スキルプログレスバー、お問い合わせフォームを備えた個人ポートフォリオ。",
+        "longDescription": "名前、肩書き、ソーシャルリンクを掲載したヒーロー、自己紹介セクション、アニメーション付きプログレスバー入りスキルグリッド、スクリーンショットを表示する詳細モーダル付きプロジェクトショーケース（メイソンリーまたはグリッドレイアウト）、クライアント側バリデーション付きお問い合わせフォーム、スクロールに連動したセクションアニメーション、内蔵ダークモード、各セクションへのスムーススクロールナビを備えた、洗練されたデベロッパーポートフォリオサイト。",
+        "features": [
+          "ヒーローセクション",
+          "スキルグリッド",
+          "プロジェクトショーケース",
+          "お問い合わせフォーム",
+          "スムーススクロール",
+          "ダークモード",
+          "スクロールアニメーション",
+          "ソーシャルリンク"
+        ]
+      },
+      "chat-interface": {
+        "title": "チャットインターフェース",
+        "description": "メッセージ履歴、入力中インジケーター、アバター、ルームサイドバーを備えたリアルタイムチャット UI。",
+        "longDescription": "送信者／受信者のメッセージバブル、跳ねるドットアニメーションの入力中インジケーター、ユーザーアバターシステム、絵文字対応のメッセージ入力、タイムスタンプのグルーピング（今日、昨日）、オンライン／オフラインステータス、チャンネル切り替え用ルームサイドバー、ファイル添付プレースホルダー、最新メッセージへの自動スクロールを備えたリアルタイムチャットアプリ UI。WebSocket 対応のクリーンなアーキテクチャ。",
+        "features": [
+          "メッセージバブル",
+          "入力中インジケーター",
+          "ユーザーアバター",
+          "ルームサイドバー",
+          "自動スクロール",
+          "絵文字対応",
+          "オンライン状態",
+          "ファイル添付"
+        ]
+      },
+      "admin-panel": {
+        "title": "管理パネル",
+        "description": "CRUD テーブル、ユーザー管理、ロール制御、設定を備えたフル機能の管理パネル。",
+        "longDescription": "統計を表示するダッシュボード概要、検索・フィルター・ページネーション付きユーザー管理テーブル、権限トグル付きロールベースアクセス UI、ユーザーの作成／編集／削除モーダル、トグルとフォームフィールドを備えた設定ページ、アクティビティログテーブル、ネスト型ナビ付きサイドバー、パンくずナビ、トースト通知を備えた包括的な管理パネル。社内ツールや管理インターフェースの構築に最適。",
+        "features": [
+          "ユーザー CRUD テーブル",
+          "ロールベースアクセス UI",
+          "アクティビティログ",
+          "設定ページ",
+          "ネスト型サイドバーナビ",
+          "パンくず",
+          "トースト通知",
+          "検索＆フィルター"
+        ]
+      },
+      "blog-cms": {
+        "title": "ブログ／CMS",
+        "description": "記事一覧、カテゴリ、読了時間、著者プロフィールを備えたコンテンツ主導型ブログ。",
+        "longDescription": "ヒーロー記事を備えた記事一覧、カテゴリフィルターサイドバー、美しいタイポグラフィの記事詳細ビュー、見出しから自動生成される目次、著者プロフィールカード、関連記事セクション、読了時間の見積もり、ソーシャル共有ボタン、レスポンシブなタイポグラフィスケールを備えた、読みやすさ重視のクリーンなブログ。Markdown レンダリングで簡単に執筆できます。",
+        "features": [
+          "記事一覧",
+          "カテゴリフィルター",
+          "目次",
+          "著者プロフィール",
+          "読了時間",
+          "ソーシャル共有",
+          "関連記事",
+          "レスポンシブタイポグラフィ"
+        ]
+      },
+      "quiz-game": {
+        "title": "クイズ／トリビアゲーム",
+        "description": "スコアリング、タイマー、複数選択、結果分析を備えたインタラクティブなクイズ。",
+        "longDescription": "カテゴリ選択付きウェルカム画面、複数選択肢の問題表示、アニメーション付きプログレスバーと問題カウンタ、問題ごとに設定可能なタイマー、カラーハイライトによる正誤フィードバックアニメーション、リアルタイムのスコア追跡、カテゴリ別の正答率を表示する結果サマリー、再挑戦オプション、ローカルストレージで保存されるハイスコアを備えた、魅力的なインタラクティブクイズアプリ。",
+        "features": [
+          "問題表示",
+          "スコア追跡",
+          "タイマー",
+          "結果サマリー",
+          "ハイスコア保存",
+          "カテゴリ選択",
+          "プログレスバー",
+          "フィードバックアニメーション"
+        ]
+      },
+      "form-builder": {
+        "title": "フォームビルダー",
+        "description": "フィールドタイプ、バリデーションルール、ライブプレビューを備えたドラッグ＆ドロップフォームビルダー。",
+        "longDescription": "フィールドパレット（テキスト、メール、数値、日付、セレクト、チェックボックス、ラジオ、テキストエリア）、ドラッグ＆ドロップ式フィールド配置、ラベル・プレースホルダー・必須・カスタムバリデーションルールを設定するフィールド設定パネル、分割ペインでのライブフォームプレビュー、入力データを表示する送信プレビュー、JSON スキーマとしてのフォームエクスポート、レスポンシブフォームレイアウト、バリデーションエラー表示システムを備えたビジュアルフォームビルダー。",
+        "features": [
+          "ドラッグ＆ドロップフィールド",
+          "フィールド設定パネル",
+          "ライブプレビュー",
+          "JSON エクスポート",
+          "バリデーション",
+          "複数のフィールドタイプ",
+          "レスポンシブレイアウト",
+          "送信プレビュー"
+        ]
+      },
+      "realtime-monitor": {
+        "title": "リアルタイムダッシュボード",
+        "description": "ストリーミングチャート、ゲージ、アラートフィードを備えたライブ更新型監視ダッシュボード。",
+        "longDescription": "WebSocket シミュレーションのデータフィードを使用するライブ更新型監視ダッシュボード。アニメーション付きライブメトリクスカウンタ、ストリーミングデータを描画するリアルタイムラインチャート、赤／緑／黄の健全性インジケーター付きサーバーステータスグリッド、重大度別アラート／通知フィード、アニメーション付きシステムリソースゲージ（CPU、メモリ、ディスク）、稼働率表示、自動更新間隔コントロール（1 秒、5 秒、30 秒）、再接続ロジック付き接続ステータスインジケーターを備えています。",
+        "features": [
+          "ライブカウンタ",
+          "ストリーミングチャート",
+          "健全性インジケーター",
+          "システムゲージ",
+          "アラートフィード",
+          "自動更新コントロール",
+          "稼働率表示",
+          "再接続ロジック"
+        ]
+      },
+      "docs-site": {
+        "title": "ドキュメントサイト",
+        "description": "サイドバーナビ、検索、コードブロック、バージョンセレクターを備えたクリーンなドキュメントサイト。",
+        "longDescription": "セクションとサブページを持つ折りたたみ可能なサイドバーナビ、コマンドパレット検索（⌘K）、シンタックスハイライト付き Markdown コンテンツエリア、コードブロックのコピー ボタン、ページ見出しから生成される目次サイドバー、前後ページナビゲーション、バージョンセレクタードロップダウン、ダーク／ライトモード切り替え、モバイル対応ハンバーガーナビ付きレスポンシブレイアウトを備えた、クリーンでプロフェッショナルなドキュメントサイト。",
+        "features": [
+          "サイドバーナビゲーション",
+          "検索（⌘K）",
+          "コードハイライト",
+          "コードコピー ボタン",
+          "ダーク／ライトモード",
+          "バージョンセレクター",
+          "前後ページナビ",
+          "モバイルナビ"
+        ]
+      },
+      "saas-starter": {
+        "title": "SaaS スターター",
+        "description": "認証、ダッシュボード、設定、課金 UI を備えた完全な SaaS アプリケーションシェル。",
+        "longDescription": "ログイン／サインアップ認証フロー、サイドバーナビ付きメインダッシュボード、プロフィール・チーム・課金タブを持つ設定ページ、プランティアと利用量メーターを表示する課金／サブスクリプション UI、トーストとドロップダウンを備えた通知センター、パンくずナビ、レスポンシブレイアウトを含む完全な SaaS アプリスターター。模擬認証ステートマシン、保護されたルート構造、チーム招待フローを含みます。あらゆる SaaS 製品の基盤に最適 — ビジネスロジックを追加するだけ。",
+        "features": [
+          "認証フロー（ログイン／サインアップ）",
+          "サイドバー付きダッシュボード",
+          "設定ページ",
+          "課金／サブスクリプション UI",
+          "チーム管理",
+          "通知センター",
+          "保護されたルート",
+          "レスポンシブレイアウト"
+        ]
+      },
+      "todo-app": {
+        "title": "Todo アプリ",
+        "description": "カテゴリ、優先度、期限、ローカル保存を備えたクリーンなタスク管理アプリ。",
+        "longDescription": "タイトル、説明、優先度（低、中、高）、期限、カテゴリタグ付きでタスクを作成できる、美しくデザインされた Todo アプリ。インライン編集、ドラッグでの並べ替え、一括操作（すべて完了、完了済みを削除）、検索／フィルターバー、カテゴリ別グルーピング、プログレスリング付き完了統計、ローカルストレージ保存を含みます。パワーユーザー向けにキーボードショートカット（Ctrl+N で新規タスク、Ctrl+F で検索）。ダーク／ライトモード対応。",
+        "features": [
+          "タスク CRUD",
+          "優先度",
+          "期限",
+          "カテゴリタグ",
+          "ドラッグで並べ替え",
+          "検索＆フィルター",
+          "進捗統計",
+          "ローカルストレージ"
+        ]
+      },
+      "rest-api-starter": {
+        "title": "REST API スターター",
+        "description": "エンドポイント一覧、リクエストビルダー、レスポンスビューアーを備えたインタラクティブな API エクスプローラー。",
+        "longDescription": "リソース別（Users、Products、Orders）にグループ化されたエンドポイント一覧、メソッドセレクター（GET、POST、PUT、DELETE）、URL パラメーター、ヘッダーエディター、シンタックスハイライト付き JSON ボディエディターを持つリクエストビルダー、ステータスコード・応答時間・ヘッダー・整形済み JSON ボディを表示するレスポンスビューアーを備えた、ビジュアル REST API スターター兼ドキュメントツール。cURL エクスポート、リクエスト履歴、設定可能な遅延でリアルなレスポンスを返すモックサーバーを含みます。",
+        "features": [
+          "エンドポイントエクスプローラー",
+          "リクエストビルダー",
+          "レスポンスビューアー",
+          "メソッドセレクター",
+          "JSON ボディエディター",
+          "cURL エクスポート",
+          "リクエスト履歴",
+          "モックサーバー"
+        ]
+      },
+      "product-launch": {
+        "title": "製品ローンチ／ウェイトリスト",
+        "description": "メールキャプチャ、進捗バー、ソーシャルプルーフを備えたローンチカウントダウンページ。",
+        "longDescription": "ローンチ日へのカウントダウンタイマー、バリデーションと成功状態を備えたアニメーション付きメールキャプチャフォーム、目標に対する登録数を示すウェイトリスト進捗バー、登録者数とお客様の声を含むソーシャルプルーフセクション、表示アニメーション付き機能ティーザーカード、ソーシャル共有ボタン、早期アクセスティア（Free vs ファウンディングメンバー）の説明、スムーススクロールセクションを備えた完全レスポンシブなシングルページレイアウトを持つ、洗練された製品ローンチ／ウェイトリストランディングページ。",
+        "features": [
+          "カウントダウンタイマー",
+          "メールキャプチャフォーム",
+          "ウェイトリスト進捗バー",
+          "ソーシャルプルーフセクション",
+          "機能ティーザー",
+          "ソーシャル共有",
+          "早期アクセスティア",
+          "レスポンシブレイアウト"
+        ]
+      },
+      "weather-dashboard": {
+        "title": "天気ダッシュボード",
+        "description": "都市検索、5 日間予報、アニメーション付き天気アイコンを備えた天気アプリ。",
+        "longDescription": "オートコンプリート付き都市検索、アニメーション付き天気アイコン（太陽、雲、雨、雪）を表示する現在の天候、°C／°F 切り替え可能な気温、湿度、風速・風向、UV 指数、日々の最高／最低気温を表示する 5 日間予報ストリップ、毎時の気温チャート、ビジュアルアーチ付き日の出／日の入り時刻、ワンクリックで切り替え可能な最近検索した都市リストを備えた美しい天気ダッシュボード。任意の都市に対して現実的なデータを返す模擬天気 API を使用。",
+        "features": [
+          "都市検索",
+          "現在の天候",
+          "アニメーション付き天気アイコン",
+          "5 日間予報",
+          "毎時チャート",
+          "気温単位切り替え",
+          "日の出／日の入りアーチ",
+          "最近の都市"
+        ]
+      },
+      "photography-portfolio": {
+        "title": "写真ポートフォリオ",
+        "description": "ライトボックス、カテゴリ、EXIF 表示を備えたメイソンリーグリッドギャラリー。",
+        "longDescription": "レスポンシブなメイソンリーグリッドレイアウト、キーボード操作（矢印キー、Esc）対応の全画面ライトボックス、カテゴリフィルター（風景、ポートレート、ストリート、建築）、ブラーアッププレースホルダー付き画像の遅延読み込み、EXIF 情報表示（カメラ、レンズ、絞り、ISO、シャッター速度）、写真家プロフィール付きカスタマイズ可能な About ページ、クライアントロゴバー、お問い合わせフォーム、Instagram スタイルのホバー効果（タイトルとカテゴリ表示）を備えた、見事な写真ポートフォリオ。",
+        "features": [
+          "メイソンリーグリッド",
+          "ライトボックスビューアー",
+          "カテゴリフィルター",
+          "EXIF 表示",
+          "遅延読み込み",
+          "About ページ",
+          "お問い合わせフォーム",
+          "ホバー効果"
+        ]
+      },
+      "markdown-blog": {
+        "title": "Markdown ブログ",
+        "description": "Markdown レンダリング、タグ、RSS 対応構造を備えたシンプルな個人ブログ。",
+        "longDescription": "Markdown 主体の執筆向けに作られた、クリーンでミニマリストな個人ブログ。日付、読了時間、タグバッジを備えた記事一覧、シンタックスハイライト付きインライン Markdown レンダリング、自動目次生成、タグベースのフィルタリング、ソーシャルリンク付き著者カード、フローティング「先頭に戻る」ボタン、読了時間の自動算出、RSS 対応 JSON フィード構造を備えています。広いコンテンツカラムとゆとりあるタイポグラフィで読みやすさを最適化。",
+        "features": [
+          "Markdown レンダリング",
+          "コードハイライト",
+          "タグフィルタリング",
+          "目次",
+          "読了時間",
+          "著者カード",
+          "RSS 対応フィード",
+          "ミニマリストデザイン"
+        ]
+      },
+      "ai-doc-reader": {
+        "title": "AI ドキュメントリーダー",
+        "description": "ドキュメントをアップロードし、AI 駆動の Q&A インターフェースで質問できます。",
+        "longDescription": "PDF、TXT、MD ファイルに対応するドラッグ＆ドロップ式ファイルアップロードゾーン、ページナビ付きドキュメントビューアーパネル、アップロード済みコンテンツに関する質問ができるチャット式 Q&A インターフェース、ドキュメント内のソース箇所にリンクされた回答参照のハイライト、会話履歴サイドバー、自動ドキュメントサマリー生成、重要発見の抽出、Q&A セッションのエクスポートを備えた AI 駆動のドキュメントリーダー。サイズ変更可能な分割ペインレイアウト。",
+        "features": [
+          "ドラッグ＆ドロップアップロード",
+          "ドキュメントビューアー",
+          "Q&A チャットインターフェース",
+          "回答参照",
+          "会話履歴",
+          "自動要約",
+          "重要発見",
+          "分割ペインレイアウト"
+        ]
+      },
+      "product-catalog": {
+        "title": "商品カタログ",
+        "description": "カテゴリナビ、クイックビュー、比較機能を備えた閲覧専用の商品グリッド。",
+        "longDescription": "閲覧と発見に特化したクリーンな商品カタログ（カート／チェックアウトなし）。階層型カテゴリサイドバーナビ、画像・タイトル・価格・評価星付き商品グリッド、画像ギャラリーと仕様表を備えたクイックビューモーダル、商品比較機能（最大 3 製品の仕様を並列表示）、価格帯スライダー、価格／評価／新着順の並べ替え、「最近表示した商品」セクションを備えています。パンくずナビと商品数インジケーターも含まれます。",
+        "features": [
+          "カテゴリナビゲーション",
+          "商品グリッド",
+          "クイックビューモーダル",
+          "商品比較",
+          "価格帯フィルター",
+          "並べ替えコントロール",
+          "最近表示",
+          "パンくず"
+        ]
+      },
+      "crm-dashboard": {
+        "title": "CRM ダッシュボード",
+        "description": "パイプラインビュー、コンタクト、商談追跡を備えた顧客関係管理ツール。",
+        "longDescription": "ドラッグ＆ドロップ式商談パイプライン（カンバン形式：リード、見込み、提案、交渉、成約、失注）、検索・会社／ステータスフィルター・詳細ドロワー付きコンタクトテーブル、価値・会社・成約日を表示する商談カード、ステージ別パイプライン売上合計、アクティビティタイムラインフィード（電話、メール、商談）、チーム成績ランキング、コンバージョンファネルチャート・売上予測・上位アカウントを表示するダッシュボード概要を備えた B2B CRM ダッシュボード。",
+        "features": [
+          "商談パイプライン（カンバン）",
+          "コンタクト管理",
+          "アクティビティタイムライン",
+          "売上予測",
+          "コンバージョンファネル",
+          "チームランキング",
+          "商談詳細ドロワー",
+          "パイプライン合計"
+        ]
+      },
+      "multi-tenant-app": {
+        "title": "マルチテナントアプリ",
+        "description": "ワークスペース切り替え、チームロール、組織設定を備えた SaaS マルチテナントシェル。",
+        "longDescription": "ワークスペース切り替えドロップダウン、チームメンバー招待とロール管理（オーナー、管理者、メンバー、ビューアー）、ワークスペース別課金を備えた組織設定パネル、ワークスペースレベルの機能フラグ、ワークスペースコンテキストインジケーター付き共有ナビレイアウト、ワークスペース横断のアクションを表示する監査ログ、ワークスペース作成ウィザード、データ分離インジケーターを備えたマルチテナント SaaS アプリシェル。チーム／組織機能を備えた B2B SaaS 製品の構築に最適。",
+        "features": [
+          "ワークスペース切り替え",
+          "チーム管理",
+          "ロールベースアクセス",
+          "組織設定",
+          "ワークスペース機能フラグ",
+          "監査ログ",
+          "作成ウィザード",
+          "ワークスペース別課金"
+        ]
+      },
+      "graphql-api-starter": {
+        "title": "GraphQL API スターター",
+        "description": "スキーマエクスプローラー、クエリビルダー、リアルタイムサブスクリプションを備えた GraphQL プレイグラウンド。",
+        "longDescription": "シンタックスハイライトとオートコンプリート付きマルチタブクエリエディター、タイプ・クエリ・ミューテーション・サブスクリプションをツリービューで表示するスキーマエクスプローラー、クエリ変数エディター、整形済み JSON と実行時間を表示するレスポンスパネル、お気に入り付きクエリ履歴、内蔵スキーマドキュメントブラウザ、ライブデータフィード付きリアルタイムサブスクリプションビューアー、HTTP ヘッダー設定を備えたインタラクティブな GraphQL プレイグラウンドを持つ GraphQL API スターター。サンプル Eコマーススキーマ付きモック GraphQL サーバーを含みます。",
+        "features": [
+          "クエリエディター",
+          "スキーマエクスプローラー",
+          "オートコンプリート",
+          "クエリ履歴",
+          "変数エディター",
+          "サブスクリプションビューアー",
+          "ドキュメントブラウザ",
+          "モック GraphQL サーバー"
+        ]
+      },
+      "social-feed": {
+        "title": "ソーシャルフィード",
+        "description": "投稿、いいね、コメント、ユーザープロフィールを備えたソーシャルメディアフィード。",
+        "longDescription": "テキスト・画像・リンクプレビュー付きスクロール可能な投稿フィード、アニメーションカウンタ付きいいね／ハートボタン、返信チェーン付きスレッドコメントシステム、文字数カウントと画像添付付き新規投稿コンポーザー、アバター・プロフィール・フォローボタン付きユーザープロフィールカード、トレンド／探索サイドバー、通知インジケーター、無限スクロールページネーションを備えた、Twitter／Instagram から着想を得たソーシャルメディアフィードアプリ。いいねの楽観的 UI 更新とクリーンな遷移アニメーションを実装。",
+        "features": [
+          "投稿フィード",
+          "いいね／ハートアニメーション",
+          "スレッドコメント",
+          "投稿コンポーザー",
+          "ユーザープロフィール",
+          "トレンドサイドバー",
+          "無限スクロール",
+          "通知"
+        ]
+      },
+      "calendar-scheduler": {
+        "title": "カレンダー／スケジューラー",
+        "description": "月／週／日表示、イベント作成、ドラッグでサイズ変更が可能なインタラクティブカレンダー。",
+        "longDescription": "月・週・日の表示、タイトル・説明・時間範囲・色ラベル・繰り返しオプション付きイベント作成モーダル、ドラッグ＆ドロップによる予定変更、ドラッグでイベント時間を伸縮、ミニ月ナビゲーター、スムーズスクロール付き今日ボタン、色分けされたイベントカテゴリ、今後のイベントを表示するサイドバーリストを備えたインタラクティブなカレンダー／スケジューラー。終日イベント、複数日にまたがるイベント、重複イベント表示にも対応。ローカルストレージ保存。",
+        "features": [
+          "月／週／日ビュー",
+          "イベント作成モーダル",
+          "ドラッグ＆ドロップ",
+          "ドラッグでサイズ変更",
+          "色分けカテゴリ",
+          "ミニ月ナビ",
+          "繰り返しイベント",
+          "ローカルストレージ"
+        ]
+      },
+      "memory-card-game": {
+        "title": "神経衰弱ゲーム",
+        "description": "カードフリップアニメーション、スコアリング、難易度、テーマを備えたカードマッチングゲーム。",
+        "longDescription": "なめらかな 3D カードフリップアニメーション、設定可能なグリッドサイズ（4×3 イージー、4×4 ミディアム、6×4 ハード）、複数のアイコンテーマ（動物、食べ物、宇宙、スポーツ）、移動回数カウンタとスター評価システム（最適手数で 3 つ星、減少）、ゲームタイマー、紙吹雪パーティクル付き勝利演出アニメーション、ローカルストレージで保存されるハイスコアランキング、リスタートボタン、マッチ済みカードのフェード効果を備えた、ビジュアル的に洗練された神経衰弱ゲーム。画面サイズに応じて適応する完全レスポンシブグリッド。",
+        "features": [
+          "カードフリップアニメーション",
+          "難易度",
+          "複数のテーマ",
+          "移動回数カウンタ",
+          "スター評価",
+          "ゲームタイマー",
+          "ハイスコア",
+          "勝利演出"
+        ]
+      },
+      "markdown-editor": {
+        "title": "Markdown エディター",
+        "description": "ツールバー、シンタックスハイライト、エクスポートを備えた分割ペイン式ライブ Markdown エディター。",
+        "longDescription": "入力に応じてリアルタイム更新されるライブプレビューパネルを備えた分割ペイン Markdown エディター。書式ツールバー（太字、斜体、見出し、リンク、画像、コードブロック、リスト、引用）、エディターパネルのシンタックスハイライト、エディターとプレビューのスクロール同期、執筆に集中できるフルスクリーンモード、文字数・単語数カウント、HTML／PDF へのエクスポート、ファイルからのインポート、すべての書式コマンドのキーボードショートカット、表挿入ダイアログを備えています。表、タスクリスト、取り消し線を含む GitHub Flavored Markdown に対応。",
+        "features": [
+          "分割ペインレイアウト",
+          "ライブプレビュー",
+          "書式ツールバー",
+          "シンタックスハイライト",
+          "スクロール同期",
+          "HTML／PDF エクスポート",
+          "キーボードショートカット",
+          "GFM 対応"
+        ]
+      },
+      "api-reference-docs": {
+        "title": "API リファレンスドキュメント",
+        "description": "エンドポイント一覧、Try-it-out、コードサンプルを備えた OpenAPI スタイルの API ドキュメント。",
+        "longDescription": "Stripe／Twilio のドキュメントを参考にした 3 カラムレイアウト（サイドバーナビ、コンテンツエリア、コードサンプル）の API リファレンスサイト。リソース別にグループ化された HTTP メソッドバッジ（GET、POST、PUT、DELETE）付きエンドポイント一覧、型・必須・説明カラムを持つパラメーターテーブル、各エンドポイントの「Try it out」インタラクティブリクエストビルダー、サンプル JSON 付きレスポンススキーマ表示、複数言語のコードサンプル（cURL、JavaScript、Python、Ruby）、API キー入力欄を備えた認証セクション、レート制限ドキュメント、変更履歴タイムラインを備えています。",
+        "features": [
+          "3 カラムレイアウト",
+          "メソッドバッジ",
+          "Try-it-out ビルダー",
+          "コードサンプル",
+          "パラメーターテーブル",
+          "レスポンススキーマ",
+          "認証セクション",
+          "変更履歴"
+        ]
+      },
+      "checkout-flow": {
+        "title": "チェックアウトフロー",
+        "description": "カート確認、配送、支払いフォーム、注文確認を備えたマルチステップチェックアウト。",
+        "longDescription": "数量調整と小計を表示するカート確認ステップ、住所オートコンプリートと配送方法選択を備えた配送情報フォーム、クレジットカード入力（カード番号書式、有効期限、CVV）と代替決済タブ（クレジットカード、PayPal、Apple Pay、暗号資産）を備えた支払いフォーム、割引コード入力・税額計算・総額を表示する注文サマリーサイドバー、注文番号と配送予定日を表示する注文確認ページ、現在／完了済み／今後のステップを示すプログレスステッパーを備えたマルチステップチェックアウトフロー。",
+        "features": [
+          "マルチステップフォーム",
+          "カート確認",
+          "配送フォーム",
+          "支払いフォーム",
+          "カード書式",
+          "割引コード",
+          "注文確認",
+          "プログレスステッパー"
+        ]
+      },
+      "devops-monitor": {
+        "title": "DevOps モニター",
+        "description": "ステータスボード、稼働率チャート、インシデントタイムラインを備えたインフラ監視。",
+        "longDescription": "各サービス（API、データベース、CDN、キュー、キャッシュ）の健全性をカラーインジケーターでリアルタイム表示するサービスステータスボード、30／60／90 日の稼働率チャート、重大度（クリティカル、警告、情報）と解決状態を持つインシデントタイムライン、ロールバックボタン付きデプロイ履歴、リソース使用率ゲージ（CPU、メモリ、ディスク、ネットワーク）、検索と重大度フィルター付きログストリームビューアー、設定可能なアラートルールを備えた DevOps インフラ監視ダッシュボード。公開ステータスページビューも含まれます。",
+        "features": [
+          "サービスステータスボード",
+          "稼働率チャート",
+          "インシデントタイムライン",
+          "デプロイ履歴",
+          "リソースゲージ",
+          "ログストリームビューアー",
+          "アラートルール",
+          "公開ステータスページ"
+        ]
+      },
+      "pomodoro-timer": {
+        "title": "ポモドーロタイマー",
+        "description": "作業／休憩サイクル、セッション履歴、環境音を備えた集中タイマー。",
+        "longDescription": "大きな円形プログレスリング、設定可能な作業（25 分）・短い休憩（5 分）・長い休憩（15 分）の長さ、自動サイクル進行（4 回の作業後に長い休憩）、日次／週次統計付きセッション履歴ログ、現在取り組んでいる内容にラベル付けできるタスクラベル入力、音量コントロール付き環境音（雨、カフェ、ホワイトノイズ）、セッション切り替え時のブラウザ通知、連続日数カウンタを備えた、美しくアニメーションするポモドーロタイマー。再生／一時停止（スペース）とスキップ（Enter）のキーボードショートカット。",
+        "features": [
+          "円形プログレスリング",
+          "作業／休憩サイクル",
+          "セッション履歴",
+          "環境音",
+          "ブラウザ通知",
+          "連続日数カウンタ",
+          "キーボードショートカット",
+          "日次統計"
+        ]
+      },
+      "nft-gallery": {
+        "title": "NFT ギャラリー",
+        "description": "ウォレット接続、トークン表示、コレクションブラウザ、メタデータを備えた NFT ショーケース。",
+        "longDescription": "模擬ウォレット接続ボタン（MetaMask、WalletConnect、Coinbase）、NFT アートワーク・名前・コレクション・ETH 建てフロアプライス・希少度ランクを表示するトークングリッド、フロアプライスチャート付きコレクションブラウザ、フルメタデータ（属性、履歴、特徴）付きトークン詳細ページ、最近の販売・送付を表示するアクティビティフィード、「マイコレクション」ポートフォリオビュー、フル解像度表示用ギャラリーライトボックスを備えた NFT ギャラリーショーケース。ダーク基調のクリプトネイティブな美学。",
+        "features": [
+          "ウォレット接続 UI",
+          "トークン表示グリッド",
+          "コレクションブラウザ",
+          "NFT メタデータ",
+          "アクティビティフィード",
+          "ポートフォリオビュー",
+          "フロアプライスチャート",
+          "ダーククリプト美学"
+        ]
+      },
+      "dao-voting": {
+        "title": "DAO 投票",
+        "description": "提案カード、得票集計、委任、定足数追跡を備えたガバナンス UI。",
+        "longDescription": "タイトル、提案者、ステータス（アクティブ、可決、否決、待機中、実行済み）、残り時間を表示する提案一覧カード、賛成・反対・棄権をアニメーション付き棒グラフで表示する詳細提案ビュー、ウォレット接続済みの「投票」ボタン付き投票インターフェース、デリゲート選択パネル、定足数進捗インジケーター、トークン保有量に基づく投票力表示、リッチテキストエディター付き提案作成フォーム、参加率と国庫残高を含むガバナンス統計概要を備えた DAO ガバナンスインターフェース。",
+        "features": [
+          "提案カード",
+          "得票集計",
+          "委任パネル",
+          "定足数追跡",
+          "投票力",
+          "提案作成",
+          "ガバナンス統計",
+          "ウォレット連携"
+        ]
+      },
+      "token-dashboard": {
+        "title": "トークンダッシュボード",
+        "description": "価格チャート、ウォレット残高、取引履歴を備えた暗号資産ポートフォリオトラッカー。",
+        "longDescription": "USD 建て総額と 24 時間変化を表示するウォレット残高概要、アイコン・名前・ティッカー・数量・価値・24 時間変化率を表示するトークン保有リスト、1H／1D／1W／1M／1Y 期間切り替え可能なインタラクティブ価格チャート、種別（送付、受取、スワップ）・ハッシュ・金額・タイムスタンプを表示する取引履歴テーブル、ステーキングと LP 残高を表示する DeFi ポジションセクション、現在のガス価格を表示するガストラッカー、ポートフォリオに含まれないトークンを追跡できるウォッチリストを備えた暗号資産ポートフォリオダッシュボード。複数ウォレットアドレスに対応。",
+        "features": [
+          "ウォレット残高概要",
+          "トークン保有リスト",
+          "価格チャート",
+          "取引履歴",
+          "DeFi ポジション",
+          "ガストラッカー",
+          "ウォッチリスト",
+          "マルチウォレット対応"
+        ]
+      },
+      "event-landing": {
+        "title": "イベントランディングページ",
+        "description": "カウントダウン、登壇者、スケジュール、登録フォームを備えたカンファレンス／イベントページ。",
+        "longDescription": "イベント名・日時・場所・開始までのライブカウントダウンタイマーを掲載したヒーロー、写真カード・名前・肩書き・会社・プロフィールモーダル付き登壇者セクション、日タブとタイムスロットカード付きスケジュール／アジェンダセクション、埋め込み地図プレースホルダーと案内付き会場セクション、価格と特典の比較を表示するチケットティアセクション（早割、一般、VIP）、スポンサーロゴグリッド、FAQ アコーディオン、参加者情報とチケット選択を含む登録フォームを備えたカンファレンス・イベントランディングページ。",
+        "features": [
+          "カウントダウンタイマー",
+          "登壇者カード",
+          "スケジュール／アジェンダ",
+          "チケットティア",
+          "登録フォーム",
+          "FAQ アコーディオン",
+          "スポンサーロゴ",
+          "会場セクション"
+        ]
+      },
+      "agency-portfolio": {
+        "title": "エージェンシーポートフォリオ",
+        "description": "ケーススタディ、チームグリッド、サービス、お客様の声を備えたデジタルエージェンシーサイト。",
+        "longDescription": "リール／ショーリール動画プレースホルダーとタグラインを掲載した大胆なヒーロー、アイコンカード付きサービスセクション（Web 開発、モバイルアプリ、ブランディング、マーケティング）、プロジェクト画像・クライアント名・業界・成果指標付きケーススタディグリッド、写真グリッド・名前・役割・ソーシャルリンク付きチームセクション、企業ロゴ付きお客様の声カルーセル、「進め方」プロセスタイムライン（発見 → デザイン → 開発 → ローンチ）、プロジェクト予算範囲セレクター付きお問い合わせフォーム、クライアントロゴバーを備えたデジタルエージェンシーポートフォリオ。",
+        "features": [
+          "ケーススタディグリッド",
+          "チームセクション",
+          "サービスカード",
+          "お客様の声",
+          "プロセスタイムライン",
+          "お問い合わせフォーム",
+          "クライアントロゴ",
+          "動画ヒーロー"
+        ]
+      }
+    }
+  },
+  "downloads": {
+    "metadata": {
+      "title": "Codebase をダウンロード — デスクトップ、モバイル、ブラウザアプリ",
+      "description": "macOS、Windows、Linux、iOS、Android、Chromium 系ブラウザ向けの Codebase ネイティブクライアント。同じアカウント、同じ API、同じチャットを、どこからでも。"
+    },
+    "breadcrumbs": {
+      "home": "ホーム",
+      "downloads": "ダウンロード"
+    },
+    "structuredData": {
+      "desktopName": "Codebase Desktop — macOS Apple Silicon",
+      "desktopDescription": "Apple Silicon Mac 向けの macOS デスクトップ QA ビルド。Codebase のチャット、ビルド、ローカルエージェント連携に対応。",
+      "extensionName": "Codebase Chat — Chrome 拡張機能",
+      "extensionDescription": "ブラウザで使える Codebase の簡単・高度なチャット。クイック確認用のポップアップと、ルーム一覧・コンポーザー・リアクションを揃えたサイドパネル。"
+    },
+    "versionMenu": {
+      "olderAria": "過去のバージョンを表示",
+      "pastVersions": "過去のバージョン",
+      "versionNotes": "{version} リリースノート",
+      "allReleaseNotes": "すべてのリリースノート"
+    },
+    "status": {
+      "available": "利用可能",
+      "comingSoon": "近日公開"
+    },
+    "hero": {
+      "badge": "ネイティブアプリ · v0.1",
+      "title": "Codebase を、あなたの場所へ。",
+      "subtitleBeforeSkills": "パッケージ済みクライアントをダウンロードするか、独自のエージェントを直接接続できます。デスクトップ、モバイル、ブラウザ、MCP、そして",
+      "subtitleAfterSkills": "ワークフローはいずれも、同じパブリック API とアカウントモデルで動作します。",
+      "releaseNoteBeforeCode": "リリースは",
+      "releaseNoteAfterCode": "として配布されます。デベロッパーモードでサイドロードしてください（手順はブラウザカードに記載）。"
+    },
+    "actions": {
+      "getChromeExtension": "Chrome 拡張機能を入手",
+      "seeAllPlatforms": "すべてのプラットフォームを見る ↓",
+      "viewSource": "ソースを見る",
+      "downloadZip": ".zip をダウンロード",
+      "source": "ソース",
+      "readApiDocs": "API ドキュメントを読む",
+      "chatReference": "チャットリファレンス",
+      "mintKey": "設定でキーを発行",
+      "apiKeyDocs": "API キーのドキュメント",
+      "chatApiReference": "チャット API リファレンス"
+    },
+    "platforms": {
+      "desktop": {
+        "title": "デスクトップ",
+        "badge": "Apple Silicon QA",
+        "description": "Codebase のチャット、ビルド、ローカルエージェント連携に特化したデスクトップ入口です。アプリを直接使うことも、MCP 対応ツールから同じアカウントと API に接続することもできます。",
+        "bullets": [
+          "ルーム、ビルド、アカウントコンテキストへの高速アクセス",
+          "ローカル IDE エージェント向けの MCP フレンドリーな受け渡し",
+          "API + SKILLS.md コンテキストでより賢いモデルを実現"
+        ],
+        "appleSilicon": "Apple Silicon .dmg",
+        "linuxAria": "Linux 用ダウンロード — パッケージ形式を選択",
+        "packageFormat": "パッケージ形式",
+        "qaNote": "デスクトップ {version} の QA ビルドは Apple Silicon 向けに利用可能です。Windows、Linux、Intel macOS は順次対応予定です。"
+      },
+      "mobile": {
+        "title": "モバイル",
+        "description": "スマートフォンやタブレットからビルドを進められます。プロンプトを記録し、進捗をレビューし、エージェントワークフローに有用なコンテキストを引き渡せます。連携の仕組みはそのままです。",
+        "bullets": [
+          "ビルドプロンプト用の音声・共有ワークフロー",
+          "ビルドの進捗、メンション、レビューポイント",
+          "同じ API + SKILLS.md の連携パス"
+        ]
+      },
+      "browser": {
+        "title": "ブラウザ拡張機能",
+        "descriptionBeforeSkills": "現在は Chrome と Edge に対応、Firefox は近日対応予定。Codebase をブラウザに取り込み、エージェントがより豊富なコンテキストを必要とするときに API、",
+        "descriptionAfterSkills": "、または MCP ワークフローと組み合わせて利用できます。",
+        "features": [
+          "イージーモード",
+          "高度なサイドパネル",
+          "エージェント対応コンテキスト"
+        ],
+        "chromeSteps": [
+          "リリースを解凍します。",
+          "chrome://extensions を開きます。",
+          "デベロッパーモードを切り替えます。",
+          "解凍済みフォルダを読み込みます。",
+          "パズルメニューからピン留めします。"
+        ],
+        "edgeSteps": [
+          "リリースを解凍します。",
+          "edge://extensions を開きます。",
+          "デベロッパーモードを切り替えます。",
+          "解凍済みフォルダを読み込みます。",
+          "拡張機能メニューからピン留めします。"
+        ]
+      },
+      "api": {
+        "title": "API + SKILLS.md",
+        "descriptionBeforeSkills": "より賢いモデルのための、永続的な統合レイヤーです。エージェントにコンパクトな",
+        "descriptionAfterSkills": "ガイドと型付き API サーフェスを与えれば、アプリと同じ機能でビルドできます。",
+        "bullets": [
+          "OpenAPI 3.1 ベースの型付き REST + SSE サーフェス",
+          "モデル側統合のための SKILLS.md インストラクション",
+          "デスクトップ、モバイル、拡張機能、MCP クライアントと併用可能"
+        ]
+      }
+    },
+    "apiKey": {
+      "title": "API キーでサインイン",
+      "descriptionBeforeScopes": "インストール後、ツールバーアイコンを右クリック → オプション。",
+      "and": "と",
+      "descriptionAfterScopes": "スコープ付きの v1 キーを貼り付けます。同じキーモデルが、API 呼び出し、MCP ブリッジ、",
+      "instructions": "インストラクションに従うエージェントワークフローで動作します。"
+    },
+    "trust": {
+      "verify": {
+        "title": "ダウンロードを検証",
+        "description": "各リリースには SHA256 チェックサムと cosign 署名が同梱されます。ネイティブアーティファクトには SLSA v1 ビルドプロベナンスも付属する予定です。"
+      },
+      "auth": {
+        "title": "ローカル限定の認証",
+        "description": "認証情報は Codebase アカウントと選択したクライアントに限定されます。サードパーティテレメトリも Cookie 共有もありません。"
+      },
+      "openSource": {
+        "title": "オープンソース",
+        "beforeLink": "クライアント表面と統合サンプルは",
+        "afterLink": "にあります。Issue と PR を歓迎します。"
+      }
+    },
+    "footer": {
+      "source": "ソース：",
+      "track": "デスクトップ、iOS、Android、Firefox の進捗は次でご確認ください："
+    }
+  },
+  "legalDocs": {
+    "notice": {
+      "title": "ドラフト — 法的助言ではありません",
+      "bodyBeforeEntity": "本書は弁護士確認中のドラフトです。条項には未入力のプレースホルダー（例：",
+      "bodyAfterEntity": "）が含まれており、最終公開前に変更される可能性があります。本バージョンを法的目的に使用しないでください。"
+    },
+    "terms": {
+      "title": "利用規約",
+      "fallbackMarkdown": "# 利用規約\n\nドラフトを利用できません。`web/content/legal/terms-of-service.draft.md` に配置される予定です。",
+      "metadata": {
+        "title": "利用規約",
+        "description": "Codebase 利用規約（弁護士確認中のドラフト）。"
+      }
+    },
+    "privacy": {
+      "title": "プライバシーポリシー",
+      "fallbackMarkdown": "# プライバシーポリシー\n\nドラフトを利用できません。`web/content/legal/privacy-policy.draft.md` に配置される予定です。",
+      "metadata": {
+        "title": "プライバシーポリシー",
+        "description": "Codebase プライバシーポリシー（弁護士確認中のドラフト）。GDPR、CCPA／CPRA、データ取り扱いについて記載しています。"
+      }
+    },
+    "dpa": {
+      "title": "データ処理に関する追加条項",
+      "fallbackMarkdown": "# データ処理に関する追加条項\n\nドラフトを利用できません。`web/content/legal/dpa.draft.md` に配置される予定です。",
+      "metadata": {
+        "title": "データ処理に関する追加条項",
+        "description": "Codebase データ処理に関する追加条項（弁護士確認中のドラフト）。"
+      }
+    }
+  },
+  "pricing": {
+    "metadata": {
+      "title": "料金",
+      "description": "オープンソース AI アプリビルダーの透明な料金体系。無料枠、月額、年額。クレジットの有効期限はありません。",
+      "breadcrumbs": {
+        "home": "ホーム",
+        "pricing": "料金"
+      }
+    },
+    "hero": {
+      "eyebrow": "料金",
+      "title": "支出を抑えて、より多くを作る。",
+      "subtitle": "Every plan is a monthly credit grant: 1 credit = $0.001 at each model's retail rate. Free covers your first builds; pick a bigger model when you want and watch the meter."
+    },
+    "beta": {
+      "badge": "v0.1.0 ベータ",
+      "aria": "v0.1.0 ベータ — ホバーで開発状況を表示",
+      "title": "現在も活発に開発中です",
+      "description": "Codebase は v0.1.0 ベータです。成長に伴って料金、ティア機能、プラットフォーム動作が変更される場合があります。「ベータ」とラベル付けされた機能はまだ完全にリリースされていません — 各機能にホバーするとステータスを確認できます。"
+    },
+    "badges": {
+      "popular": "人気",
+      "beta": "ベータ",
+      "betaAria": "{label} — ベータ、ホバーで詳細表示"
+    },
+    "promo": {
+      "title": "ファウンダープロモ",
+      "copy": "アーリーアダプターは全有料プランで 40〜50% 割引、サブスクリプションを継続する限り料金が固定されます。",
+      "copyTooltip": "クリックでコピー",
+      "copiedTooltip": "クリップボードにコピーしました",
+      "copyAria": "プロモコードをコピー",
+      "codeLabel": "コード",
+      "copied": "コピーしました！"
+    },
+    "billing": {
+      "annual": "年額",
+      "monthly": "月額",
+      "perMonth": "／月",
+      "monthlySavingsLabel": "25% 節約",
+      "annualDiscountCopy": "Save about 25% + get {annualBonusPct}% more credits with annual",
+      "discountWithCode": "コード {promoCode} で {discountPct}% 割引",
+      "billedAnnually": "年額 ${amount} で請求",
+      "billedMonthlySwitch": "月額請求 · 年額に切り替えると節約",
+      "billedAnnuallyPerSeatCompact": "年額 ${amount} で請求 · 約 ${seatPrice}／シート",
+      "billedMonthlyPerSeatCompact": "月額請求 · 約 ${seatPrice}／シート",
+      "billedAnnuallyPerSeat": "年額 ${amount} で請求 · 約 ${seatPrice}／シート",
+      "billedMonthlyPerSeat": "月額請求 · 約 ${seatPrice}／シート"
+    },
+    "metrics": {
+      "projects": "プロジェクト",
+      "unlimited": "無制限",
+      "credits": "Credits / month",
+      "builds": "≈ Builds / month"
+    },
+    "slots": {
+      "label": "ファウンダー枠",
+      "left": "残り {count}",
+      "tooltip": "このティアのファウンダー枠は {total} 中 {remaining} 残っています。埋まり次第、新規 {tierName} 加入者は通常料金になります。",
+      "aria": "ファウンダー枠の残り"
+    },
+    "tooltips": {
+      "projectsUnlimited": "Unlimited active projects. Deleting a project frees up the slot instantly.",
+      "projectsLimited": "最大 {count} 件のアクティブプロジェクト。プロジェクトを削除すると即座に枠が空きます。",
+      "credits": "Credits pay for the model tokens every build uses. 1 credit = $0.001 at each model's retail rate. Purchased credits never expire. Builds that fail final automated QA are not charged.",
+      "builds": "A typical Codebase Auto build is about {credits} credits. Larger models use more — the model table below shows each one."
+    },
+    "tiers": {
+      "free": {
+        "name": "Free",
+        "cta": "ビルドを開始",
+        "note": "まずビルド、後からアカウント。AI がビルドプランを作成したらサインアップを促します。",
+        "features": {
+          "credits": {
+            "label": "1,000 credits a month"
+          },
+          "mistakes": {
+            "label": "LLM のミスは当方負担 — 修正は無料"
+          },
+          "livePreview": {
+            "label": "ライブプレビュー"
+          },
+          "downloadSource": {
+            "label": "CLI 経由でソースをダウンロード"
+          }
+        }
+      },
+      "starter": {
+        "name": "Indie",
+        "cta": "登録する",
+        "features": {
+          "credits": {
+            "label": "2,000 credits a month"
+          },
+          "models": {
+            "label": "全モデル利用可能"
+          },
+          "deploy": {
+            "label": "ワンクリックデプロイ",
+            "wip": "ワンクリックでビルドを当社の CDN にデプロイ。コアデプロイパイプラインは接続済み、UI は活発に開発中です。"
+          }
+        }
+      },
+      "builder": {
+        "name": "Builder",
+        "cta": "登録する",
+        "features": {
+          "credits": {
+            "label": "8,000 credits a month"
+          },
+          "models": {
+            "label": "全モデル利用可能"
+          },
+          "domains": {
+            "label": "カスタムドメイン",
+            "wip": "独自ドメインを使ってビルドをデプロイ。Cloudflare + CDN インフラは稼働中、セルフサービス UI は開発中です。"
+          }
+        }
+      },
+      "pro": {
+        "name": "Pro",
+        "cta": "Pro にする",
+        "features": {
+          "credits": {
+            "label": "25,000 credits a month"
+          },
+          "domains": {
+            "label": "カスタムドメイン",
+            "wip": "独自ドメインを使用可能。インフラは稼働中、セルフサービス UI は開発中。"
+          },
+          "earlyAccess": {
+            "label": "新モデルへの早期アクセス",
+            "wip": "新規プロバイダー連携をいち早く利用可能。継続的にモデルを追加中、正式な早期アクセスプログラムは開発中。"
+          }
+        }
+      }
+    },
+    "teams": {
+      "name": "Teams",
+      "badge": "B2B 向け",
+      "description": "5 シート。共有クレジット。共有プロジェクト。一元化された請求。共にリリースする小規模チーム向けに設計 — Pro アカウント 5 つに対しておよそ月 100 ドルの節約になります。",
+      "slotsTooltip": "ファウンダー Teams 枠は {total} 中 {remaining} 残っています。埋まり次第、新規 Teams 加入者は通常料金になります。",
+      "slotsAria": "Teams ファウンダー枠の残り",
+      "cta": "Teams に登録",
+      "enterprise": "5 シート以上、SSO、またはカスタム条件が必要ですか？エンタープライズプランをご利用いただけます — お問い合わせください。",
+      "metrics": {
+        "seats": "シート",
+        "upToSeats": "最大 {count}",
+        "unlimitedShared": "無制限・共有",
+        "builds": "≈ Builds / month",
+        "credits": "Shared credits / month"
+      },
+      "tooltips": {
+        "projects": "Unlimited projects across the whole team — every seat draws from the same shared credit balance.",
+        "builds": "A typical Codebase Auto build is about {credits} credits; the whole team draws from one balance.",
+        "credits": "One shared credit balance for the whole team. Credit use varies with the model and the tokens a build consumes."
+      },
+      "features": {
+        "pro": {
+          "label": "Pro のすべて"
+        },
+        "credits": {
+          "label": "125,000 shared credits a month"
+        },
+        "workspace": {
+          "label": "共有チームワークスペース"
+        },
+        "collaboration": {
+          "label": "リアルタイム共同作業"
+        },
+        "creditPool": {
+          "label": "シート横断の共有クレジットプール"
+        },
+        "billing": {
+          "label": "一元化された請求",
+          "wip": "管理者が管理する、チーム全体の単一請求書。活発に開発中 — 現在は請求はアカウントごとに動作します。"
+        },
+        "admin": {
+          "label": "管理者制御とメンバー管理",
+          "wip": "チームメンバーの招待、削除、ロール割り当て。RBAC フレームワークは設計中、UI は活発に開発中。"
+        },
+        "audit": {
+          "label": "監査ログ",
+          "wip": "チームワークスペース全体で誰が何をいつ行ったかを表示。ロギングインフラは部分実装、管理者向けビューは開発中。"
+        },
+        "domains": {
+          "label": "カスタムドメイン",
+          "wip": "独自ドメインを使用可能。インフラは稼働中、セルフサービス UI は開発中。"
+        }
+      }
+    },
+    "payments": {},
+    "billingExplainer": {
+      "eyebrow": "請求の仕組み",
+      "title": "One balance: credits.",
+      "description": "Every build is paid for in credits by the model tokens it uses. A build starts when your balance covers that model's estimate, and builds that fail final automated QA are not charged.",
+      "rule": "Credit figures below are for a typical build (about 200k tokens in, 20k out). Your total varies with model and task.",
+      "steps": {
+        "project": {
+          "kicker": "プロジェクト",
+          "title": "あなたのアプリ",
+          "body": "あなたが作っているもの。一度作成すれば、その上で作業を続けられます。"
+        },
+        "build": {
+          "kicker": "ビルド",
+          "title": "作業セッション",
+          "body": "AI とのターンで構成される、一連の変更ラウンド。"
+        },
+        "turn": {
+          "kicker": "ターン",
+          "title": "AI とのやり取り 1 回",
+          "body": "One internal AI exchange inside a build. Its tokens are what the build's credits pay for."
+        }
+      }
+    },
+    "modelCosts": {
+      "title": "Credits per typical build",
+      "description": "Estimated credits for a typical build on each model, computed live from retail rates. Your total varies with the task.",
+      "columns": {
+        "model": "モデル",
+        "provider": "プロバイダー",
+        "credits": "Credits / typical build",
+        "tier": "ティア"
+      },
+      "tiers": {
+        "auto": "Auto",
+        "openWeight": "オープンウェイト",
+        "corporate": "コーポレート"
+      }
+    },
+    "faq": {
+      "eyebrow": "よくある質問",
+      "title": "率直な回答",
+      "items": {
+        "usage": {
+          "q": "How do projects, builds, and credits work?",
+          "a": "A project is your app. Each request starts a build, and a build is paid for in credits by the model tokens it uses (1 credit = $0.001). A typical Codebase Auto build is about 140 credits. If final automated QA fails, the build is not charged."
+        },
+        "openWeight": {
+          "q": "なぜオープンウェイトモデルはこれほど安いのですか？",
+          "a": "Two reasons. First, open-weight models like MiniMax, GLM, Qwen, and DeepSeek cost us roughly 10-20x less wholesale than Claude or GPT, and that gap flows straight through to the credits a build costs — see the live table above. Second, we don't just resell raw models — we augment the harness around each open-weight backbone to lift accuracy and output quality. The result: frontier-comparable builds without the frontier price tag."
+        },
+        "auto": {
+          "q": "Codebase Auto とは何ですか？",
+          "a": "Codebase Auto is our in-house default and the cheapest option on the platform — a typical build is about 140 credits. It smart-routes between the best-fit open-weight backbone for each task, then applies reinforcement training on our own build data to hit a consistent quality baseline. For most build tasks, Auto is the right choice."
+        },
+        "models": {
+          "q": "どのプランでも任意のモデルを使えますか？",
+          "a": "Any plan can select any model. Larger models use credits faster; a build starts only when your balance covers that model's estimate, so use the table as a comparison rather than a fixed quote."
+        },
+        "credits": {
+          "q": "クレジットを使い切るとどうなりますか？",
+          "a": "Buy a credit pack (purchased credits never expire), upgrade, or wait for the monthly reset. Existing projects remain available."
+        },
+        "mistakes": {
+          "q": "AI がミスをして、ビルドの修正を依頼する必要がある場合はどうなりますか？",
+          "a": "If final automated QA fails, the build's credits are not charged. A later request after a QA-passed build is a new build, including visual changes and redesigns."
+        },
+        "payments": {
+          "q": "支払いはどう機能しますか？"
+        },
+        "data": {
+          "q": "私のデータは安全ですか？",
+          "a": "オープンソースのプラットフォームです。プロジェクトファイルはあなたのワークスペースに留まり、当社はあなたのコードを共有も学習もしません。アカウント運用に必要な情報（請求、クレジット、認証セッション）のみ収集し、それ以上は集めません。"
+        },
+        "promo": {
+          "q": "「based」プロモコードとは何ですか？",
+          "a": "ファウンダー／アーリーアダプター向け割引です。チェックアウトでコード based を適用すると、有料プランで 40〜50% 割引になります。これは当社が磨きをかけている間に参加してくださるユーザーへの感謝です — サブスクリプションを継続する限り料金は固定されますが、解約して後から戻った場合は適用外になります。ファウンダー枠はティアごとに上限があり、満枠になると新規加入者は通常料金になります。"
+        },
+        "upgrade": {
+          "q": "ファウンダー割引を持っていますが、アップグレードしたいティアのファウンダー枠が満枠の場合は？",
+          "a": "ファウンダーステータスはティア間で持ち運べます。アップグレードまたはダウングレードしても、新しいティアでファウンダー料金を維持できます — 仮にそのティアの新規枠が既に満枠であっても問題ありません。ファウンダーステータスは特定のティア枠ではなくアカウントに紐付いています。"
+        },
+        "annualMonthly": {
+          "q": "年額と月額 — 違いは何ですか？",
+          "a": "Monthly is the default and has no annual commitment. Annual is optional: you pay the full year upfront for a lower effective monthly price and 20% more monthly credits."
+        },
+        "beta": {
+          "q": "なぜ v0.1.0 ベータなのですか？何が変わる可能性がありますか？",
+          "a": "活発に開発中であり、完成しているふりをするより率直に伝えたいと考えています。料金ティア、機能リスト、プラットフォーム動作は、何が機能するかを学ぶにつれて変わる可能性があります。有料プランをご利用中で重要な変更がある場合は、すでに支払い済みの請求期間については現在の条件を尊重し、次のサイクル前に通知します。"
+        }
+      }
+    },
+    "finalCta": {
+      "description": "最初のビルドを無料で完了。カード不要。",
+      "button": "ビルドを開始"
+    }
+  },
+  "marketing": {
+    "hero": {
+      "headlinePrimary": "伝えるだけ。組み上がるのを見る。",
+      "headlineAccent": "全行があなたのもの。",
+      "subtitle": "オープンウェイトのモデルが目の前でアプリを構築し、公開し、完全なソースコードを渡します。人はサインインし、エージェントは API を呼び出してビルドごとに USDC で支払います。アカウントは不要です。",
+      "ctaPrimary": "無料でビルドを始める",
+      "ctaSecondary": "無料の CLI コーダーを試す",
+      "ctaAgents": "エージェントとして構築？x402 でビルドごとに支払い",
+      "ctaDisclaimer": "クレジットカード不要。あなたのコードで学習しません。最初のビルドは無料です。",
+      "screenshotAlt": "売上トレンド、トラフィックソース、パフォーマンス指標を表示する高度なアナリティクスダッシュボードを示す Codebase ワークスペース"
+    },
+    "logoCloud": {
+      "eyebrow": "最高のオープンウェイトおよびコーポレートモデルを採用"
+    },
+    "features": {
+      "howItWorks": {
+        "eyebrow": "仕組み",
+        "title": "3 つのステップ。セットアップ不要。",
+        "stepLabel": "ステップ {step}",
+        "items": {
+          "describe": {
+            "title": "説明する",
+            "description": "AI に何を作りたいか伝えるだけ。テキストでも音声でも、コードは不要です。"
+          },
+          "watch": {
+            "title": "ビルドを見守る",
+            "description": "AI がコードを書き、ファイルを作成し、リアルタイムでライブプレビューを表示します。"
+          },
+          "iterate": {
+            "title": "繰り返してリリース",
+            "description": "プレーンな言葉で変更を依頼。準備ができたらソースをダウンロードまたはデプロイ。"
+          }
+        }
+      },
+      "grid": {
+        "eyebrow": "機能",
+        "title": "リリースに必要なすべて",
+        "items": {
+          "openModels": {
+            "title": "オープンウェイトモデル",
+            "description": "MiniMax、GLM、Qwen、DeepSeek — トップに匹敵するモデルを、わずかなコストで。"
+          },
+          "livePreview": {
+            "title": "ライブプレビュー",
+            "description": "アプリが形になっていく様子をリアルタイムで確認。あらゆるファイル、変更を即座にプレビュー。"
+          },
+          "edits": {
+            "title": "対話形式の編集",
+            "description": "「ヘッダーを固定して」「ダークモードを追加」 — 変えたいことを言うだけ。"
+          },
+          "stack": {
+            "title": "あらゆる技術スタック",
+            "description": "バニラ HTML、React、Vue、Svelte、TypeScript — AI が最適なものを選ぶか、あなたが指定。"
+          },
+          "data": {
+            "title": "データはあなたのもの",
+            "description": "オープンソース。テレメトリなし。コードでの学習なし。データを当社が見ることはありません。"
+          },
+          "gallery": {
+            "title": "コミュニティギャラリー",
+            "description": "コミュニティの実プロジェクトを閲覧・フォーク。動作するテンプレートから始められます。"
+          }
+        }
+      },
+      "comparison": {
+        "eyebrow": "なぜ Codebase か",
+        "title": "違いをもって作られた",
+        "subtitle": "ベンダーロックインなし。ひもなし。",
+        "columns": {
+          "feature": "機能",
+          "others": "他社"
+        },
+        "values": {
+          "eightProviders": "8 以上のプロバイダー",
+          "singleVendor": "単一ベンダー",
+          "alwaysFree": "常に無料",
+          "paidPlans": "有料プラン",
+          "none": "なし",
+          "yes": "あり"
+        },
+        "rows": {
+          "openModels": {
+            "feature": "オープンウェイトモデル",
+            "usDetail": "DeepSeek、Qwen、GLM などのオープンウェイト LLM 上で動作。重みを検査し、挙動を監査し、必要なら自社ホストできます。",
+            "themDetail": "クローズドな専有モデルのみ。何が動いているか確認できず、自社ホストもできません。"
+          },
+          "modelChoice": {
+            "feature": "モデルの選択肢",
+            "usDetail": "Anthropic、OpenAI、Google、Groq、MiniMax、Z.AI、Qwen、vLLM から選択可能。自動フォールバックが障害を回避し、ビルドが続行します。",
+            "themDetail": "Bolt は Claude、v0 は OpenAI、Lovable は Anthropic にロック。1 プロバイダーの障害があなたの障害になります。"
+          },
+          "cliDownload": {
+            "feature": "Codebase CLI ソースダウンロード",
+            "usDetail": "Codebase CLI は無料でインストール・利用可能。プロジェクトをクローンし、オフライン実行、ターミナルからビルドを自動化 — アカウント不要。",
+            "themDetail": "ソースのエクスポートは通常有料ティアの先。コードを取り出させてくれないプラットフォームもあります。"
+          },
+          "openSource": {
+            "feature": "オープンソースのプラットフォーム",
+            "usDetail": "プラットフォーム自体が GitHub で公開されています。コードベースを監査、自社ホスト、独自にフォークも可能です。",
+            "themDetail": "クローズドソース。ビルドを動かしているもの、プロンプトの扱い方、挙動の理由を確認できません。"
+          },
+          "lockIn": {
+            "feature": "ベンダーロックイン",
+            "usDetail": "標準的な React、Next.js、Web 出力。Vercel、Netlify、自社サーバーなど、任意のホストにデプロイ可能。専有ランタイムなし。",
+            "themDetail": "プロジェクトはベンダーのクラウドとフォーマット内に存在。移行はスクリーンショットからの再構築を意味します。"
+          },
+          "governed": {
+            "feature": "コミュニティ主導のガバナンス",
+            "usDetail": "ロードマップ、機能優先度、プラットフォームの決定はオープンに形作られます。コントリビューターやパワーユーザーに発言権があります。",
+            "themDetail": "投資家のために最適化する単一企業が、密室で製品の方向性を決定します。"
+          },
+          "voice": {
+            "feature": "音声入力",
+            "usDetail": "ハンズフリーでプロンプトを口述。Web Speech API でコンポーザーに直接組み込み — 拡張機能や追加セットアップ不要。",
+            "themDetail": "入力のみ。Bolt、v0、Lovable、Replit Agent には音声ワークフローはありません。"
+          },
+          "api": {
+            "feature": "ビルド API",
+            "usDetail": "/api/agent/build に POST して、CI、他のエージェント、独自 UI からビルドをトリガー。プロジェクト ID、ライブ URL、完全なファイルツリーを返します。",
+            "themDetail": "Web UI が唯一の入口。CI/CD やサードパーティツール向けのプログラムによる入口はありません。"
+          }
+        }
+      },
+      "stats": {
+        "providers": "AI プロバイダー",
+        "prompts": "コミュニティプロンプト",
+        "start": "開始まで",
+        "fees": "シート料金"
+      }
+    },
+    "onBase": {
+      "eyebrow": "Build on Base",
+      "title": "Real onchain apps, from a sentence.",
+      "description": "Describe the app. Codebase wires the wallet with Base Account, previews the onchain flow on Base Sepolia, publishes it to your own codebase.guru address on Base mainnet, and hands you the source — then you list it on Base.dev.",
+      "cta": "Build on Base",
+      "agentsLead": "Agents build the same apps over",
+      "agentsLink": "REST or MCP"
+    },
+    "techStack": {
+      "eyebrow": "あらゆるスタックでビルド",
+      "title": "あなたのツール、あなたのやり方。"
+    },
+    "highlights": {
+      "eyebrow": "なぜ Codebase か",
+      "title": "妥協なくより速くリリース",
+      "items": {
+        "models": {
+          "title": "マルチモデルの自由",
+          "description": "8 以上のオープンウェイトおよびフロンティアモデルから選択。プロジェクト途中でも切り替え可能。1 プロバイダーが落ちてもフォールバックチェーンがビルドを継続。"
+        },
+        "code": {
+          "title": "あなたのコード、あなたのルール",
+          "description": "いつでも完全なソースをダウンロード。ローカル実行、任意の場所へのデプロイ、自由なフォーク。ベンダーロックインも壁に囲まれた庭もなし。"
+        },
+        "builders": {
+          "title": "ビルダーのために設計",
+          "description": "プロンプトから本番まで数分。リアルタイムプレビュー、エージェント型ビルドループ、リリースしたものを共有するギャラリー。"
+        }
+      }
+    },
+    "cta": {
+      "headline": "ビルドの準備はできましたか？",
+      "subtitle": "クレジットカード不要。データ収集なし。10 回の無料ターンで、オープンウェイト AI の実力をご覧ください。",
+      "ctaPrimary": "ビルドを開始 — 無料",
+      "ctaSecondary": "プランを見る"
+    },
+    "nav": {
+      "openMenu": "ナビゲーションメニューを開く",
+      "homeAria": "Codebase ホーム",
+      "promos": "プロモ",
+      "viewPromosAria": "プロモを表示",
+      "signIn": "サインイン",
+      "openApp": "アプリを開く",
+      "headings": {
+        "product": "プロダクト",
+        "community": "コミュニティ",
+        "legal": "法務"
+      },
+      "product": {
+        "pricing": "料金",
+        "baseBuilder": "Base Builder",
+        "downloads": "ダウンロード",
+        "agents": "エージェント",
+        "proof": "実証",
+        "models": "モデル"
+      },
+      "community": {
+        "gallery": "ギャラリー",
+        "templates": "テンプレート"
+      },
+      "legal": {
+        "terms": "利用規約",
+        "privacy": "プライバシー",
+        "dpa": "DPA"
+      }
+    },
+    "footer": {
+      "tagline": "最高クラスのコーポレートコーディングモデルに匹敵するオープンウェイト AI モデル — わずかなコストで。",
+      "tooltipComingSoon": "{label} — リンクは近日公開",
+      "copyright": "© {year} Codebase Design. All rights reserved.",
+      "legalDisclaimer": "法的文書は弁護士確認中のドラフトです。",
+      "headings": {
+        "product": "プロダクト",
+        "legal": "法務",
+        "community": "コミュニティ"
+      },
+      "product": {
+        "pricing": "料金",
+        "gallery": "ギャラリー",
+        "templates": "テンプレート",
+        "downloads": "ダウンロード",
+        "agents": "エージェント"
+      },
+      "legal": {
+        "terms": "利用規約",
+        "privacy": "プライバシーポリシー",
+        "dpa": "データ処理に関する追加条項",
+        "gdpr": "GDPR",
+        "doNotSell": "私のデータを販売・共有しない"
+      },
+      "community": {}
+    }
+  },
+  "chat": {
+    "metadata": {
+      "title": "チャット",
+      "description": "プロジェクトの共同作業、ルーム、メンション、ビルド調整のためのチームチャット。"
+    },
+    "page": {
+      "errors": {
+        "tooManyRequests": "リクエストが多すぎます。少し待ってからもう一度お試しください。",
+        "signInCreateRoom": "ルームを作成するにはサインインしてください。",
+        "createRoomFailed": "ルームの作成に失敗しました。チャットサーバーは起動していますか？",
+        "sendInviteFailed": "招待の送信に失敗しました",
+        "updateTopicFailed": "トピックの更新に失敗しました。"
+      },
+      "toasts": {
+        "inviteSentTitle": "招待を送信しました",
+        "inviteSentMessage": "{email} をこのルームに招待しました。",
+        "inviteFailedTitle": "招待に失敗しました",
+        "fallbackError": "問題が発生しました",
+        "roleChangeUnsupportedTitle": "ロール変更は未対応",
+        "roleChangeUnsupportedMessage": "ロールを管理するにはネイティブチャットに切り替えてください。",
+        "roleChangeFailedTitle": "ロール変更に失敗しました",
+        "roleChangeFailedMessage": "ロールを更新できませんでした。",
+        "roleUpdatedTitle": "ロールを更新しました",
+        "roleUpdatedMessage": "{userId} は {role} になりました。",
+        "removeUnsupportedTitle": "削除は未対応",
+        "removeUnsupportedMessage": "メンバーを削除するにはネイティブチャットに切り替えてください。",
+        "removeFailedTitle": "削除に失敗しました",
+        "removeFailedMessage": "メンバーを削除できませんでした。",
+        "memberRemovedTitle": "メンバーを削除しました",
+        "memberRemovedMessage": "{userId} を削除しました。",
+        "topicUpdatedTitle": "トピックを更新しました",
+        "topicCleared": "トピックをクリアしました。",
+        "roomLinkCopiedTitle": "ルームリンクをコピーしました"
+      },
+      "states": {
+        "signInTitle": "チャットするにはサインイン",
+        "signInBody": "他の開発者とチャットし、コードスニペットを共有し、リアルタイムで共同作業しましょう。",
+        "signInButton": "サインイン",
+        "unavailable": "現在、チャットを利用できません。",
+        "unavailableTitle": "チャットを利用できません",
+        "retry": "再試行",
+        "connecting": "チャットに接続中..."
+      }
+    },
+    "sidebar": {
+      "title": "チャット",
+      "adminStats": "管理者統計",
+      "newRoom": "新しいルーム",
+      "searchPlaceholder": "ルームを検索...",
+      "searchAria": "ルームを検索",
+      "filters": {
+        "all": "すべて",
+        "unread": "未読",
+        "mentions": "メンション"
+      },
+      "empty": {
+        "noSearchMatch": "検索に一致するルームはありません",
+        "caughtUp": "すべて確認済みです",
+        "noMentions": "メンションはありません",
+        "noRoomsInView": "このビューにはルームがありません",
+        "startTitle": "会話を始める",
+        "startBody": "ルームはチームとエージェントが共に働く場所です：プロジェクトをリンクし、決定事項を記録し、リリースしましょう。",
+        "createRoom": "ルームを作成"
+      },
+      "room": {
+        "invited": "招待済み",
+        "noMessagesYet": "メッセージはまだありません"
+      }
+    },
+    "view": {
+      "selectRoom": "チャットを始めるルームを選択してください",
+      "backToRooms": "ルームに戻る",
+      "memberCount": "{count, plural, other {{count} メンバー}}",
+      "noTopicSet": "トピックは設定されていません",
+      "searchInRoom": "ルーム内を検索",
+      "roomInfo": "ルーム情報",
+      "members": "メンバー",
+      "moreRoomActions": "その他のルーム操作",
+      "muteNotifications": "通知をミュート",
+      "copyRoomLink": "ルームリンクをコピー",
+      "leaveRoom": "ルームを退出",
+      "confirmations": {
+        "leaveTitle": "#{roomName} を退出しますか？",
+        "leaveOnlyMember": "あなたが唯一のメンバーです。退出するとルームは空になりますが、後から他の人を招待できます。",
+        "leaveDescription": "再度招待されるまで、ここで新しいメッセージを見ることはできません。",
+        "leaveConfirm": "ルームを退出",
+        "removeTitle": "{userName} をこのルームから削除しますか？",
+        "removeDescription": "即座にアクセスを失います。後から再招待できます。",
+        "removeConfirm": "削除",
+        "banTitle": "{userName} をバンしますか？",
+        "banDescription": "ルームから削除され、バン解除されるまで再参加できません。リアクションとピンはクリアされます。",
+        "banConfirm": "バン",
+        "banTypedHint": "「{userName}」と入力してバンを確認"
+      },
+      "notices": {
+        "deletionNativeOnly": "メッセージ削除はネイティブチャットでのみ利用可能です。",
+        "reactionsNativeOnly": "メッセージリアクションはネイティブチャットでのみ利用可能です。",
+        "pinningNativeOnly": "メッセージのピン留めはネイティブチャットでのみ利用可能です。",
+        "operatorsOnlyPin": "メッセージをピン留めできるのはルームオペレーターのみです。",
+        "privateBuilderNativeOnly": "プライベートビルダーコマンドにはネイティブチャットが必要です。"
+      },
+      "composerContext": {
+        "replyingTo": "{name} に返信中",
+        "editingMessage": "メッセージを編集中",
+        "cancel": "キャンセル"
+      }
+    },
+    "composer": {
+      "placeholder": "メッセージ - メンションは @、コマンドは /",
+      "preview": "プレビュー",
+      "hidePreview": "プレビューを非表示",
+      "showPreviewAria": "Markdown プレビューを表示",
+      "hidePreviewAria": "Markdown プレビューを非表示",
+      "inputAria": "メッセージ入力",
+      "sendTooltip": "送信（Enter）",
+      "sendAria": "メッセージを送信",
+      "hints": {
+        "mention": "メンション",
+        "commands": "コマンド",
+        "send": "送信",
+        "newline": "改行",
+        "typingOne": "{name} が入力中...",
+        "typingTwo": "{first} と {second} が入力中...",
+        "typingMany": "{first} と他 {count} 人が入力中..."
+      },
+      "toolbar": {
+        "bold": "太字（Ctrl+B）",
+        "italic": "斜体（Ctrl+I）",
+        "code": "コード",
+        "quote": "引用",
+        "bulletList": "箇条書き",
+        "numberedList": "番号付きリスト",
+        "link": "リンク（Ctrl+K）",
+        "heading": "見出し",
+        "inlineCode": "インラインコード",
+        "codeBlock": "コードブロック"
+      }
+    },
+    "messages": {
+      "logAria": "チャットメッセージ",
+      "jumpNew": "新着 {count} - 一番下に移動",
+      "jumpBottom": "一番下に移動",
+      "jumpLatest": "最新メッセージに移動",
+      "edited": "（編集済み）",
+      "pinned": "ピン留め",
+      "jumpToReply": "返信元のメッセージに移動",
+      "replyFallback": "返信",
+      "genericMessage": "メッセージ",
+      "deleted": "メッセージは削除されました",
+      "reactionAria": "{count, plural, other {{count} 件のリアクション}}（{emoji}）",
+      "failedSend": "送信に失敗しました",
+      "retry": "再試行",
+      "readBy": "{count} 人が既読",
+      "readByUser": "{name} が既読",
+      "system": {
+        "join": "がルームに参加しました",
+        "leave": "がルームを退出しました",
+        "invite": "が招待されました",
+        "ban": "がバンされました",
+        "knock": "が参加をリクエストしました"
+      },
+      "pinnedRegion": "ピン留めメッセージ",
+      "pinnedCount": "{count, plural, other {{count} 件のピン留めメッセージ}}",
+      "hidePinned": "ピン留めを非表示",
+      "showPinned": "ピン留めをすべて表示",
+      "hidePinnedAria": "ピン留めメッセージを非表示",
+      "showPinnedAria": "ピン留めメッセージを表示",
+      "unpin": "メッセージのピン留めを解除",
+      "copied": "コピーしました",
+      "copyCode": "コードをコピー",
+      "codeCopied": "コードをコピーしました",
+      "copyCodeAria": "コードをクリップボードにコピー",
+      "clickToCopy": "クリックでコピー"
+    },
+    "messageActions": {
+      "toolbarAria": "メッセージ操作",
+      "reply": "返信",
+      "editMessage": "メッセージを編集",
+      "edit": "編集",
+      "copied": "コピーしました！",
+      "copyText": "テキストをコピー",
+      "more": "その他",
+      "pin": "メッセージをピン留め",
+      "unpin": "メッセージのピン留めを解除",
+      "delete": "メッセージを削除",
+      "deleteConfirmTitle": "このメッセージを削除しますか？",
+      "deleteConfirmDescription": "ルーム内の全員に対してメッセージが取り消されます。リアクションはクリアされます。",
+      "deleteConfirmLabel": "削除"
+    },
+    "createRoom": {
+      "title": "チャットルームを作成",
+      "nameLabel": "ルーム名",
+      "namePlaceholder": "例：#general、#design-review",
+      "topicLabel": "トピック（任意）",
+      "topicPlaceholder": "このルームの目的は？",
+      "topicAria": "ルームトピック",
+      "linkWorkspaceAria": "ルームを現在のワークスペースにリンク",
+      "linkWorkspace": "現在のワークスペースにリンク",
+      "cancel": "キャンセル",
+      "submit": "ルームを作成",
+      "errors": {
+        "nameRequired": "ルーム名は必須です",
+        "nameTooLong": "ルーム名は {max} 文字以下である必要があります",
+        "topicTooLong": "トピックは {max} 文字以下である必要があります",
+        "createFailed": "ルームの作成に失敗しました。もう一度お試しください。"
+      }
+    },
+    "roomIntro": {
+      "aria": "ルーム紹介",
+      "private": "プライベート",
+      "open": "オープン",
+      "justYou": "今はあなただけです：チームメイトを招待して共同作業を始めましょう。",
+      "memberStart": "{count, plural, other {{count} 人のメンバー。これは会話の始まりです。}}",
+      "noTopic": "まだトピックが設定されていません。トピックがあると、このルームの目的を全員が理解しやすくなります。",
+      "invitePeople": "メンバーを招待",
+      "editTopic": "トピックを編集",
+      "setTopic": "トピックを設定",
+      "auditNote": "このルームのメッセージはワークスペースに記録され、設定済みの場合は Matrix にブリッジされます。"
+    },
+    "rightPanel": {
+      "aria": "ルームサイドパネル",
+      "closePanel": "パネルを閉じる",
+      "tabs": {
+        "members": "メンバー",
+        "pinned": "ピン留め",
+        "info": "情報"
+      },
+      "invite": {
+        "addToRoom": "#{roomName} にチームメイトを追加",
+        "invite": "招待",
+        "placeholder": "alice@example.com、@bob:matrix.org",
+        "alreadyAdded": "追加済み",
+        "sendInvite": "招待を送信",
+        "sendCount": "{count} 件送信",
+        "cancel": "キャンセル",
+        "errors": {
+          "required": "メールアドレスまたはユーザー ID を 1 つ以上追加してください。",
+          "invalid": "有効なメールアドレスまたはユーザー ID ではありません：{values}",
+          "failed": "招待に失敗しました。"
+        }
+      },
+      "roles": {
+        "member": "メンバー",
+        "moderator": "モデレーター",
+        "admin": "管理者",
+        "owner": "オーナー",
+        "operator": "オペレーター"
+      },
+      "members": {
+        "empty": "メンバーはまだいません",
+        "you": "あなた",
+        "banned": "バン済み",
+        "actionsFor": "{name} の操作",
+        "viewProfile": "プロフィールを表示",
+        "sendDirectMessage": "ダイレクトメッセージを送信",
+        "changeRole": "ロールを変更",
+        "removeFromRoom": "ルームから削除",
+        "banFromRoom": "ルームからバン",
+        "unban": "バン解除"
+      },
+      "pinned": {
+        "empty": "ピン留めメッセージはありません",
+        "unpin": "ピン留め解除"
+      },
+      "info": {
+        "roomName": "ルーム名",
+        "topic": "トピック",
+        "editTopic": "トピックを編集",
+        "setTopic": "トピックを設定",
+        "topicPlaceholder": "このルームの目的の短い概要。",
+        "noTopicEditable": "トピック未設定：鉛筆をクリックして追加してください。",
+        "noTopic": "トピックは設定されていません",
+        "identifiers": "識別子",
+        "roomId": "ルーム ID",
+        "matrix": "Matrix",
+        "workspace": "ワークスペース",
+        "created": "作成日",
+        "members": "メンバー",
+        "invitePeople": "メンバーを招待",
+        "copyLink": "リンクをコピー",
+        "cancel": "キャンセル",
+        "save": "保存",
+        "errors": {
+          "topicTooLong": "トピックは {max} 文字以下である必要があります。",
+          "updateFailed": "トピックの更新に失敗しました。"
+        }
+      }
+    },
+    "errorBoundary": {
+      "title": "問題が発生しました",
+      "description": "チャットで予期せぬエラーが発生しました。ページを再読み込みしてみてください。",
+      "reload": "チャットを再読み込み"
+    },
+    "adminStats": {
+      "title": "チャット管理者統計",
+      "loading": "読み込み中...",
+      "generated": "生成日：{date}",
+      "refresh": "更新",
+      "rooms": "ルーム",
+      "workspaceRooms": "{count} ワークスペース",
+      "members": "メンバー",
+      "uniqueUsers": "{count} 人のユニークユーザー",
+      "messagesWindow": "メッセージ（期間内）",
+      "deletedMessages": "{count} 件削除",
+      "active24h": "24 時間アクティブ",
+      "bridgedRooms": "ブリッジ済みルーム",
+      "matrixLinked": "Matrix 連携",
+      "topRooms": "トップルーム",
+      "topSenders": "トップ送信者",
+      "slashCommands": "スラッシュコマンド",
+      "messagesByDay": "日ごとのメッセージ数",
+      "noRoomActivity": "この期間にルームアクティビティはありません。",
+      "noSenders": "この期間に送信者はいません。",
+      "noSlashCommands": "この期間にスラッシュコマンドの使用はありません。",
+      "noDailyActivity": "日次アクティビティはありません。"
+    },
+    "emoji": {
+      "emoji": "絵文字",
+      "searchPlaceholder": "絵文字を検索...",
+      "categories": {
+        "Frequent": "よく使う",
+        "Smileys": "顔文字",
+        "Hands": "手",
+        "Dev": "開発",
+        "Objects": "オブジェクト",
+        "Symbols": "記号"
+      }
+    },
+    "confirmAction": {
+      "typeToConfirm": "確認のため「{value}」と入力してください",
+      "cannotUndo": "この操作は取り消せません。",
+      "cancel": "キャンセル",
+      "confirm": "確認"
+    },
+    "shortcuts": {
+      "title": "キーボードショートカット",
+      "sections": {
+        "composer": "コンポーザー",
+        "navigation": "ナビゲーション",
+        "messages": "メッセージ"
+      },
+      "labels": {
+        "sendMessage": "メッセージを送信",
+        "newLine": "改行",
+        "slashCommand": "スラッシュコマンド",
+        "mentionSomeone": "誰かをメンション",
+        "editLast": "最後のメッセージを編集",
+        "cancelReplyEdit": "返信または編集をキャンセル",
+        "quickSwitch": "クイック切り替え／検索",
+        "markRead": "ルームを既読にする",
+        "closePanel": "パネルを閉じる",
+        "showOverlay": "このオーバーレイを表示",
+        "revealActions": "返信／リアクション／編集／削除を表示",
+        "copySelected": "選択したメッセージのテキストをコピー",
+        "jumpLatest": "最新メッセージに移動"
+      }
+    }
+  }
+}

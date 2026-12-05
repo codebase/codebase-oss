@@ -1,0 +1,155 @@
+{
+  "$schema": "../../scaffold-manifest.schema.json",
+  "scaffoldId": "scaffold-react",
+  "version": "1.0.0",
+  "framework": "react-vite",
+  "projectType": "built-frontend",
+  "routing": {
+    "family": "app",
+    "kind": "app",
+    "tier": "bundled",
+    "label": "React (Vite)",
+    "use": "The user explicitly asked for React (without Next.js). Component-heavy interactive UIs.",
+    "avoid": "Do not pick this unless React was actually requested — it costs an npm install the user did not ask for.",
+    "order": 2
+  },
+  "prompt": {
+    "orientation": ".codebase/ORIENTATION.md",
+    "conventions": ".codebase/CONVENTIONS.md",
+    "digest": {
+      "files": [
+        "package.json",
+        "tsconfig.json",
+        "vite.config.ts",
+        "index.html",
+        "src/main.tsx",
+        "src/App.tsx",
+        "src/index.css"
+      ],
+      "inline": []
+    }
+  },
+  "model": {
+    "repair": "fast"
+  },
+  "workflow": {
+    "mode": "direct",
+    "prebuildPlan": false
+  },
+  "check": {
+    "rules": [
+      {
+        "id": "package-scripts",
+        "options": {
+          "required": [
+            "dev",
+            "build",
+            "codebase:check"
+          ]
+        }
+      },
+      {
+        "id": "flat-layout",
+        "options": {
+          "hint": "Edit src/App.tsx, add React components under src/components/, and put global styles in src/index.css."
+        }
+      },
+      {
+        "id": "index-references",
+        "options": {
+          "entry": "/src/main.tsx"
+        }
+      },
+      {
+        "id": "react-entry"
+      },
+      {
+        "id": "react-local-imports"
+      },
+      {
+        "id": "generated-output",
+        "options": {
+          "paths": [
+            "dist",
+            ".next"
+          ]
+        }
+      },
+      {
+        "id": "undefined-css-var",
+        "options": {
+          "tailwind": true
+        }
+      },
+      {
+        "id": "svg-path-syntax"
+      },
+      {
+        "id": "missing-named-export"
+      },
+      {
+        "id": "browser-router-without-basename"
+      },
+      {
+        "id": "starter-file-still-present"
+      }
+    ]
+  },
+  "node": "22.x",
+  "packageManager": "npm@10",
+  "buildCommand": "npm run build",
+  "lintCommand": "npm run lint",
+  "buildOutput": "dist",
+  "previewMode": "static",
+  "previewCommand": "npm run dev -- --host 0.0.0.0 --port $PORT --strictPort",
+  "previewCwd": ".",
+  "previewReadyPath": "/",
+  "previewPortEnv": "PORT",
+  "checkCommand": "npm run codebase:check",
+  "expectedEntry": "dist/index.html",
+  "entryFiles": [
+    "index.html",
+    "src/main.tsx",
+    "src/App.tsx",
+    "vite.config.ts",
+    "tsconfig.json",
+    "tsconfig.node.json",
+    "package.json",
+    ".codebase/codebase-check.mjs"
+  ],
+  "editableFiles": [
+    "index.html",
+    "src/**/*",
+    "public/**/*",
+    "components.json"
+  ],
+  "starterFiles": [
+    "src/App.tsx",
+    "src/components/checklist.tsx"
+  ],
+  "guardedFiles": [
+    "vite.config.ts",
+    "tsconfig.json",
+    "tsconfig.node.json",
+    "package.json",
+    ".codebase/codebase-check.mjs",
+    "dist/**/*",
+    ".codebase/scaffold-manifest.json"
+  ],
+  "preinstalledModules": false,
+  "needsInstall": true,
+  "smokeTest": {
+    "command": "npm run build",
+    "expectedExitCode": 0,
+    "expectedDistCount": ">=3"
+  },
+  "lastTestedAt": "2026-10-06T01:11:45.877Z",
+  "lastTestedSha": "26698c01",
+  "lastTestedStages": [
+    "build",
+    "check",
+    "install",
+    "play",
+    "typecheck"
+  ]
+}
