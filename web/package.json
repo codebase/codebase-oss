@@ -95,7 +95,7 @@
     "@x402/evm": "2.28.0",
     "@x402/extensions": "2.28.0",
     "@x402/svm": "2.28.0",
-    "convex": "^1.36.1",
+    "convex": "^1.51.0",
     "fumadocs-core": "15.6.0",
     "fumadocs-mdx": "14.2.14",
     "isomorphic-dompurify": "^3.7.1",
