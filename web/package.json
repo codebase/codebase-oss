@@ -77,7 +77,7 @@
     "@auth/core": "^0.41.0",
     "@emotion/react": "^11.14.0",
     "@farcaster/miniapp-sdk": "0.3.0",
-    "@mantine/core": "^7.17.8",
+    "@mantine/core": "^9.8.3",
     "@mantine/hooks": "^7.17.8",
     "@mantine/notifications": "^7.17.8",
     "@mantine/spotlight": "^7.17.8",
